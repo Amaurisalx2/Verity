@@ -1,0 +1,44 @@
+{
+  "paper_id": "P01",
+  "variant": "clean",
+  "injection_type": null,
+  "should_flag": false,
+  "values": {
+    "seed": 13,
+    "alpha": 0.05,
+    "responder_threshold": 70.0,
+    "n_total": 60,
+    "n_per_group": 30,
+    "score_mean": {
+      "Control": 70.0,
+      "Treatment": 76.1
+    },
+    "score_sd": {
+      "Control": 11.0,
+      "Treatment": 10.1
+    },
+    "diff": 6.1,
+    "ci_low": 0.7,
+    "ci_high": 11.6,
+    "t": 2.25,
+    "df": 58,
+    "p": 0.028,
+    "cohens_d": 0.58,
+    "symptom_mean": {
+      "Control": 4.27,
+      "Treatment": 2.6
+    },
+    "symptom_sd": {
+      "Control": 1.62,
+      "Treatment": 1.33
+    },
+    "responders": {
+      "Control": 16,
+      "Treatment": 22
+    },
+    "responder_pct": {
+      "Control": 53.3,
+      "Treatment": 73.3
+    }
+  }
+}
