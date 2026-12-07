@@ -1,0 +1,108 @@
+"""Typed loader for config/default.yaml. Every threshold lives in the YAML, not in code."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, ConfigDict
+
+
+class _Section(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ModelsConfig(_Section):
+    provider: str | None
+    cheap: str | None
+    strong: str | None
+    temperature: float
+    prose_temperature: float
+
+
+class BudgetsConfig(_Section):
+    tokens_per_paper: int
+    tokens_per_run: int
+    max_concurrent_llm_calls: int
+    max_pdf_pages: int
+    max_vision_pages_per_paper: int
+    paper_wall_seconds: int
+
+
+class NumericConfig(_Section):
+    rounding_epsilon: float
+    fallback_relative_tolerance: float
+
+
+class ValidatorConfig(_Section):
+    fuzzy_min_similarity: float
+    max_quote_chars: int
+
+
+class DossierConfig(_Section):
+    summary_max_words: int
+    max_author_questions: int
+    claim_rationale_max_words: int
+    finding_title_max_words: int
+    collection_summary_max_words: int
+
+
+class IngestConfig(_Section):
+    min_chars_per_page: int
+    extraction_confidence_threshold: float
+    max_file_bytes: int
+    max_files_per_paper: int
+    max_archive_bytes: int
+    max_archive_compression_ratio: int
+    pdf_timeout_seconds: int
+    pdf_memory_mb: int
+
+
+class ChecksConfig(_Section):
+    mapping_confidence_threshold: float
+
+
+class ConfidenceConfig(_Section):
+    coverage_high: float
+    coverage_low: float
+    min_concerns_for_major_revision: int
+
+
+class SandboxConfig(_Section):
+    network: str
+    wall_seconds_per_script: int
+    wall_seconds_per_paper: int
+    memory: str
+    cpus: int
+    pids_limit: int
+    max_output_bytes: int
+    image: str
+
+
+class CacheConfig(_Section):
+    llm_dir: str
+
+
+class Config(_Section):
+    models: ModelsConfig
+    budgets: BudgetsConfig
+    numeric: NumericConfig
+    validator: ValidatorConfig
+    dossier: DossierConfig
+    ingest: IngestConfig
+    checks: ChecksConfig
+    confidence: ConfidenceConfig
+    sandbox: SandboxConfig
+    cache: CacheConfig
+
+
+def default_config_path() -> Path:
+    """config/default.yaml at the repository root (two levels above src/sei)."""
+    return Path(__file__).resolve().parents[2] / "config" / "default.yaml"
+
+
+def load_config(path: str | Path | None = None) -> Config:
+    p = Path(path) if path else default_config_path()
+    with p.open("r", encoding="utf-8") as fh:
+        data = yaml.safe_load(fh)
+    return Config.model_validate(data)

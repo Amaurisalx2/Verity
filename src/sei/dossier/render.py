@@ -1,0 +1,142 @@
+"""Dossier JSON -> Markdown / HTML (plan S6). Rendering never calls an LLM.
+
+Both formats are produced from one list of blocks so they cannot drift apart. Every required
+section is always present; an empty section carries an explicit sentence saying why.
+"""
+
+from __future__ import annotations
+
+import html
+from typing import Literal
+
+from sei.models import Dossier, Finding
+
+SECTION_NAMES = [
+    "Summary", "Main claims", "Evidence check", "Data and code check", "Reporting gaps",
+    "Questions for the authors", "Recommendation",
+]
+
+FOOTER = (
+    "This review is automated. Each finding is marked with how it was verified (code recomputation, "
+    "text comparison, code execution, or model judgment). Findings are discrepancies in the reported "
+    "material, not determinations about the authors."
+)
+
+Block = tuple[Literal["p", "ul", "h3"], "str | list[str]"]
+
+
+def _why(d: Dossier) -> str:
+    return " ".join(d.assessment_notes) if d.assessment_notes else ""
+
+
+def _finding_line(f: Finding) -> str:
+    cites = ", ".join(c.locator.canonical for c in f.citations) or "no citation (not run)"
+    return (f"{f.finding_id} [{f.severity}; {f.verification_method}; confidence {f.confidence}] "
+            f"{f.statement} ({cites})")
+
+
+def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[Block]]]:
+    by_id = {f.finding_id: f for f in findings}
+
+    def lines(ids: list[str]) -> list[str]:
+        return [_finding_line(by_id[i]) if i in by_id else i for i in ids]
+
+    why = _why(d)
+    sections: list[tuple[str, list[Block]]] = []
+
+    sections.append(("Summary", [("p", d.summary)]))
+
+    if d.claims:
+        items = [f"{c.claim_id} ({c.kind}): {c.text} [{', '.join(l.canonical for l in c.locators)}]"
+                 for c in d.claims]
+        sections.append(("Main claims", [("ul", items)]))
+    else:
+        sections.append(("Main claims", [("p", "No claims were extracted for this paper. " + why)]))
+
+    if d.claim_verdicts:
+        items = [f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale} "
+                 f"Findings: {', '.join(v.finding_ids) or 'none'}" for v in d.claim_verdicts]
+        sections.append(("Evidence check", [("ul", items)]))
+    else:
+        sections.append(("Evidence check", [
+            ("p", "No claim could be assessed: every claim is Cannot be assessed because no evidence "
+                  "check was completed. " + why)]))
+
+    dc = d.data_code_check
+    dc_blocks: list[Block] = []
+    if dc.verified:
+        dc_blocks += [("h3", "Verified"), ("ul", lines(dc.verified))]
+    if dc.failed:
+        dc_blocks += [("h3", "Failed"), ("ul", lines(dc.failed))]
+    if dc.not_run:
+        dc_blocks += [("h3", "Could not be run"), ("ul", [f"{n.what}: {n.reason}" for n in dc.not_run])]
+    if not dc_blocks:
+        dc_blocks = [("p", "No data or code were supplied, so no data or code checks apply.")]
+    sections.append(("Data and code check", dc_blocks))
+
+    gaps: list[Block] = [("h3", "Documented problems")]
+    gaps.append(("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
+                ("p", "Not assessed: no checks were completed for this paper." if d.assessment_notes
+                 else "No documented problems were found by the checks that could be run."))
+    gaps.append(("h3", "Missing information"))
+    gaps.append(("ul", lines(d.reporting_gaps_missing)) if d.reporting_gaps_missing else
+                ("p", "Not assessed: no checks were completed for this paper." if d.assessment_notes
+                 else "No missing information was identified by the checks that could be run."))
+    sections.append(("Reporting gaps", gaps))
+
+    if d.author_questions:
+        sections.append(("Questions for the authors", [("ul", [
+            f"{q.question} (from {', '.join(q.finding_ids)})" for q in d.author_questions])]))
+    else:
+        sections.append(("Questions for the authors", [
+            ("p", "Not assessed: no checks were completed, so no questions were generated." if d.assessment_notes
+             else "No questions for the authors were generated, because no finding or gap supports one.")]))
+
+    r = d.recommendation
+    rec = [("p", f"{r.label} (confidence: {r.confidence}).")]
+    rec.append(("p", "Driving findings: " + (", ".join(r.drivers) if r.drivers else "none.")))
+    if r.reason:
+        rec.append(("p", r.reason))
+    c = d.coverage
+    rec.append(("p", f"Verification coverage: {c.claims_independently_verified} of {c.claims_total} claims "
+                     f"independently verified; {c.stat_reports_checked} of {c.stat_reports_parsed} statistical "
+                     f"reports recomputed; {c.data_targets_recomputed} of {c.data_targets_planned} data targets "
+                     f"recomputed; {c.scripts_run} of {c.scripts_total} scripts run "
+                     f"({c.scripts_failed_to_run} failed to run)."))
+    sections.append(("Recommendation", rec))
+    return sections
+
+
+def render_markdown(d: Dossier, findings: list[Finding]) -> str:
+    out = [f"# Dossier: {d.paper_id}", ""]
+    for i, (name, blocks) in enumerate(build_sections(d, findings), start=1):
+        out += [f"## {i}. {name}", ""]
+        for kind, content in blocks:
+            if kind == "p":
+                out += [content, ""]
+            elif kind == "h3":
+                out += [f"### {content}", ""]
+            else:
+                out += [f"- {item}" for item in content] + [""]
+    out += ["---", f"*{FOOTER}*", ""]
+    return "\n".join(out)
+
+
+def render_html(d: Dossier, findings: list[Finding]) -> str:
+    e = html.escape
+    out = [
+        "<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
+        f"<title>Dossier: {e(d.paper_id)}</title></head><body>", f"<h1>Dossier: {e(d.paper_id)}</h1>",
+    ]
+    for i, (name, blocks) in enumerate(build_sections(d, findings), start=1):
+        out.append(f'<section id="sec-{i}"><h2>{i}. {e(name)}</h2>')
+        for kind, content in blocks:
+            if kind == "p":
+                out.append(f"<p>{e(content)}</p>")
+            elif kind == "h3":
+                out.append(f"<h3>{e(content)}</h3>")
+            else:
+                out.append("<ul>" + "".join(f"<li>{e(item)}</li>" for item in content) + "</ul>")
+        out.append("</section>")
+    out += [f"<footer><em>{e(FOOTER)}</em></footer>", "</body></html>", ""]
+    return "\n".join(out)

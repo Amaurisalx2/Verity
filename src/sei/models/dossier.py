@@ -1,0 +1,114 @@
+"""Dossier and collection records (plan 5.4, 10.5)."""
+
+from __future__ import annotations
+
+import re
+from typing import Literal
+
+from pydantic import BaseModel, field_validator
+
+from .claim import Claim
+from .finding import Citation, ClaimVerdict, Level
+
+SUMMARY_MAX_WORDS = 150  # mirrors config dossier.summary_max_words; the model enforces the plan's hard cap
+
+# A locator token as it appears in rendered prose, e.g. "P07/paper.pdf#p4/s3.2/para2".
+_LOCATOR_TOKEN = re.compile(r"\S+/\S+#\S+")
+
+
+def count_words(text: str) -> int:
+    """Word count that excludes locator tokens (plan S6)."""
+    return len(_LOCATOR_TOKEN.sub(" ", text).split())
+
+
+class NotRunItem(BaseModel):
+    what: str
+    reason: str
+
+
+class DataCodeCheck(BaseModel):
+    verified: list[str] = []  # finding_ids
+    failed: list[str] = []  # finding_ids
+    not_run: list[NotRunItem] = []
+
+
+class AuthorQuestion(BaseModel):
+    question: str
+    finding_ids: list[str]
+
+
+class Recommendation(BaseModel):
+    # "Cannot be determined" is used only when no claim could be assessed (M0 decision, see PROGRESS.md).
+    label: Literal["Accept", "Minor revision", "Major revision", "Reject", "Cannot be determined"]
+    confidence: Level
+    drivers: list[str] = []  # finding_ids
+    reason: str | None = None
+
+
+class Coverage(BaseModel):
+    claims_total: int = 0
+    claims_independently_verified: int = 0
+    claims_text_only: int = 0
+    claims_not_assessable: int = 0
+    stat_reports_parsed: int = 0
+    stat_reports_checked: int = 0
+    data_targets_planned: int = 0
+    data_targets_recomputed: int = 0
+    scripts_total: int = 0
+    scripts_run: int = 0
+    scripts_failed_to_run: int = 0
+
+    @property
+    def ratio(self) -> float:
+        """Headline figure: claims_independently_verified / claims_total (0 when no claims)."""
+        return self.claims_independently_verified / self.claims_total if self.claims_total else 0.0
+
+
+class Dossier(BaseModel):
+    paper_id: str
+    summary: str  # <= 150 words, validated by code
+    claims: list[Claim] = []
+    claim_verdicts: list[ClaimVerdict] = []
+    data_code_check: DataCodeCheck
+    reporting_gaps_documented: list[str] = []  # finding_ids
+    reporting_gaps_missing: list[str] = []  # finding_ids
+    author_questions: list[AuthorQuestion] = []
+    recommendation: Recommendation
+    coverage: Coverage
+    generated_at: str
+    model_versions: dict
+    # Why this dossier is degraded (ingest or stage failures); empty for a fully assessed paper.
+    assessment_notes: list[str] = []
+
+    @field_validator("summary")
+    @classmethod
+    def _summary_within_limit(cls, v: str) -> str:
+        n = count_words(v)
+        if n > SUMMARY_MAX_WORDS:
+            raise ValueError(f"summary has {n} words; the limit is {SUMMARY_MAX_WORDS}")
+        return v
+
+
+class Relation(BaseModel):
+    relation_id: str  # "R-001"
+    type: Literal[
+        "conflict", "agreement", "subgroup_difference", "numeric_conflict", "identical_data",
+        "overlapping_data", "same_source_cited", "possible_overlap", "lineage",
+    ]
+    paper_ids: list[str]
+    claim_ids: list[str]  # "P02:C03" style
+    citations: list[Citation]  # at least one per paper
+    method: Literal["hash", "row_overlap", "identifier", "llm_tag", "embedding"]
+    confidence: Level
+    explanation: str
+
+
+class CollectionSummary(BaseModel):
+    paper_count: int
+    recommendation_counts: dict[str, int]
+    mean_coverage: float
+    conflicting_findings: list[str] = []
+    shared_data: list[str] = []
+    evidence_needed: list[str] = []
+    cross_cutting_issues: list[str] = []
+    notes: list[str] = []  # why a section is empty (for example, analysis not run)

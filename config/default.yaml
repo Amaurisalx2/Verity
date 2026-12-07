@@ -1,0 +1,66 @@
+# All thresholds, tolerances, model names and budgets live here (plan section 4.3).
+# Values marked "assumption" are not fixed by the plan; see PROGRESS.md.
+
+models:
+  # Provider and model names depend on what the competition allows (plan 16.2).
+  # LLM stages refuse to start while these are null. Set before M2.
+  provider: null
+  cheap: null
+  strong: null
+  temperature: 0.0
+  prose_temperature: 0.2
+
+budgets:
+  # assumption: no budget is known yet
+  tokens_per_paper: 2000000
+  tokens_per_run: 20000000
+  max_concurrent_llm_calls: 4
+  max_pdf_pages: 150
+  max_vision_pages_per_paper: 20
+  paper_wall_seconds: 3600
+
+numeric:
+  rounding_epsilon: 1.0e-9          # plan 7.1
+  fallback_relative_tolerance: 0.01 # plan 7.1, used when decimals are unknown
+
+validator:
+  fuzzy_min_similarity: 0.95        # plan S5 step 2
+  max_quote_chars: 200              # plan 5.3
+
+dossier:
+  summary_max_words: 150            # plan 1.2
+  max_author_questions: 10          # plan S6
+  claim_rationale_max_words: 80     # plan 5.3
+  finding_title_max_words: 12       # plan 5.3
+  collection_summary_max_words: 600 # plan 10.5
+
+ingest:
+  min_chars_per_page: 100           # assumption; below this a page is treated as scanned
+  extraction_confidence_threshold: 0.8  # assumption
+  max_file_bytes: 524288000         # assumption: 500 MB per file
+  max_files_per_paper: 2000         # assumption
+  max_archive_bytes: 1073741824     # assumption: 1 GB extracted
+  max_archive_compression_ratio: 100  # assumption
+  pdf_timeout_seconds: 120          # assumption; a PDF that takes longer fails that paper's ingest only
+  pdf_memory_mb: 2048               # assumption; enforced on POSIX only (no rlimit on Windows)
+
+checks:
+  mapping_confidence_threshold: 0.7 # assumption; below it S4b yields not_applicable
+
+confidence:
+  coverage_high: 0.6                # plan 8.5
+  coverage_low: 0.25                # plan 8.5
+  min_concerns_for_major_revision: 3  # plan 8.5
+
+sandbox:
+  network: none
+  wall_seconds_per_script: 300      # plan 7.4
+  wall_seconds_per_paper: 900       # assumption
+  memory: 4g
+  cpus: 2
+  pids_limit: 256                   # assumption
+  max_output_bytes: 1048576         # assumption
+  image: sei-sandbox:latest
+
+cache:
+  llm_dir: .cache/llm
