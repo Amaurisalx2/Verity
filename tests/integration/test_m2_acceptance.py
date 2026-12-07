@@ -91,7 +91,8 @@ def test_dossier_has_numbered_claims_with_verdicts_findings_and_citations(run_di
     assert set(verified) == {"F-001", "F-002"}
     for v in d.claim_verdicts:
         assert v.finding_ids and all(i in verified for i in v.finding_ids)
-    assert d.recommendation.label == "Accept" and d.recommendation.confidence == "low"
+    assert d.recommendation.label == "Cannot be determined" and d.recommendation.confidence == "low"
+    assert "independently verified" in d.recommendation.reason
     assert d.coverage.claims_total == 2 and d.coverage.claims_independently_verified == 0
 
 

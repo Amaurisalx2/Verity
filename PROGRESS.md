@@ -85,8 +85,10 @@ M2:
     (8.5). M6 still owns the skeptic pass, parser-agreement guard, methodology auditor and calibration.
 26. Recommendation edge case (the plan's table has a gap): primary claims that are a mix of Supported and Cannot be
     assessed, with nothing else raising a concern, give `Minor revision` with an explanatory reason.
-27. With only LLM-based support the plan's rules can produce `Accept` with confidence `low` (coverage 0). That is the
-    rubric working as specified; the confidence and the coverage line say how little was independently verified.
+27. **Deliberate deviation from plan 8.5:** `Accept` requires a coverage ratio above 0. When every primary claim is
+    supported but nothing was independently verified by code (all support rests on a model agreeing with the paper's
+    own text), the label is `Cannot be determined` with an explanatory reason. Reject, Major and Minor are unaffected,
+    since a contradiction is a warning, not an endorsement. Revisit in M6 when the deterministic checks exist.
 28. Claims are limited to 3 to 8; a claim's text must be a verbatim substring (fuzzy at least 0.95, rewritten to the
     exact text) of a unit that was in the prompt. Units outside the prompt are never accepted as citations.
 29. Dossier HTML wraps each locator in `<span class="cite" data-locator=...>`; the viewer (M8) turns them into

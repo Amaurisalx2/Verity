@@ -252,3 +252,13 @@ def test_accept_is_capped_at_medium_below_the_high_coverage_threshold():
 def test_half_of_claims_cannot_be_assessed_makes_confidence_low():
     r = rec([P1, P2], [("C01", "Supported"), ("C02", "Cannot be assessed")], coverage=cov(2, 2))
     assert r.confidence == "low"
+
+
+def test_all_supported_but_nothing_independently_verified_is_not_an_endorsement():
+    r = rec([P1], [("C01", "Supported")], coverage=cov(1, 0))
+    assert r.label == "Cannot be determined" and "independently verified" in r.reason
+    assert rec([P1], [("C01", "Supported")], coverage=cov(1, 1)).label == "Accept"
+
+
+def test_zero_coverage_does_not_hide_a_contradiction():
+    assert rec([P1, P2], [("C01", "Not supported"), ("C02", "Supported")], coverage=cov(2, 0)).label == "Reject"

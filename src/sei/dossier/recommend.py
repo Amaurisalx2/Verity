@@ -57,7 +57,12 @@ def recommend(claims: list[Claim], verdicts: list[ClaimVerdict], findings: list[
                 [f for f in discrepancies if f.severity == "medium"]) + ids(
                 [f for f in live if f.section == "reporting_gap_documented"])
         elif n_primary and count("Supported") == n_primary:
-            label, drivers = "Accept", verdict_drivers(primary)
+            if coverage.ratio > 0:
+                label, drivers = "Accept", verdict_drivers(primary)
+            else:  # deliberate deviation from plan 8.5: never endorse on model agreement alone
+                label, drivers = "Cannot be determined", verdict_drivers(primary)
+                reason = ("Every primary claim is supported by the paper's own text, but nothing was "
+                          "independently verified by code, so no endorsement is given.")
         else:
             label = "Minor revision"  # some primary claims could not be assessed; the rest raise no concern
             reason = "Some primary claims could not be assessed; they are listed as questions for the authors."
