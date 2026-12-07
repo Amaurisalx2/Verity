@@ -2,12 +2,14 @@
 
 ## Current milestone
 
-**M3 (statistical and arithmetic checks): done and verified offline.** M0, M1 and M2 are done. M2 is still not run
-against the live models (no API keys were available). Next: M4 (data recomputation, injection 3), then M5.
+**M4 (data recomputation): done and verified offline with a scripted planner.** M0 to M3 are done. M2 and M4's planner
+are still not run against the live models (no API keys). Next: M5 (code execution and review). Docker Desktop is running
+now (server 28.3.2), so the sandbox tests can run.
 
-Verified after the last edit: full `pytest` (436 tests, about 1 min) passes, and `sei eval` on 26 generated papers
-meets the M3 acceptance targets (table below). `tests/integration/test_m3_acceptance.py` asserts the same targets on
-a smaller generated set.
+Verified after the last edit: full `pytest` (477 tests, about 1.5 min) passes; offline `sei eval` still meets every M3
+target. `tests/integration/test_m4_acceptance.py` runs the real interpreter, comparison, findings and dossier on
+generated papers with a scripted recompute plan: injection 3 is detected at the injected table cell, the clean paper
+recomputes all mapped values with no discrepancy, and a low-confidence mapping gives a question.
 
 **Before the first real run:** set `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` (Kimi K3 needs a one-off top-up of at least
 $1 to unlock), then run `sei check-llm`. It sends one tiny structured request per tier and prints OK or the reason.
@@ -25,7 +27,7 @@ $1 to unlock), then run `sei check-llm`. It sends one tiny structured request pe
 | Seconds per paper | 3.1 | reported |
 | Verdict accuracy, injection 11 | not scored: needs the language model | reported |
 
-Injections 3, 9, 10, 12 to 15 belong to M4 to M7. Injection 11 (text says "no significant difference" while the table
+Injections 9, 10, 12 to 15 belong to M5 to M7. Injection 3 (M4) needs the recompute planner, so like 11 it is generated but skipped without `--llm`. Injection 11 (text says "no significant difference" while the table
 is significant) needs claim extraction and verdicts, so it is generated but skipped without `--llm`. Run
 `sei eval <dir> --llm` once keys exist. The synthetic set is small and deterministic: these numbers show the checks
 work on the paper layout the generator produces, not on arbitrary real papers.
@@ -49,6 +51,9 @@ work on the paper layout the generator produces, not on arbitrary real papers.
   - `pipeline/stages.py`: S2, S3, S5, S6 orchestration with the degradation rules; `runner.py` wiring.
   - CLI: `sei run` (`--cheap` forces the cheap tier for every call, `--no-llm` skips all model stages) and
     `sei check-llm`. `sei stage` and `sei serve` move to M8.
+- M4: `checks/data_recompute.py` (declarative interpreter with an allowlist, comparison by the plan 7.1 rule,
+  integrity checks), `agents/planner.py` and `llm/prompts/recompute.py` (strong-tier planner), `run_data_stage` in
+  `pipeline/stages.py` (integrity always; recomputation only with a model), injection 3 in `eval/inject.py`.
 - M3, under `src/sei/checks/` and `eval/`:
   - `checks/rounding.py` (plan 7.1 rule and interval propagation), `view.py` (tables, group sizes, test statistics
     and group summaries parsed once per paper), `sample.py` (total N mentions), `stat_checks.py` (K-S01 to K-S08),
@@ -138,6 +143,24 @@ M3:
 38. K-A04 compares labelled numbers printed in a figure (`printed_text`) with one unambiguous table cell. It produced no
     result on the synthetic papers; it will matter once figure transcription exists (M6).
 39. Parser limit found while testing: `chi2(1) = 5.2` (ASCII) is not parsed as a chi-square statistic; `χ²(1)` is.
+
+M4:
+40. The plan is JSON in a flat strict schema (`PlanTarget`); the model writes no code and no numbers. The interpreter
+    rejects columns not in the file, non-numeric columns for numeric statistics, unparsable filter values, empty
+    selections, and formulas with anything but names, operators and `C(...)` (statsmodels formulas can otherwise run code).
+41. Check ids: `K-D01` (type `data_recompute`, one per plan target) and `K-D02` (type `data_integrity`). They land in the
+    dossier's Data and code check (`section data_code`): confirmations under Verified, discrepancies under Failed.
+    A K-D01 discrepancy is `medium`, raised to `high` when it is linked to a primary claim (plan 8.1).
+42. A target is `not_applicable`, and becomes an author question, when `mapping_confidence` is below
+    `checks.mapping_confidence_threshold` (0.7), when the planner says the paper does not state the filter, test or model,
+    or when the reported number is ambiguous in its unit. A t statistic is compared by absolute value; a 2x2 chi-square
+    passes under either continuity convention; `proportion` is scaled to percent when the reported number is a percentage.
+43. Integrity (K-D02) findings are `low`: duplicate rows, negative counts and percentages outside 0 to 100 (by column
+    name), and row count versus reported N (only for a single data file with an id column; `not_applicable` when the paper
+    mentions exclusions). They cite the offending data cell. Missing-data counts versus reported exclusions and
+    "values outside a stated range" are not implemented: both need the paper's wording and the plan gives no rule.
+44. Without a model, `--no-llm` runs only the integrity checks and the dossier says the recomputation was skipped. I did not
+    add a heuristic planner: the plan assigns the mapping to the strong model, and a guess would risk false discrepancies.
 
 ## Not in M2 (by plan or by choice)
 
