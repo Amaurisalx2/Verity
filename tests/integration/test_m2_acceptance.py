@@ -40,8 +40,8 @@ def scripted(index: SourceIndex, *, entail="entailed", contradict=False) -> Mock
     headline, closing = sentences[1].rstrip(".") + ".", "Coaching improved well-being."
     llm = MockLLMClient()
     llm.on("claims", lambda req: {"claims": [
-        {"text": headline, "unit_id": abstract.unit_id, "kind": "primary", "quantitative": True,
-         "numeric_assertions": [{"value": 60.0, "unit": None, "comparator": "=", "population": "adults"}]},
+        {"text": headline, "unit_id": abstract.unit_id, "kind": "primary", "quantitative": False,
+         "numeric_assertions": []},  # no numeric assertion: the S4a checks never link to these claims
         {"text": closing, "unit_id": abstract.unit_id, "kind": "primary", "quantitative": False,
          "numeric_assertions": []}]})
 

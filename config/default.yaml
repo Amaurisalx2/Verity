@@ -63,6 +63,7 @@ ingest:
 
 checks:
   mapping_confidence_threshold: 0.7 # assumption; below it S4b yields not_applicable
+  default_alpha: 0.05               # significance level assumed when the paper states none (K-S01)
 
 confidence:
   coverage_high: 0.6                # plan 8.5

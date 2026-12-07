@@ -2,22 +2,33 @@
 
 ## Current milestone
 
-**M2 (end-to-end MVP): code complete; not yet run against the live models** (no API keys were available in this
-environment). M0 and M1 are done. Next: M3 (statistical and arithmetic checks, error-injection harness).
+**M3 (statistical and arithmetic checks): done and verified offline.** M0, M1 and M2 are done. M2 is still not run
+against the live models (no API keys were available). Next: M4 (data recomputation, injection 3), then M5.
 
-Verified after the last edit: `pytest` (about 330 tests, offline, about 20 s) passes. M2 acceptance (plan 15.1) holds
-with a scripted model: a run on the fixture produces a dossier with numbered claims, verdicts and citations; every
-citation in `findings.json` re-validates against the saved index; the summary is at most 150 words with a locator after
-each sentence; the rendered dossier contains no locator that a validated citation does not back. Degradation paths are
-tested: claim-extraction failure, budget exhaustion during evidence mapping, entailment dropping everything, and missing
-API keys all still give a complete seven-section dossier.
+Verified after the last edit: full `pytest` (436 tests, about 1 min) passes, and `sei eval` on 26 generated papers
+meets the M3 acceptance targets (table below). `tests/integration/test_m3_acceptance.py` asserts the same targets on
+a smaller generated set.
 
 **Before the first real run:** set `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` (Kimi K3 needs a one-off top-up of at least
 $1 to unlock), then run `sei check-llm`. It sends one tiny structured request per tier and prints OK or the reason.
 
-## Evaluation metrics (latest `sei eval`)
+## Evaluation metrics (latest `sei eval`, mode `--no-llm`, 26 synthetic papers, seeds 7 and 21)
 
-Not available. `sei eval` and `eval/score.py` arrive in M3; the harness starts scoring at M3.
+| Metric | Value | Target |
+| --- | --- | --- |
+| Citation validity | 100% (34/34) | 100% |
+| Recall, deterministic types (1, 2, 4 to 8) | 100% (14/14) | at least 90% |
+| Locator accuracy | 100% (14/14) | at least 95% |
+| False-alarm rate (medium or above, clean and decoy papers) | 0.000 (0 alarms, 10 papers) | at most 0.05 |
+| Calibration (high-confidence findings that are correct) | 100% (22/22) | at least 95% |
+| Dossier completeness | 100% (26/26) | 100% |
+| Seconds per paper | 3.1 | reported |
+| Verdict accuracy, injection 11 | not scored: needs the language model | reported |
+
+Injections 3, 9, 10, 12 to 15 belong to M4 to M7. Injection 11 (text says "no significant difference" while the table
+is significant) needs claim extraction and verdicts, so it is generated but skipped without `--llm`. Run
+`sei eval <dir> --llm` once keys exist. The synthetic set is small and deterministic: these numbers show the checks
+work on the paper layout the generator produces, not on arbitrary real papers.
 
 ## What exists
 
@@ -37,7 +48,15 @@ Not available. `sei eval` and `eval/score.py` arrive in M3; the harness starts s
   - `dossier/`: `recommend.py` (plan 8.5), `validate.py` (final dossier check), updated `build.py` and `render.py`.
   - `pipeline/stages.py`: S2, S3, S5, S6 orchestration with the degradation rules; `runner.py` wiring.
   - CLI: `sei run` (`--cheap` forces the cheap tier for every call, `--no-llm` skips all model stages) and
-    `sei check-llm`. `sei stage` and `sei serve` move to M8, `sei eval` stays M3.
+    `sei check-llm`. `sei stage` and `sei serve` move to M8.
+- M3, under `src/sei/checks/` and `eval/`:
+  - `checks/rounding.py` (plan 7.1 rule and interval propagation), `view.py` (tables, group sizes, test statistics
+    and group summaries parsed once per paper), `sample.py` (total N mentions), `stat_checks.py` (K-S01 to K-S08),
+    `arith_checks.py` (K-A01 to K-A04), `evidence.py` (evidence entries and quotes).
+  - `verify/check_findings.py`: failed checks to `verified_discrepancy`, passed checks that a claim's numeric assertion
+    rests on to `confirmation`, attribution doubts to author questions; every citation passes the validator.
+    `pipeline/stages.py` runs S4a also with `--no-llm` and merges check findings first (`F-001`..) with model findings.
+  - `eval/inject.py`, `eval/score.py`, `sei eval [--llm] [--regenerate]`: the error-injection harness (plan 13).
 
 ## Models (chosen by the user)
 
@@ -97,6 +116,28 @@ M2:
     was assessed; "Not assessed" when nothing was.
 31. Tests never reach a real model: older pipeline tests use `no_llm`, M2 tests inject a scripted mock.
 
+M3:
+32. Checks fail only when both sides can be attributed with confidence. Otherwise: `not_applicable` plus, for K-A01 and
+    K-A03, an author question (`missing_information`, section `author_question`). K-S06 and K-S07 pass if any table
+    whose group sizes fit the reported df explains the value; they fail only when exactly one table fits.
+33. Documented exclusions ("excluded", "dropped out", "missing data", ...) anywhere in the paper turn every
+    sample-size mismatch (K-A01, K-S05) into `not_applicable`: the difference may be explained.
+34. Severity: plan 7.2 defaults; K-S01 high when the significance decision flips; K-A03 `critical` when the
+    mismatched number is in the abstract (plan 8.1 headline rule) and `high` in a conclusion. K-A01 is `high`.
+35. Check findings that are discrepancies go to the dossier's documented reporting gaps (section 5), because they are
+    inconsistencies the paper's own text shows; confirmations go to Evidence check. A discrepancy links to a claim when
+    the claim is stated in a cited unit or its numeric assertion equals a value the check used. A confirmation links only
+    by value (the claim's central number was recomputed). Coverage counts a claim as independently verified only for
+    `code_recompute` confirmations; `stat_reports_checked` counts K-S01 recomputations.
+36. K-A01 treats the sum of group sizes in one table as a total-N mention, and only capital `N = x`, enrolment-verb
+    counts and total rows as totals; lower-case `n = x` is a group size.
+37. K-S02 symmetry is tested only when the words before the interval say the estimate is a difference or mean, or a
+    ratio (log scale); the p implied by the interval only when the same text gives the t test's df. K-S03 (GRIM) only for
+    measures whose row or column label says count, number of, item or symptom.
+38. K-A04 compares labelled numbers printed in a figure (`printed_text`) with one unambiguous table cell. It produced no
+    result on the synthetic papers; it will matter once figure transcription exists (M6).
+39. Parser limit found while testing: `chi2(1) = 5.2` (ASCII) is not parsed as a chi-square statistic; `χ²(1)` is.
+
 ## Not in M2 (by plan or by choice)
 
 - Vision transcription of tables and figures (Kimi K3 has image input and the client supports images; the S1 fallback
@@ -105,6 +146,11 @@ M2:
   failed table extraction (M3 to M6).
 
 ## Known limits
+
+- M3: K-S08 (plausibility) needs Min and Max columns in the same table row; a range stated only in prose is not used.
+  K-A02 needs a row or column headed Total. K-A03 compares only labelled statistics, CIs and "X points higher" or
+  "difference was X" phrasing, not percentages. These patterns are what the synthetic papers and the unit tests cover;
+  other layouts yield `not_applicable` or nothing, never a failure.
 
 - The prompts have not been run against real models, so wording, schema acceptance (notably Kimi's strict-schema
   rules for `$defs`, and DeepSeek returning blank content in JSON mode) and the claim and evidence quality are

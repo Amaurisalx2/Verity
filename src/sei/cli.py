@@ -14,7 +14,7 @@ from sei.llm.client import LLMClient, LLMError, LLMRequest
 from sei.pipeline.runner import run_pipeline
 
 # Commands whose implementation belongs to a later milestone; they exit non-zero rather than pretend.
-_PENDING = {"stage": "M8", "serve": "M8", "eval": "M3"}
+_PENDING = {"stage": "M8", "serve": "M8"}
 
 
 class _Pong(BaseModel):
@@ -46,6 +46,29 @@ def check_llm(cfg: Config, client: LLMClient | None = None) -> int:
     return 1 if failed else 0
 
 
+def run_eval(fixtures_dir: Path, llm: bool = False, out: Path | None = None, regenerate: bool = False) -> int:
+    """Generate the fixture set when missing, run the pipeline over it, score the run and write eval/report.json."""
+    import tempfile
+
+    try:
+        from eval.inject import build_fixture_set
+        from eval.score import DEFAULT_REPORT, format_report, score_run, write_report
+    except ImportError:  # installed without the repo root on sys.path: the harness lives next to src/
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from eval.inject import build_fixture_set
+        from eval.score import DEFAULT_REPORT, format_report, score_run, write_report
+
+    if regenerate or not (fixtures_dir / "papers").is_dir():
+        records = build_fixture_set(fixtures_dir)
+        print(f"generated {len(records)} fixture papers in {fixtures_dir}")
+    out_dir = out or Path(tempfile.mkdtemp(prefix="sei-eval-"))
+    run_dir = run_pipeline(fixtures_dir / "papers", out_dir, {"no_llm": not llm}, run_id="eval")
+    report = score_run(run_dir, fixtures_dir)
+    print(format_report(report))
+    print(f"\nrun: {run_dir}\nreport: {write_report(report, DEFAULT_REPORT)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sei", description="Scientific Evidence Intelligence")
     sub = p.add_subparsers(dest="command", required=True)
@@ -68,6 +91,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     ev = sub.add_parser("eval", help="run the error-injection evaluation")
     ev.add_argument("fixtures_dir", type=Path)
+    ev.add_argument("--llm", action="store_true", help="run the language-model stages too (default: no_llm)")
+    ev.add_argument("--out", type=Path, help="directory for the run (default: a temporary directory)")
+    ev.add_argument("--regenerate", action="store_true", help="rebuild the fixture set even if it exists")
 
     sub.add_parser("check-llm", help="check API keys, endpoints and structured output for both model tiers")
     return p
@@ -80,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.command == "check-llm":
         return check_llm(load_config())
+    if args.command == "eval":
+        return run_eval(args.fixtures_dir, llm=args.llm, out=args.out, regenerate=args.regenerate)
     if not args.input_dir.is_dir():
         print(f"sei run: input directory not found: {args.input_dir}", file=sys.stderr)
         return 2

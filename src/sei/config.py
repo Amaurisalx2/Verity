@@ -75,6 +75,7 @@ class IngestConfig(_Section):
 
 class ChecksConfig(_Section):
     mapping_confidence_threshold: float
+    default_alpha: float  # significance level assumed when the paper states none (plan 7.2 K-S01)
 
 
 class ConfidenceConfig(_Section):

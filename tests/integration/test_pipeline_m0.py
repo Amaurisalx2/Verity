@@ -134,7 +134,7 @@ def test_cli_run_writes_tree_and_prints_run_dir(tmp_path, capsys):
     assert m["options"]["cheap"] is True and m["options"]["papers"] == ["P01"]
 
 
-@pytest.mark.parametrize("argv", [["stage", "S1", "P01"], ["serve"], ["eval", "x"]])
+@pytest.mark.parametrize("argv", [["stage", "S1", "P01"], ["serve"]])
 def test_commands_of_later_milestones_exit_nonzero_with_message(argv, capsys):
     assert cli.main(argv) == 2
     assert "not implemented yet" in capsys.readouterr().err

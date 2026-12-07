@@ -34,8 +34,8 @@ def _empty(what: str, d: Dossier) -> str:
     """Explicit text for an empty list: what ran, and what could not run (never a bare 'none')."""
     if not d.claim_verdicts:
         return "Not assessed: no checks were completed for this paper."
-    return (f"{what} by the checks available in this build. Statistical, data, code and methodology checks "
-            f"are not implemented yet, so absence here is not evidence of absence.")
+    return (f"{what} by the checks available in this build. Data recomputation, code execution and methodology "
+            f"checks are not implemented yet, so absence here is not evidence of absence.")
 
 
 def _finding_line(f: Finding) -> str:

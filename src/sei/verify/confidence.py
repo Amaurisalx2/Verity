@@ -81,7 +81,7 @@ def compute_coverage(claims: list[Claim], verdicts: list[ClaimVerdict], findings
     if index is not None:
         stat_parsed = sum(1 for u in index.units if u.locator.kind != "code"
                           for n in u.numbers if n.label in _STAT_LABELS)
-    stat_checks = [c for c in checks if c.check_id.startswith("K-S")]
+    stat_checks = [c for c in checks if c.check_id == "K-S01"]  # one per recomputed test statistic
     data_checks = [c for c in checks if c.check_type == "data_recompute"]
     code_checks = [c for c in checks if c.check_type == "code_run"]
     return Coverage(

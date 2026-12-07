@@ -40,6 +40,17 @@ def _initial_severity(relation: str, claim: Claim) -> str:
     return "info" if relation == "supported_by" else "low"
 
 
+def number_findings(findings: list[Finding]) -> dict[str, int]:
+    """Assign final ids in list order: F- verified, U- unverified, D- dropped, each counted separately."""
+    prefix = {"verified": "F", "unverified": "U", "dropped": "D"}
+    counts = {"F": 0, "U": 0, "D": 0}
+    for f in findings:
+        p_ = prefix[f.status]
+        counts[p_] += 1
+        f.finding_id = f"{p_}-{counts[p_]:03d}"
+    return counts
+
+
 def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], index: SourceIndex,
                       paper_root: Path, llm: LLMClient, cfg: Config) -> VerificationResult:
     claim_by_id = {c.claim_id: c for c in claims}
@@ -111,12 +122,7 @@ def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], i
         ordered.append(make("verified", final_ent, "llm_entailed", cit=citation, statement=statement, sev=sev,
                          confidence=conf or "low"))
 
-    prefix = {"verified": "F", "unverified": "U", "dropped": "D"}
-    counts = {"F": 0, "U": 0, "D": 0}
-    for f in ordered:
-        p_ = prefix[f.status]
-        counts[p_] += 1
-        f.finding_id = f"{p_}-{counts[p_]:03d}"
+    counts = number_findings(ordered)
     if counts["U"]:
         result.notes.append(f"{counts['U']} finding(s) could not be verified because the language model was "
                             f"unavailable; they are not used in verdicts.")

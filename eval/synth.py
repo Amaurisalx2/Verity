@@ -2,7 +2,7 @@
 
 Builds one small, internally consistent paper: `paper.pdf`, `data/results.csv` and
 `code/analysis.py`, plus a ground-truth record outside the paper folder. Because the generator
-writes every number, it knows every ground-truth value. `eval/inject.py` (M3) will build error
+writes every number, it knows every ground-truth value. `eval/inject.py` builds error
 variants on top of `build_values` / `write_paper`.
 
 Usage: python -m eval.synth OUT_DIR [--paper-id P01] [--seed 7]
@@ -142,15 +142,72 @@ def _bar_figure(v: dict) -> Drawing:
     return d
 
 
-def write_pdf(path: Path, paper_id: str, v: dict) -> None:
+def _pieces(v: dict, printed: dict | None, style: dict | None) -> dict:
+    """Every printed fragment that an injection or decoy may change. With no overrides the fragments are
+    exactly the clean paper's. `printed` overrides content (the printed value differs from the true one);
+    `style` changes only notation (the printed value stays the true one)."""
+    pr, st = printed or {}, style or {}
+    sdec = int(st.get("score_decimals", 1))
+
+    def num(x: float) -> str:
+        return f"{x:.{sdec}f}"
+
+    def p_part(where: str) -> str:
+        p = v["p"]
+        key = "abs_p" if where == "abs" else "res_p"
+        if key in pr:
+            return f"p {pr[key]}"
+        ps = st.get("p_style")
+        if ps == "leading_zero":
+            return f"p={p:.3f}" if where == "abs" else f"p = {p:.3f}"
+        if ps == "two_decimals":
+            return f"p = {p:.2f}".replace("0.", ".", 1)
+        return f"p {fmt_p(p)}"
+
+    def ci_part(where: str) -> str:
+        key = "abs_ci" if where == "abs" else "res_ci"
+        if key in pr:
+            return pr[key]
+        lo, hi = v["ci_low"], v["ci_high"]
+        cs = st.get("ci_style")
+        if cs == "variants":
+            return f"{lo:.1f} to {hi:.1f}" if where == "abs" else f"[{lo:.1f}; {hi:.1f}]"
+        return f"[{lo:.1f}, {hi:.1f}]"
+
+    return {
+        "n_participants": str(pr.get("n_participants", v["n_total"])),
+        "abs_diff": str(pr.get("abs_diff", f"{v['diff']:.1f}")),
+        "abs_ci": ci_part("abs"), "res_ci": ci_part("res"),
+        "abs_p": p_part("abs"), "res_p": p_part("res"),
+        "res_t": str(pr.get("res_t", f"{v['t']:.2f}")), "res_df": str(pr.get("res_df", v["df"])),
+        "extra_results": pr.get("extra_results", ""),
+        "cell_symptom_control": pr.get(
+            "cell_symptom_control", f"{v['symptom_mean']['Control']:.2f} ({v['symptom_sd']['Control']:.2f})"),
+        "cell_responder_treatment": pr.get(
+            "cell_responder_treatment", f"{v['responders']['Treatment']} ({v['responder_pct']['Treatment']:.1f}%)"),
+        "num": num,
+    }
+
+
+def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, style: dict | None = None) -> None:
+    """Write the paper PDF. `printed` / `style` (see `_pieces`) default to none: the clean paper."""
     path.parent.mkdir(parents=True, exist_ok=True)
     ss = getSampleStyleSheet()
     body, h1, h2 = ss["BodyText"], ss["Heading2"], ss["Heading3"]
     cap = ParagraphStyle("cap", parent=body, fontSize=9, leading=11)
     m, sd = v["score_mean"], v["score_sd"]
-    ci = f"[{v['ci_low']:.1f}, {v['ci_high']:.1f}]"
-    p = fmt_p(v["p"])
     r = v["responders"]
+    pc = _pieces(v, printed, style)
+    num = pc["num"]
+    extra = f" {pc['extra_results']}" if pc["extra_results"] else ""
+    if (style or {}).get("table1_layout") == "mean_pm_sd":
+        table1 = [["Group", "Mean \u00b1 SD", "n"],
+                  ["Control", f"{num(m['Control'])} \u00b1 {num(sd['Control'])}", str(v["n_per_group"])],
+                  ["Treatment", f"{num(m['Treatment'])} \u00b1 {num(sd['Treatment'])}", str(v["n_per_group"])]]
+    else:
+        table1 = [["Group", "n", "Mean (SD)"],
+                  ["Control", str(v["n_per_group"]), f"{num(m['Control'])} ({num(sd['Control'])})"],
+                  ["Treatment", str(v["n_per_group"]), f"{num(m['Treatment'])} ({num(sd['Treatment'])})"]]
 
     def tbl(data):
         t = Table(data, hAlign="LEFT")
@@ -166,15 +223,15 @@ def write_pdf(path: Path, paper_id: str, v: dict) -> None:
         Paragraph("Abstract", h1),
         Paragraph(
             f"We randomized {v['n_total']} adults to structured sleep coaching or usual care. "
-            f"Well-being at follow-up was {v['diff']:.1f} points higher with coaching than with usual care "
-            f"(95% CI {ci}, p {p}). Coaching improved well-being.", body),
+            f"Well-being at follow-up was {pc['abs_diff']} points higher with coaching than with usual care "
+            f"(95% CI {pc['abs_ci']}, {pc['abs_p']}). Coaching improved well-being.", body),
         Paragraph("1 Introduction", h1),
         Paragraph("Poor sleep is associated with lower well-being. We tested whether a structured coaching "
                   "programme improves a 0-100 well-being score.", body),
         Paragraph("2 Methods", h1),
         Paragraph("2.1 Participants", h2),
         Paragraph(f"Adults were randomized in a 1:1 ratio, {v['n_per_group']} per group "
-                  f"(N = {v['n_total']}). All participants completed follow-up and were analyzed.", body),
+                  f"(N = {pc['n_participants']}). All participants completed follow-up and were analyzed.", body),
         Paragraph("2.2 Outcomes", h2),
         Paragraph("The primary outcome was the well-being score (0-100) at follow-up. Secondary outcomes were "
                   "a symptom count (integer, 0-10) and the proportion of responders, defined as a "
@@ -184,26 +241,24 @@ def write_pdf(path: Path, paper_id: str, v: dict) -> None:
                   f"(alpha = {v['alpha']:.2f}). Analysis code and data are provided as supplementary files.", body),
         Paragraph("3 Results", h1),
         Paragraph(
-            f"Mean well-being was {m['Treatment']:.1f} (SD {sd['Treatment']:.1f}) with coaching and "
-            f"{m['Control']:.1f} (SD {sd['Control']:.1f}) with usual care (Table 1). The difference was "
-            f"{v['diff']:.1f} points (95% CI {ci}), t({v['df']}) = {v['t']:.2f}, p {p}, "
+            f"Mean well-being was {num(m['Treatment'])} (SD {num(sd['Treatment'])}) with coaching and "
+            f"{num(m['Control'])} (SD {num(sd['Control'])}) with usual care (Table 1). The difference was "
+            f"{v['diff']:.1f} points (95% CI {pc['res_ci']}), t({pc['res_df']}) = {pc['res_t']}, {pc['res_p']}, "
             f"Cohen's d = {v['cohens_d']:.2f}. A total of {r['Treatment']} of {v['n_per_group']} "
             f"({v['responder_pct']['Treatment']:.1f}%) participants responded with coaching versus "
             f"{r['Control']} of {v['n_per_group']} ({v['responder_pct']['Control']:.1f}%) with usual care "
-            f"(Table 2).", body),
+            f"(Table 2).{extra}", body),
         Paragraph("Table 1. Well-being score at follow-up by group.", cap),
-        tbl([["Group", "n", "Mean (SD)"],
-             ["Control", str(v["n_per_group"]), f"{m['Control']:.1f} ({sd['Control']:.1f})"],
-             ["Treatment", str(v["n_per_group"]), f"{m['Treatment']:.1f} ({sd['Treatment']:.1f})"]]),
+        tbl(table1),
         Spacer(1, 10),
         Paragraph("Table 2. Secondary outcomes by group.", cap),
         tbl([["Outcome", "Control", "Treatment"],
              ["Symptom count, mean (SD)",
-              f"{v['symptom_mean']['Control']:.2f} ({v['symptom_sd']['Control']:.2f})",
+              pc["cell_symptom_control"],
               f"{v['symptom_mean']['Treatment']:.2f} ({v['symptom_sd']['Treatment']:.2f})"],
              ["Responders, n (%)",
               f"{r['Control']} ({v['responder_pct']['Control']:.1f}%)",
-              f"{r['Treatment']} ({v['responder_pct']['Treatment']:.1f}%)"]]),
+              pc["cell_responder_treatment"]]]),
         Spacer(1, 10),
         _bar_figure(v),
         Paragraph("Figure 1. Mean well-being score by group.", cap),
@@ -221,11 +276,13 @@ def write_pdf(path: Path, paper_id: str, v: dict) -> None:
     doc.build(story)
 
 
-def write_paper(out_dir: Path, paper_id: str, seed: int = 7) -> dict:
-    """Write papers/<paper_id>/ and ground_truth/<paper_id>.json; return the ground-truth record."""
+def write_paper(out_dir: Path, paper_id: str, seed: int = 7, printed: dict | None = None,
+                style: dict | None = None) -> dict:
+    """Write papers/<paper_id>/ and ground_truth/<paper_id>.json; return the ground-truth record.
+    The CSV and script always carry the true data; `printed` / `style` only change the PDF."""
     rows, values = build_values(seed)
     root = out_dir / "papers" / paper_id
-    write_pdf(root / "paper.pdf", paper_id, values)
+    write_pdf(root / "paper.pdf", paper_id, values, printed, style)
     write_csv(root / "data" / "results.csv", rows)
     (root / "code").mkdir(parents=True, exist_ok=True)
     (root / "code" / "analysis.py").write_text(analysis_script(), encoding="utf-8", newline="\n")

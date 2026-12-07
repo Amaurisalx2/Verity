@@ -1,0 +1,240 @@
+{
+  "run_dir": "\\tmp\\evalrun2\\eval",
+  "fixtures_dir": "\\tmp\\evalfx2",
+  "mode": "no_llm",
+  "papers_scored": 26,
+  "papers_not_run": [],
+  "paper_errors": {},
+  "citation_validity": {
+    "citations": 34,
+    "citations_valid": 34,
+    "dossier_locators": 0,
+    "dossier_locators_valid": 0,
+    "rate": 1.0,
+    "invalid": []
+  },
+  "recall": {
+    "by_type": {
+      "1": {
+        "name": "sample size",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "2": {
+        "name": "p-value",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "4": {
+        "name": "abstract headline number",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "5": {
+        "name": "percentage",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "6": {
+        "name": "CI excludes estimate",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "7": {
+        "name": "df inconsistent with n",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
+      "8": {
+        "name": "GRIM",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      }
+    },
+    "expected": 14,
+    "detected": 14,
+    "recall": 1.0,
+    "recall_deterministic": 1.0
+  },
+  "locator_accuracy": {
+    "detections": 14,
+    "with_overlapping_locator": 14,
+    "rate": 1.0
+  },
+  "skipped": [
+    {
+      "paper_id": "I11-1",
+      "injection_type": 11,
+      "reason": "requires the language model; the run used no_llm"
+    },
+    {
+      "paper_id": "I11-2",
+      "injection_type": 11,
+      "reason": "requires the language model; the run used no_llm"
+    }
+  ],
+  "false_alarm": {
+    "papers": 10,
+    "alarms": 0,
+    "rate": 0.0,
+    "per_paper": {}
+  },
+  "unrunnable_code": {
+    "cases": 0,
+    "discrepancies": null,
+    "papers": []
+  },
+  "verdict_accuracy": {
+    "assessed": 0,
+    "correct": 0,
+    "accuracy": null,
+    "papers": {}
+  },
+  "calibration": {
+    "high_confidence_discrepancies": 22,
+    "correct": 22,
+    "share_correct": 1.0,
+    "incorrect": []
+  },
+  "dossier_completeness": {
+    "dossiers": 26,
+    "complete": 26,
+    "rate": 1.0,
+    "problems": {}
+  },
+  "cost": {
+    "tokens_total": null,
+    "tokens_per_paper": null,
+    "seconds_total": 80.533,
+    "seconds_per_paper": 3.097,
+    "per_paper": {
+      "C01": {
+        "tokens": null,
+        "seconds": 3.256
+      },
+      "C02": {
+        "tokens": null,
+        "seconds": 3.072
+      },
+      "D16a-1": {
+        "tokens": null,
+        "seconds": 2.979
+      },
+      "D16a-2": {
+        "tokens": null,
+        "seconds": 3.249
+      },
+      "D16b-1": {
+        "tokens": null,
+        "seconds": 3.022
+      },
+      "D16b-2": {
+        "tokens": null,
+        "seconds": 2.903
+      },
+      "D16c-1": {
+        "tokens": null,
+        "seconds": 3.009
+      },
+      "D16c-2": {
+        "tokens": null,
+        "seconds": 3.112
+      },
+      "D16d-1": {
+        "tokens": null,
+        "seconds": 3.039
+      },
+      "D16d-2": {
+        "tokens": null,
+        "seconds": 2.934
+      },
+      "I01-1": {
+        "tokens": null,
+        "seconds": 2.979
+      },
+      "I01-2": {
+        "tokens": null,
+        "seconds": 3.09
+      },
+      "I02-1": {
+        "tokens": null,
+        "seconds": 3.28
+      },
+      "I02-2": {
+        "tokens": null,
+        "seconds": 2.899
+      },
+      "I04-1": {
+        "tokens": null,
+        "seconds": 3.342
+      },
+      "I04-2": {
+        "tokens": null,
+        "seconds": 3.102
+      },
+      "I05-1": {
+        "tokens": null,
+        "seconds": 2.898
+      },
+      "I05-2": {
+        "tokens": null,
+        "seconds": 3.286
+      },
+      "I06-1": {
+        "tokens": null,
+        "seconds": 3.299
+      },
+      "I06-2": {
+        "tokens": null,
+        "seconds": 3.162
+      },
+      "I07-1": {
+        "tokens": null,
+        "seconds": 3.18
+      },
+      "I07-2": {
+        "tokens": null,
+        "seconds": 3.162
+      },
+      "I08-1": {
+        "tokens": null,
+        "seconds": 3.482
+      },
+      "I08-2": {
+        "tokens": null,
+        "seconds": 3.472
+      },
+      "I11-1": {
+        "tokens": null,
+        "seconds": 2.692
+      },
+      "I11-2": {
+        "tokens": null,
+        "seconds": 2.633
+      }
+    }
+  },
+  "targets": {
+    "citation_validity": 1.0,
+    "recall_deterministic": 0.9,
+    "locator_accuracy": 0.95,
+    "false_alarm_rate": 0.05,
+    "unrunnable_code_discrepancies": 0,
+    "calibration_high": 0.95,
+    "dossier_completeness": 1.0
+  }
+}
