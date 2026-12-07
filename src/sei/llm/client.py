@@ -1,8 +1,7 @@
-"""LLM client interface and the offline mock (plan 9.1, 4.3).
+"""LLM client interface, request/response types and the offline mock (plan 9.1, 4.3).
 
-All LLM calls go through an object with `complete(request, schema)`. The provider-backed
-implementation (retries, disk cache, token accounting, budgets) arrives with M2; until a
-provider is configured, only `MockLLMClient` exists, and it never invents output.
+All LLM calls go through an object with `complete(request, schema)`. `MockLLMClient` replays recorded
+responses and never invents output; the provider-backed implementation is `llm.provider`.
 """
 
 from __future__ import annotations
@@ -10,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Literal, Protocol, TypeVar
+from typing import Callable, Literal, Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -35,21 +34,32 @@ class MockResponseMissing(LLMError):
     """The mock has no recording for this request."""
 
 
+class LLMImage(BaseModel):
+    sha256: str  # part of the cache key, so a changed image is a different request
+    path: str | None = None  # file to send (PNG or JPEG); the mock ignores it
+
+    @classmethod
+    def from_file(cls, path: str | Path) -> "LLMImage":
+        p = Path(path)
+        return cls(sha256=hashlib.sha256(p.read_bytes()).hexdigest(), path=str(p))
+
+
 class LLMRequest(BaseModel):
     tier: Tier
     prompt_name: str
     template_version: str
     system: str
     user: str  # fully rendered input, units wrapped as <unit id="...">...</unit>
-    images: list[str] = []  # SHA-256 of each image sent, so changed images change the key
-    temperature: float = 0.0
+    images: list[LLMImage] = []
+    temperature: float = 0.0  # sent only to models that accept it (see config models.*.send_temperature)
+    paper_id: str | None = None  # for per-paper token budgets and logs; not part of the cache key
 
 
 def cache_key(model: str, request: LLMRequest) -> str:
     """Hash of (model, prompt template version, rendered inputs); plan 9.1 'Caching'."""
     payload = json.dumps(
         [model, request.prompt_name, request.template_version, request.system, request.user,
-         request.images, request.temperature],
+         [i.sha256 for i in request.images], request.temperature],
         ensure_ascii=False, separators=(",", ":"),
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -69,14 +79,27 @@ class MockLLMClient:
 
     def __init__(self, recordings: dict[str, dict] | None = None):
         self._recordings: dict[str, dict] = dict(recordings or {})
+        self._responders: dict[str, Callable[[LLMRequest], dict]] = {}
         self.calls: list[MockCall] = []
+        self.requests: list[LLMRequest] = []
 
     def register(self, request: LLMRequest, response: dict) -> None:
         self._recordings[cache_key(request.tier, request)] = response
 
+    def on(self, prompt_name: str, responder: Callable[["LLMRequest"], dict]) -> None:
+        """Script a prompt: `responder(request)` returns the response dict. Responders are consulted
+        before recordings, so tests do not break when prompt wording changes."""
+        self._responders[prompt_name] = responder
+
     def complete(self, request: LLMRequest, schema: type[T]) -> T:
         key = cache_key(request.tier, request)
         self.calls.append(MockCall(prompt_name=request.prompt_name, key=key))
+        self.requests.append(request)
+        if request.prompt_name in self._responders:
+            try:
+                return schema.model_validate(self._responders[request.prompt_name](request))
+            except ValidationError as exc:
+                raise LLMResponseError(f"scripted response violates {schema.__name__}: {exc}") from exc
         if key not in self._recordings:
             raise MockResponseMissing(
                 f"no recorded response for prompt {request.prompt_name!r} "

@@ -2,6 +2,7 @@ import pytest
 from pydantic import BaseModel
 
 from sei.llm.client import (
+    LLMImage,
     BudgetExceeded, LLMRequest, LLMResponseError, MockLLMClient, MockResponseMissing, cache_key,
 )
 
@@ -67,8 +68,23 @@ def test_calls_are_logged_with_cache_key_for_assertions():
 
 def test_cache_key_is_stable_and_distinguishes_images():
     assert cache_key("m", _req()) == cache_key("m", _req())
-    assert cache_key("m", _req(images=["a" * 64])) != cache_key("m", _req(images=["b" * 64]))
+    assert cache_key("m", _req(images=[LLMImage(sha256="a" * 64)])) != cache_key("m", _req(images=[LLMImage(sha256="b" * 64)]))
 
 
 def test_budget_exceeded_is_an_exception_type_pipeline_can_catch():
     assert issubclass(BudgetExceeded, Exception)
+
+
+def test_scripted_responder_sees_the_request_and_overrides_recordings():
+    client = MockLLMClient()
+    client.on("claims", lambda req: {"verdict": req.user.upper(), "score": len(req.user)})
+    out = client.complete(_req(user="abc"), Answer)
+    assert out == Answer(verdict="ABC", score=3)
+    assert client.requests[0].user == "abc"
+
+
+def test_scripted_response_that_violates_the_schema_raises_response_error():
+    client = MockLLMClient()
+    client.on("claims", lambda req: {"verdict": 1})
+    with pytest.raises(LLMResponseError):
+        client.complete(_req(), Answer)

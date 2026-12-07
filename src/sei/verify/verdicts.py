@@ -1,0 +1,57 @@
+"""Claim verdict rubric (plan 8.3). Rules are evaluated in order and the first match wins; every verdict
+cites findings and is never free text or taken from an LLM."""
+
+from __future__ import annotations
+
+from sei.models import Claim, ClaimVerdict, Finding
+from sei.verify.confidence import min_level
+
+
+def _is_contradiction(f: Finding) -> bool:
+    """A validated contradiction: code-derived ("skipped" entailment) or LLM-derived and entailed."""
+    return (f.class_ == "verified_discrepancy" and f.validation.entailment in ("entailed", "skipped")
+            and any(c.role == "contradicts" for c in f.citations))
+
+
+def _rationale(verdict: str, drivers: list[Finding]) -> str:
+    if not drivers:
+        return "No verified finding supports or contradicts this claim."
+    parts = [f"{f.finding_id} ({f.class_.replace('_', ' ')}): {f.title}" for f in drivers]
+    text = {"Supported": "Supported by", "Partially supported": "Partly supported; see",
+            "Not supported": "Not supported; see", "Cannot be assessed": "Could not be assessed; see"}[verdict]
+    out = f"{text} " + "; ".join(parts) + "."
+    words = out.split()
+    return out if len(words) <= 80 else " ".join(words[:80])
+
+
+def claim_verdict(claim: Claim, findings: list[Finding]) -> ClaimVerdict:
+    linked = [f for f in findings if f.status == "verified" and claim.claim_id in f.claim_ids]
+    live = [f for f in linked if f.class_ != "not_run"]
+
+    def make(verdict: str, drivers: list[Finding]) -> ClaimVerdict:
+        conf = min_level([f.confidence for f in drivers])
+        if drivers and all(f.verification_method in ("llm_entailed", "llm_only") for f in drivers) and conf == "high":
+            conf = "medium"  # a verdict driven only by entailment is at most medium
+        return ClaimVerdict(claim_id=claim.claim_id, verdict=verdict, finding_ids=[f.finding_id for f in drivers],
+                            confidence=conf, rationale=_rationale(verdict, drivers))
+
+    # 1. Not supported
+    blockers = [f for f in live if _is_contradiction(f)
+                or (f.class_ == "verified_discrepancy" and f.severity in ("high", "critical"))]
+    if blockers:
+        return make("Not supported", blockers)
+
+    # 2. Cannot be assessed
+    support = [f for f in live if f.class_ == "confirmation" and f.validation.entailment in ("entailed", "partial", "skipped")]
+    if not support:
+        return make("Cannot be assessed", [f for f in linked if f.class_ == "not_run"])
+
+    # 3. Partially supported
+    medium_discrepancy = [f for f in live if f.class_ == "verified_discrepancy" and f.severity == "medium"]
+    medium_concern = [f for f in live if f.class_ == "methodological_concern" and f.severity in ("medium", "high", "critical")]
+    partial_support = [f for f in support if f.validation.entailment == "partial"]
+    if partial_support or medium_discrepancy or medium_concern:
+        return make("Partially supported", support + medium_discrepancy + medium_concern)
+
+    # 4. Supported
+    return make("Supported", support)

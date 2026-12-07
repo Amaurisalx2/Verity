@@ -1,15 +1,49 @@
-"""Entry point: sei run | stage | serve | eval (plan 4.2)."""
+"""Entry point: sei run | stage | serve | eval | check-llm (plan 4.2)."""
 
 from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
+from pydantic import BaseModel
+
+from sei.config import Config, load_config
+from sei.llm.client import LLMClient, LLMError, LLMRequest
 from sei.pipeline.runner import run_pipeline
 
 # Commands whose implementation belongs to a later milestone; they exit non-zero rather than pretend.
-_PENDING = {"stage": "M2", "serve": "M8", "eval": "M3"}
+_PENDING = {"stage": "M8", "serve": "M8", "eval": "M3"}
+
+
+class _Pong(BaseModel):
+    ok: bool
+    word: str
+
+
+def check_llm(cfg: Config, client: LLMClient | None = None) -> int:
+    """One tiny structured request per tier: confirms keys, endpoints, model names and structured output
+    work before a long run. Prints one line per tier; returns 0 when both tiers answer."""
+    from sei.llm.provider import OpenAICompatClient
+
+    client = client or OpenAICompatClient(cfg)  # no cache: a check must hit the provider
+    failed = 0
+    for tier in ("cheap", "strong"):
+        spec = getattr(cfg.models, tier)
+        req = LLMRequest(tier=tier, prompt_name="check", template_version="v1",
+                         system='Reply with a JSON object {"ok": true, "word": "<the word you are given>"}.',
+                         user="word: pong")
+        t0 = time.monotonic()
+        try:
+            out = client.complete(req, _Pong)
+            ok = out.ok and out.word.strip().lower() == "pong"
+            print(f"{tier:6} {spec.name:15} {'OK' if ok else 'UNEXPECTED ANSWER'}  {time.monotonic() - t0:.1f}s")
+            failed += 0 if ok else 1
+        except LLMError as exc:
+            print(f"{tier:6} {spec.name:15} FAILED  {exc}")
+            failed += 1
+    return 1 if failed else 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -34,6 +68,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     ev = sub.add_parser("eval", help="run the error-injection evaluation")
     ev.add_argument("fixtures_dir", type=Path)
+
+    sub.add_parser("check-llm", help="check API keys, endpoints and structured output for both model tiers")
     return p
 
 
@@ -42,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command in _PENDING:
         print(f"sei {args.command}: not implemented yet (milestone {_PENDING[args.command]})", file=sys.stderr)
         return 2
+    if args.command == "check-llm":
+        return check_llm(load_config())
     if not args.input_dir.is_dir():
         print(f"sei run: input directory not found: {args.input_dir}", file=sys.stderr)
         return 2

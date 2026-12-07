@@ -17,7 +17,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "papers"
 @pytest.fixture(scope="module")
 def run_dir(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("m1")
-    return runner.run_pipeline(FIXTURES, tmp / "runs", {}, run_id="m1")  # default: PDFs parsed in a worker process
+    return runner.run_pipeline(FIXTURES, tmp / "runs", {"no_llm": True}, run_id="m1")  # default: PDFs parsed in a worker process
 
 
 def _index(run_dir, pid="P01") -> SourceIndex:
@@ -67,7 +67,7 @@ def test_reported_statistics_appear_as_parsed_numbers_in_the_results_paragraph(r
 
 def test_dossier_still_complete_and_notes_say_what_is_not_implemented(run_dir):
     d = Dossier.model_validate_json((run_dir / "papers" / "P01" / "dossier.json").read_text(encoding="utf-8"))
-    assert any("S2 to S5" in n for n in d.assessment_notes)
+    assert any("S4a to S4d" in n for n in d.assessment_notes) and any("--no-llm" in n for n in d.assessment_notes)
     assert not any("Ingest:" in n for n in d.assessment_notes)  # clean fixture: no ingest notes
 
 
@@ -78,7 +78,7 @@ def test_loose_layout_runs_end_to_end(tmp_path):
     shutil.copy(src / "paper.pdf", inp / "Q01.pdf")
     shutil.copy(src / "data" / "results.csv", inp / "Q01_results.csv")
     shutil.copy(src / "code" / "analysis.py", inp / "Q01_analysis.py")
-    rd = runner.run_pipeline(inp, tmp_path / "runs", {"isolated_ingest": False}, run_id="x")
+    rd = runner.run_pipeline(inp, tmp_path / "runs", {"isolated_ingest": False, "no_llm": True}, run_id="x")
     idx = SourceIndex.model_validate_json((rd / "papers" / "Q01" / "source_index.json").read_text(encoding="utf-8"))
     assert idx.main_pdf == "Q01.pdf"
     assert any(u.unit_id.startswith("Q01/Q01.pdf#p1/") for u in idx.units)
@@ -93,6 +93,6 @@ def test_archive_contents_are_indexed(tmp_path):
     shutil.copy(FIXTURES / "P01" / "paper.pdf", inp / "paper.pdf")
     with zipfile.ZipFile(inp / "supp.zip", "w") as z:
         z.write(FIXTURES / "P01" / "code" / "analysis.py", "analysis.py")
-    rd = runner.run_pipeline(tmp_path / "in", tmp_path / "runs", {"isolated_ingest": False}, run_id="z")
+    rd = runner.run_pipeline(tmp_path / "in", tmp_path / "runs", {"isolated_ingest": False, "no_llm": True}, run_id="z")
     idx = SourceIndex.model_validate_json((rd / "papers" / "P01" / "source_index.json").read_text(encoding="utf-8"))
     assert any(u.unit_id.startswith("P01/supp/analysis.py#L") for u in idx.units)

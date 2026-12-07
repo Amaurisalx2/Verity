@@ -15,7 +15,7 @@ TREE = ["source_index.json", "claims.json", "evidence_graph.json", "checks.json"
 
 
 def _run(tmp_path, input_dir=FIXTURES, **kw):
-    return runner.run_pipeline(input_dir, tmp_path / "runs", {"isolated_ingest": False}, run_id="r1", **kw)
+    return runner.run_pipeline(input_dir, tmp_path / "runs", {"isolated_ingest": False, "no_llm": True}, run_id="r1", **kw)
 
 
 def _section_titles(md: str) -> list[str]:
@@ -84,10 +84,10 @@ def test_analysis_exception_degrades_that_paper_and_other_papers_still_run(tmp_p
         (inp / pid / "paper.pdf").write_bytes(b"%PDF-1.4\n")
     real = runner.analyze_paper
 
-    def flaky(pm, cfg, options):
+    def flaky(pm, cfg, options, llm=None):
         if pm.paper_id == "P01":
             raise RuntimeError("boom")
-        return real(pm, cfg, options)
+        return real(pm, cfg, options, llm)
 
     monkeypatch.setattr(runner, "analyze_paper", flaky)
     run_dir = _run(tmp_path, inp)

@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import yaml
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -12,12 +14,25 @@ class _Section(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class ModelSpec(_Section):
+    name: str  # model identifier sent to the API
+    base_url: str  # OpenAI-compatible chat completions endpoint root
+    api_key_env: str  # environment variable holding the key (never stored in config)
+    structured: Literal["json_schema", "json_object"]  # how structured output is requested
+    thinking: Literal["disabled", "always"]  # "disabled": send thinking off; "always": provider cannot disable it
+    reasoning_effort: Literal["low", "high", "max"] | None  # sent only when set
+    send_temperature: bool  # False for models that fix their own temperature in thinking mode
+    supports_images: bool
+
+
 class ModelsConfig(_Section):
-    provider: str | None
-    cheap: str | None
-    strong: str | None
-    temperature: float
+    cheap: ModelSpec
+    strong: ModelSpec
     prose_temperature: float
+    max_output_tokens: int
+    request_timeout_seconds: float
+    max_retries: int
+    retry_backoff_seconds: float
 
 
 class BudgetsConfig(_Section):

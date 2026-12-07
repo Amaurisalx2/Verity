@@ -1,15 +1,19 @@
-"""Assemble a Dossier from a paper's analysis state. M0 builds the degraded form that every later
-failure path also uses (plan invariant 10): it is always complete, never empty."""
+"""Assemble a Dossier from a paper's analysis state (plan S6). The degraded form (no claims, nothing
+assessed) is also what every failure path produces (invariant 10): always complete, never empty."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
 from sei.config import Config
+from sei.dossier.recommend import recommend
 from sei.models import (
-    CheckResult, Claim, ClaimVerdict, Coverage, DataCodeCheck, Dossier, EvidenceGraph, Finding, NotRunItem,
-    PaperManifest, Recommendation, SourceIndex,
+    AuthorQuestion, CheckResult, Claim, ClaimVerdict, DataCodeCheck, Dossier, EvidenceEdge, EvidenceGraph, Finding,
+    NotRunItem, PaperManifest, SourceIndex,
 )
+from sei.verify.confidence import compute_coverage
+
+_SEVERE_INGEST = {"pdf_parse_failed", "no_main_pdf"}
 
 
 @dataclass
@@ -19,36 +23,66 @@ class PaperAnalysis:
     index: SourceIndex | None = None
     claims: list[Claim] = field(default_factory=list)
     claim_verdicts: list[ClaimVerdict] = field(default_factory=list)
+    edges: list[EvidenceEdge] = field(default_factory=list)
     graph: EvidenceGraph | None = None
     checks: list[CheckResult] = field(default_factory=list)
-    findings: list[Finding] = field(default_factory=list)
+    findings: list[Finding] = field(default_factory=list)  # every finding, including dropped and unverified
+    author_questions: list[AuthorQuestion] = field(default_factory=list)
+    summary_text: str | None = None
+    summary_locators: set[str] = field(default_factory=set)
     notes: list[str] = field(default_factory=list)  # why the analysis is partial or absent
+    stage_log: list[dict] = field(default_factory=list)  # per-step detail for logs/stages.json
 
 
-def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str,
-                  summary: str | None = None) -> Dossier:
+def _ingest_severe(index: SourceIndex | None) -> bool:
+    if index is None:
+        return True
+    if any(w.code in _SEVERE_INGEST for w in index.ingest_warnings):
+        return True
+    pages = sum(index.page_counts.values())
+    low = sum(1 for w in index.ingest_warnings if w.code == "low_text_page")
+    return bool(pages and 2 * low >= pages)
+
+
+def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str) -> Dossier:
     notes = list(analysis.notes)
     code_files = [f.path for f in pm.files if f.cls == "code"]
     not_run = [NotRunItem(what=p, reason="code execution and static review are not part of this build (M5)")
                for p in code_files]
     if pm.main_pdf is None:
         notes.append("No main PDF was found in the paper folder.")
-    if summary is None:  # no S6 summary writer output; reasons are listed in assessment_notes
+    shown = [f for f in analysis.findings if f.status == "verified"]
+    n_dropped = sum(1 for f in analysis.findings if f.status == "dropped")
+    if n_dropped:
+        notes.append(f"{n_dropped} candidate finding(s) were dropped by citation validation or entailment checks "
+                     f"and are listed only in findings.json.")
+
+    if analysis.summary_text:
+        summary = analysis.summary_text
+    elif analysis.claims:
+        summary = "A summary could not be generated; the claims and findings are listed below."
+    else:
         summary = ("No claims could be extracted or assessed for this paper. "
                    "The reasons are listed under assessment notes in the Evidence check section.")
-    cov = Coverage(claims_total=len(analysis.claims), claims_not_assessable=len(analysis.claims),
-                   scripts_total=len(code_files))
+
+    coverage = compute_coverage(analysis.claims, analysis.claim_verdicts, shown, analysis.checks, analysis.index,
+                                len(code_files))
+    rec = recommend(
+        analysis.claims, analysis.claim_verdicts, shown, coverage, cfg,
+        has_data=any(f.cls == "data" for f in pm.files), has_code=bool(code_files),
+        ingest_severe=_ingest_severe(analysis.index))
     return Dossier(
         paper_id=pm.paper_id,
         summary=summary.strip(),
         claims=analysis.claims,
         claim_verdicts=analysis.claim_verdicts,
         data_code_check=DataCodeCheck(not_run=not_run),
-        recommendation=Recommendation(
-            label="Cannot be determined", confidence="low",
-            reason="No claim could be assessed, so no recommendation can be derived."),
-        coverage=cov,
+        reporting_gaps_documented=[f.finding_id for f in shown if f.section == "reporting_gap_documented"],
+        reporting_gaps_missing=[f.finding_id for f in shown if f.section == "reporting_gap_missing"],
+        author_questions=analysis.author_questions,
+        recommendation=rec,
+        coverage=coverage,
         generated_at=generated_at,
-        model_versions={"cheap": cfg.models.cheap, "strong": cfg.models.strong},
+        model_versions={"cheap": cfg.models.cheap.name, "strong": cfg.models.strong.name},
         assessment_notes=notes,
     )

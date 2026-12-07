@@ -15,19 +15,26 @@ from sei.collection.summary import build_collection_summary, render_collection_m
 from sei.config import Config, load_config
 from sei.dossier.build import PaperAnalysis, build_dossier
 from sei.dossier.render import render_html, render_markdown
+from sei.dossier.validate import validate_dossier
 from sei.ingest.index import build_index
 from sei.ingest.intake import intake
+from sei.llm.client import LLMClient
+from sei.llm.provider import OpenAICompatClient, TokenLedger
 from sei.models import Dossier, EvidenceGraph, PaperManifest, RunManifest, SourceIndex
 from sei.pipeline.jobs import InProcessJobRunner
+from sei.pipeline.stages import run_llm_stages
 
 # Stages that exist in this build. Later milestones move stages from pending to implemented.
-STAGES_IMPLEMENTED = ["S0", "S1"]
-STAGES_PENDING = ["S2", "S3", "S4a", "S4b", "S4c", "S4d", "S5"]
+STAGES_IMPLEMENTED = ["S0", "S1", "S2", "S3", "S5", "S6"]
+STAGES_PENDING = ["S4a", "S4b", "S4c", "S4d", "S7 relations"]
 
 # Ingest warnings that a reader of the dossier should see (neutral wording is set where they are raised).
 _NOTE_CODES = {"pdf_parse_failed", "no_main_pdf", "unreadable_file", "table_extraction_failed", "hidden_text",
-               "low_text_page", "page_cap", "figure_region_not_found", "table_without_caption"}
+               "low_text_page", "page_cap", "figure_region_not_found", "table_without_caption",
+               "rotated_text_excluded"}
 _MAX_NOTES = 10
+NOT_IMPLEMENTED_NOTE = ("Statistical, data, code and methodology checks (S4a to S4d), the skeptic pass and "
+                        "collection analysis are not implemented in this build.")
 
 
 def _now() -> str:
@@ -43,36 +50,54 @@ def _dump(path: Path, model_or_list) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def analyze_paper(pm: PaperManifest, cfg: Config, options: dict) -> PaperAnalysis:
-    """Run the analysis stages for one paper: S1 (ingest and index) in this build. Later stages are
-    recorded as not implemented rather than silently skipped."""
+def make_llm_client(cfg: Config, options: dict, run_dir: Path, ledger: TokenLedger) -> LLMClient:
+    """Provider-backed client: disk cache, per-paper call logs, shared budget ledger. `--cheap` forces the
+    cheap tier for every call."""
+    return OpenAICompatClient(
+        cfg, ledger=ledger, cache_dir=Path(cfg.cache.llm_dir),
+        log_dir_for=lambda pid: (run_dir / "papers" / pid / "logs") if pid else None,
+        force_tier="cheap" if options.get("cheap") else None)
+
+
+def analyze_paper(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClient | None = None) -> PaperAnalysis:
+    """S1 (ingest and index), then the language-model stages unless `--no-llm`."""
     index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
     notes = [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in _NOTE_CODES]
     if len(notes) > _MAX_NOTES:
         notes = notes[:_MAX_NOTES] + [f"Ingest: {len(notes) - _MAX_NOTES} more ingest notes are in source_index.json"]
-    notes.append("Claim extraction, evidence mapping, checks and verification (S2 to S5) are not implemented "
-                 "in this build.")
-    return PaperAnalysis(index=index, notes=notes)
+    analysis = PaperAnalysis(index=index, notes=notes)
+    if llm is None:
+        notes.append("Language-model stages were skipped (--no-llm): no claims were extracted or assessed.")
+    else:
+        run_llm_stages(index, pm.paper_id, Path(pm.root), cfg, llm, analysis)
+    notes.append(NOT_IMPLEMENTED_NOTE)
+    return analysis
 
 
-def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, clock=_now) -> Dossier:
+def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, clock=_now,
+                  llm: LLMClient | None = None) -> Dossier:
     paper_dir = run_dir / "papers" / pm.paper_id
     logs = paper_dir / "logs"
     logs.mkdir(parents=True, exist_ok=True)
-    stage_log: list[dict] = [{"stage": s, "status": "done"} for s in STAGES_IMPLEMENTED]
+    stage_log: list[dict] = [{"stage": s, "status": "implemented"} for s in STAGES_IMPLEMENTED]
     stage_log += [{"stage": s, "status": "not_implemented"} for s in STAGES_PENDING]
 
     t0 = time.monotonic()
     try:
-        analysis = analyze_paper(pm, cfg, options)
+        analysis = analyze_paper(pm, cfg, options, llm)
     except Exception as exc:  # invariant 10: degrade, never abort the paper
         analysis = PaperAnalysis(notes=[f"Analysis failed with {type(exc).__name__}: {exc}"])
         stage_log.append({"stage": "analysis", "status": "error", "error": f"{type(exc).__name__}: {exc}"})
     stage_log.append({"stage": "analysis", "seconds": round(time.monotonic() - t0, 3)})
+    stage_log += analysis.stage_log
 
     for note in pm.warnings:
         analysis.notes.append(f"Intake warning: {note}")
     dossier = build_dossier(pm, analysis, cfg, clock())
+    problems = validate_dossier(dossier, analysis.findings, analysis.summary_locators)
+    if problems:  # should not happen: everything rendered is validated; surface it rather than hide it
+        dossier.assessment_notes.append("Dossier validation reported: " + "; ".join(problems[:5]))
+        stage_log.append({"stage": "dossier_validation", "status": "problems", "problems": problems})
 
     _dump(paper_dir / "source_index.json", analysis.index or SourceIndex(paper_id=pm.paper_id))
     _dump(paper_dir / "claims.json", analysis.claims)
@@ -80,15 +105,19 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
     _dump(paper_dir / "checks.json", analysis.checks)
     _dump(paper_dir / "findings.json", analysis.findings)
     _dump(paper_dir / "dossier.json", dossier)
-    (paper_dir / "dossier.md").write_text(render_markdown(dossier, analysis.findings), encoding="utf-8")
-    (paper_dir / "dossier.html").write_text(render_html(dossier, analysis.findings), encoding="utf-8")
-    (logs / "stages.json").write_text(json.dumps(stage_log, indent=2), encoding="utf-8")
+    shown = [f for f in analysis.findings if f.status == "verified"]
+    (paper_dir / "dossier.md").write_text(render_markdown(dossier, shown), encoding="utf-8")
+    (paper_dir / "dossier.html").write_text(render_html(dossier, shown), encoding="utf-8")
+    (logs / "stages.json").write_text(json.dumps(stage_log, indent=2, ensure_ascii=False), encoding="utf-8")
     return dossier
 
 
 def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cfg: Config | None = None,
-                 run_id: str | None = None, clock=_now) -> Path:
-    """Run every paper in input_dir and write runs/<run_id>/. Returns the run directory."""
+                 run_id: str | None = None, clock=_now, llm: LLMClient | None = None) -> Path:
+    """Run every paper in input_dir and write runs/<run_id>/. Returns the run directory.
+
+    `llm` injects a client (tests use the scripted mock); otherwise a provider client is built unless
+    `options["no_llm"]` is set."""
     cfg = cfg or load_config()
     options = dict(options or {})
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -101,13 +130,20 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
                            options=options, papers=papers, warnings=warnings)
     _dump(run_dir / "manifest.json", manifest)
 
+    ledger = TokenLedger(cfg.budgets.tokens_per_paper, cfg.budgets.tokens_per_run)
+    if llm is None and not options.get("no_llm"):
+        llm = make_llm_client(cfg, options, run_dir, ledger)
+
     runner = InProcessJobRunner(max_workers=min(4, max(1, len(papers))))
     try:
-        job_ids = [runner.submit(process_paper, pm, run_dir, cfg, options, clock) for pm in papers]
+        job_ids = [runner.submit(process_paper, pm, run_dir, cfg, options, clock, llm) for pm in papers]
         dossiers = [runner.result(j) for j in job_ids]
     finally:
         runner.shutdown()
 
+    (run_dir / "llm_usage.json").write_text(json.dumps({
+        "calls": ledger.calls, "cache_hits": ledger.cache_hits, "tokens_used": ledger.run_used,
+        "by_model": ledger.by_model}, indent=2), encoding="utf-8")
     summary, relations = build_collection_summary(dossiers)
     coll = run_dir / "collection"
     coll.mkdir(parents=True, exist_ok=True)

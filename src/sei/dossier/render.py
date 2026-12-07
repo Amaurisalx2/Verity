@@ -7,6 +7,7 @@ section is always present; an empty section carries an explicit sentence saying 
 from __future__ import annotations
 
 import html
+import re
 from typing import Literal
 
 from sei.models import Dossier, Finding
@@ -27,6 +28,14 @@ Block = tuple[Literal["p", "ul", "h3"], "str | list[str]"]
 
 def _why(d: Dossier) -> str:
     return " ".join(d.assessment_notes) if d.assessment_notes else ""
+
+
+def _empty(what: str, d: Dossier) -> str:
+    """Explicit text for an empty list: what ran, and what could not run (never a bare 'none')."""
+    if not d.claim_verdicts:
+        return "Not assessed: no checks were completed for this paper."
+    return (f"{what} by the checks available in this build. Statistical, data, code and methodology checks "
+            f"are not implemented yet, so absence here is not evidence of absence.")
 
 
 def _finding_line(f: Finding) -> str:
@@ -54,8 +63,10 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
         sections.append(("Main claims", [("p", "No claims were extracted for this paper. " + why)]))
 
     if d.claim_verdicts:
-        items = [f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale} "
-                 f"Findings: {', '.join(v.finding_ids) or 'none'}" for v in d.claim_verdicts]
+        items = []
+        for v in d.claim_verdicts:
+            items.append(f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale}")
+            items += [f"\u21b3 {line}" for line in lines(v.finding_ids)]
         sections.append(("Evidence check", [("ul", items)]))
     else:
         sections.append(("Evidence check", [
@@ -76,12 +87,10 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
 
     gaps: list[Block] = [("h3", "Documented problems")]
     gaps.append(("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
-                ("p", "Not assessed: no checks were completed for this paper." if d.assessment_notes
-                 else "No documented problems were found by the checks that could be run."))
+                ("p", _empty("No documented problems were identified", d)))
     gaps.append(("h3", "Missing information"))
     gaps.append(("ul", lines(d.reporting_gaps_missing)) if d.reporting_gaps_missing else
-                ("p", "Not assessed: no checks were completed for this paper." if d.assessment_notes
-                 else "No missing information was identified by the checks that could be run."))
+                ("p", _empty("No missing information was identified", d)))
     sections.append(("Reporting gaps", gaps))
 
     if d.author_questions:
@@ -89,8 +98,9 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
             f"{q.question} (from {', '.join(q.finding_ids)})" for q in d.author_questions])]))
     else:
         sections.append(("Questions for the authors", [
-            ("p", "Not assessed: no checks were completed, so no questions were generated." if d.assessment_notes
-             else "No questions for the authors were generated, because no finding or gap supports one.")]))
+            ("p", "Not assessed: no checks were completed, so no questions were generated."
+             if not d.claim_verdicts else
+             "No questions for the authors were generated, because no finding or gap supports one.")]))
 
     r = d.recommendation
     rec = [("p", f"{r.label} (confidence: {r.confidence}).")]
@@ -122,6 +132,21 @@ def render_markdown(d: Dossier, findings: list[Finding]) -> str:
     return "\n".join(out)
 
 
+_LOCATOR = re.compile(r"[A-Za-z0-9_.\-]+/[^\s#()\[\],;<>&]+#[^\s,;()\[\]<>&]+")
+
+
+def _cite_html(text: str) -> str:
+    """Escape paper-derived text and wrap every locator in a span the viewer turns into a highlight link."""
+    out, last = [], 0
+    for m in _LOCATOR.finditer(text):
+        out.append(html.escape(text[last:m.start()]))
+        loc = html.escape(m.group(0), quote=True)
+        out.append(f'<span class="cite" data-locator="{loc}">{loc}</span>')
+        last = m.end()
+    out.append(html.escape(text[last:]))
+    return "".join(out)
+
+
 def render_html(d: Dossier, findings: list[Finding]) -> str:
     e = html.escape
     out = [
@@ -132,11 +157,11 @@ def render_html(d: Dossier, findings: list[Finding]) -> str:
         out.append(f'<section id="sec-{i}"><h2>{i}. {e(name)}</h2>')
         for kind, content in blocks:
             if kind == "p":
-                out.append(f"<p>{e(content)}</p>")
+                out.append(f"<p>{_cite_html(content)}</p>")
             elif kind == "h3":
                 out.append(f"<h3>{e(content)}</h3>")
             else:
-                out.append("<ul>" + "".join(f"<li>{e(item)}</li>" for item in content) + "</ul>")
+                out.append("<ul>" + "".join(f"<li>{_cite_html(item)}</li>" for item in content) + "</ul>")
         out.append("</section>")
     out += [f"<footer><em>{e(FOOTER)}</em></footer>", "</body></html>", ""]
     return "\n".join(out)

@@ -2,14 +2,18 @@
 
 ## Current milestone
 
-**M1 (ingestion and index): done.** M0 done before it. Next: M2 (end-to-end MVP: claims, evidence mapping,
-validator, entailment, dossier writer). M2 is blocked on the model, API and budget answers (open questions below).
+**M2 (end-to-end MVP): code complete; not yet run against the live models** (no API keys were available in this
+environment). M0 and M1 are done. Next: M3 (statistical and arithmetic checks, error-injection harness).
 
-Verified after the last edit: `pytest` (200 tests, offline, about 17 s) passes. M1 acceptance (plan 15.1) holds on the
-fixture: every unit has a valid locator and a bounding box (or a code line range), table cells are extracted
-(Table 1 and Table 2, 9 cells each), number-parsing tests pass, and `resolve(locator)` returns the unit text and
-boxes for every unit. A smoke run of the parser on one real two-column arXiv paper (not committed) gave 15 pages,
-about 460 units, a correct heading tree and 40 merged references in 8 s; see "Known limits".
+Verified after the last edit: `pytest` (about 330 tests, offline, about 20 s) passes. M2 acceptance (plan 15.1) holds
+with a scripted model: a run on the fixture produces a dossier with numbered claims, verdicts and citations; every
+citation in `findings.json` re-validates against the saved index; the summary is at most 150 words with a locator after
+each sentence; the rendered dossier contains no locator that a validated citation does not back. Degradation paths are
+tested: claim-extraction failure, budget exhaustion during evidence mapping, entailment dropping everything, and missing
+API keys all still give a complete seven-section dossier.
+
+**Before the first real run:** set `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` (Kimi K3 needs a one-off top-up of at least
+$1 to unlock), then run `sei check-llm`. It sends one tiny structured request per tier and prints OK or the reason.
 
 ## Evaluation metrics (latest `sei eval`)
 
@@ -17,100 +21,99 @@ Not available. `sei eval` and `eval/score.py` arrive in M3; the harness starts s
 
 ## What exists
 
-M0: models (plan section 5), `config/default.yaml` + typed loader, `sei.llm.client` (mock only), runner, dossier
-renderers, collection stub, `eval/synth.py` clean paper generator, CLI (`sei run`; `stage`/`serve`/`eval` exit 2).
+- M0: models (plan section 5), config, runner, dossier renderers, collection stub, `eval/synth.py`, CLI.
+- M1: ingestion (PDF text, sections, tables with two extractors, figures, code and data indexing, `resolve`, BM25,
+  `papers.yaml`, loose files, safe archives, isolated PDF worker). See the M1 notes in git history for details.
+- M2, under `src/sei/`:
+  - `llm/provider.py`: one client for both models over plain `httpx` (OpenAI-compatible chat completions): strict
+    `json_schema` for Kimi K3, `json_object` plus the schema in the prompt for DeepSeek, one repair call on invalid
+    output, 3 retries with backoff, disk cache of validated answers keyed on (model, prompt version, rendered input),
+    per-paper and per-run token budgets, image input, call log per paper with the key redacted.
+  - `llm/prompts/`, `llm/schemas.py`: one prompt module per agent; flat, fully required, nullable output schemas.
+  - `agents/`: `context.py` (which units each agent sees), `claims.py` (S2), `evidence.py` (S3), `entailment.py`,
+    `repair.py`, `writers.py` (summary and author questions).
+  - `verify/`: `validator.py` (citation validator), `verification.py` (S5 gate), `verdicts.py` (plan 8.3),
+    `confidence.py` (plan 8.2 and coverage 8.4), `graph.py` (evidence graph and impact analysis).
+  - `dossier/`: `recommend.py` (plan 8.5), `validate.py` (final dossier check), updated `build.py` and `render.py`.
+  - `pipeline/stages.py`: S2, S3, S5, S6 orchestration with the degradation rules; `runner.py` wiring.
+  - CLI: `sei run` (`--cheap` forces the cheap tier for every call, `--no-llm` skips all model stages) and
+    `sei check-llm`. `sei stage` and `sei serve` move to M8, `sei eval` stays M3.
 
-M1 adds, under `src/sei/ingest/`:
+## Models (chosen by the user)
 
-- `numbers.py`: `parse_numbers`. Every number with value, raw, unit, span; labelled p (with comparator), t, F, chi2, z, r,
-  n, df, CI level and bounds, mean/SD, plus-minus pairs, SD/SE/OR/HR/d/g/beta/AUC, percentages. Unicode minus, thousands
-  separators, decimal commas, leading-dot decimals. `ParsedNumber` gained `label`, `comparator`, `decimals`, `df`.
-- `pdf.py`: PyMuPDF text blocks, reading order (one and two columns, full-width interruptions), heading and title
-  detection, section ids (`s3.2`, or a slug for unnumbered headings), paragraph numbering per section (per page for
-  supplements), captions, running headers and page numbers dropped, rotated text skipped, hidden text (white, under 1 pt,
-  off page) excluded with a neutral warning, instruction-like phrases logged (visible text is kept), references split
-  off and excluded from units, low-text pages flagged with low confidence, page cap, printed page labels.
-- `tables.py`: pdfplumber and PyMuPDF `find_tables` as two extractors, merged by bbox overlap; table unit plus one cell
-  unit per non-empty cell (row 1 is the header, column 1 the row labels, both 1-indexed); cell text carries
-  `row label | column header | value`; mean (SD) and n (%) cells are labelled; agreement recorded per cell.
-- `figures.py`: figure regions from images and drawing clusters; unit text is caption plus printed text; no vision yet.
-- `supplements.py`: code units with true line ranges (Python via `ast`, R by brace matching, others by blank-line
-  blocks), data-file profiles (columns, dtypes, rows, missing, duplicates, SHA-256).
-- `index.py`: `build_index` (one `SourceIndex` per paper), `resolve` (units, arbitrary code ranges, data cells, with
-  path-escape protection), `BM25Index`, DOI / repository / NCT identifier extraction.
-- `worker.py`: PDF parsing in a spawned child process with a timeout (crash or hang fails that file only).
-- `archives.py` and `intake.py`: `papers.yaml`, loose-file layout (`P01.pdf`, `P01_data.csv`, ...), folders with
-  archives. Zip and tar extraction refuses absolute paths, `..`, drive letters, symlinks, hard links and special files,
-  and caps size, file count and compression ratio. Staged papers live under `runs/<id>/staged/<paper>/`; inputs are never
-  modified.
-- `source_index.json` is now a `SourceIndex` object (units, references, identifiers, data profiles, ingest warnings).
+| Tier | Model | Used for |
+| --- | --- | --- |
+| cheap | DeepSeek V4.1 Flash (`deepseek-flash`, base URL `https://api.deepseek.com`) | claim extraction, summary, question writing, quote repair, prompt iteration |
+| strong | Kimi K3 (`kimi-k3`, base URL `https://api.moonshot.ai/v1`) | evidence mapping, entailment, (later) methodology audit, table and figure reading |
+
+Facts checked in the vendors' documentation: DeepSeek supports `json_object` (not `json_schema`), thinking on by
+default, vision input, 1M context; Kimi K3 supports strict `json_schema`, vision input, always-on thinking with
+`reasoning_effort` low/high/max, 1M context, and requires a top-up of at least $1. Kimi's docs call K3 the "previous
+generation" flagship (a `kimi-k3.1-pro` exists); K3 is what was chosen and is what the config uses.
 
 ## Assumptions used (plan 16.1, no answers from the user yet)
 
 - Input: one folder per paper (or loose files, or `papers.yaml`) with a text-based PDF and optional supplements.
 - Size: 5 to 30 papers per collection, each under 100 pages. Language: English.
-- Models: an LLM API with structured output and image input in two tiers. **Names, provider and budget are unknown**;
-  `models.*` in the config is `null` and token budgets are placeholders.
 - Sandbox: Docker is available (Docker 28.3.2 on this machine; not used yet).
 - Output: Markdown or HTML dossiers plus a collection summary; a live demo is optional.
+- Budget: **unknown**. `budgets.tokens_per_paper` 2,000,000 and `tokens_per_run` 20,000,000 are placeholders.
 
 ## Decisions
 
-M0 (unchanged):
-1. **Recommendation label `Cannot be determined`** (confidence `low`), used only when no claim could be assessed.
-   Deviates from section 1.2; kept at the user's instruction for now.
-2. Repository root is the project root (`src/sei`, `config`, `eval`, `tests`), not a nested `sei/` folder.
-3. Extra files outside the section 4 layout: `config.py`, `dossier/build.py`, `eval/synth.py`, and in M1
-   `ingest/units.py`, `ingest/numbers.py`, `ingest/archives.py`, `ingest/worker.py`.
-4. `Dossier.assessment_notes` added; `Dossier.summary` validated to 150 words by the model.
-5. `DataCodeCheck.verified/failed` hold finding IDs.
-6. Config values the plan does not fix are marked "assumption" in the YAML (M1 added `pdf_timeout_seconds` 120 and
-   `pdf_memory_mb` 2048).
-7. Python 3.13 here; `requires-python >=3.11`.
-8. The fixture's `analysis.py` is never executed in tests (plan 14.3).
+M0 and M1 decisions are unchanged (see git history of this file). Still in force: recommendation label
+`Cannot be determined` (kept at the user's request); `papers.yaml` is exclusive and names what it leaves out; rotated
+text is excluded only in page-edge strips; Camelot replaced by PyMuPDF `find_tables`; no OCR; notebooks not indexed.
 
-M1:
-9. **Camelot replaced by PyMuPDF `find_tables`** as the second table extractor (Camelot needs Ghostscript and OpenCV).
-10. **No OCR and no Docling/GROBID fallback.** Scanned pages are flagged (`low_text_page`) and units on them get
-    confidence 0.3. Not available as dependencies here.
-11. **No vision transcription** of figures or image tables (needs the M2 LLM client). Figure units hold caption plus
-    printed text, `vision_transcribed: false`, confidence 0.6. Printed text may include axis tick labels.
-12. **Notebooks (`.ipynb`) are not indexed**: JSON line numbers do not match cells. A `notebook_not_indexed` warning is
-    recorded. Revisit in M5 when execution exists.
-13. Locator conventions: table rows and columns are 1-indexed with row 1 the header; `data_cell` rows are 1-indexed
-    record numbers excluding the header; bounding boxes are PyMuPDF page coordinates (points, origin top-left,
-    y down); captions use `text` locators and share the paragraph counter; headings use `para0`; the title is
-    section `title`; text before the first heading is section `front`; unnumbered headings get a slug id.
-14. `papers.yaml`, when present and valid, is exclusive: it overrides folder and loose-file auto-detection. Folders
-    or PDFs in the input folder that it does not claim and that contain a PDF are named in a run warning
-    ("not listed in papers.yaml, so it was skipped"), so a partial file cannot drop a paper silently (not emitted
-    when `--papers` filters the run).
-14a. Rotated lines are excluded only in a page-edge strip (8% of the width, such as the arXiv stamp), with a
-    `rotated_text_excluded` warning (page, count, snippet). Rotated text elsewhere is kept. A wrapped title is merged
-    only from blocks of the page's single largest font size.
-15. Ambiguity rules in the number parser: `1,234` is a thousands group, a comma after a leading zero or followed by
-    other than three digits is a decimal comma (documented in `numbers.py`).
-16. Hidden-text and instruction-like findings are recorded as ingest warnings and shown as dossier notes; turning them
-    into low-severity documented gaps with finding IDs belongs to M2/M6 (needs the finding machinery).
-17. A loose PDF in the input folder is now a paper (M0 treated it as ignored); the M0 test was updated.
-18. Memory limit for the PDF worker applies on POSIX only (no `resource` module on Windows); the timeout applies everywhere.
-19. Git repository initialised in M1 (`git init`); nothing committed by the agent yet.
+M2:
+20. Plain `httpx` instead of the OpenAI SDK: the current SDK depends on a forked HTTP library, and both providers are
+    simple REST; this keeps mocking and retries under our control.
+21. **DeepSeek runs with thinking disabled** (assumption): extraction needs no chain of thought, it is cheaper, and it
+    allows `temperature` 0. **Kimi K3 runs at `reasoning_effort: high`** (assumption; K3's default is `max`) and no
+    temperature is sent, because thinking mode fixes it. Determinism therefore comes from the response cache, not
+    from temperature 0 on the strong tier. Both settings are in `config/default.yaml`.
+22. The cache stores the validated, parsed answer, never raw or invalid output. Cache key includes the model name.
+23. Finding mapping from S3 edges: `supported_by` is a `confirmation` (severity info); `contradicted_by` is a
+    `verified_discrepancy` (high on a primary claim, medium on a secondary one); `qualified_by` is a `confirmation` of
+    severity low whose entailment is recorded as `partial`. Partial entailment lowers severity one level and narrows
+    the wording. Confidence is derived by the plan 8.2 table; an LLM-only high-severity contradiction is therefore low
+    confidence until the M6 skeptic pass exists.
+24. Findings are numbered per status in input order: `F-` verified, `U-` unverified (model unavailable), `D-` dropped.
+    Only verified findings reach the dossier; all are kept in `findings.json`. The evidence graph holds only edges that
+    carry a verified finding.
+25. Pulled forward from M6 because verdicts need them: rule-derived confidence (8.2), coverage (8.4), recommendation
+    (8.5). M6 still owns the skeptic pass, parser-agreement guard, methodology auditor and calibration.
+26. Recommendation edge case (the plan's table has a gap): primary claims that are a mix of Supported and Cannot be
+    assessed, with nothing else raising a concern, give `Minor revision` with an explanatory reason.
+27. With only LLM-based support the plan's rules can produce `Accept` with confidence `low` (coverage 0). That is the
+    rubric working as specified; the confidence and the coverage line say how little was independently verified.
+28. Claims are limited to 3 to 8; a claim's text must be a verbatim substring (fuzzy at least 0.95, rewritten to the
+    exact text) of a unit that was in the prompt. Units outside the prompt are never accepted as citations.
+29. Dossier HTML wraps each locator in `<span class="cite" data-locator=...>`; the viewer (M8) turns them into
+    highlight links. Paper text is always HTML-escaped.
+30. Dossier text for empty sections says what could not run ("absence here is not evidence of absence") once any claim
+    was assessed; "Not assessed" when nothing was.
+31. Tests never reach a real model: older pipeline tests use `no_llm`, M2 tests inject a scripted mock.
 
-## Known limits (M1)
+## Not in M2 (by plan or by choice)
 
-- Heuristics were tuned on synthetic PDFs and one real arXiv paper. Rotated and image-heavy appendix pages produce
-  junk headings, a garbage table (rotated words) and figures without a region (`figure_region_not_found`). Real papers
-  from the competition are needed to tune further.
-- Tables without ruling lines usually yield no table (a `table_extraction_failed` warning; numbers stay in paragraph
-  text). Only one extractor found most tables in the arXiv paper, so their confidence is 0.7.
-- Paragraphs split across a page or column break remain two units. White-on-white detection assumes a white page.
-- Author-year reference lists are one entry per PDF block, not per reference; numbered lists are merged correctly.
-- The viewer-facing page images and highlights are M8; boxes are stored, nothing renders them yet.
+- Vision transcription of tables and figures (Kimi K3 has image input and the client supports images; the S1 fallback
+  and the parser-agreement guard that use it are M6, figure transcription is on the cut line).
+- Skeptic pass, methodology audit, code-derived candidates, missing-information findings, `not_run` findings for
+  failed table extraction (M3 to M6).
+
+## Known limits
+
+- The prompts have not been run against real models, so wording, schema acceptance (notably Kimi's strict-schema
+  rules for `$defs`, and DeepSeek returning blank content in JSON mode) and the claim and evidence quality are
+  untested. `sei check-llm` and one real run on the fixture are the first things to do once keys exist.
+- Entailment is checked per cited unit; a claim supported only by several units together is judged unit by unit.
+- M1 parser limits still apply (appendix pages with rotated text, tables without ruling lines, scanned pages).
 
 ## Open questions for the user (plan 16.2)
 
-- Deadline and what is submitted. Blocks: scope planning (cut line) from M2 on.
-- Models, APIs, budget, image-input support. **Blocks M2.**
-- Docker on the final machine; languages of supplied code. Blocks M5.
-- Collection size and fields; sample papers available now (would let me tune M1 on real layouts).
-- Published judging criteria; required dossier format; viewer hosting. Affect milestone weighting and M8.
+- API keys for both providers (as environment variables) and the token or money budget. **Blocks the first real run.**
+- Deadline and what is submitted (affects scope: cut line, viewer).
+- Docker on the final machine; languages of the supplied code. Blocks M5.
+- Collection size and fields; sample papers available now (would let me tune M1 and the prompts on real papers).
+- Published judging criteria; required dossier format; viewer hosting.

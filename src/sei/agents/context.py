@@ -1,0 +1,85 @@
+"""Context assembly (plan 9.4): which units each agent sees. No agent receives a whole PDF, and only units
+of the source index can appear in a prompt."""
+
+from __future__ import annotations
+
+import re
+
+from sei.models import SourceIndex, SourceUnit
+
+_CATEGORY_WORDS = [
+    ("abstract", ("abstract", "summary")),
+    ("introduction", ("introduction", "background")),
+    ("methods", ("method", "material", "participant", "design", "procedure", "statistical", "analysis",
+                 "outcome", "measure", "sample", "population")),
+    ("results", ("result", "finding")),
+    ("discussion", ("discussion", "limitation")),
+    ("conclusion", ("conclusion",)),
+]
+MAX_CLAIM_INPUT_CHARS = 24_000
+
+
+def _category_of(slug: str) -> str | None:
+    s = slug.lower()
+    for cat, words in _CATEGORY_WORDS:
+        if any(w in s for w in words):
+            return cat
+    return None
+
+
+def section_categories(index: SourceIndex) -> dict[str, str]:
+    """Section id -> category (abstract, introduction, methods, results, discussion, conclusion, other).
+    A subsection inherits the category of its parent heading when its own title is not recognised."""
+    heads = {u.unit_id: u for u in index.units
+             if u.kind == "heading" and u.locator.kind == "text" and u.locator.section != "title"}
+    cats: dict[str, str] = {}
+
+    def resolve(u: SourceUnit) -> str:
+        sec = u.locator.section
+        if sec in cats:
+            return cats[sec]
+        slug = (u.structured or {}).get("slug") or ""
+        # Numbered headings are judged by their title; the number itself is not a word.
+        cat = _category_of(re.sub(r"^\d+(-\d+)*-?", "", slug)) or _category_of(slug)
+        if cat is None and u.parent_id in heads:
+            cat = resolve(heads[u.parent_id])
+        cats[sec] = cat or "other"
+        return cats[sec]
+
+    for u in heads.values():
+        resolve(u)
+    return cats
+
+
+def paragraphs_in(index: SourceIndex, categories: set[str]) -> list[SourceUnit]:
+    cats = section_categories(index)
+    return [u for u in index.units if u.kind == "paragraph" and u.locator.kind == "text"
+            and cats.get(u.locator.section or "") in categories]
+
+
+def claim_input_units(index: SourceIndex) -> list[SourceUnit]:
+    """Abstract, the last two introduction paragraphs, the first paragraph of each results section, and the
+    discussion and conclusion (plan S2)."""
+    cats = section_categories(index)
+    chosen: list[SourceUnit] = []
+    intro = [u for u in paragraphs_in(index, {"introduction"})]
+    seen_sections: set[str] = set()
+    for u in index.units:
+        if u.kind != "paragraph" or u.locator.kind != "text":
+            continue
+        cat = cats.get(u.locator.section or "")
+        if cat == "abstract" or cat in ("discussion", "conclusion"):
+            chosen.append(u)
+        elif cat == "results" and u.locator.section not in seen_sections:
+            seen_sections.add(u.locator.section or "")
+            chosen.append(u)
+        elif cat == "introduction" and u in intro[-2:]:
+            chosen.append(u)
+    out: list[SourceUnit] = []
+    total = 0
+    for u in chosen:
+        if total + len(u.text) > MAX_CLAIM_INPUT_CHARS:
+            break
+        out.append(u)
+        total += len(u.text)
+    return out

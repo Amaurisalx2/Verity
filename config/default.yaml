@@ -2,13 +2,30 @@
 # Values marked "assumption" are not fixed by the plan; see PROGRESS.md.
 
 models:
-  # Provider and model names depend on what the competition allows (plan 16.2).
-  # LLM stages refuse to start while these are null. Set before M2.
-  provider: null
-  cheap: null
-  strong: null
-  temperature: 0.0
+  # Chosen by the user. Keys are read from the environment, never stored here.
+  cheap:  # DeepSeek V4.1 Flash: claim extraction, summaries, question writing, prompt iteration
+    name: deepseek-flash
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    structured: json_object   # DeepSeek supports json_object only; the schema is placed in the prompt
+    thinking: disabled        # assumption: extraction needs no chain of thought, and disabling it allows temperature 0
+    reasoning_effort: null
+    send_temperature: true
+    supports_images: true
+  strong:  # Kimi K3: evidence mapping, entailment, methodology audit, table and figure reading
+    name: kimi-k3
+    base_url: https://api.moonshot.ai/v1
+    api_key_env: MOONSHOT_API_KEY
+    structured: json_schema   # strict schema, constrained decoding
+    thinking: always          # K3 cannot disable thinking
+    reasoning_effort: high    # assumption: low | high | max (K3 default is max); high balances cost and care
+    send_temperature: false   # thinking mode fixes the temperature, so determinism comes from the cache
+    supports_images: true
   prose_temperature: 0.2
+  max_output_tokens: 8192     # assumption
+  request_timeout_seconds: 300
+  max_retries: 3              # plan failure matrix: retry with backoff up to 3 times
+  retry_backoff_seconds: 2.0
 
 budgets:
   # assumption: no budget is known yet
