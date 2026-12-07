@@ -181,6 +181,7 @@ def _pieces(v: dict, printed: dict | None, style: dict | None) -> dict:
         "abs_p": p_part("abs"), "res_p": p_part("res"),
         "res_t": str(pr.get("res_t", f"{v['t']:.2f}")), "res_df": str(pr.get("res_df", v["df"])),
         "extra_results": pr.get("extra_results", ""),
+        "cell_score_treatment": pr.get("cell_score_treatment", ""),
         "cell_symptom_control": pr.get(
             "cell_symptom_control", f"{v['symptom_mean']['Control']:.2f} ({v['symptom_sd']['Control']:.2f})"),
         "cell_responder_treatment": pr.get(
@@ -207,7 +208,8 @@ def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, s
     else:
         table1 = [["Group", "n", "Mean (SD)"],
                   ["Control", str(v["n_per_group"]), f"{num(m['Control'])} ({num(sd['Control'])})"],
-                  ["Treatment", str(v["n_per_group"]), f"{num(m['Treatment'])} ({num(sd['Treatment'])})"]]
+                  ["Treatment", str(v["n_per_group"]),
+                   pc["cell_score_treatment"] or f"{num(m['Treatment'])} ({num(sd['Treatment'])})"]]
 
     def tbl(data):
         t = Table(data, hAlign="LEFT")

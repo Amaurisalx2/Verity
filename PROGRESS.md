@@ -74,7 +74,8 @@ generation" flagship (a `kimi-k3.1-pro` exists); K3 is what was chosen and is wh
 
 - Input: one folder per paper (or loose files, or `papers.yaml`) with a text-based PDF and optional supplements.
 - Size: 5 to 30 papers per collection, each under 100 pages. Language: English.
-- Sandbox: Docker is available (Docker 28.3.2 on this machine; not used yet).
+- Sandbox: Docker is assumed. On this machine the Docker client (28.3.2) is installed but the daemon is not running
+  (`docker info` cannot connect), so sandbox tests would skip until Docker Desktop is started.
 - Output: Markdown or HTML dossiers plus a collection summary; a live demo is optional.
 - Budget: **unknown**. `budgets.tokens_per_paper` 2,000,000 and `tokens_per_run` 20,000,000 are placeholders.
 

@@ -67,7 +67,7 @@ def test_reported_statistics_appear_as_parsed_numbers_in_the_results_paragraph(r
 
 def test_dossier_still_complete_and_notes_say_what_is_not_implemented(run_dir):
     d = Dossier.model_validate_json((run_dir / "papers" / "P01" / "dossier.json").read_text(encoding="utf-8"))
-    assert any("S4b to S4d" in n for n in d.assessment_notes) and any("--no-llm" in n for n in d.assessment_notes)
+    assert any("S4c and S4d" in n for n in d.assessment_notes) and any("--no-llm" in n for n in d.assessment_notes)
     assert not any("Ingest:" in n for n in d.assessment_notes)  # clean fixture: no ingest notes
 
 

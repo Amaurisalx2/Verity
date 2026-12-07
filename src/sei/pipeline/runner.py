@@ -22,18 +22,18 @@ from sei.llm.client import LLMClient
 from sei.llm.provider import OpenAICompatClient, TokenLedger
 from sei.models import Dossier, EvidenceGraph, PaperManifest, RunManifest, SourceIndex
 from sei.pipeline.jobs import InProcessJobRunner
-from sei.pipeline.stages import combine_findings, run_check_stage, run_llm_stages
+from sei.pipeline.stages import combine_findings, run_check_stage, run_data_stage, run_llm_stages
 
 # Stages that exist in this build. Later milestones move stages from pending to implemented.
-STAGES_IMPLEMENTED = ["S0", "S1", "S2", "S3", "S4a", "S5", "S6"]
-STAGES_PENDING = ["S4b", "S4c", "S4d", "S7 relations"]
+STAGES_IMPLEMENTED = ["S0", "S1", "S2", "S3", "S4a", "S4b", "S5", "S6"]
+STAGES_PENDING = ["S4c", "S4d", "S7 relations"]
 
 # Ingest warnings that a reader of the dossier should see (neutral wording is set where they are raised).
 _NOTE_CODES = {"pdf_parse_failed", "no_main_pdf", "unreadable_file", "table_extraction_failed", "hidden_text",
                "low_text_page", "page_cap", "figure_region_not_found", "table_without_caption",
                "rotated_text_excluded"}
 _MAX_NOTES = 10
-NOT_IMPLEMENTED_NOTE = ("Data recomputation, code execution and methodology checks (S4b to S4d), the skeptic pass "
+NOT_IMPLEMENTED_NOTE = ("Code execution and methodology checks (S4c and S4d), the skeptic pass "
                         "and collection analysis are not implemented in this build.")
 
 
@@ -67,6 +67,7 @@ def analyze_paper(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClient 
         notes = notes[:_MAX_NOTES] + [f"Ingest: {len(notes) - _MAX_NOTES} more ingest notes are in source_index.json"]
     analysis = PaperAnalysis(index=index, notes=notes)
     run_check_stage(index, cfg, analysis)
+    run_data_stage(index, Path(pm.root), cfg, llm, analysis)
     if llm is None:
         notes.append("Language-model stages were skipped (--no-llm): no claims were extracted or assessed.")
         combine_findings(index, Path(pm.root), cfg, analysis, [], [])

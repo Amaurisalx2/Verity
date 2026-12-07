@@ -1,8 +1,8 @@
 {
-  "run_dir": "\\tmp\\evalrun2\\eval",
-  "fixtures_dir": "\\tmp\\evalfx2",
+  "run_dir": "\\tmp\\run4\\eval",
+  "fixtures_dir": "\\tmp\\fx4",
   "mode": "no_llm",
-  "papers_scored": 26,
+  "papers_scored": 28,
   "papers_not_run": [],
   "paper_errors": {},
   "citation_validity": {
@@ -77,6 +77,16 @@
   },
   "skipped": [
     {
+      "paper_id": "I03-1",
+      "injection_type": 3,
+      "reason": "requires the language model; the run used no_llm"
+    },
+    {
+      "paper_id": "I03-2",
+      "injection_type": 3,
+      "reason": "requires the language model; the run used no_llm"
+    },
+    {
       "paper_id": "I11-1",
       "injection_type": 11,
       "reason": "requires the language model; the run used no_llm"
@@ -111,120 +121,128 @@
     "incorrect": []
   },
   "dossier_completeness": {
-    "dossiers": 26,
-    "complete": 26,
+    "dossiers": 28,
+    "complete": 28,
     "rate": 1.0,
     "problems": {}
   },
   "cost": {
     "tokens_total": null,
     "tokens_per_paper": null,
-    "seconds_total": 80.533,
-    "seconds_per_paper": 3.097,
+    "seconds_total": 113.676,
+    "seconds_per_paper": 4.06,
     "per_paper": {
       "C01": {
         "tokens": null,
-        "seconds": 3.256
+        "seconds": 4.905
       },
       "C02": {
         "tokens": null,
-        "seconds": 3.072
+        "seconds": 4.127
       },
       "D16a-1": {
         "tokens": null,
-        "seconds": 2.979
+        "seconds": 4.967
       },
       "D16a-2": {
         "tokens": null,
-        "seconds": 3.249
+        "seconds": 4.418
       },
       "D16b-1": {
         "tokens": null,
-        "seconds": 3.022
+        "seconds": 3.865
       },
       "D16b-2": {
         "tokens": null,
-        "seconds": 2.903
+        "seconds": 4.216
       },
       "D16c-1": {
         "tokens": null,
-        "seconds": 3.009
+        "seconds": 4.058
       },
       "D16c-2": {
         "tokens": null,
-        "seconds": 3.112
+        "seconds": 4.121
       },
       "D16d-1": {
         "tokens": null,
-        "seconds": 3.039
+        "seconds": 3.673
       },
       "D16d-2": {
         "tokens": null,
-        "seconds": 2.934
+        "seconds": 3.793
       },
       "I01-1": {
         "tokens": null,
-        "seconds": 2.979
+        "seconds": 4.189
       },
       "I01-2": {
         "tokens": null,
-        "seconds": 3.09
+        "seconds": 4.4
       },
       "I02-1": {
         "tokens": null,
-        "seconds": 3.28
+        "seconds": 4.372
       },
       "I02-2": {
         "tokens": null,
-        "seconds": 2.899
+        "seconds": 4.222
+      },
+      "I03-1": {
+        "tokens": null,
+        "seconds": 3.892
+      },
+      "I03-2": {
+        "tokens": null,
+        "seconds": 3.914
       },
       "I04-1": {
         "tokens": null,
-        "seconds": 3.342
+        "seconds": 3.78
       },
       "I04-2": {
         "tokens": null,
-        "seconds": 3.102
+        "seconds": 3.986
       },
       "I05-1": {
         "tokens": null,
-        "seconds": 2.898
+        "seconds": 4.01
       },
       "I05-2": {
         "tokens": null,
-        "seconds": 3.286
+        "seconds": 3.479
       },
       "I06-1": {
         "tokens": null,
-        "seconds": 3.299
+        "seconds": 4.64
       },
       "I06-2": {
         "tokens": null,
-        "seconds": 3.162
+        "seconds": 3.946
       },
       "I07-1": {
         "tokens": null,
-        "seconds": 3.18
+        "seconds": 4.246
       },
       "I07-2": {
         "tokens": null,
-        "seconds": 3.162
+        "seconds": 4.438
       },
       "I08-1": {
         "tokens": null,
-        "seconds": 3.482
+        "seconds": 3.513
       },
       "I08-2": {
         "tokens": null,
-        "seconds": 3.472
+        "seconds": 3.571
       },
       "I11-1": {
         "tokens": null,
-        "seconds": 2.692
+        "seconds": 3.403
       },
       "I11-2": {
         "tokens": null,
-        "seconds": 2.633
+        "seconds": 3.532
       }
     }
   },

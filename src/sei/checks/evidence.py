@@ -7,7 +7,7 @@ A check names exactly the source units and numbers it used. `reported["evidence"
 from __future__ import annotations
 
 from sei.checks.view import Cell, PaperView
-from sei.models import CheckResult, SourceUnit
+from sei.models import CheckResult, SourceUnit, parse_locator
 from sei.models.source import ParsedNumber
 
 MAX_QUOTE = 190  # below the validator's 200-character limit
@@ -57,8 +57,7 @@ def make_result(view: PaperView, check_id: str, check_type: str, evidence: list[
         if e["locator"] not in seen:
             seen.add(e["locator"])
             unit = view.index.get_unit(e["locator"])
-            if unit is not None:
-                targets.append(unit.locator)
+            targets.append(unit.locator if unit is not None else parse_locator(e["locator"]))
     return CheckResult(
         check_id=check_id, paper_id=view.index.paper_id, check_type=check_type, targets=targets,
         reported={**(reported or {}), "evidence": evidence}, recomputed=recomputed, tolerance=tolerance,

@@ -12,7 +12,9 @@ from pathlib import Path
 from sei.agents.claims import extract_claims
 from sei.agents.evidence import CandidateFinding, map_evidence
 from sei.agents.writers import write_questions, write_summary
+from sei.agents.planner import plan_recompute
 from sei.checks import run_stat_checks
+from sei.checks.data_recompute import run_integrity, run_plan
 from sei.config import Config
 from sei.dossier.build import PaperAnalysis
 from sei.ingest.index import BM25Index
@@ -41,6 +43,38 @@ def run_check_stage(index: SourceIndex, cfg: Config, analysis: PaperAnalysis) ->
     _timed(analysis.stage_log, "S4a", t, status="done", checks=len(c),
            passed=sum(x.outcome == "pass" for x in c), failed=sum(x.outcome == "fail" for x in c),
            not_applicable=sum(x.outcome == "not_applicable" for x in c), errors=sum(x.outcome == "error" for x in c))
+
+
+def run_data_stage(index: SourceIndex, paper_root: Path, cfg: Config, llm: LLMClient | None,
+                   analysis: PaperAnalysis) -> None:
+    """S4b: integrity checks always (no model); recomputation of reported values when a model can write the plan."""
+    if not any(p.error is None for p in index.data_profiles):
+        return
+    t = time.monotonic()
+    before = len(analysis.checks)
+    extra: dict = {}
+    try:
+        analysis.checks += run_integrity(index, paper_root, cfg)
+        if llm is None:
+            analysis.notes.append("Data recomputation was skipped (--no-llm): no plan mapping reported values to "
+                                  "the data could be written. Only data integrity checks ran.")
+        else:
+            targets, dropped = plan_recompute(index, paper_root, llm, index.paper_id)
+            extra = {"targets": len(targets), "dropped": dropped}
+            analysis.checks += run_plan(targets, index, paper_root, cfg)
+    except BudgetExceeded as exc:
+        analysis.notes.append(f"Data recomputation stopped: {exc}.")
+        extra = {"status_detail": "budget_exceeded"}
+    except LLMError as exc:
+        analysis.notes.append(f"Data recomputation could not be planned: {exc}")
+        extra = {"status_detail": "planner_error", "error": str(exc)[:300]}
+    except Exception as exc:  # noqa: BLE001 - invariant 10: degrade, never abort the paper
+        analysis.notes.append(f"Data checks failed: {type(exc).__name__}: {exc}")
+        extra = {"status_detail": "error", "error": f"{type(exc).__name__}: {exc}"[:300]}
+    new = analysis.checks[before:]
+    _timed(analysis.stage_log, "S4b", t, status="done", checks=len(new), passed=sum(c.outcome == "pass" for c in new),
+           failed=sum(c.outcome == "fail" for c in new),
+           not_applicable=sum(c.outcome == "not_applicable" for c in new), **extra)
 
 
 def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis: PaperAnalysis,

@@ -11,7 +11,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from sei.config import Config
-from sei.models import Citation, CheckResult, Claim, Finding, SourceIndex, SourceUnit, Validation
+from sei.models import (
+    Citation, CheckResult, Claim, Finding, SourceIndex, SourceUnit, Validation, parse_locator,
+)
 from sei.verify.confidence import ConfidenceInputs, derive_confidence
 from sei.verify.validator import validate_citation
 
@@ -28,12 +30,14 @@ _TITLES = {
     "K-A02": "Table total does not match its components",
     "K-A03": "Abstract number differs from the results",
     "K-A04": "Figure number differs from the table",
+    "K-D01": "Reported value does not match the supplied data",
+    "K-D02": "Supplied data file has an integrity problem",
 }
 _BASE_SEVERITY = {"K-S01": "medium", "K-S02": "medium", "K-S03": "medium", "K-S04": "medium", "K-S05": "medium",
                   "K-S06": "medium", "K-S07": "low", "K-S08": "medium", "K-A01": "high", "K-A02": "medium",
-                  "K-A03": "high", "K-A04": "medium"}
+                  "K-A03": "high", "K-A04": "medium", "K-D01": "medium", "K-D02": "low"}
 _TEXT_COMPARISON = {"K-A01", "K-A03", "K-A04"}
-_QUESTION_CHECKS = {"K-A01", "K-A03"}  # attribution doubts that deserve a question to the authors
+_QUESTION_CHECKS = {"K-A01", "K-A03", "K-D01"}  # attribution doubts that deserve a question to the authors
 _TEXT_KINDS = {"paragraph", "caption", "heading"}
 
 
@@ -93,14 +97,17 @@ def _citations(check: CheckResult, role: str, index: SourceIndex, paper_root: Pa
     units: list[SourceUnit] = []
     for e in check.reported.get("evidence", []):
         unit = index.get_unit(e["locator"])
-        if unit is None:
+        try:  # data cells are not indexed units; the validator resolves them from the file
+            locator = unit.locator if unit is not None else parse_locator(e["locator"])
+        except ValueError:
             return [], [], f"citation_invalid: locator_not_found {e['locator']}"
-        res = validate_citation(Citation(locator=unit.locator, quote=e.get("quote"), values=e.get("values") or None,
+        res = validate_citation(Citation(locator=locator, quote=e.get("quote"), values=e.get("values") or None,
                                          role=role), index, paper_root, cfg)  # type: ignore[arg-type]
         if not res.valid:
             return [], [], f"citation_invalid: {res.reason}"
         cites.append(res.citation)
-        units.append(unit)
+        if unit is not None:
+            units.append(unit)
     return cites, units, None
 
 
@@ -120,6 +127,8 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
             cls, section, role = "missing_information", "author_question", "context"
         else:
             continue
+        if cid.startswith("K-D") and cls in ("verified_discrepancy", "confirmation"):
+            section = "data_code"  # results of recomputing from supplied data belong to the data and code check
         claim_ids = linked_claims(check, claims, by_location=cls == "verified_discrepancy")
         if cls == "confirmation" and not claim_ids:
             continue  # a passing check that no claim rests on stays in checks.json only
@@ -127,6 +136,9 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
         method = "text_comparison" if cid in _TEXT_COMPARISON else "code_recompute"
         severity = severity_of(check) if cls == "verified_discrepancy" else ("low" if cls == "missing_information"
                                                                               else "info")
+        primary = {c.claim_id for c in claims if c.kind == "primary"}
+        if cid == "K-D01" and cls == "verified_discrepancy" and primary & set(claim_ids):
+            severity = "high"  # a reported result that a primary claim rests on cannot be reproduced (plan 8.1)
         confidence = _confidence(check, units, severity, cfg) if cls != "missing_information" and not bad else "low"
         status = "dropped" if bad else "verified"
         out.append(Finding(

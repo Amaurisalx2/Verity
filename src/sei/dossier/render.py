@@ -34,7 +34,7 @@ def _empty(what: str, d: Dossier) -> str:
     """Explicit text for an empty list: what ran, and what could not run (never a bare 'none')."""
     if not d.claim_verdicts:
         return "Not assessed: no checks were completed for this paper."
-    return (f"{what} by the checks available in this build. Data recomputation, code execution and methodology "
+    return (f"{what} by the checks available in this build. Code execution and methodology "
             f"checks are not implemented yet, so absence here is not evidence of absence.")
 
 

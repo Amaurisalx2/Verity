@@ -33,12 +33,12 @@ def _tokens(text: str) -> Counter:
 
 def test_one_paper_per_injection_type_plus_clean_and_decoys(fx):
     _, rec = fx
-    assert set(rec) == {"C01", "I01-1", "I02-1", "I04-1", "I05-1", "I06-1", "I07-1", "I08-1", "I11-1",
+    assert set(rec) == {"C01", "I01-1", "I02-1", "I03-1", "I04-1", "I05-1", "I06-1", "I07-1", "I08-1", "I11-1",
                         "D16a-1", "D16b-1", "D16c-1", "D16d-1"}
     assert all(re.fullmatch(r"[A-Za-z0-9_.-]+", pid) for pid in rec)
-    assert {r["injection_type"] for r in rec.values() if r["variant"] == "injected"} == {1, 2, 4, 5, 6, 7, 8, 11}
+    assert {r["injection_type"] for r in rec.values() if r["variant"] == "injected"} == {1, 2, 3, 4, 5, 6, 7, 8, 11}
     assert {r["expected_check_id"] for r in rec.values()} - {None} == {
-        "K-A01", "K-S01", "K-A03", "K-S04", "K-S02", "K-S05", "K-S03"}
+        "K-A01", "K-S01", "K-A03", "K-S04", "K-S02", "K-S05", "K-S03", "K-D01"}
     assert rec["I04-1"]["expected_min_severity"] == "high"
     assert {k: rec[k]["collateral_check_ids"] for k in ("I02-1", "I04-1", "I06-1", "I01-1", "C01", "D16a-1")} == {
         "I02-1": ["K-S02", "K-A03"], "I04-1": ["K-S02", "K-A03"], "I06-1": ["K-A03"],

@@ -68,3 +68,38 @@ class QuestionOutput(BaseModel):
 
 class QuoteRepairOutput(BaseModel):
     quote: str | None  # corrected verbatim quote from the unit, or null when the unit does not contain it
+
+
+Statistic = Literal[
+    "count", "sum", "mean", "sd", "median", "iqr", "min", "max", "proportion", "pearson", "spearman",
+    "t_pooled", "t_welch", "t_paired", "chi2_independence", "anova_oneway", "ols_coef", "logit_coef",
+]
+
+
+class PlanFilter(BaseModel):
+    column: str
+    op: Literal["==", "!=", "<", "<=", ">", ">="]
+    value: str  # parsed against the column's type by the interpreter
+
+
+class PlanTarget(BaseModel):
+    """One reported number mapped to the data, in the declarative format of plan 7.3 (never code)."""
+
+    target_unit_id: str  # table cell or text unit that holds the reported number
+    reported_label: str | None  # which number of that unit: "mean", "sd", "count", "pct", "t", "p", ...
+    file: str  # data file, relative to the paper folder
+    filters: list[PlanFilter]
+    statistic: Statistic
+    output: Literal["value", "p", "df"]
+    columns: list[str]
+    group_column: str | None
+    group_levels: list[str]  # the two compared levels for t tests; optional subset for ANOVA
+    formula: str | None  # for ols_coef / logit_coef only
+    coef: str | None  # the model term whose coefficient is reported
+    expected_label_context: str  # the row and column labels the number sits under
+    spec_stated_in_paper: bool  # the paper states the filter, test or model used for this number
+    mapping_confidence: float  # 0 to 1
+
+
+class RecomputePlan(BaseModel):
+    targets: list[PlanTarget]

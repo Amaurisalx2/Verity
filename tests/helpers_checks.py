@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from sei.checks.view import PaperView
 from sei.config import load_config
+from sei.ingest.numbers import parse_numbers
+from sei.ingest.tables import _label_pair, _shift
 from sei.ingest.units import make_unit
 from sei.models import Locator, SourceIndex
 
@@ -33,9 +35,12 @@ def index_of(sections: list[tuple[str, str, list[str]]] | None = None,
             for c, value in enumerate(row, start=1):
                 row_label = row[0] if r > 1 else header[0]
                 col_header = header[c - 1]
-                text = value if c == 1 else f"{row_label} | {col_header} | {value}"
+                prefix = f"{row_label} | {col_header} | " if (r > 1 and c > 1) else ""
+                text = prefix + value
+                nums = [_shift(n, len(prefix)) for n in _label_pair(parse_numbers(value), value, prefix)]
                 units.append(make_unit(
                     _loc(kind="table_cell", page=1, table_id=table_id, row=r, col=c), "table_cell", text,
+                    numbers=nums,
                     structured={"value": value, "row_label": row_label, "column_header": col_header,
                                 "alt_value": value, "extractors_agree": True, "vision_transcribed": False}))
     return SourceIndex(paper_id="T01", main_pdf="paper.pdf", units=units)

@@ -129,6 +129,14 @@ def _specs(v: dict, include_llm_only: bool) -> list[_Spec]:
               f"no integer total over n = {n_pg} gives it."))
 
     if include_llm_only:
+        bad_mean_t = round(v["score_mean"]["Treatment"] + 3.0, 1)
+        mcell = f"{bad_mean_t:.1f} ({v['score_sd']['Treatment']:.1f})"
+        out.append(_Spec(
+            "I03", "injected", 3, "table mean differs from data", "verified_discrepancy", "K-D01",
+            collateral_check_ids=["K-S06", "K-S07"], requires_llm=True,
+            printed={"cell_score_treatment": mcell}, snippets=[(mcell, "table_cell")],
+            notes=f"Table 1 Treatment mean {bad_mean_t:.1f} (data and text give {v['score_mean']['Treatment']:.1f}). "
+                  f"Needs the recompute planner."))
         out.append(_Spec(
             "I11", "injected", 11, "text contradiction", None, None,
             expected_verdicts={"any_of": ["Not supported", "Partially supported"]}, requires_llm=True,
