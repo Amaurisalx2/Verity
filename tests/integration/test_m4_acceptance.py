@@ -100,3 +100,31 @@ def test_without_a_model_only_integrity_checks_run_and_the_dossier_says_so(tmp_p
     assert any("Data recomputation was skipped" in n for n in dossier.assessment_notes)
     checks = json.loads((rd / "papers" / "C01" / "checks.json").read_text(encoding="utf-8"))
     assert [c["check_id"] for c in checks if c["check_id"].startswith("K-D")] == ["K-D02"]
+
+
+def test_a_data_failure_reaches_both_the_data_section_and_the_documented_reporting_gaps(evaluated):
+    run_dir, _, _ = evaluated
+    findings, dossier = _load(run_dir, "I03-1")
+    fid = next(f.finding_id for f in findings if f.check_ids == ["K-D01"] and f.class_ == "verified_discrepancy")
+    assert fid in dossier.data_code_check.failed and fid in dossier.reporting_gaps_documented
+
+
+def test_a_low_severity_data_failure_alone_gives_minor_revision():
+    from sei.config import load_config
+    from sei.dossier.recommend import recommend
+    from sei.models import Citation, Claim, ClaimVerdict, Coverage, Locator, Validation
+
+    loc = Locator(paper_id="T01", kind="text", file="paper.pdf", page=1, section="s3", para=1)
+    claim = Claim(claim_id="C01", paper_id="T01", text="x", locators=[loc], kind="primary", quantitative=False)
+    verdict = ClaimVerdict(claim_id="C01", verdict="Supported", finding_ids=["F-001"], confidence="high", rationale="r")
+    base = dict(paper_id="T01", claim_ids=[], title="t", statement="s", citations=[Citation(locator=loc, role="context")],
+                verification_method="code_recompute", validation=Validation(citation_valid=True, entailment="skipped",
+                                                                           skeptic="not_run"),
+                confidence="high", status="verified")
+    support = Finding(finding_id="F-001", class_="confirmation", section="evidence_check", severity="info",
+                      **{**base, "claim_ids": ["C01"]})
+    failure = Finding(finding_id="F-002", class_="verified_discrepancy", section="data_code", severity="low", **base)
+    cov = Coverage(claims_total=1, claims_independently_verified=1)
+    rec = recommend([claim], [verdict], [support, failure], cov, load_config(), has_data=True, has_code=False,
+                    ingest_severe=False)
+    assert rec.label == "Minor revision" and rec.drivers == ["F-002"]

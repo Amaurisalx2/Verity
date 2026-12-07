@@ -80,7 +80,8 @@ def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, gener
             verified=[f.finding_id for f in shown if f.section == "data_code" and f.class_ == "confirmation"],
             failed=[f.finding_id for f in shown if f.section == "data_code" and f.class_ == "verified_discrepancy"],
             not_run=not_run),
-        reporting_gaps_documented=[f.finding_id for f in shown if f.section == "reporting_gap_documented"],
+        reporting_gaps_documented=[f.finding_id for f in shown if f.section == "reporting_gap_documented"
+                                   or (f.section == "data_code" and f.class_ == "verified_discrepancy")],
         reporting_gaps_missing=[f.finding_id for f in shown if f.section == "reporting_gap_missing"],
         author_questions=analysis.author_questions,
         recommendation=rec,

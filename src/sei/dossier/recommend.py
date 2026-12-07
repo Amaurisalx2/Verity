@@ -9,6 +9,11 @@ from sei.models.finding import Level
 _SEV = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
 
 
+def _documented_gap(f: Finding) -> bool:
+    """A problem the paper's own material shows (plan S6 section 5), including failed data recomputation."""
+    return f.section == "reporting_gap_documented" or (f.section == "data_code" and f.class_ == "verified_discrepancy")
+
+
 def recommend(claims: list[Claim], verdicts: list[ClaimVerdict], findings: list[Finding], coverage: Coverage,
               cfg: Config, *, has_data: bool, has_code: bool, ingest_severe: bool) -> Recommendation:
     live = [f for f in findings if f.status == "verified"]
@@ -51,11 +56,11 @@ def recommend(claims: list[Claim], verdicts: list[ClaimVerdict], findings: list[
                 ids(concerns) if len(concerns) >= cfg.confidence.min_concerns_for_major_revision else [])
         elif (any(v.verdict == "Partially supported" for v in verdicts)
               or any(f.severity == "medium" for f in discrepancies)
-              or any(f.section == "reporting_gap_documented" for f in live)):
+              or any(_documented_gap(f) for f in live)):
             label = "Minor revision"
             drivers = verdict_drivers([v.claim_id for v in verdicts if v.verdict == "Partially supported"]) + ids(
                 [f for f in discrepancies if f.severity == "medium"]) + ids(
-                [f for f in live if f.section == "reporting_gap_documented"])
+                [f for f in live if _documented_gap(f)])
         elif n_primary and count("Supported") == n_primary:
             if coverage.ratio > 0:
                 label, drivers = "Accept", verdict_drivers(primary)
