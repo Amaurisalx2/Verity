@@ -8,6 +8,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from sei.dossier.export import write_exports
 from sei.dossier.render import render_html, render_markdown
 from sei.models import Claim, ClaimVerdict, Dossier, EvidenceGraph, Finding, ReviewFlag
 from sei.verify.impact import impact_of
@@ -55,6 +56,10 @@ def apply_flags(paper_dir: Path) -> list[ReviewFlag]:
     shown = [f for f in findings if f.status == "verified"]
     (paper_dir / "dossier.md").write_text(render_markdown(dossier, shown), encoding="utf-8")
     (paper_dir / "dossier.html").write_text(render_html(dossier, shown), encoding="utf-8")
+    try:
+        write_exports(dossier, shown, paper_dir)
+    except Exception:  # noqa: BLE001 - the Word and PDF copies are extras
+        pass
     return flags
 
 

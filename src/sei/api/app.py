@@ -588,16 +588,38 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         return FileResponse(p, media_type="text/html; charset=utf-8", filename=f"{paper_id}-dossier.html",
                             headers={"Content-Security-Policy": _DOSSIER_CSP, "X-Content-Type-Options": "nosniff"})
 
+    _DOC_TYPES = {"pdf": "application/pdf",
+                  "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
+
+    @app.get("/api/runs/{run_id}/papers/{paper_id}/dossier.{ext}")
+    def dossier_document(run_id: str, paper_id: str, ext: str):
+        if ext not in _DOC_TYPES:
+            raise HTTPException(404, "unknown dossier format")
+        p = store.paper_dir(run_id, paper_id) / f"dossier.{ext}"
+        if not p.is_file():
+            raise HTTPException(404, "this dossier has no Word or PDF copy yet; run the paper again")
+        return FileResponse(p, media_type=_DOC_TYPES[ext], filename=f"{paper_id}-dossier.{ext}")
+
+    @app.get("/api/runs/{run_id}/collection/summary.{ext}")
+    def collection_document(run_id: str, ext: str):
+        if ext not in _DOC_TYPES:
+            raise HTTPException(404, "unknown format")
+        p = store.run_dir(run_id) / "collection" / f"summary.{ext}"
+        if not p.is_file():
+            raise HTTPException(404, "no collection summary document for this run")
+        return FileResponse(p, media_type=_DOC_TYPES[ext], filename=f"{run_id}-collection-summary.{ext}")
+
     @app.get("/api/runs/{run_id}/export.zip")
     def export_zip(run_id: str):
         d = store.run_dir(run_id)
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            for rel in ["manifest.json", "collection/summary.json", "collection/summary.md", "collection/relations.json"]:
+            for rel in ["manifest.json", "collection/summary.json", "collection/summary.md", "collection/summary.pdf",
+                        "collection/summary.docx", "collection/relations.json"]:
                 if (d / rel).is_file():
                     z.write(d / rel, rel)
             for pdir in sorted((d / "papers").iterdir()) if (d / "papers").is_dir() else []:
-                for name in ["dossier.json", "dossier.md", "dossier.html", "findings.json", "claims.json", "checks.json",
+                for name in ["dossier.json", "dossier.md", "dossier.html", "dossier.pdf", "dossier.docx", "findings.json", "claims.json", "checks.json",
                              "evidence_graph.json"]:
                     if (pdir / name).is_file():
                         z.write(pdir / name, f"papers/{pdir.name}/{name}")

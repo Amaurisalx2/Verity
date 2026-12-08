@@ -17,6 +17,8 @@ _CATEGORY_WORDS = [
     ("conclusion", ("conclusion",)),
 ]
 MAX_CLAIM_INPUT_CHARS = 24_000
+MIN_CLAIM_CHARS = 1_500  # ... or fewer characters than this (slides give many very short paragraphs)
+MIN_CLAIM_PARAGRAPHS = 5  # with no abstract and fewer paragraphs than this, the heading-based selection found too little to read
 
 
 def _category_of(slug: str) -> str | None:
@@ -75,6 +77,21 @@ def claim_input_units(index: SourceIndex) -> list[SourceUnit]:
             chosen.append(u)
         elif cat == "introduction" and u in intro[-2:]:
             chosen.append(u)
+    if not any(cats.get(u.locator.section or "") == "abstract" for u in chosen) and (
+            len(chosen) < MIN_CLAIM_PARAGRAPHS or sum(len(u.text) for u in chosen) < MIN_CLAIM_CHARS):
+        # No abstract and almost nothing under results or discussion headings (an essay, a report, slides): read the whole text, evenly spread
+        # over the document when it is longer than the limit, so the claims are not drawn from a few stray lines.
+        body = [u for u in index.units if u.kind == "paragraph" and u.locator.kind == "text" and len(u.text) >= 12]
+        if sum(len(u.text) for u in body) > MAX_CLAIM_INPUT_CHARS:
+            keep, total = set(), 0
+            step = max(1, round(sum(len(u.text) for u in body) / MAX_CLAIM_INPUT_CHARS))
+            for u in body[::step]:
+                if total + len(u.text) > MAX_CLAIM_INPUT_CHARS:
+                    break
+                keep.add(u.unit_id)
+                total += len(u.text)
+            body = [u for u in body if u.unit_id in keep]
+        chosen = body
     out: list[SourceUnit] = []
     total = 0
     for u in chosen:

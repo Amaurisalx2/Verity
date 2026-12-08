@@ -112,6 +112,10 @@ export const api = {
   pageUrl: (run: string, pid: string, n: number, dpi = 110, file?: string) => withToken(`${paper(run, pid)}/page/${n}.png${q({ dpi, file })}`),
   dossierMdUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.md`),
   dossierHtmlUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.html`),
+  dossierPdfUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.pdf`),
+  dossierDocxUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.docx`),
+  collectionPdfUrl: (run: string) => withToken(`/api/runs/${e(run)}/collection/summary.pdf`),
+  collectionDocxUrl: (run: string) => withToken(`/api/runs/${e(run)}/collection/summary.docx`),
   exportUrl: (run: string) => withToken(`/api/runs/${e(run)}/export.zip`),
   /** Event stream URL; EventSource cannot set headers, so the token travels in the query string. `after` resumes. */
   eventsUrl: (run: string, after = 0, replay?: { speed: number }) =>

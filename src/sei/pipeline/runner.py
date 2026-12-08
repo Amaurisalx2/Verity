@@ -17,6 +17,7 @@ from sei.collection.summary import render_collection_markdown
 from sei.config import Config, load_config
 from sei.dossier.build import PaperAnalysis, build_dossier
 from sei.dossier.flags import apply_flags
+from sei.dossier.export import write_collection_exports, write_exports
 from sei.dossier.render import render_html, render_markdown
 from sei.dossier.validate import validate_dossier
 from sei.ingest.intake import intake
@@ -98,6 +99,10 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
     shown = [f for f in analysis.findings if f.status == "verified"]
     (paper_dir / "dossier.md").write_text(render_markdown(dossier, shown), encoding="utf-8")
     (paper_dir / "dossier.html").write_text(render_html(dossier, shown), encoding="utf-8")
+    try:
+        write_exports(dossier, shown, paper_dir)
+    except Exception as exc:  # noqa: BLE001 - the Word and PDF copies are extras; the dossier itself is already written
+        stage_log.append({"stage": "document_export", "status": "error", "error": f"{type(exc).__name__}: {exc}"})
     (logs / "stages.json").write_text(json.dumps(stage_log, indent=2, ensure_ascii=False), encoding="utf-8")
     if (paper_dir / "review_flags.json").is_file():  # a rerun keeps what the user flagged
         apply_flags(paper_dir)
@@ -200,6 +205,10 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
         _dump(coll / "summary.json", summary)
         _dump(coll / "relations.json", [])
         (coll / "summary.md").write_text(render_collection_markdown(summary), encoding="utf-8")
+    try:
+        write_collection_exports(CollectionSummary.model_validate_json((coll / "summary.json").read_text(encoding="utf-8")), [], coll)
+    except Exception:  # noqa: BLE001 - extras only
+        pass
     sink.emit("collection.completed", papers=len(dossiers))
     if own_sink:
         sink.emit("investigation.completed", run_id=run_id, status="done")

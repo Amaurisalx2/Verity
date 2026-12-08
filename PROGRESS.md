@@ -458,6 +458,13 @@ M8:
     (f) **R scripts are analysed and executed** in the sandbox image (Debian R plus common packages); (g) `llm_usage.json` records cost and
     seconds per paper. Repository links are now also read from the body text, not only the availability statements and references.
 
+102. First run on the user's own PDFs (a report and a slide deck about confidential computing). Findings and fixes: (a) claim extraction
+    read only units under abstract, results, discussion or conclusion headings, so a document without them gave the model a few stray
+    lines and no claims; it now reads the whole text (spread over the document when long) when there is no abstract and almost nothing
+    under those headings; (b) the dossier is also written as a formatted **PDF and Word document** (`dossier/export.py`, one structured
+    description rendered twice) and the collection summary likewise; the web screen labels "PDF report", "Word document", "Markdown",
+    "HTML" and "Export everything (.zip)". Live cost for the report: about $0.02 and 2.4 minutes.
+
 ## Still open after M9
 
 - Vision transcription of whole tables and figures (the S1 fallback for image-only tables): on the plan's cut line, not

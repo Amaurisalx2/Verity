@@ -43,8 +43,10 @@ export function PaperHeader({
         <Bars title="Coverage" rows={coverageRows(d.coverage)} />
       </div>
       <p className="downloads">
-        Downloads: <a href={api.dossierMdUrl(runId, paperId)} download>dossier.md</a>{" · "}
-        <a href={api.dossierHtmlUrl(runId, paperId)} download>dossier.html</a>
+        Export this dossier: <a href={api.dossierPdfUrl(runId, paperId)} download>PDF report</a>{" · "}
+        <a href={api.dossierDocxUrl(runId, paperId)} download>Word document</a>{" · "}
+        <a href={api.dossierMdUrl(runId, paperId)} download>Markdown</a>{" · "}
+        <a href={api.dossierHtmlUrl(runId, paperId)} download>HTML</a>
       </p>
     </header>
   );

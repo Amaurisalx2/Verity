@@ -107,3 +107,12 @@ def test_request_uses_cheap_tier_and_only_delimited_units(index):
     assert "untrusted" in req.system.lower() and '<unit id="P01/paper.pdf#p1/abstract/para1"' in req.user
     assert "P01/paper.pdf#p1/s2.1/para1" not in req.user  # methods are not claim input
     assert res.claims == [] and res.dropped == []
+
+
+def test_a_document_without_standard_headings_is_read_whole_for_claims():
+    from sei.agents.context import claim_input_units
+    from tests.helpers_checks import index_of
+
+    paras = [f"Paragraph {i} states that the encrypted enclave keeps data protected while it is processed in memory." for i in range(12)]
+    idx = index_of(sections=[("s1", "slides", paras)])
+    assert len(claim_input_units(idx)) == 12

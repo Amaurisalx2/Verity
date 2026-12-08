@@ -122,7 +122,14 @@ def test_collection_downloads_and_export(env):
     z = zipfile.ZipFile(io.BytesIO(get(env, "/api/runs/r1/export.zip").content))
     names = set(z.namelist())
     assert {"collection/summary.md", "papers/I02-1/dossier.json", "papers/C01/findings.json", "manifest.json"} <= names
-    assert not any(n.endswith(("source_index.json", ".pdf", ".csv")) for n in names)
+    assert {"papers/I02-1/dossier.pdf", "papers/I02-1/dossier.docx", "collection/summary.pdf"} <= names
+    # the papers' own files are never exported; only the generated reports are PDFs
+    assert not any(n.endswith(("source_index.json", ".csv")) or (n.endswith(".pdf") and not n.endswith(("dossier.pdf", "summary.pdf")))
+                   for n in names)
+    pdf = get(env, "/api/runs/r1/papers/I02-1/dossier.pdf")
+    assert pdf.status_code == 200 and pdf.content[:5] == b"%PDF-" and "attachment" in pdf.headers["content-disposition"]
+    assert get(env, "/api/runs/r1/papers/I02-1/dossier.docx").status_code == 200
+    assert get(env, "/api/runs/r1/papers/I02-1/dossier.exe").status_code == 404
 
 
 def wait_done(env, run_id, timeout=120):

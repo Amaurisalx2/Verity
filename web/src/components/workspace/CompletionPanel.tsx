@@ -92,6 +92,12 @@ export function CompletionPanel({ state, runId }: { state: InvestigationViewStat
                 ) : (
                   <p className="m-0 mt-2 text-sm text-muted-foreground">No recommendation was recorded for this paper.</p>
                 )}
+                <p className="m-0 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                  <span>Export dossier:</span>
+                  <a href={api.dossierPdfUrl(runId, pid)} download>PDF report</a>
+                  <a href={api.dossierDocxUrl(runId, pid)} download>Word document</a>
+                  <a href={api.dossierMdUrl(runId, pid)} download>Markdown</a>
+                </p>
                 {limited ? <p className="m-0 mt-2 text-xs text-[#f5b84a]">This paper was parsed with limitations, so the review may be incomplete.</p> : null}
               </div>
             );
@@ -103,7 +109,7 @@ export function CompletionPanel({ state, runId }: { state: InvestigationViewStat
               </Button>
             ) : null}
             <Button asChild variant="outline" size="sm" className="no-underline">
-              <a href={api.exportUrl(runId)} download><Download size={14} aria-hidden /> Export</a>
+              <a href={api.exportUrl(runId)} download><Download size={14} aria-hidden /> Export everything (.zip)</a>
             </Button>
             <SharePanel runId={runId} />
           </div>

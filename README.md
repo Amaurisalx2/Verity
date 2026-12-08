@@ -13,7 +13,7 @@ The command line tool is called `sei` (Scientific Evidence Intelligence). `AGENT
 
 ## What you get per paper
 
-`dossier.json`, `dossier.md` and a self-contained `dossier.html` with eight sections: Paper information (materials reviewed,
+`dossier.json`, `dossier.md`, a self-contained `dossier.html`, and formatted **`dossier.pdf`** and **`dossier.docx`** reports (cover block, recommendation, at-a-glance table, tables of claims and findings with severity and source, appendices for assessment notes and cited evidence; the collection summary has the same two formats) with eight sections: Paper information (materials reviewed,
 scope and the user's instruction, review steps not run), Summary (150 words or fewer), Main claims, Evidence check
 (Verified, Contradicted or Cannot be assessed per claim, with citations, the verification methods and coverage; a claim that
 is supported only in part is Cannot be assessed, marked "only partly supported"),
