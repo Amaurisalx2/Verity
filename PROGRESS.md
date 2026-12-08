@@ -435,6 +435,16 @@ M8:
     at 905 kB); keyboard and screen-reader use is designed for but untested with assistive technology; the clarification question the
     Lead Investigator may produce is displayed but cannot be answered yet.
 
+100. Landing and workspace redesign (user feedback): the prompt box is the only control at the bottom of the landing screen; the
+    "run without a model" and "say an acknowledgement" options are gone (a spoken acknowledgement is now always on where the browser
+    supports it, and the placeholder says so; with no model key a one-line notice says the AI steps will be reported as unavailable);
+    "Add papers" and "Add supplementary" are small boxes beside the prompt; the sphere is larger; a phase strip (Add papers, Instruction,
+    Investigation, Evidence & Verification, Dossier) sits between the text and the prompt; a **Live Activity** column slides in on the first
+    interaction and shows a vertical path with a progress bar (on the landing screen from the user's own actions; in the workspace from the
+    stored events, where document uploads and the transcription are now feed lines too); a **Research Team** column shows only the agents
+    that have started, each with two or three words on what it is doing, and lists agents that did not run with the reason. Progress in the
+    workspace is finished steps over ten steps per paper, so it never moves backwards. `PhaseBar` and `AgentRoster` were removed.
+
 ## Still open after M9
 
 - Vision transcription of whole tables and figures (the S1 fallback for image-only tables): on the plan's cut line, not

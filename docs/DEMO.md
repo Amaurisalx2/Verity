@@ -18,11 +18,11 @@ Run `sei build-sandbox` first if Docker is available, so the code-execution find
 1. Open http://127.0.0.1:8000. A slowly rotating particle sphere, the product name and one sentence about what it does.
 2. Add `tests/fixtures/papers/P01/paper.pdf`; then add its `data/results.csv` and `code/analysis.py` as supplementary files.
    Each file appears in the table with its type, size and what the server found (pages, columns, lines).
-3. Press the microphone and say: "Review this paper thoroughly. Focus on the statistical results and try to reproduce the
+3. A Live Activity column slides in on the right as soon as you do anything and lists, in order, what has happened. Press the microphone and say: "Review this paper thoroughly. Focus on the statistical results and try to reproduce the
    analysis." The sphere reacts to your voice, the transcript appears, and you can correct it. (With no speech-to-text
    configured the browser's own recognition is used; typing always works.)
-4. With no model keys the page says so and offers "Run without a language model": ingestion and every deterministic check still
-   run. Start the investigation.
+4. With no model keys the page says so in one line: parsing and the deterministic checks still run, and the AI steps are reported
+   as unavailable. Start the investigation.
 
 ## What happens (all of it comes from stored events)
 

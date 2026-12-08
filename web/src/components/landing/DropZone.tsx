@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** A keyboard-operable file target: a real button that opens the picker, and a drop area for the mouse. */
-export function DropZone({ label, hint, accept, icon, disabled, disabledReason, onFiles, className }: {
+export function DropZone({ label, hint, accept, icon, disabled, disabledReason, onFiles, className, compact }: {
   label: string;
   hint: string;
   accept?: string;
@@ -11,6 +11,8 @@ export function DropZone({ label, hint, accept, icon, disabled, disabledReason, 
   disabledReason?: string;
   onFiles: (files: File[]) => void;
   className?: string;
+  /** A small box: the hint moves into the tooltip and the description for assistive technology. */
+  compact?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -45,11 +47,13 @@ export function DropZone({ label, hint, accept, icon, disabled, disabledReason, 
         disabled={disabled}
         aria-describedby={describedBy}
         onClick={() => input.current?.click()}
-        className="flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl border-0 bg-transparent text-foreground px-4 py-5 text-center disabled:cursor-not-allowed"
+        title={disabled && disabledReason ? disabledReason : hint}
+        className={cn("flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl border-0 bg-transparent px-4 py-5 text-center text-foreground disabled:cursor-not-allowed", compact && "h-full justify-center px-2 py-3")}
       >
         <span aria-hidden="true" className="text-primary">{icon}</span>
         <span className="text-sm font-medium">{label}</span>
-        <span id={describedBy} className="text-xs text-muted-foreground">{disabled && disabledReason ? disabledReason : hint}</span>
+        <span id={describedBy} className={compact ? "sr-only" : "text-xs text-muted-foreground"}>{disabled && disabledReason ? disabledReason : hint}</span>
+        {compact && disabled && disabledReason ? <span aria-hidden="true" className="text-[11px] text-muted-foreground">{disabledReason}</span> : null}
       </button>
     </div>
   );

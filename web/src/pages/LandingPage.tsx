@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FileText, Loader2, Mic, Paperclip, Square, TriangleAlert } from "lucide-react";
+import { FileText, Loader2, Mic, Paperclip, Play, Square, TriangleAlert } from "lucide-react";
 import { api, ApiError, auth } from "@/api/client";
 import type { Health, InvestigationFile } from "@/api/types";
 import { ParticleSphere } from "@/components/sphere";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input, Textarea } from "@/components/ui/input";
+import { LiveActivity } from "@/components/live/LiveActivity";
+import { PhaseStrip } from "@/components/live/PhaseStrip";
+import { setupProgress, stripItems, type LiveStep } from "@/components/live/liveModel";
 import { DropZone } from "@/components/landing/DropZone";
 import { FileTable } from "@/components/landing/FileTable";
 import { Waveform } from "@/components/landing/Waveform";
@@ -16,15 +20,6 @@ import { useVoiceRecorder } from "@/hooks/useVoiceRecorder";
 
 const ARCHIVE = /\.(zip|tar|tgz|gz|7z)$/i;
 const errText = (e: unknown) => (e instanceof ApiError ? e.message : e instanceof TypeError ? "Cannot reach the Verity server." : e instanceof Error ? e.message : String(e));
-
-function Check({ id, checked, onChange, children, hint }: { id: string; checked: boolean; onChange: (v: boolean) => void; children: string; hint?: string }) {
-  return (
-    <label htmlFor={id} className="flex cursor-pointer items-start gap-2 text-sm">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--v-accent)]" />
-      <span>{children}{hint && <span className="block text-xs text-muted-foreground">{hint}</span>}</span>
-    </label>
-  );
-}
 
 export function LandingPage() {
   const nav = useNavigate();
@@ -40,9 +35,7 @@ export function LandingPage() {
   const [instruction, setInstruction] = useState("");
   const [voiceUsed, setVoiceUsed] = useState(false);
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
-  const [noLlm, setNoLlm] = useState(false);
-  const [noCode, setNoCode] = useState(false);
-  const [speakAck, setSpeakAck] = useState(false);
+  const [log, setLog] = useState<LiveStep[]>([]);
   const [suppPaper, setSuppPaper] = useState("");
   const [status, setStatus] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -57,6 +50,10 @@ export function LandingPage() {
   const hasCode = includesCode(files);
   const noKeys = health ? noModelKeys(health.keys_present) : false;
   const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  /** Adds a step to the live path, or updates it in place (the path keeps its order). */
+  const mark = useCallback((id: string, text: string, state: LiveStep["state"], detail?: string) =>
+    setLog((prev) => (prev.some((x) => x.id === id) ? prev.map((x) => (x.id === id ? { ...x, text, state, detail } : x)) : [...prev, { id, text, state, detail }])), []);
+  const uploadSeq = useRef(0);
 
   /** Runs `action`; a 401 opens the token field and remembers the action to retry once a token is saved. */
   const guarded = useCallback(async (action: () => Promise<void>) => {
@@ -74,7 +71,6 @@ export function LandingPage() {
   const loadHealth = useCallback(() => guarded(async () => {
     const h = await api.health();
     setHealth(h);
-    if (noModelKeys(h.keys_present)) setNoLlm(true);
   }), [guarded]);
   useEffect(() => { void loadHealth(); }, [loadHealth]);
 
@@ -95,12 +91,16 @@ export function LandingPage() {
     setError(null);
     setUploading((n) => n + 1);
     setStatus(`Uploading ${list.length} file${list.length === 1 ? "" : "s"}…`);
+    const stepId = `upload-${++uploadSeq.current}`;
+    const noun = `${list.length} file${list.length === 1 ? "" : "s"}`;
+    mark(stepId, `Uploading ${noun}`, "active");
     chain.current = chain.current.then(() => guarded(async () => {
       const id = await ensureInvestigation();
       const recs = await api.addFiles(id, list, { role, paper_id: paperId });
       setFiles((prev) => [...prev, ...recs]);
       const bad = recs.filter((r) => r.status !== "accepted").length;
       setStatus(`${recs.length} file${recs.length === 1 ? "" : "s"} uploaded: ${recs.length - bad} accepted${bad ? `, ${bad} need attention` : ""}.`);
+      mark(stepId, `${noun} received`, bad ? "error" : "done", bad ? `${bad} need attention` : `${recs.length} accepted`);
     })).finally(() => setUploading((n) => n - 1));
   };
 
@@ -120,11 +120,16 @@ export function LandingPage() {
       setInstruction(o.text);
       setVoiceUsed(true);
       setVoiceNote(o.via === "browser" ? "Transcribed by your browser's speech recognition. Please check it before starting." : "Please check it before starting.");
-    } else setVoiceNote(o.message);
+      mark("transcribe", "Transcription complete", "done");
+    } else {
+      setVoiceNote(o.message);
+      mark("transcribe", "Transcription failed", "error", o.message ?? undefined);
+    }
   };
 
   const runTranscribe = useCallback(async (blob: Blob, browserText: string) => {
     setTranscribing(true);
+    mark("transcribe", "Transcribing", "active");
     try {
       await guarded(async () => {
         applyTranscript(await transcribeRecording({ blob, investigationId: invId ?? undefined, serverStt: health?.stt_configured, transcribe: api.transcribe, browserText }));
@@ -143,6 +148,7 @@ export function LandingPage() {
 
   const toggleMic = async () => {
     if (recorder.status === "recording") {
+      mark("listen", "Instructions recorded", "done");
       speechStop.current = speechOn.current ? speech.stop() : null;
       speechOn.current = false;
       recorder.stop();
@@ -151,10 +157,12 @@ export function LandingPage() {
     if (speech.listening) {
       speechOn.current = false;
       const text = await speech.stop();
+      mark("listen", "Instructions recorded", "done");
       applyTranscript(text.trim() ? { text: text.trim(), via: "browser", message: null } : { text: "", via: "none", message: "No speech was recognised." });
       return;
     }
     setVoiceNote(null);
+    mark("listen", "Listening to instructions", "active");
     const useBrowser = speech.supported && health?.stt_configured !== true;
     if (recorder.supported) {
       if (!(await recorder.start())) return;
@@ -166,18 +174,19 @@ export function LandingPage() {
   };
 
   // ---- start ----
-  const modelBlock = noKeys && !noLlm ? "No language-model key is configured on the server. Keep “Run without a language model” on." : null;
-  const block = startBlockReason(files, { uploading: uploading > 0, busy: starting, recording, transcribing }) ?? modelBlock;
+  const block = startBlockReason(files, { uploading: uploading > 0, busy: starting, recording, transcribing });
 
   const start = () => {
     if (!invId || block) return;
     setStarting(true);
     setError(null);
+    mark("start", "Starting the investigation", "active");
     void guarded(async () => {
       const h = health ?? (await api.health());
       setHealth(h);
-      await api.startInvestigation(invId, startBody({ instruction, voiceUsed, noLlm, noCode, hasCode }));
-      if (speakAck && canSpeak) {
+      await api.startInvestigation(invId, startBody({ instruction, voiceUsed, noLlm: false, noCode: false, hasCode }));
+      mark("start", "Investigation started", "done");
+      if (canSpeak) {
         try { window.speechSynthesis.speak(new SpeechSynthesisUtterance("Starting the investigation.")); } catch { /* optional */ }
       }
       nav(`/i/${invId}`);
@@ -197,15 +206,29 @@ export function LandingPage() {
   const recStatusText = recorder.status === "requesting" ? "Waiting for microphone permission…" : recording ? "Recording. Press the microphone again to stop." : transcribing ? "Transcribing…" : "";
   const caption = speech.listening ? [speech.text, speech.interim].filter(Boolean).join(" ") : "";
   const micMessage = recorder.message ?? voiceNote;
+  const accepted = papers.length;
+  const needsAttention = files.some((f) => f.status !== "accepted");
+  const typed = instruction.trim().length > 0;
+  useEffect(() => { if (typed && !voiceUsed) mark("typed", "Instruction written", "done"); }, [typed, voiceUsed, mark]);
+  const interacted = log.length > 0 || typed;
+  const progress = setupProgress({ papers: accepted, instructionStarted: typed, starting });
+  const strip = useMemo(() => stripItems(null, { papers: accepted, instruction: typed }), [accepted, typed]);
+  const steps = useMemo(() => log, [log]);
 
   return (
-    <div className="verity flex min-h-screen flex-col items-center px-4 pb-16">
+    <div className={cn("verity flex min-h-screen flex-col items-center px-4 pb-16 transition-[padding] duration-300", interacted && "lg:pr-[21rem]")}>
       <header className="flex w-full max-w-[64rem] justify-end pt-4 text-sm">
         <Link to="/runs" className="rounded px-1 text-muted-foreground underline-offset-4 hover:underline">Earlier investigations</Link>
       </header>
 
-      <main className="flex w-full max-w-[48rem] flex-col items-center gap-6">
-        <div className="w-[min(70vw,32vh,340px)]">
+      {interacted && (
+        <div className="z-20 mt-4 w-full max-w-[48rem] lg:fixed lg:right-4 lg:top-16 lg:bottom-4 lg:mt-0 lg:w-80 lg:max-w-none">
+          <LiveActivity steps={steps} progress={progress} className="h-72 lg:h-full" />
+        </div>
+      )}
+
+      <main className="flex w-full max-w-[48rem] flex-col items-center gap-5">
+        <div className="w-[min(90vw,52vh,600px)]">
           <ParticleSphere state={sphereState} audioLevel={recorder.status === "recording" ? recorder.level : 0} audioBands={recorder.status === "recording" ? recorder.bands : undefined} />
         </div>
 
@@ -217,27 +240,70 @@ export function LandingPage() {
           </p>
         </div>
 
-        <section aria-label="Add files" className="grid w-full gap-3 sm:grid-cols-2">
-          <DropZone
-            className="h-full" label="Add papers" hint="Drop PDFs here or press to choose. Several papers can be reviewed together."
-            accept=".pdf,.zip,.tar,.tgz,.gz,.7z" icon={<FileText className="h-6 w-6" />}
-            onFiles={(l) => upload(l, "auto")}
-          />
-          <div className="flex flex-col gap-2">
-            <DropZone className="flex-1"
-              label="Add supplementary files" hint="Zip archives, data, code, README, environment files."
-              icon={<Paperclip className="h-6 w-6" />} disabled={papers.length === 0} disabledReason="Add a paper first."
+        <PhaseStrip items={strip} />
+
+        <section aria-label="Papers and instruction" className="grid w-full gap-3 sm:grid-cols-[10.5rem_minmax(0,1fr)]">
+          <div className="flex flex-row gap-2 sm:flex-col">
+            <DropZone compact className="flex-1"
+              label="Add papers" hint="PDFs, or a zip of papers. Several can be reviewed together."
+              accept=".pdf,.zip,.tar,.tgz,.gz,.7z" icon={<FileText className="h-5 w-5" />}
+              onFiles={(l) => upload(l, "auto")}
+            />
+            <DropZone compact className="flex-1"
+              label="Add supplementary" hint="Data, code, zip archives, README, environment files."
+              icon={<Paperclip className="h-5 w-5" />} disabled={papers.length === 0} disabledReason="Add a paper first."
               onFiles={(l) => upload(l, "supplement", papers.length === 1 ? papers[0] : suppPaper || undefined)}
             />
             {papers.length > 1 && (
-              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+              <label className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex sm:flex-col sm:items-stretch">
                 Belongs to
-                <select value={suppPaper} onChange={(e) => setSuppPaper(e.target.value)} className="min-w-0 flex-1 rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground">
+                <select value={suppPaper} onChange={(e) => setSuppPaper(e.target.value)} className="min-w-0 rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground">
                   <option value="">Decide per file</option>
                   {papers.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
               </label>
             )}
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-2">
+            <label htmlFor="instruction" className="text-sm text-muted-foreground">
+              {voiceUsed ? "This is what I understood" : "What should Verity look at? (optional)"}
+            </label>
+            <div className="relative">
+              <Textarea
+                id="instruction" rows={5} className="pr-14 font-[inherit]" value={instruction}
+                placeholder={"For example: Check whether the headline result follows from the supplied data, and try to reproduce the main analysis. Leave empty for a full review.\n\nVerity will say a short acknowledgement when it starts."}
+                onChange={(e) => setInstruction(e.target.value)}
+              />
+              <Button
+                type="button" variant={recording ? "danger" : "outline"} size="icon" onClick={() => void toggleMic()}
+                aria-pressed={recording} aria-label={recording ? "Stop recording" : "Record the instruction by voice"} title={recording ? "Stop recording" : "Speak the instruction"}
+                className="absolute right-2 top-2 h-10 w-10 rounded-full"
+              >
+                {recording ? <Square aria-hidden="true" className="h-4 w-4" /> : <Mic aria-hidden="true" className="h-5 w-5" />}
+              </Button>
+            </div>
+            {(recording || recorder.peaks.length > 0) && (
+              <Waveform levels={recording ? recorder.live : recorder.peaks} bars={recording ? 48 : 64} />
+            )}
+            <div role="status" aria-live="polite" className="text-xs text-muted-foreground">
+              {recStatusText}
+              {caption && <span className="block text-foreground">{caption}</span>}
+            </div>
+            {micMessage && <p className="m-0 text-xs text-muted-foreground">{micMessage}</p>}
+            {noKeys && (
+              <p className="m-0 flex items-start gap-1.5 text-xs text-[var(--v-warn)]">
+                <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                No language-model key is configured on this server, so the AI steps will be reported as unavailable. Parsing and the deterministic checks still run.
+              </p>
+            )}
+            <div className="flex items-center justify-between gap-3">
+              <p id="start-reason" role="status" className="m-0 min-h-5 text-xs text-muted-foreground">{block ?? ""}</p>
+              <Button size="lg" disabled={!!block || !invId} onClick={start} aria-describedby="start-reason" className="shrink-0 border-0">
+                {starting ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : <Play aria-hidden="true" className="h-4 w-4" />}
+                Start investigation
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -246,50 +312,12 @@ export function LandingPage() {
           {status}
         </div>
 
-        <div className="w-full"><FileTable files={files} papers={papers} assigning={assigning} onAssign={assign} /></div>
-
-        <section aria-label="Instruction" className="flex w-full flex-col gap-2">
-          <label htmlFor="instruction" className="text-sm text-muted-foreground">
-            {voiceUsed ? "This is what I understood" : "What should Verity look at? (optional)"}
-          </label>
-          <div className="flex items-start gap-2">
-            <Textarea
-              id="instruction" rows={3} className="font-[inherit]" value={instruction} placeholder="For example: check whether the headline result follows from the supplied data. Leave empty for a full review."
-              onChange={(e) => setInstruction(e.target.value)}
-            />
-            <Button
-              type="button" variant={recording ? "danger" : "outline"} size="icon" onClick={() => void toggleMic()}
-              aria-pressed={recording} aria-label={recording ? "Stop recording" : "Record the instruction by voice"} title={recording ? "Stop recording" : "Speak the instruction"}
-              className="h-11 w-11 shrink-0 rounded-full"
-            >
-              {recording ? <Square aria-hidden="true" className="h-4 w-4" /> : <Mic aria-hidden="true" className="h-5 w-5" />}
-            </Button>
-          </div>
-          {(recording || recorder.peaks.length > 0) && (
-            <Waveform levels={recording ? recorder.live : recorder.peaks} bars={recording ? 48 : 64} />
-          )}
-          <div role="status" aria-live="polite" className="text-xs text-muted-foreground">
-            {recStatusText}
-            {caption && <span className="block text-foreground">{caption}</span>}
-          </div>
-          {micMessage && <p className="m-0 text-xs text-muted-foreground">{micMessage}</p>}
-        </section>
-
-        {noKeys && (
-          <div className="flex w-full gap-2 rounded-lg border border-border bg-card p-3 text-sm">
-            <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v-warn)]" />
-            <p className="m-0">
-              <strong>No language-model key is configured on this server.</strong> Verity can still parse the paper and run its deterministic checks.
-              Without a model it skips claim extraction, evidence mapping, the methodology audit and the written summaries.
-            </p>
-          </div>
+        {files.length > 0 && (
+          <details key={needsAttention ? "open" : "closed"} open={needsAttention} className="w-full text-sm">
+            <summary className="cursor-pointer text-muted-foreground">Files added ({files.length})</summary>
+            <div className="mt-2"><FileTable files={files} papers={papers} assigning={assigning} onAssign={assign} /></div>
+          </details>
         )}
-
-        <section aria-label="Options" className="flex w-full flex-col gap-2">
-          <Check id="no-llm" checked={noLlm} onChange={setNoLlm}>Run without a language model (ingestion and deterministic checks only)</Check>
-          {hasCode && <Check id="no-code" checked={noCode} onChange={setNoCode} hint="Code and archives are otherwise executed in an isolated sandbox.">Do not run supplied code</Check>}
-          {canSpeak && <Check id="speak-ack" checked={speakAck} onChange={setSpeakAck}>Say a short acknowledgement when the investigation starts</Check>}
-        </section>
 
         {needsToken && (
           <form className="flex w-full items-end gap-2" onSubmit={(e) => { e.preventDefault(); saveToken(); }}>
@@ -303,14 +331,6 @@ export function LandingPage() {
 
         <div role="alert" className="w-full">
           {error && <p className="m-0 rounded-lg border border-[var(--v-bad)] bg-card p-3 text-sm text-[var(--v-bad)]">{error}</p>}
-        </div>
-
-        <div className="flex w-full flex-col items-center gap-2">
-          <Button size="lg" disabled={!!block || !invId} onClick={start} aria-describedby="start-reason" className="border-0">
-            {starting && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
-            Start investigation
-          </Button>
-          <p id="start-reason" className="m-0 min-h-5 text-center text-xs text-muted-foreground">{block ?? ""}</p>
         </div>
       </main>
     </div>

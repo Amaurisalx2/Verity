@@ -222,12 +222,17 @@ export function reduceEvent(state: InvestigationViewState, ev: InvestigationEven
       return { ...s, id: str(ev.run_id, str(ev.investigation, s.id ?? "")) || s.id, status: s.status === "draft" ? "draft" : s.status };
     case "document.uploaded": {
       const f = ev.file as UploadedFile | undefined;
-      return f ? { ...s, files: [...s.files.filter((x) => x.file_id !== f.file_id), f] } : s;
+      if (!f) return s;
+      s = { ...s, files: [...s.files.filter((x) => x.file_id !== f.file_id), f] };
+      return pushFeed(s, { ...at, kind: f.status === "accepted" ? "milestone" : "error",
+        text: f.status === "accepted" ? `Received ${f.name}${f.detail ? ` (${f.detail})` : ""}.` : `${f.name} needs attention: ${f.detail || f.status}.` });
     }
     case "voice.transcribed":
-      return { ...s, transcript: str(ev.text) || s.transcript };
+      return pushFeed({ ...s, transcript: str(ev.text) || s.transcript }, { ...at, kind: "milestone", text: "Transcription complete." });
     case "investigation.started":
-      return { ...s, status: "running", announced: true };
+      return pushFeed({ ...s, status: "running", announced: true }, { ...at, kind: "milestone", text: "The investigation started." });
+    case "document.parsing.started":
+      return pushFeed(s, { ...at, kind: "milestone", agent: "research", paper_id: pid ?? undefined, text: `Parsing ${pid ?? "the document"}…` });
     case "investigation.intent": {
       s = {
         ...s, status: "running", announced: true,
