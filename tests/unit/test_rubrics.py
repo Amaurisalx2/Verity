@@ -98,8 +98,10 @@ def test_entailed_support_alone_is_supported_and_capped_at_medium():
 def test_high_severity_discrepancy_is_not_supported_even_with_support_present():
     d = finding("F-002", cls="verified_discrepancy", severity="high", role="contradicts", method="code_recompute",
                 entail="skipped", confidence="high")
-    v = verdict([finding(), d])
+    numbers = claim().model_copy(update={"quantitative": True})  # a claim with numbers of its own: the number is contradicted
+    v = verdict([finding(), d], numbers)
     assert v.detail == "Not supported" and "F-002" in v.finding_ids and v.confidence == "high"
+    assert verdict([finding(), d]).detail == "Partially supported"  # a claim without numbers is only linked through its paragraph
 
 
 def test_entailed_contradiction_is_not_supported_even_at_medium_severity():

@@ -30,7 +30,7 @@ models:
     extra_body: {usage: {include: true}, provider: {require_parameters: true}}
     extra_headers: {X-Title: Verity}
   prose_temperature: 0.2
-  max_output_tokens: 8192     # assumption
+  max_output_tokens: 32768    # assumption; reasoning tokens count against it, and 8192 truncated the methodology audit on a live run
   request_timeout_seconds: 300
   max_retries: 3              # plan failure matrix: retry with backoff up to 3 times
   retry_backoff_seconds: 2.0

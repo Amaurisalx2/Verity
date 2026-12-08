@@ -36,8 +36,12 @@ def claim_verdict(claim: Claim, findings: list[Finding]) -> ClaimVerdict:
                             confidence=conf, rationale=_rationale(verdict, drivers))
 
     # 1. Not supported
-    blockers = [f for f in live if _is_contradiction(f)
-                or (f.class_ == "verified_discrepancy" and f.severity in ("high", "critical"))]
+    # A code-derived discrepancy contradicts a claim that has numbers of its own (the number is what is contradicted). For a claim
+    # without numbers, linked only through the paragraph it sits in, it makes the claim at most partly supported; a contradiction
+    # a model found and the guard validated (entailed) still blocks it.
+    serious = lambda f: f.class_ == "verified_discrepancy" and f.severity in ("high", "critical")  # noqa: E731
+    blockers = [f for f in live if (_is_contradiction(f) and (claim.quantitative or f.validation.entailment == "entailed"))
+                or (serious(f) and claim.quantitative)]
     if blockers:
         return make("Not supported", blockers)
 
@@ -47,7 +51,8 @@ def claim_verdict(claim: Claim, findings: list[Finding]) -> ClaimVerdict:
         return make("Cannot be assessed", [f for f in linked if f.class_ == "not_run"])
 
     # 3. Partially supported
-    medium_discrepancy = [f for f in live if f.class_ == "verified_discrepancy" and f.severity == "medium"]
+    medium_discrepancy = [f for f in live if f.class_ == "verified_discrepancy"
+                          and (f.severity == "medium" or (f not in blockers and (serious(f) or _is_contradiction(f))))]
     medium_concern = [f for f in live if f.class_ == "methodological_concern" and f.severity in ("medium", "high", "critical")]
     partial_support = [f for f in support if f.validation.entailment == "partial"]
     if partial_support or medium_discrepancy or medium_concern:

@@ -171,6 +171,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from sei.envfile import load_dotenv
+
+    load_dotenv()
     args = build_parser().parse_args(argv)
     if args.command == "stage":
         return _stage(args)

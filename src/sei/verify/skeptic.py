@@ -46,7 +46,7 @@ def _units(f: Finding, index: SourceIndex, paper_root: Path) -> list[SourceUnit]
 
 
 def _images(f: Finding, paper_root: Path, budget: PageBudget, logs_dir: Path | None, cfg: Config) -> list[LLMImage]:
-    if logs_dir is None or not cfg.models.strong.supports_images:
+    if logs_dir is None or not (cfg.models.strong.supports_images or cfg.models.cheap.supports_images):
         return []
     pages: list[tuple[str, int]] = []
     for c in f.citations:

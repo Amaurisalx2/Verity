@@ -73,13 +73,14 @@ def _close(a: float, b: float) -> bool:
 
 def linked_claims(check: CheckResult, claims: list[Claim], *, by_location: bool) -> list[str]:
     """Claims a check bears on: their central numeric assertion equals a value the check used, or (for
-    discrepancies) they are stated in a unit the check cites."""
+    discrepancies) a claim with no numbers of its own is stated in a unit the check cites. A claim that has numbers is linked
+    only through them: several claims often sit in one results paragraph, and a p-value problem says nothing about the means."""
     cited = {loc.canonical for loc in check.targets}
     values = _flat_values(check)
     out = []
     for c in claims:
         by_value = c.quantitative and any(_close(a.value, v) for a in c.numeric_assertions for v in values)
-        in_unit = by_location and any(loc.canonical in cited for loc in c.locators)
+        in_unit = by_location and not c.quantitative and any(loc.canonical in cited for loc in c.locators)
         if by_value or in_unit:
             out.append(c.claim_id)
     return out

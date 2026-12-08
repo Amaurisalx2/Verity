@@ -52,13 +52,32 @@ def test_passing_check_confirms_the_claim_whose_numeric_assertion_it_recomputed(
     assert cov.claims_independently_verified == 1 and cov.stat_reports_checked == 1
 
 
-def test_discrepancy_makes_the_claim_not_supported_through_the_rubric(tmp_path):
+def test_discrepancy_on_the_claims_own_number_makes_it_not_supported(tmp_path):
     idx = index_of(sections=[("s3", "results", [BAD])])
-    claim = claim_on(idx, 99.0)  # linked by the unit it is stated in, not by value
+    claim = claim_on(idx, 0.03)  # the p value the discrepancy is about
     _, _, (f,) = build(BAD, tmp_path, [claim])
     number_findings([f])
     assert f.claim_ids == ["C01"]
     assert claim_verdict(claim, [f]).detail == "Not supported"
+
+
+def test_a_claim_with_other_numbers_in_the_same_paragraph_is_not_blamed_for_the_discrepancy(tmp_path):
+    idx = index_of(sections=[("s3", "results", [BAD])])
+    other = claim_on(idx, 99.0)  # quantitative, but not about the numbers the check used
+    _, _, (f,) = build(BAD, tmp_path, [other])
+    assert f.claim_ids == []
+
+
+def test_a_claim_without_numbers_is_linked_by_location_and_is_at_most_partly_supported(tmp_path):
+    idx = index_of(sections=[("s3", "results", [BAD])])
+    unit = next(u for u in idx.units if u.kind == "paragraph")
+    claim = Claim(claim_id="C01", paper_id="T01", text="Coaching improved well-being.", locators=[unit.locator], kind="primary", quantitative=False)
+    _, _, (f,) = build(BAD, tmp_path, [claim])
+    number_findings([f])
+    assert f.claim_ids == ["C01"]
+    support = f.model_copy(update={"finding_id": "F-002", "class_": "confirmation", "severity": "info"})
+    assert claim_verdict(claim, [f]).detail != "Not supported"
+    assert claim_verdict(claim, [f, support]).detail in ("Partially supported", "Cannot be assessed")
 
 
 def test_attribution_doubt_in_the_abstract_becomes_a_question_not_a_discrepancy(tmp_path):
