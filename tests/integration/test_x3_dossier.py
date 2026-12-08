@@ -114,3 +114,13 @@ def test_data_and_code_statuses_follow_the_recorded_checks():
     assert reproduction([ran, _c("K-R02", "fail")], True) == "not_reproduced" and code_status([ran, _c("K-R02", "fail")], True) == "failed"
     assert reproduction([ran, _c("K-R01", "not_run"), _c("K-R02", "pass")], True) == "partially_reproduced"
     assert limitations([_c("K-R01", "not_run", "no network"), _c("K-R01", "not_run", "no network")]) == ["no network"]
+
+
+def test_a_title_with_a_url_fragment_does_not_look_like_an_unbacked_locator(fx):
+    from sei.dossier.validate import validate_dossier
+    from sei.models import Finding
+    run_dir = _scripted_run(fx, "I01-1")
+    d, _ = _dossier(run_dir, "I01-1")
+    d.paper_info.title = "Code at github.com/x/y#readme and osf.io/ab12/files#top"
+    findings = [Finding.model_validate(f) for f in json.loads((run_dir / "papers" / "I01-1" / "findings.json").read_text(encoding="utf-8"))]
+    assert validate_dossier(d, findings, set()) == []

@@ -249,8 +249,13 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
 
     def settle_findings(findings) -> None:
         """One terminal event per finding, and per announced finding that did not survive into the review."""
-        final = set()
+        final: set[str] = set()
         for f in findings:
+            n = 1
+            base = f.ref
+            while f.ref in final:  # two findings can be identical in what the ref hashes (for example dropped concerns)
+                n += 1
+                f.ref = f"{base}-{n}"
             final.add(f.ref)
             if f.ref not in announced:  # first seen here (for example a confirmation): announce it before settling it
                 detect(f.ref, f.contributors[0] if f.contributors else "research", class_=f.class_, title=f.title,

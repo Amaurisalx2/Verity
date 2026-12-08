@@ -81,7 +81,7 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
                  else "No specific instruction was given; the standard review was run.")
         scope += f" Depth: {pi.depth}." + (f" Emphasis: {', '.join(pi.focus)}." if pi.focus else "")
         info = [("ul", [
-            f"Title: {pi.title or 'not identified in the PDF'}",
+            f"Title: {(pi.title or 'not identified in the PDF').replace('#', ' # ')}",
             f"Paper identifier: {d.paper_id}",
             "Authors and publication details: not extracted from the PDF.",
             f"Date of review: {pi.review_date}",
