@@ -438,8 +438,8 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             out.append(S.PaperRow(
                 paper_id=r.paper_id, title=_title(run_id, r.paper_id), recommendation=r.recommendation,
                 confidence=r.confidence, coverage=Coverage.model_validate_json(r.coverage), coverage_ratio=r.coverage_ratio,
-                claims=r.claims, verdicts={"Verified": r.supported + r.partial, "Contradicted": r.not_supported,
-                                           "Cannot be assessed": r.not_assessed},
+                claims=r.claims, verdicts={"Verified": r.supported, "Contradicted": r.not_supported,
+                                           "Cannot be assessed": r.partial + r.not_assessed},
                 discrepancies=r.discrepancies, assessment_notes=dossier.assessment_notes))
         return out
 

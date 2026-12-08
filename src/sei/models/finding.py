@@ -61,14 +61,14 @@ class Finding(BaseModel):
     demoted_reason: str | None = None  # set when the parser-agreement guard turned a discrepancy into a question
 
 
-VERDICT_OF_DETAIL = {"Supported": "Verified", "Partially supported": "Verified", "Not supported": "Contradicted",
+VERDICT_OF_DETAIL = {"Supported": "Verified", "Partially supported": "Cannot be assessed", "Not supported": "Contradicted",
                      "Cannot be assessed": "Cannot be assessed"}
 DETAIL_OF_VERDICT = {"Verified": "Supported", "Contradicted": "Not supported", "Cannot be assessed": "Cannot be assessed"}
 
 
 class ClaimVerdict(BaseModel):
     """`verdict` is the label the hackathon rubric uses (Verified, Contradicted, Cannot be assessed). `detail` keeps the finer
-    grade the recommendation rule works from: "Partially supported" is reported as Verified with qualifications."""
+    grade the recommendation rule works from: "Partially supported" is reported as Cannot be assessed (only partly supported), never as Verified."""
 
     claim_id: str
     verdict: Literal["Verified", "Contradicted", "Cannot be assessed"]
@@ -91,5 +91,5 @@ class ClaimVerdict(BaseModel):
         return data
 
     @property
-    def qualified(self) -> bool:
+    def partial(self) -> bool:
         return self.detail == "Partially supported"

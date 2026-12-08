@@ -801,7 +801,7 @@ export interface components {
         /**
          * ClaimVerdict
          * @description `verdict` is the label the hackathon rubric uses (Verified, Contradicted, Cannot be assessed). `detail` keeps the finer
-         *     grade the recommendation rule works from: "Partially supported" is reported as Verified with qualifications.
+         *     grade the recommendation rule works from: "Partially supported" is reported as Cannot be assessed (only partly supported), never as Verified.
          */
         ClaimVerdict: {
             /** Claim Id */

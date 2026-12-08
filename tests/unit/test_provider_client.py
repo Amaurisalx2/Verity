@@ -253,7 +253,7 @@ def test_call_log_has_prompt_response_tokens_and_redacts_the_key(tmp_path):
 
 def test_images_to_a_tier_without_image_support_are_refused(tmp_path):
     cfg = native_config()
-    cfg.models.cheap.supports_images = False
+    cfg.models.cheap.supports_images = cfg.models.strong.supports_images = False
     png = tmp_path / "p.png"
     png.write_bytes(b"x")
     s = Server(_resp(json.dumps(GOOD)))
@@ -332,3 +332,25 @@ def test_a_missing_openrouter_key_names_the_one_variable(capsys):
     assert check_llm(load_config(), _client(s, cfg=load_config(), env={})) == 1
     out = capsys.readouterr().out
     assert "OPENROUTER_API_KEY" in out and s.requests == []
+
+
+def test_images_stay_on_the_strong_model_even_when_every_call_is_forced_to_the_cheap_tier(tmp_path):
+    png = tmp_path / "p.png"
+    png.write_bytes(b"x")
+    cfg = load_config()
+    s = Server(_or_response(json.dumps(GOOD)))
+    _client(s, cfg=cfg, env=OR_ENV, force_tier="cheap").complete(_req("cheap", images=[LLMImage.from_file(png)]), Answer)
+    assert s.body()["model"] == "moonshotai/kimi-k3" and isinstance(s.body()["messages"][1]["content"], list)
+    s2 = Server(_or_response(json.dumps(GOOD)))
+    _client(s2, cfg=cfg, env=OR_ENV, force_tier="cheap").complete(_req("cheap"), Answer)
+    assert s2.body()["model"] == "deepseek/deepseek-v4-flash"
+
+
+def test_environment_variables_connect_another_provider_without_editing_the_config(monkeypatch):
+    monkeypatch.setenv("SEI_LLM_BASE_URL", "https://example.test/v1")
+    monkeypatch.setenv("SEI_LLM_KEY_ENV", "MY_KEY")
+    monkeypatch.setenv("SEI_MODEL_CHEAP", "small-1")
+    monkeypatch.setenv("SEI_MODEL_STRONG", "big-1")
+    cfg = load_config()
+    assert [(m.name, m.base_url, m.api_key_env) for m in (cfg.models.cheap, cfg.models.strong)] == [
+        ("small-1", "https://example.test/v1", "MY_KEY"), ("big-1", "https://example.test/v1", "MY_KEY")]

@@ -28,7 +28,7 @@ supplements, data and code. See `README.md`.
 |---|---|---|
 | Summary, 150 words or fewer | Met | section 2; the length is enforced and every sentence carries a locator (`tests/integration/test_x3_dossier.py`) |
 | Main claims, numbered | Met | section 3: `C01`, `C02`, ... with their locators |
-| Evidence check: per claim a verdict of **Verified / Contradicted / Cannot be assessed**, with citations | Met | section 4. Labels follow the rubric and the FAQ answer (the older Supported / Partially supported / Not supported wording is gone). A claim that holds only with caveats is Verified, shown "with qualifications". Each verdict cites its findings and their locators |
+| Evidence check: per claim a verdict of **Verified / Contradicted / Cannot be assessed**, with citations | Met | section 4. Labels follow the rubric and the FAQ answer (the older Supported / Partially supported / Not supported wording is gone). Verified needs full, validated support and Contradicted needs a validated contradiction; a claim supported only in part is Cannot be assessed and is marked "only partly supported". Each verdict cites its findings and their locators |
 | Data and code check: what was verified, what failed, what could not be run | Met | section 5, with three lists: Verified, Failed, Could not be run (each with its reason) |
 | Reporting gaps: documented problems kept separate from missing information | Met | section 6 has two parts, "Documented problems" and "Missing information"; a test checks that no finding appears in both |
 | Questions for the authors | Met | section 7; each question cites the finding it came from |

@@ -120,5 +120,5 @@ def test_older_runs_still_load_with_the_new_labels():
     r = Recommendation.model_validate({"label": "Cannot be determined", "confidence": "low"})
     assert (r.label, r.assessed) == ("Major revision", False)
     v = ClaimVerdict.model_validate({"claim_id": "C01", "verdict": "Partially supported", "confidence": "low", "rationale": "r"})
-    assert (v.verdict, v.detail, v.qualified) == ("Verified", "Partially supported", True)
+    assert (v.verdict, v.detail, v.partial) == ("Cannot be assessed", "Partially supported", True)
     assert ClaimVerdict(claim_id="C02", verdict="Contradicted", confidence="low", rationale="r").detail == "Not supported"

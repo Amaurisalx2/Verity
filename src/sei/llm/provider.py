@@ -240,6 +240,8 @@ class OpenAICompatClient:
     def complete(self, request: LLMRequest, schema: type[T]) -> T:
         spec = self._spec(request.tier)
         tier: Tier = self.force_tier or request.tier
+        if request.images and not spec.supports_images and self.cfg.models.strong.supports_images:
+            spec, tier = self.cfg.models.strong, "strong"  # page images stay on the model that can read them, even under --cheap
         key = cache_key(spec.name, request)
 
         path = self._cache_path(key)

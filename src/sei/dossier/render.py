@@ -105,7 +105,7 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
     if d.claim_verdicts:
         items = []
         for v in d.claim_verdicts:
-            label = v.verdict + (", with qualifications" if v.qualified else "")
+            label = v.verdict + (" (only partly supported)" if v.partial else "")
             items.append(f"{v.claim_id}: {label} (confidence {v.confidence}). {v.rationale}"
                          + (" [NEEDS REVIEW: it depends on a source marked unreliable]" if v.needs_review else ""))
             items.append(f"\u21b3 {_profile(v, by_id)}")

@@ -129,7 +129,7 @@ export function DossierTab({
                       <li key={c.claim_id}>
                         <p>
                           <span className="fid">Claim {number(c.claim_id)}</span> {c.text}{" "}
-                          {v ? <VerdictBadge verdict={v.verdict} qualified={v.detail === "Partially supported"} /> : <span className="badge neutral">No verdict</span>}
+                          {v ? <VerdictBadge verdict={v.verdict} partial={v.detail === "Partially supported"} /> : <span className="badge neutral">No verdict</span>}
                           {v ? <span className="muted"> Confidence: {confidenceLabel(v.confidence)}</span> : null}
                         </p>
                         {v ? <p className="rationale"><LinkedText text={v.rationale} /></p> : null}

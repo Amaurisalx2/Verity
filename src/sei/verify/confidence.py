@@ -68,7 +68,7 @@ _STAT_LABELS = {"t", "F", "chi2", "z", "r"}
 def compute_coverage(claims: list[Claim], verdicts: list[ClaimVerdict], findings: list[Finding],
                      checks: list[CheckResult], index: SourceIndex | None, code_files: int) -> Coverage:
     """Coverage counts with the definitions of plan 8.4."""
-    verdict_of = {v.claim_id: v.verdict for v in verdicts}
+    verdict_of = {v.claim_id: v.detail for v in verdicts}  # a partly supported claim is still checked in part
     passed = {c.check_id for c in checks if c.outcome == "pass"}
     verified_claims = {
         cid for f in findings if f.status == "verified" and f.class_ == "confirmation"

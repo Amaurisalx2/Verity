@@ -39,13 +39,13 @@ const VERDICT_TONE: Record<string, [string, string]> = {
   Contradicted: ["bad", "✗"],
   "Cannot be assessed": ["neutral", "?"],
 };
-/** `qualified`: verified, but only with qualifications (shown in amber so it is not read as a clean pass). */
-export function VerdictBadge({ verdict, qualified = false }: { verdict: string; qualified?: boolean }) {
-  const [tone, icon] = qualified ? ["warn", "◐"] : (VERDICT_TONE[verdict] ?? ["neutral", "?"]);
+/** `partial`: the evidence supports the claim only in part, so it is not Verified (shown in amber). */
+export function VerdictBadge({ verdict, partial = false }: { verdict: string; partial?: boolean }) {
+  const [tone, icon] = partial ? ["warn", "◐"] : (VERDICT_TONE[verdict] ?? ["neutral", "?"]);
   return (
     <span className={`badge ${tone}`}>
       <span aria-hidden="true">{icon} </span>
-      {verdict}{qualified ? ", with qualifications" : ""}
+      {verdict}{partial ? " (only partly supported)" : ""}
     </span>
   );
 }

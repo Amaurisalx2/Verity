@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import yaml
@@ -146,4 +147,15 @@ def load_config(path: str | Path | None = None) -> Config:
     p = Path(path) if path else default_config_path()
     with p.open("r", encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
-    return Config.model_validate(data)
+    cfg = Config.model_validate(data)
+    # Environment overrides let another OpenAI-compatible provider be connected without editing the file.
+    env = os.environ
+    for tier, var in (("cheap", "SEI_MODEL_CHEAP"), ("strong", "SEI_MODEL_STRONG")):
+        spec = getattr(cfg.models, tier)
+        if env.get(var):
+            spec.name = env[var]
+        if env.get("SEI_LLM_BASE_URL"):
+            spec.base_url = env["SEI_LLM_BASE_URL"]
+        if env.get("SEI_LLM_KEY_ENV"):
+            spec.api_key_env = env["SEI_LLM_KEY_ENV"]
+    return cfg

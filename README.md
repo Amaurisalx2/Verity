@@ -16,7 +16,7 @@ The command line tool is called `sei` (Scientific Evidence Intelligence). `AGENT
 `dossier.json`, `dossier.md` and a self-contained `dossier.html` with eight sections: Paper information (materials reviewed,
 scope and the user's instruction, review steps not run), Summary (150 words or fewer), Main claims, Evidence check
 (Verified, Contradicted or Cannot be assessed per claim, with citations, the verification methods and coverage; a claim that
-holds only with caveats is Verified, with qualifications),
+is supported only in part is Cannot be assessed, marked "only partly supported"),
 Data and code check (dataset, code and reproduction status: what was verified, what failed, what could not be run),
 Reporting gaps (documented problems the paper itself supports, kept apart from missing information), Questions for the authors,
 Recommendation (Accept, Minor revision, Major revision or Reject, with a confidence level and the findings that drove it). A paper that cannot be parsed, or whose code cannot run,
@@ -78,7 +78,9 @@ notes and coverage say what was not assessed. Keys are read from the environment
 **Which variable and models.** `OPENROUTER_API_KEY` is the only variable. The cheap model is `deepseek/deepseek-v4-flash` and the
 strong model is `moonshotai/kimi-k3`, both through https://openrouter.ai/api/v1. To use a different OpenAI-compatible provider
 or model, change `base_url`, `api_key_env` and `name` under `models:` in `config/default.yaml`; nothing else needs to change
-(`reasoning_style: native` sends DeepSeek/Moonshot-style fields instead of OpenRouter's `reasoning` object).
+(`reasoning_style: native` sends DeepSeek/Moonshot-style fields instead of OpenRouter's `reasoning` object). The environment variables `SEI_LLM_BASE_URL`, `SEI_LLM_KEY_ENV` (the name of the variable that holds the key), `SEI_MODEL_CHEAP`
+and `SEI_MODEL_STRONG` override those settings without editing the file. Page images are always sent to the strong model (the cheap
+one is text only), also under `--cheap`.
 
 **Cited data and code.** After reading a paper, Verity downloads the repositories and data records the paper itself names
 (GitHub, Zenodo, Figshare, OSF) when the folder has no code or no data, within size limits and only from those hosts. They go into a

@@ -448,8 +448,8 @@ M8:
 101. Hackathon alignment (the competition description and FAQ were supplied; `docs/HACKATHON_CHECKLIST.md` maps every requirement to
     the code and tests). Changes: (a) one **OpenRouter** key for both model tiers (`OPENROUTER_API_KEY`; `deepseek/deepseek-v4-flash`
     and `moonshotai/kimi-k3`; the `reasoning` object, usage accounting and provider routing are sent; cost is recorded per paper);
-    (b) claim verdicts are the rubric's **Verified / Contradicted / Cannot be assessed**: "Partially supported" is Verified shown "with
-    qualifications", and the old four-level grade stays as `detail` for the recommendation rule; (c) the recommendation is always one of
+    (b) claim verdicts are the rubric's **Verified / Contradicted / Cannot be assessed**: "Partially supported" is Cannot be assessed marked "only partly
+    supported" (never Verified), and the old four-level grade stays as `detail` for the recommendation rule; (c) the recommendation is always one of
     the four rubric labels: when nothing could be assessed it is Major revision with low confidence and `assessed: false`, and the text
     says it is a placeholder (older runs with "Cannot be determined" still load); (d) the dossier has **eight** sections: documented
     problems and missing information are two parts of Reporting gaps (this replaces the separate "Documented problems" section of the
