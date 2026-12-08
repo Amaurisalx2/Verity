@@ -1,0 +1,39 @@
+/* Tailwind without its preflight reset, so the existing audit screens keep their plain-CSS look. The command-center
+   screens (landing, workspace) live under .verity and use these tokens. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --color-background: var(--v-bg);
+  --color-foreground: var(--v-fg);
+  --color-muted: var(--v-surface);
+  --color-muted-foreground: var(--v-muted);
+  --color-card: var(--v-surface);
+  --color-border: var(--v-border);
+  --color-primary: var(--v-accent);
+  --color-primary-foreground: #06121f;
+  --color-ring: var(--v-accent);
+  --color-agent-lead: #e6edf7;
+  --color-agent-research: #5b9dff;
+  --color-agent-methodology: #2dd4bf;
+  --color-agent-statistical: #a78bfa;
+  --color-agent-data: #4ade80;
+  --color-agent-reproducibility: #fb923c;
+  --color-agent-guardian: #f472b6;
+  --color-agent-writer: #e3b341;
+}
+
+.verity {
+  --v-bg: #070b14; --v-fg: #e6edf7; --v-muted: #93a1b8; --v-surface: #0f1626; --v-border: #223049; --v-accent: #6aa9ff;
+  --v-ok: #4ade80; --v-warn: #f5b84a; --v-bad: #ff7a85;
+  color-scheme: dark; background: var(--v-bg); color: var(--v-fg); min-height: 100vh;
+  font: 15px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+.verity a { color: var(--v-accent); }
+.verity button { color: inherit; }
+.verity *, .verity *::before, .verity *::after { box-sizing: border-box; }
+.verity :focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .verity *, .verity *::before, .verity *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

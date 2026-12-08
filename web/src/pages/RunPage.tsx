@@ -24,7 +24,7 @@ export function RunPage() {
 
   if (loading) return <p role="status">Loading run {id}…</p>;
   if (error && progress.papers.length === 0) {
-    return <p className="error-banner" role="alert">Could not load run {id}: {error}. <Link to="/">Back to runs</Link></p>;
+    return <p className="error-banner" role="alert">Could not load run {id}: {error}. <Link to="/runs">Back to runs</Link></p>;
   }
   return (
     <>
@@ -33,7 +33,7 @@ export function RunPage() {
         <Badge spec={runStatusBadge(progress.status)}>{progress.status}</Badge>{" "}
         {active ? <span className="muted">{transport === "polling" ? "Live stream unavailable; checking every 2 seconds." : "Live progress."}</span> : null}{" "}
         {finished ? <a className="btn" href={api.exportUrl(id)} download>Download export.zip</a> : null}{" "}
-        <Link to="/">All runs</Link>
+        <Link to="/runs">All runs</Link>
       </p>
       {error ? <p className="error-banner" role="alert">Status refresh failed: {error}</p> : null}
       {progress.status === "failed" ? (
