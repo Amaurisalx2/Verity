@@ -132,6 +132,14 @@ injections (3, 11, 15 and the conflict scenario). Latest offline result on 36 sy
 deterministic injection types, 0 false alarms on clean and decoy papers, calibration 47/47, citation validity 100%.
 These show the checks work on the layout the generator produces, not on arbitrary real papers.
 
+## Ask the Auditor
+
+`POST /api/runs/{id}/ask` with `{"question": "...", "paper_id": null}` answers from the stored review only: its findings, claims,
+checks, task statuses, data and code statuses and notes. The cheap model writes the answer from the retrieved records when
+one is available; the answer is rejected and replaced by one assembled from the records themselves if it cites a finding,
+record or location that the review does not contain. A question the review cannot answer gets "the review does not contain
+this" and what would be needed. Every question and answer is appended to `runs/<id>/ask.jsonl`.
+
 ## Server settings
 
 Environment variables read by `sei serve`: `DATABASE_URL` (default: SQLite at `runs/sei.db`; for PostgreSQL install

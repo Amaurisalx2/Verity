@@ -26,6 +26,7 @@ from sei.api import schemas as S
 from sei.api.db import PaperRow as PaperDb, STAGE_ORDER, index_run, make_engine, query_findings
 from sei.api.investigations import InvestigationService, build_router as build_investigations_router
 from sei.pipeline.events import EventSink
+from sei.agents.ask import AskAnswer, ask
 from sei.api.security import make_auth_middleware, new_share_token, share_token_of
 from sei.api.voice import MAX_AUDIO_BYTES, SttError, SttSettings, transcribe
 from sei.api.manager import STAGES, RunManager, read_status, safe_upload_name, write_status
@@ -142,6 +143,28 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             if (d / "status.json").is_file():
                 EventSink(d / "events.jsonl", d.name).emit("voice.transcribed", investigation=d.name, text=text)
         return S.Transcript(text=text, provider=stt.model)
+
+    @app.post("/api/runs/{run_id}/ask", response_model=AskAnswer, tags=["ask"])
+    def ask_the_auditor(run_id: str, req: S.AskRequest):
+        """Answer a question from the stored review only; every answer is logged to `ask.jsonl` for audit."""
+        d = runs_dir / check_id(run_id, "run")
+        if not (d / "manifest.json").is_file():
+            raise HTTPException(404, "unknown run")
+        if not req.question.strip() or len(req.question) > 1000:
+            raise HTTPException(400, "the question must be between 1 and 1000 characters")
+        if req.paper_id is not None:
+            check_id(req.paper_id, "paper")
+            if not (d / "papers" / req.paper_id).is_dir():
+                raise HTTPException(404, "unknown paper")
+        try:
+            llm = manager.ask_llm(d)
+        except Exception:  # noqa: BLE001 - no usable model: the answer comes from the records
+            llm = None
+        answer = ask(req.question, d, req.paper_id, llm)
+        with (d / "ask.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ts": time.time(), "paper_id": req.paper_id, **answer.model_dump(exclude={"sources"})},
+                                ensure_ascii=False) + "\n")
+        return answer
 
     @app.post("/api/runs/{run_id}/share", response_model=S.ShareInfo)
     def share_run(run_id: str):

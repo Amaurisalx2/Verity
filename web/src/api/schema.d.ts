@@ -123,6 +123,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/runs/{run_id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask The Auditor
+         * @description Answer a question from the stored review only; every answer is logged to `ask.jsonl` for audit.
+         */
+        post: operations["ask_the_auditor_api_runs__run_id__ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/runs/{run_id}/share": {
         parameters: {
             query?: never;
@@ -523,6 +543,53 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AskAnswer */
+        AskAnswer: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Can Answer */
+            can_answer: boolean;
+            /** Mode */
+            mode: string;
+            /**
+             * Record Ids
+             * @default []
+             */
+            record_ids: string[];
+            /**
+             * Finding Ids
+             * @default []
+             */
+            finding_ids: string[];
+            /**
+             * Claim Ids
+             * @default []
+             */
+            claim_ids: string[];
+            /**
+             * Locators
+             * @default []
+             */
+            locators: string[];
+            /** Missing */
+            missing?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: components["schemas"]["Record"][];
+        };
+        /** AskRequest */
+        AskRequest: {
+            /** Question */
+            question: string;
+            /** Paper Id */
+            paper_id?: string | null;
+        };
         /** AssignFile */
         AssignFile: {
             /** Paper Id */
@@ -1411,6 +1478,27 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** Record */
+        Record: {
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Paper Id */
+            paper_id?: string | null;
+            /** Text */
+            text: string;
+            /**
+             * Locators
+             * @default []
+             */
+            locators: string[];
+            /**
+             * Claim Ids
+             * @default []
+             */
+            claim_ids: string[];
+        };
         /** Relation */
         Relation: {
             /** Relation Id */
@@ -1903,6 +1991,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Transcript"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_the_auditor_api_runs__run_id__ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskAnswer"];
                 };
             };
             /** @description Validation Error */

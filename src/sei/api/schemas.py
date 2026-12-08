@@ -17,6 +17,11 @@ class StartRunRequest(BaseModel):
     papers: list[str] | None = None
 
 
+class AskRequest(BaseModel):
+    question: str
+    paper_id: str | None = None
+
+
 class Transcript(BaseModel):
     text: str
     provider: str

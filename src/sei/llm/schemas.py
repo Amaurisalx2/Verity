@@ -202,3 +202,10 @@ class InstructionOutput(BaseModel):
     focus: list[Literal["statistics", "methodology", "data", "reproducibility", "claims", "collection"]] = []
     skip: list[Literal["methodology", "statistical", "data", "reproducibility"]] = []
     clarification: str | None = None
+
+
+class AskOutput(BaseModel):
+    can_answer: bool
+    answer: str  # grounded in the records, at most about 150 words
+    record_ids: list[str] = []  # records the answer relies on (ids exactly as given)
+    missing: str | None = None  # when can_answer is false: what the review would need to answer

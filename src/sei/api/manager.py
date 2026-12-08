@@ -63,6 +63,10 @@ class RunManager:
         return make_llm_client(self.cfg, options, run_dir, TokenLedger(self.cfg.budgets.tokens_per_paper,
                                                                        self.cfg.budgets.tokens_per_run))
 
+    def ask_llm(self, run_dir: Path) -> LLMClient | None:
+        """The cheap-tier client for Ask the Auditor (answers are cached with the run's other model answers)."""
+        return self._llm({"cheap": True}, run_dir)
+
     def start(self, input_dir: Path, options: dict) -> str:
         run_id = self.new_run_id()
         run_dir = self.runs_dir / run_id

@@ -2,12 +2,11 @@
 
 ## Current milestone
 
-**X4 (investigation API and persistence): done.** X1 to X3 and M0 to M9 are done and pushed. Next: X5 (Ask the Auditor). Every
-model-backed step is still tested only with scripted responses (no API keys); no real papers were supplied. The user approved
-`docs/PRODUCT_SPEC_PLAN.md` (milestones X1 to X11; defaults accepted, shadcn/ui included, name stays Verity).
+**X5 (Ask the Auditor): done.** X1 to X4 and M0 to M9 are done and pushed. Next: X6 (front-end foundation: Tailwind, shadcn/ui, Motion, app
+shell, event reducer), then X7 to X9 (sphere, landing and voice, workspace). Every model-backed step is still tested only with scripted
+responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`.
 
-Verified after the last edit: the 14 new tests of `test_x4_investigations.py` and `test_x4b_platform.py` and `test_api.py` pass; the
-full-suite result is in the commit message. PostgreSQL itself was not run (only the migration path on SQLite).
+Verified after the last edit: the 13 tests of `tests/integration/test_x5_ask.py` pass; the full-suite result is in the commit message.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -387,6 +386,15 @@ M8:
 91. Voice: `POST /api/voice/transcribe` forwards audio to an OpenAI-compatible endpoint when `STT_API_KEY` is set (503 otherwise, so the
     viewer falls back to browser recognition or typing), records `voice.transcribed` on the investigation, never echoes the key, and
     is tested with a mock transport only. `/api/health` reports `stt_configured` and `auth_required`.
+
+92. X5 Ask the Auditor (`agents/ask.py`, `POST /api/runs/{id}/ask`): the stored review becomes records (claims with verdicts, every
+    finding with its Evidence Guardian record, failed and not-run checks, task statuses, data and code status, recommendation,
+    coverage, author questions, notes, scope, collection summary), retrieved by BM25 plus rules for questions of a known shape
+    (reproduction, uncertainty, authors, recommendation, what was skipped, a named finding or "the second claim"). The cheap model
+    answers from the retrieved records only; the answer is accepted only if every cited record, finding id and location exists in
+    the review, it is short and it cites a record when it claims to answer. Otherwise, or with no model, the answer is assembled
+    from the records (`mode: records`) with a note. An unanswerable question gets "does not contain" and a `missing` statement.
+    Answers are logged to `ask.jsonl`. Found by test: a keyword pattern matched "scope" inside "telescope"; all patterns are word-bound.
 
 ## Still open after M9
 
