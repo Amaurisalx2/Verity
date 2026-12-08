@@ -184,7 +184,7 @@ export function LandingPage() {
     void guarded(async () => {
       const h = health ?? (await api.health());
       setHealth(h);
-      await api.startInvestigation(invId, startBody({ instruction, voiceUsed, noLlm: false, noCode: false, hasCode }));
+      await api.startInvestigation(invId, startBody({ instruction, voiceUsed, noLlm: noKeys, noCode: false, hasCode }) /* no model key: only the deterministic steps run, and the plan says why */);
       mark("start", "Investigation started", "done");
       if (canSpeak) {
         try { window.speechSynthesis.speak(new SpeechSynthesisUtterance("Starting the investigation.")); } catch { /* optional */ }
@@ -294,7 +294,7 @@ export function LandingPage() {
             {noKeys && (
               <p className="m-0 flex items-start gap-1.5 text-xs text-[var(--v-warn)]">
                 <TriangleAlert aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                No language-model key is configured on this server, so the AI steps will be reported as unavailable. Parsing and the deterministic checks still run.
+                No model key is set on this server: only parsing and the deterministic checks will run. With keys, every run uses the AI steps.
               </p>
             )}
             <div className="flex items-center justify-between gap-3">
