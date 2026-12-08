@@ -25,7 +25,7 @@ export const SheetContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-3 top-3 rounded-md p-1 text-muted-foreground hover:text-foreground" aria-label="Close">
+      <DialogPrimitive.Close className="absolute right-3 top-3 cursor-pointer rounded-md border-0 bg-transparent p-1 text-muted-foreground hover:text-foreground" aria-label="Close">
         <X size={18} aria-hidden />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>

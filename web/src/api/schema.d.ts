@@ -1680,6 +1680,12 @@ export interface components {
             options: {
                 [key: string]: unknown;
             };
+            /**
+             * Provenance
+             * @default live
+             * @enum {string}
+             */
+            provenance: "live" | "cached" | "scripted";
         };
         /** RunStatus */
         RunStatus: {
@@ -2479,6 +2485,8 @@ export interface operations {
         parameters: {
             query?: {
                 after?: number;
+                replay?: boolean;
+                speed?: number;
             };
             header?: never;
             path: {

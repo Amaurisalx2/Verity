@@ -11,6 +11,11 @@ export const auth = {
   get: () => (typeof localStorage === "undefined" ? null : localStorage.getItem(TOKEN_KEY)),
   set: (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY)),
 };
+/** URLs the browser loads directly (files, page images, downloads) cannot carry a header, so the token goes in the query. */
+const withToken = (url: string): string => {
+  const t = auth.get();
+  return t ? `${url}${url.includes("?") ? "&" : "?"}token=${encodeURIComponent(t)}` : url;
+};
 const authHeaders = (): Record<string, string> => {
   const t = auth.get();
   return t ? { Authorization: `Bearer ${t}` } : {};
@@ -103,11 +108,12 @@ export const api = {
     request<ReviewFlag>(`${paper(run, pid)}/flags`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source, reason }) }),
   share: (run: string) => request<ShareInfo>(`/api/runs/${e(run)}/share`, { method: "POST" }),
   // URLs the browser loads directly
-  fileUrl: (run: string, pid: string, path: string) => `${paper(run, pid)}/file${q({ path })}`,
-  pageUrl: (run: string, pid: string, n: number, dpi = 110, file?: string) => `${paper(run, pid)}/page/${n}.png${q({ dpi, file })}`,
-  dossierMdUrl: (run: string, pid: string) => `${paper(run, pid)}/dossier.md`,
-  dossierHtmlUrl: (run: string, pid: string) => `${paper(run, pid)}/dossier.html`,
-  exportUrl: (run: string) => `/api/runs/${e(run)}/export.zip`,
+  fileUrl: (run: string, pid: string, path: string) => withToken(`${paper(run, pid)}/file${q({ path })}`),
+  pageUrl: (run: string, pid: string, n: number, dpi = 110, file?: string) => withToken(`${paper(run, pid)}/page/${n}.png${q({ dpi, file })}`),
+  dossierMdUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.md`),
+  dossierHtmlUrl: (run: string, pid: string) => withToken(`${paper(run, pid)}/dossier.html`),
+  exportUrl: (run: string) => withToken(`/api/runs/${e(run)}/export.zip`),
   /** Event stream URL; EventSource cannot set headers, so the token travels in the query string. `after` resumes. */
-  eventsUrl: (run: string, after = 0) => `/api/runs/${e(run)}/events${q({ after: after || undefined, token: auth.get() })}`,
+  eventsUrl: (run: string, after = 0, replay?: { speed: number }) =>
+    `/api/runs/${e(run)}/events${q({ after: after || undefined, token: auth.get(), replay: replay ? "true" : undefined, speed: replay?.speed })}`,
 };

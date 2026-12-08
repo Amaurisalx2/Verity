@@ -62,7 +62,7 @@ describe("reduceEvent", () => {
 describe("fromStatus and parseEvent", () => {
   it("builds the matrix from a status payload", () => {
     const status: RunStatus = {
-      run: { run_id: "r", created_at: "", status: "running", papers: 1, options: {} },
+      run: { run_id: "r", created_at: "", status: "running", papers: 1, options: {}, provenance: "live" },
       collection_state: "pending",
       papers: [{ paper_id: "P1", state: "running", stages: [{ stage: "S1", state: "done", seconds: 2, detail: {} }, { stage: "S4a", state: "running", detail: {} }] }],
     };

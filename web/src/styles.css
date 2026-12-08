@@ -1,3 +1,5 @@
+/* Legacy audit screens: kept in a layer below Tailwind utilities so utilities on the command-center screens win over these element rules. */
+@layer legacy {
 :root {
   --bg: #f7f8fa; --fg: #1d2330; --muted: #5b6475; --border: #d5d9e2; --surface: #ffffff; --accent: #1f5fbf;
   --accent-bg: #e6eefb; --ok: #17794a; --warn: #9a6200; --bad: #b3261e; --mono: ui-monospace, Consolas, monospace;
@@ -30,3 +32,4 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 @media (max-width: 1000px) { .audit-layout { grid-template-columns: 1fr; } .audit-layout > .explorer-pane { position: static; max-height: none; } }
 .hl { background: rgba(255, 196, 0, .35); outline: 2px solid #c98a00; position: absolute; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

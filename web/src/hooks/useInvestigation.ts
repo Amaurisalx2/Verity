@@ -27,13 +27,14 @@ const parse = (data: string): InvestigationEvent | null => {
  * connection the stream resumes after the last sequence number seen, so nothing is shown twice or invented. The stored
  * status is fetched again when the stream ends, because it is authoritative.
  */
-export function useInvestigation(id: string | undefined): UseInvestigation {
+export function useInvestigation(id: string | undefined, replay?: { speed: number }): UseInvestigation {
   const [state, setState] = useState<InvestigationViewState>(initialState);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [transport, setTransport] = useState<UseInvestigation["transport"]>("idle");
   const last = useRef(0);
   const [tick, setTick] = useState(0);
+  const speed = replay?.speed;
 
   useEffect(() => {
     if (!id) return;
@@ -48,7 +49,8 @@ export function useInvestigation(id: string | undefined): UseInvestigation {
     const snapshot = async () => {
       try {
         const snap = await api.investigation(id);
-        if (!cancelled) setState((s) => mergeSnapshot(s, snap));
+        // a replay shows the stored history as it unfolded, so the stored final status must not be applied up front
+        if (!cancelled) setState((s) => (speed === undefined ? mergeSnapshot(s, snap) : { ...s, id: snap.investigation_id }));
         return snap.status;
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
@@ -58,7 +60,7 @@ export function useInvestigation(id: string | undefined): UseInvestigation {
     const open = () => {
       if (cancelled || typeof EventSource === "undefined") return;
       setTransport("stream");
-      es = new EventSource(api.eventsUrl(id, last.current));
+      es = new EventSource(api.eventsUrl(id, last.current, speed === undefined ? undefined : { speed }));
       es.onmessage = (m: MessageEvent<string>) => {
         const ev = parse(m.data);
         if (!ev) return;
@@ -68,7 +70,7 @@ export function useInvestigation(id: string | undefined): UseInvestigation {
       es.addEventListener("end", async () => {
         es?.close();
         es = null;
-        await snapshot();
+        if (speed === undefined) await snapshot();
         if (!cancelled) setTransport("idle");
       });
       es.onerror = () => {
@@ -76,22 +78,27 @@ export function useInvestigation(id: string | undefined): UseInvestigation {
         es = null;
         if (cancelled) return;
         setTransport("reconnecting");
-        retry = setTimeout(open, 1500);
+        retry = setTimeout(async () => {
+          const status = await snapshot(); // a finished or unreachable investigation is not worth reconnecting to
+          if (cancelled) return;
+          if (status === null || ["done", "failed", "interrupted"].includes(status)) return setTransport("idle");
+          open();
+        }, 1500);
       };
     };
 
     (async () => {
-      await snapshot();
+      const status = await snapshot();
       if (cancelled) return;
       setLoading(false);
-      open();
+      if (status !== null) open(); // nothing to stream for an investigation the server does not know
     })();
     return () => {
       cancelled = true;
       es?.close();
       if (retry) clearTimeout(retry);
     };
-  }, [id, tick]);
+  }, [id, tick, speed]);
 
   return useMemo(() => ({ state, loading, error, transport, refresh: async () => setTick((t) => t + 1) }), [state, loading, error, transport]);
 }

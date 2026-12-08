@@ -24,6 +24,7 @@
   --color-agent-writer: #e3b341;
 }
 
+@layer base {
 .verity {
   --v-bg: #070b14; --v-fg: #e6edf7; --v-muted: #93a1b8; --v-surface: #0f1626; --v-border: #223049; --v-accent: #6aa9ff;
   --v-ok: #4ade80; --v-warn: #f5b84a; --v-bad: #ff7a85;
@@ -34,6 +35,7 @@
 .verity button { color: inherit; }
 .verity *, .verity *::before, .verity *::after { box-sizing: border-box; }
 .verity :focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .verity *, .verity *::before, .verity *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
