@@ -169,7 +169,7 @@ export function WorkspacePage() {
             <ParticleSphere state={sphereState(state, { listening: voice.recording })} audioLevel={voice.level} audioBands={voice.recording ? voice.bands : undefined}
               agents={agents} reducedMotion={reduce ?? false} className="h-full w-full" />
           </div>
-          <PhaseStrip items={stripItems(state)} />
+          <PhaseStrip dense items={stripItems(state)} />
           <ActivityLine state={scoped} />
           <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 empty:hidden">
             {transport === "reconnecting" ? <ReconnectNotice /> : null}

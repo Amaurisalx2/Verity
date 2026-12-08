@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, FileText, History, Play, Plus, ShieldCheck } from "lucide-react";
 import { api, ApiError } from "@/api/client";
-import type { RunInfo } from "@/api/types";
+import type { Health, RunInfo } from "@/api/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -59,6 +59,31 @@ function Card({ run }: { run: RunInfo }) {
   );
 }
 
+/** What the next real test depends on, in one line: model keys, the code sandbox and speech to text. */
+export function healthFacts(h: Health): { label: string; ok: boolean; detail: string }[] {
+  const keys = Object.entries(h.keys_present);
+  const have = keys.filter(([, v]) => v).length;
+  return [
+    { label: "Model keys", ok: have === keys.length && keys.length > 0, detail: `${have} of ${keys.length} set` },
+    { label: "Code sandbox", ok: h.sandbox_usable, detail: h.sandbox_usable ? "ready" : h.sandbox_reason || "unavailable" },
+    { label: "Speech to text", ok: Boolean(h.stt_configured), detail: h.stt_configured ? "server" : "browser or typing" },
+  ];
+}
+
+function HealthLine() {
+  const q = useQuery({ queryKey: ["health"], queryFn: api.health });
+  if (!q.data) return null;
+  return (
+    <ul aria-label="Server status" className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
+      {healthFacts(q.data).map((f) => (
+        <li key={f.label} title={f.detail}>
+          <Badge tone={f.ok ? "ok" : "warn"}>{f.ok ? "✓" : "!"} {f.label}: {f.detail}</Badge>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Earlier investigations, in the same dark design as the rest of the command center. */
 /** Drafts that never received a paper are abandoned set-ups, so they are hidden unless asked for. */
 export const isEmptyDraft = (r: Pick<RunInfo, "status" | "papers">) => r.status === "draft" && r.papers === 0;
@@ -78,6 +103,7 @@ export function InvestigationsPage() {
         <Button asChild size="sm" className="ml-auto"><Link to="/"><Plus aria-hidden size={14} />New investigation</Link></Button>
       </header>
       <main className="mx-auto mt-6 w-full max-w-5xl">
+        <HealthLine />
         {q.isLoading ? (
           <div className="grid gap-3 sm:grid-cols-2" aria-busy="true"><Skeleton className="h-40" /><Skeleton className="h-40" /></div>
         ) : q.isError ? (

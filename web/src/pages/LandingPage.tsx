@@ -240,7 +240,7 @@ export function LandingPage() {
           </p>
         </div>
 
-        <PhaseStrip items={strip} />
+        <PhaseStrip items={strip} className="w-[min(92vw,54rem)]" />
 
         <section aria-label="Papers and instruction" className="grid w-full gap-3 sm:grid-cols-[10.5rem_minmax(0,1fr)]">
           <div className="flex flex-row gap-2 sm:flex-col">
