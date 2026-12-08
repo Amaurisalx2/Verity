@@ -78,6 +78,12 @@ class IngestConfig(_Section):
     pdf_memory_mb: int
 
 
+class FetchConfig(_Section):
+    max_total_bytes: int  # all downloads for one paper together
+    max_file_bytes: int
+    max_files_per_record: int
+
+
 class ChecksConfig(_Section):
     mapping_confidence_threshold: float
     default_alpha: float  # significance level assumed when the paper states none (plan 7.2 K-S01)
@@ -123,6 +129,7 @@ class Config(_Section):
     validator: ValidatorConfig
     dossier: DossierConfig
     ingest: IngestConfig
+    fetch: FetchConfig
     checks: ChecksConfig
     confidence: ConfidenceConfig
     sandbox: SandboxConfig

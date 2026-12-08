@@ -69,6 +69,11 @@ ingest:
   pdf_timeout_seconds: 120          # assumption; a PDF that takes longer fails that paper's ingest only
   pdf_memory_mb: 2048               # assumption; enforced on POSIX only (no rlimit on Windows)
 
+fetch:                              # cited data and code (hackathon rule 5(a)(ii)); only what the paper itself names
+  max_total_bytes: 314572800        # assumption: 300 MB per paper
+  max_file_bytes: 157286400         # assumption: 150 MB per file
+  max_files_per_record: 25          # assumption
+
 checks:
   mapping_confidence_threshold: 0.7 # assumption; below it S4b yields not_applicable
   default_alpha: 0.05               # significance level assumed when the paper states none (K-S01)

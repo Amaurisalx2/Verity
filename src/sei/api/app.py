@@ -255,7 +255,8 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             raise HTTPException(400, "input_path is not a folder on the server")
         if not any(path == r or path.is_relative_to(r) for r in roots):
             raise HTTPException(403, "input_path is outside the folders this server may read")
-        return _start(path, {"no_code": req.no_code, "no_llm": req.no_llm, "cheap": req.cheap, "papers": req.papers})
+        return _start(path, {"no_code": req.no_code, "no_llm": req.no_llm, "cheap": req.cheap, "papers": req.papers,
+                             "fetch": True})
 
     @app.post("/api/runs/upload", response_model=S.StartRunResponse)
     async def upload_run(file: UploadFile = File(...), no_code: bool = Form(False), no_llm: bool = Form(False),
@@ -288,7 +289,7 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             # one wrapper folder around the paper folders is unwrapped; a folder that holds a PDF is itself a paper
             input_dir = (entries[0] if len(entries) == 1 and entries[0].is_dir()
                          and not any(entries[0].glob("*.pdf")) else dest)
-        return _start(input_dir, {"no_code": no_code, "no_llm": no_llm, "cheap": cheap,
+        return _start(input_dir, {"no_code": no_code, "no_llm": no_llm, "cheap": cheap, "fetch": True,
                                   "papers": [p for p in papers.split(",") if p] or None})
 
     # --- run status and events ----------------------------------------------------------------------------

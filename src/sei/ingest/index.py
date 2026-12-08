@@ -54,8 +54,10 @@ def _trim(value: str) -> str:
     return value.rstrip(".,;:)]}'\"")
 
 
-def extract_identifiers(references: list[str], statements: list[tuple[str, str]]) -> list[Identifier]:
-    """DOIs, repository accessions and trial IDs from the reference list and availability statements."""
+def extract_identifiers(references: list[str], statements: list[tuple[str, str]],
+                        body: list[tuple[str, str]] | None = None) -> list[Identifier]:
+    """DOIs, repository accessions and trial IDs from the reference list and availability statements. Repository
+    addresses (not DOIs) are also taken from the rest of the text, because many papers name their data in the methods."""
     sources = [("references", r) for r in references] + statements
     seen: set[tuple[str, str]] = set()
     out: list[Identifier] = []
@@ -72,6 +74,11 @@ def extract_identifiers(references: list[str], statements: list[tuple[str, str]]
         for kind, rx, _ in _PATTERNS:
             for m in rx.finditer(text):
                 add(kind, _trim(m.group(1)), where)
+    for where, text in body or []:
+        for kind, rx, _ in _PATTERNS:
+            if kind != "nct":
+                for m in rx.finditer(text):
+                    add(kind, _trim(m.group(1)), where)
     return out
 
 
@@ -170,7 +177,8 @@ def build_index(pm: PaperManifest, cfg: Config, *, isolated: bool = True) -> Sou
                   and u.locator.section.startswith(("data-availability", "code-availability"))]
     idx.units = units
     idx.references = refs
-    idx.identifiers = extract_identifiers(refs, statements)
+    body = [(u.unit_id, u.text) for u in units if u.kind in ("paragraph", "caption") and u.locator.kind != "code"]
+    idx.identifiers = extract_identifiers(refs, statements, body)
     idx.ingest_warnings = warnings
     return idx
 

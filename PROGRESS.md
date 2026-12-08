@@ -445,6 +445,19 @@ M8:
     that have started, each with two or three words on what it is doing, and lists agents that did not run with the reason. Progress in the
     workspace is finished steps over ten steps per paper, so it never moves backwards. `PhaseBar` and `AgentRoster` were removed.
 
+101. Hackathon alignment (the competition description and FAQ were supplied; `docs/HACKATHON_CHECKLIST.md` maps every requirement to
+    the code and tests). Changes: (a) one **OpenRouter** key for both model tiers (`OPENROUTER_API_KEY`; `deepseek/deepseek-v4-flash`
+    and `moonshotai/kimi-k3`; the `reasoning` object, usage accounting and provider routing are sent; cost is recorded per paper);
+    (b) claim verdicts are the rubric's **Verified / Contradicted / Cannot be assessed**: "Partially supported" is Verified shown "with
+    qualifications", and the old four-level grade stays as `detail` for the recommendation rule; (c) the recommendation is always one of
+    the four rubric labels: when nothing could be assessed it is Major revision with low confidence and `assessed: false`, and the text
+    says it is a placeholder (older runs with "Cannot be determined" still load); (d) the dossier has **eight** sections: documented
+    problems and missing information are two parts of Reporting gaps (this replaces the separate "Documented problems" section of the
+    product specification, because the rubric names one section); (e) **cited resources are fetched** (`ingest/fetch.py`): GitHub,
+    Zenodo, Figshare and OSF records named in the paper, only when the folder lacks code or data, never searching for reviews (rule 5(b));
+    (f) **R scripts are analysed and executed** in the sandbox image (Debian R plus common packages); (g) `llm_usage.json` records cost and
+    seconds per paper. Repository links are now also read from the body text, not only the availability statements and references.
+
 ## Still open after M9
 
 - Vision transcription of whole tables and figures (the S1 fallback for image-only tables): on the plan's cut line, not

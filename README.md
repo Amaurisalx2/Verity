@@ -71,9 +71,22 @@ sei run path/to/papers --out runs   # full pipeline
 
 Useful options: `--papers P01,P02` (a subset), `--no-code` (skip code execution), `--cheap` (cheap tier for every call,
 for prompt iteration), `--no-llm` (ingestion and deterministic checks only), `--budget-paper-tokens N`,
-`--budget-run-tokens N`, `--paper-wall-seconds N`. Model answers are cached on disk (`.cache/llm`), so repeated runs on
+`--budget-run-tokens N`, `--paper-wall-seconds N`, `--no-fetch` (do not download the data and code the paper cites). Model answers are cached on disk (`.cache/llm`), so repeated runs on
 unchanged input spend no tokens. When a budget is used up the run still finishes: every paper gets a dossier and the
 notes and coverage say what was not assessed. Keys are read from the environment only and never logged.
+
+**Which variable and models.** `OPENROUTER_API_KEY` is the only variable. The cheap model is `deepseek/deepseek-v4-flash` and the
+strong model is `moonshotai/kimi-k3`, both through https://openrouter.ai/api/v1. To use a different OpenAI-compatible provider
+or model, change `base_url`, `api_key_env` and `name` under `models:` in `config/default.yaml`; nothing else needs to change
+(`reasoning_style: native` sends DeepSeek/Moonshot-style fields instead of OpenRouter's `reasoning` object).
+
+**Cited data and code.** After reading a paper, Verity downloads the repositories and data records the paper itself names
+(GitHub, Zenodo, Figshare, OSF) when the folder has no code or no data, within size limits and only from those hosts. They go into a
+copy of the paper folder under `runs/<id>/papers/<paper>/material/fetched/`, and the dossier notes list each one. It never looks for
+reviews, corrections or comments by other people. Anything it could not fetch is listed with the reason.
+
+**Time and cost.** Each run writes `runs/<id>/llm_usage.json` with tokens, calls, cache hits, the cost in US dollars reported by
+OpenRouter, and seconds per paper. No real run has been measured yet, so there is no per-paper figure to quote.
 
 **Honest status:** the model-backed stages have only been exercised with scripted responses, because no API keys were
 available while this was built. Run `sei check-llm` and one real run on a sample paper first; expect to tune prompts.
@@ -111,7 +124,7 @@ limit enforced by the host, capped output, and only a copy of the paper's own fi
 missing, the code is recorded as "could not be executed in the review environment" and nothing runs on the host.
 
 ```bash
-sei build-sandbox      # builds the sei-sandbox image from docker/sandbox/Dockerfile (Python scientific stack; no R)
+sei build-sandbox      # builds the sei-sandbox image from docker/sandbox/Dockerfile (Python scientific stack and R with common statistics packages)
 ```
 
 A failure to run is never reported as an error in the paper's results.
@@ -190,7 +203,7 @@ eval/                synthetic paper generator, injections, scoring    tests/   
 - Parser limits: scanned pages (no OCR), rotated appendix text, tables without ruling lines, equations. A table the parser
   cannot extract is listed as "could not be extracted", never silently skipped.
 - Not built (the plan's cut line): research lineage across papers, embedding retrieval (BM25 is used), figure
-  transcription, vision fallback for whole image-only tables, R and notebook execution, re-running a single stage on its
+  transcription, vision fallback for whole image-only tables, notebook execution, re-running a single stage on its
   own (`sei stage` re-runs the paper from cached model answers).
 - The synthetic evaluation set is small and deterministic. No real papers were available to measure on.
 - The viewer's keyboard and screen-reader behaviour was designed for but not tested with assistive technology.
@@ -200,5 +213,5 @@ eval/                synthetic paper generator, injections, scoring    tests/   
 - Run on real papers and tune the parser, prompts and thresholds; publish measured recall on real data.
 - OCR and a vision fallback for scanned or image-only tables; figure transcription with approximate values marked.
 - Research lineage (shared citations across the collection) and embedding-based claim matching.
-- R and notebook execution in the sandbox image; Celery job backend; stage-level re-runs.
+- Notebook execution in the sandbox image; Celery job backend; stage-level re-runs.
 - Group repeated code-output findings that come from one root cause into a single finding.

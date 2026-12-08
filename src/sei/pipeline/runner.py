@@ -130,6 +130,15 @@ def rerun_paper(run_dir: Path, paper_id: str, cfg: Config, llm: LLMClient | None
     return dossier
 
 
+def _paper_seconds(run_dir: Path, paper_id: str) -> float | None:
+    """Wall seconds the paper's analysis took, from its stage log (None when the log is missing)."""
+    try:
+        log = json.loads((run_dir / "papers" / paper_id / "logs" / "stages.json").read_text(encoding="utf-8"))
+        return next((e["seconds"] for e in log if e.get("stage") == "analysis" and "seconds" in e), None)
+    except (OSError, ValueError):
+        return None
+
+
 def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cfg: Config | None = None,
                  run_id: str | None = None, clock=_now, llm: LLMClient | None = None,
                  sink: EventSink | None = None) -> Path:
@@ -138,6 +147,7 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
     `llm` injects a client (tests use the scripted mock); otherwise a provider client is built unless
     `options["no_llm"]` is set."""
     cfg = cfg or load_config()
+    started_at = time.monotonic()
     options = dict(options or {})
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run_dir = out_dir / run_id
@@ -172,8 +182,10 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
     (run_dir / "llm_usage.json").write_text(json.dumps({
         "calls": ledger.calls, "cache_hits": ledger.cache_hits, "tokens_used": ledger.run_used,
         "by_model": ledger.by_model, "cost_usd": round(ledger.cost_usd, 6),
-        "by_paper": {pm.paper_id: {"tokens": ledger.used(pm.paper_id), "cost_usd": round(ledger.paper_cost(pm.paper_id), 6)}
-                     for pm in papers}}, indent=2), encoding="utf-8")
+        "wall_seconds": round(time.monotonic() - started_at, 1),
+        "by_paper": {pm.paper_id: {"tokens": ledger.used(pm.paper_id), "cost_usd": round(ledger.paper_cost(pm.paper_id), 6),
+                                   "seconds": _paper_seconds(run_dir, pm.paper_id)} for pm in papers}}, indent=2),
+        encoding="utf-8")
     coll = run_dir / "collection"
     coll.mkdir(parents=True, exist_ok=True)
     sink.emit("collection.started", papers=len(dossiers))

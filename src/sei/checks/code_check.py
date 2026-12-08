@@ -20,7 +20,7 @@ from sei.checks.code_compare import (
 )
 from sei.checks.code_runner import RunOutcome, SandboxUnavailable, run_script, sandbox_status
 from sei.checks.code_static import (
-    ScriptInfo, analyse_python, constant_mismatch, language_of, static_results,
+    ScriptInfo, analyse_python, analyse_r, constant_mismatch, language_of, static_results,
 )
 from sei.checks.evidence import make_result, text_evidence
 from sei.checks.view import PaperView
@@ -51,7 +51,7 @@ def _read(root: Path, rel: str) -> str:
 
 def entry_points(pm: PaperManifest, infos: list[ScriptInfo], root: Path) -> tuple[list[str], str]:
     """Scripts to run, in order, and how they were found (plan 7.4 'Entry point detection')."""
-    py = [i for i in infos if i.language == "python" and i.parse_error is None]
+    py = [i for i in infos if i.language in ("python", "r") and i.parse_error is None]
     by_rel = {i.rel: i for i in py}
     by_name = {i.rel.rsplit("/", 1)[-1]: i.rel for i in py}
     readme = " ".join(_read(root, f.path) for f in pm.files if f.cls == "readme" and f.status == "ok")
@@ -161,6 +161,7 @@ def run_code_stage(pm: PaperManifest, index: SourceIndex, cfg: Config, llm: LLMC
     for f in code_files:
         lang = language_of(f.path)
         info = (analyse_python(f.path, _read(root, f.path), known) if lang == "python"
+                else analyse_r(f.path, _read(root, f.path), known) if lang == "r"
                 else ScriptInfo(rel=f.path, language=lang, text=_read(root, f.path)))
         infos.append(info)
 
@@ -210,7 +211,7 @@ def run_code_stage(pm: PaperManifest, index: SourceIndex, cfg: Config, llm: LLMC
     deadline = time.monotonic() + cfg.sandbox.wall_seconds_per_paper
 
     for info in infos:
-        if info.language != "python":
+        if info.language not in ("python", "r"):
             stage.results.append(_not_run(
                 view, pm, info, "unsupported_language",
                 f"{info.language} code cannot be executed in this review environment"))

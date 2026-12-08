@@ -26,6 +26,8 @@ _MAX_NEW_FILES = 50
 _MAX_FILE_BYTES = 1_000_000
 _NO_MODULE = re.compile(r"ModuleNotFoundError: No module named '([^']+)'")
 _NO_FILE = re.compile(r"(?:FileNotFoundError|OSError)[^\n]*No such file or directory: '([^']+)'")
+_R_NO_PACKAGE = re.compile(r"there is no package called [‘'\"]([^’'\"]+)[’'\"]")
+_R_NO_FILE = re.compile(r"cannot open file '([^']+)': No such file or directory")
 _IMPORT_ERR = re.compile(r"ImportError: cannot import name '([^']+)' from '([^']+)'")
 
 
@@ -106,6 +108,10 @@ def classify_failure(exit_code: int | None, stderr: str, timed_out: bool, timeou
         return "sandbox_unavailable", "the container could not be started"
     if exit_code == 137:
         return "resource", "it was stopped for exceeding the memory limit of the review environment"
+    if m := _R_NO_PACKAGE.search(stderr):
+        return "missing_dependency", f"the R package {m.group(1)} is not available in the review environment"
+    if m := _R_NO_FILE.search(stderr):
+        return "missing_data_file", f"the file {m.group(1)} is not among the supplied files"
     if m := _NO_MODULE.search(stderr):
         return "missing_dependency", f"the package {m.group(1).split('.')[0]} is not available in the review environment"
     if m := _NO_FILE.search(stderr):
@@ -141,7 +147,7 @@ def run_script(paper_root: Path, rel_files: list[str], script: str, cfg: Sandbox
                "--security-opt", "no-new-privileges", "--user", "65534:65534", "--pids-limit", str(cfg.pids_limit),
                "--memory", cfg.memory, "--memory-swap", cfg.memory, "--cpus", str(cfg.cpus),
                "--tmpfs", "/tmp:rw,size=256m", "-v", f"{work}:/work:rw", "-w", "/work", cfg.image,
-               "python", script]
+               *(["Rscript", script] if script.lower().endswith(".r") else ["python", script])]
         started = time.monotonic()
         timed_out = overflow = False
         with out_path.open("wb") as fo, err_path.open("wb") as fe:

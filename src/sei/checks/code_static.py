@@ -2,7 +2,7 @@
 
 Findings here are facts about the files (entry points, missing inputs, absolute paths, unseeded randomness,
 unstated package versions) and constants that differ from a value the paper states. Nothing here executes
-code. Python is parsed with `ast`; other languages are listed but not analysed.
+code. Python is parsed with `ast`; R is read with line patterns; other languages are listed but not analysed.
 """
 
 from __future__ import annotations
@@ -131,6 +131,48 @@ def analyse_python(rel: str, text: str, known_paths: set[str]) -> ScriptInfo:
     return info
 
 
+_R_RANDOM = re.compile(r"\b(?:rnorm|runif|rbinom|rpois|rexp|rbeta|rgamma|rt|rchisq|rmultinom|rweibull|rlogis|sample|sample_n|sample_frac)\s*\(")
+_R_SEED = re.compile(r"\bset\.seed\s*\(")
+_R_READ = re.compile(r"""\b(?:read\.csv2?|read\.table|read\.delim|read_csv2?|read_tsv|read_delim|read_excel|read_xlsx|fread|readRDS|read_rds|"""
+                     r"""load|read_dta|read_sav|read_json|fromJSON|scan|readLines|read_feather|read_parquet)\s*\(\s*(?:file\s*=\s*)?["']([^"']+)["']""")
+_R_LIB = re.compile(r"""\b(?:library|require|requireNamespace)\s*\(\s*["']?([A-Za-z][\w.]*)""")
+_R_NS = re.compile(r"\b([A-Za-z][\w.]*)::")
+_R_SOURCE = re.compile(r"""\bsource\s*\(\s*["']([^"']+)["']""")
+_R_ASSIGN = re.compile(r"^\s*([A-Za-z_.][\w.]*)\s*(?:<-|=)\s*(-?\d+\.?\d*(?:[eE][-+]?\d+)?)\s*(?:#.*)?$")
+
+
+def analyse_r(rel: str, text: str, known_paths: set[str]) -> ScriptInfo:
+    """R scripts are read line by line (comments dropped): libraries, inputs, randomness and simple numeric constants."""
+    info = ScriptInfo(rel=rel, language="r", text=text)
+    script_dir = rel.rsplit("/", 1)[0] if "/" in rel else ""
+    for n, raw in enumerate(text.splitlines(), start=1):
+        line = raw.split("#", 1)[0]
+        for m in list(_R_LIB.finditer(line)) + list(_R_NS.finditer(line)):
+            info.imports.add(m.group(1))
+            info.first_import_line = min(info.first_import_line or n, n)
+        for m in _R_SOURCE.finditer(line):
+            info.imports.add(Path(m.group(1)).stem)
+        if _R_SEED.search(line):
+            info.seeded = True
+        elif _R_RANDOM.search(line):
+            info.unseeded.append(n)
+        for m in _R_READ.finditer(line):
+            ref = m.group(1)
+            if "://" in ref:
+                continue
+            if _ABS.match(ref):
+                info.abs_paths.append((n, ref))
+            elif ref.lower().endswith(_DATA_EXT):
+                norm = ref.replace("\\", "/").lstrip("./")
+                if not ({norm, f"{script_dir}/{norm}".lstrip("/")} & known_paths):
+                    info.missing_inputs.append((n, ref))
+        if (m := _R_ASSIGN.match(raw.split("#", 1)[0] if "#" in raw else raw)):
+            info.constants.setdefault(m.group(1), (float(m.group(2)), n))
+    if info.seeded:
+        info.unseeded = []
+    return info
+
+
 # --- findings -----------------------------------------------------------------------------------------
 
 
@@ -144,7 +186,7 @@ def static_results(infos: list[ScriptInfo], pm: PaperManifest, index: SourceInde
     pid = index.paper_id
     out: list[CheckResult] = []
     for info in infos:
-        if info.language != "python" or info.parse_error:
+        if info.language not in ("python", "r") or info.parse_error:
             continue
         for line, ref in info.missing_inputs:
             out.append(make_result(

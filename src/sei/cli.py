@@ -70,7 +70,7 @@ def run_eval(fixtures_dir: Path, llm: bool = False, out: Path | None = None, reg
         scenarios = build_collection_fixtures(fixtures_dir / "collection")
         print(f"generated {len(scenarios)} collection scenarios in {fixtures_dir / 'collection'}")
     out_dir = out or Path(tempfile.mkdtemp(prefix="sei-eval-"))
-    options = {"no_llm": not llm, "no_code": no_code}
+    options = {"no_llm": not llm, "no_code": no_code}  # eval fixtures are self-contained: nothing is fetched
     run_dir = run_pipeline(fixtures_dir / "papers", out_dir, options, run_id="eval")
     report = score_run(run_dir, fixtures_dir)
     results = []
@@ -133,6 +133,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--no-code", action="store_true", help="skip S4c (code execution and review)")
     run.add_argument("--cheap", action="store_true", help="use the cheaper model tier for every LLM call")
     run.add_argument("--no-llm", action="store_true", help="run only ingestion and deterministic checks")
+    run.add_argument("--no-fetch", action="store_true",
+                     help="do not download the data and code the paper cites (GitHub, Zenodo, Figshare, OSF)")
     run.add_argument("--run-id", help="override the generated run ID")
     run.add_argument("--instruction", help="what the review should focus on, in plain language (voice or text request)")
     run.add_argument("--budget-paper-tokens", type=int, help="token budget per paper (default: config budgets.tokens_per_paper)")
@@ -203,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     options = {
         "papers": [x for x in args.papers.split(",") if x] if args.papers else None,
-        "no_code": args.no_code, "cheap": args.cheap, "no_llm": args.no_llm,
+        "no_code": args.no_code, "cheap": args.cheap, "no_llm": args.no_llm, "fetch": not args.no_fetch,
     }
     if args.instruction:
         options["instruction"] = args.instruction

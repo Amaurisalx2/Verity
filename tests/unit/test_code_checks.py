@@ -253,3 +253,29 @@ def test_missing_file_and_absolute_path_are_low_missing_information_never_discre
     for cid in ("K-C01", "K-C02"):
         f = findings[cid]
         assert (f.class_, f.severity, f.section, f.status) == ("missing_information", "low", "reporting_gap_missing", "verified")
+
+
+# --- R scripts ---------------------------------------------------------------------------------------------------
+
+
+def test_r_scripts_are_read_for_inputs_seeds_and_constants():
+    from sei.checks.code_static import analyse_r
+
+    text = ("library(dplyr)\nsource('helpers.R')\nalpha <- 0.01  # significance\n"
+            "d <- read.csv('data/results.csv')\nm <- read_csv('data/missing.csv')\nx <- readRDS('C:/Users/me/x.rds')\n"
+            "# s <- sample(1:10)\ny <- rnorm(10)\n")
+    info = analyse_r("analysis.R", text, {"data/results.csv", "analysis.R"})
+    assert info.imports >= {"dplyr", "helpers"} and info.first_import_line == 1
+    assert info.constants["alpha"] == (0.01, 3)
+    assert [r for _, r in info.missing_inputs] == ["data/missing.csv"] and [r for _, r in info.abs_paths] == ["C:/Users/me/x.rds"]
+    assert info.unseeded == [8] and not info.seeded  # the commented-out sample() is not counted
+    assert analyse_r("a.R", "set.seed(1)\ny <- rnorm(3)\n", set()).unseeded == []
+
+
+def test_r_failures_are_classified_like_python_ones():
+    from sei.checks.code_runner import classify_failure
+
+    pkg = classify_failure(1, "Error in library(lme4) : there is no package called ‘lme4’", False, 10, False)
+    assert pkg and pkg[0] == "missing_dependency" and "lme4" in pkg[1]
+    f = classify_failure(1, "Error in file(file, \"rt\") : cannot open file 'data.csv': No such file or directory", False, 10, False)
+    assert f and f[0] == "missing_data_file" and "data.csv" in f[1]

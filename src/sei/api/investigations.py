@@ -324,7 +324,7 @@ class InvestigationService:
         papers = [p for p in (d / "input").iterdir() if p.is_dir() and p.name != "_unassigned" and any(p.rglob("*"))]
         if not papers:
             raise HTTPException(409, "add at least one paper before starting")
-        options = {"no_code": req.no_code, "no_llm": req.no_llm, "cheap": req.cheap}
+        options = {"no_code": req.no_code, "no_llm": req.no_llm, "cheap": req.cheap, "fetch": True}
         if req.instruction.strip():
             options["instruction"] = req.instruction.strip()[:4000]
             options["instruction_source"] = req.instruction_source

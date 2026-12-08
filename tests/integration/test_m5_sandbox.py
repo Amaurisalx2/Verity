@@ -143,3 +143,24 @@ def test_clean_paper_code_reproduces_every_value_it_prints_with_no_discrepancy(e
     assert [c["outcome"] for c in checks if c["check_id"] == "K-R02"].count("fail") == 0
     assert sum(c["outcome"] == "pass" for c in checks if c["check_id"] == "K-R02") >= 8
     assert dossier.coverage.scripts_run == 1
+
+
+def _r_available() -> bool:
+    import subprocess
+
+    r = subprocess.run(["docker", "run", "--rm", CFG.sandbox.image, "Rscript", "--version"], capture_output=True, timeout=120)
+    return r.returncode == 0
+
+
+def test_an_r_script_runs_in_the_sandbox_and_a_missing_package_is_reported(tmp_path):
+    if not _r_available():
+        pytest.skip("the sandbox image was built without R (rebuild with `sei build-sandbox`)")
+    (tmp_path / "code").mkdir()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "d.csv").write_text("x\n1\n2\n3\n", encoding="utf-8")
+    (tmp_path / "code" / "a.R").write_text("d <- read.csv('data/d.csv')\ncat('mean =', mean(d$x), '\\n')\n", encoding="utf-8")
+    (tmp_path / "code" / "b.R").write_text("library(notinstalledpkg)\n", encoding="utf-8")
+    ok = run_script(tmp_path, ["code/a.R", "data/d.csv"], "code/a.R", CFG.sandbox, 120)
+    assert ok.ok and ok.stdout.strip() == "mean = 2"
+    bad = run_script(tmp_path, ["code/b.R"], "code/b.R", CFG.sandbox, 120)
+    assert not bad.ok and bad.category == "missing_dependency" and "notinstalledpkg" in bad.reason

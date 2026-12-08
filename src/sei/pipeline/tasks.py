@@ -110,10 +110,26 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
     # -- phase 1 -------------------------------------------------------------------------------------------------
 
     def t_ingest(task: AgentTask) -> TaskResult:
+        nonlocal root
         sink.emit("document.parsing.started", paper_id=pm.paper_id, files=len(pm.files))
         index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
+        fetch_notes: list[str] = []
+        if options.get("fetch") and not options.get("no_fetch"):
+            from sei.ingest.fetch import adopt_fetched, fetch_resources
+
+            work = (paper_dir or Path(tempfile.mkdtemp(prefix="sei-fetch-")))
+            has = lambda cls: any(f.cls == cls and f.status == "ok" for f in pm.files)  # noqa: E731
+            try:
+                rep = fetch_resources(index.identifiers, work / "fetched", cfg, want_data=not has("data"), want_code=not has("code"))
+                fetch_notes = rep.notes
+                if rep.files:
+                    adopt_fetched(pm, work / "fetched", work / "material", cfg)
+                    root = Path(pm.root)
+                    index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
+            except Exception as exc:  # noqa: BLE001 - a failed download must not stop the review
+                fetch_notes = [f"Fetching the data and code the paper cites failed: {type(exc).__name__}: {exc}"]
         st["index"] = index
-        notes = [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in NOTE_CODES]
+        notes = fetch_notes + [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in NOTE_CODES]
         if len(notes) > MAX_NOTES:
             notes = notes[:MAX_NOTES] + [f"Ingest: {len(notes) - MAX_NOTES} more ingest notes are in source_index.json"]
         analysis = PaperAnalysis(index=index, notes=notes, deadline=deadline)

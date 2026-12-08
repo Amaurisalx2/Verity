@@ -112,3 +112,13 @@ def test_default_config_loads_and_matches_plan_constants():
     assert cfg.validator.fuzzy_min_similarity == 0.95
     assert cfg.confidence.coverage_high == 0.6 and cfg.confidence.coverage_low == 0.25
     assert cfg.sandbox.network == "none" and cfg.sandbox.wall_seconds_per_script == 300
+
+
+def test_older_runs_still_load_with_the_new_labels():
+    from sei.models import ClaimVerdict, Recommendation
+
+    r = Recommendation.model_validate({"label": "Cannot be determined", "confidence": "low"})
+    assert (r.label, r.assessed) == ("Major revision", False)
+    v = ClaimVerdict.model_validate({"claim_id": "C01", "verdict": "Partially supported", "confidence": "low", "rationale": "r"})
+    assert (v.verdict, v.detail, v.qualified) == ("Verified", "Partially supported", True)
+    assert ClaimVerdict(claim_id="C02", verdict="Contradicted", confidence="low", rationale="r").detail == "Not supported"

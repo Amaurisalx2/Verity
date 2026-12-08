@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, field_validator, model_validator
 
 from .claim import Claim
 from .finding import Citation, ClaimVerdict, Level
@@ -86,6 +86,14 @@ class Recommendation(BaseModel):
     confidence: Level
     drivers: list[str] = []  # finding_ids
     reason: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _read_older_runs(cls, data):
+        """Runs written before the four-label rule used "Cannot be determined"; they load as the flagged placeholder."""
+        if isinstance(data, dict) and data.get("label") == "Cannot be determined":
+            return {**data, "label": "Major revision", "assessed": False}
+        return data
 
 
 class Coverage(BaseModel):

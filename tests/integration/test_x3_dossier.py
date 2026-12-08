@@ -126,3 +126,35 @@ def test_a_title_with_a_url_fragment_does_not_look_like_an_unbacked_locator(fx):
     d.paper_info.title = "Code at github.com/x/y#readme and osf.io/ab12/files#top"
     findings = [Finding.model_validate(f) for f in json.loads((run_dir / "papers" / "I01-1" / "findings.json").read_text(encoding="utf-8"))]
     assert validate_dossier(d, findings, set()) == []
+
+
+def test_cited_data_and_code_are_fetched_into_a_copy_and_the_input_folder_is_untouched(fx, tmp_path, monkeypatch):
+    import io
+    import shutil
+    import zipfile
+
+    import httpx
+
+    _, root = fx
+    paper = tmp_path / "papers" / "P1"
+    paper.mkdir(parents=True)
+    from tests.pdfgen import references_pdf
+
+    references_pdf(paper / "paper.pdf")  # names zenodo.org/records/1234567 in its text and a repository in its references
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("repo-1/analysis.py", "print(1)\n")
+    routes = {
+        "https://zenodo.org/api/records/1234567": httpx.Response(200, json={"files": [
+            {"key": "results.csv", "size": 8, "links": {"self": "https://zenodo.org/api/records/1234567/files/results.csv/content"}}]}),
+        "https://zenodo.org/api/records/1234567/files/results.csv/content": httpx.Response(200, content=b"a,b\n1,2\n"),
+    }
+    monkeypatch.setattr("sei.ingest.fetch._client", lambda: httpx.Client(
+        transport=httpx.MockTransport(lambda req: routes.get(str(req.url)) or httpx.Response(404))))
+    before = sorted(p.name for p in paper.rglob("*"))
+    run_dir = runner.run_pipeline(tmp_path / "papers", tmp_path / "out", {**OPTS, "no_llm": True, "fetch": True}, run_id="r")
+    d, md = _dossier(run_dir, "P1")
+    assert sorted(p.name for p in paper.rglob("*")) == before  # inputs are never modified
+    assert (run_dir / "papers" / "P1" / "material" / "fetched" / "zenodo_1234567" / "results.csv").is_file()
+    assert any("Fetched 1 file(s) the paper cites" in n and "zenodo_1234567/results.csv" in n for n in d.assessment_notes)
+    assert any(m.path.endswith("fetched/zenodo_1234567/results.csv") for m in d.paper_info.materials)
