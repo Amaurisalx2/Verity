@@ -134,10 +134,23 @@ def test_cli_run_writes_tree_and_prints_run_dir(tmp_path, capsys):
     assert m["options"]["cheap"] is True and m["options"]["papers"] == ["P01"]
 
 
-@pytest.mark.parametrize("argv", [["stage", "S1", "P01"]])
-def test_commands_of_later_milestones_exit_nonzero_with_message(argv, capsys):
-    assert cli.main(argv) == 2
-    assert "not implemented yet" in capsys.readouterr().err
+def test_stage_command_rejects_unknown_stage_run_and_paper(tmp_path, capsys):
+    assert cli.main(["stage", "S99", "P01", "--runs", str(tmp_path)]) == 2
+    assert cli.main(["stage", "S1", "P01", "--runs", str(tmp_path)]) == 2
+    run_dir = _run(tmp_path)
+    assert cli.main(["stage", "S1", "NOPE", "--runs", str(run_dir.parent)]) == 2
+    err = capsys.readouterr().err
+    assert "unknown stage" in err and "no such run" in err and "is not in run" in err
+
+
+def test_stage_command_reruns_the_paper_from_the_newest_run(tmp_path, capsys):
+    run_dir = _run(tmp_path)
+    dossier = run_dir / "papers" / "P01" / "dossier.json"
+    before = json.loads(dossier.read_text(encoding="utf-8"))["generated_at"]
+    dossier.write_text("{}", encoding="utf-8")  # a damaged file is rewritten by the re-run
+    assert cli.main(["stage", "S5", "P01", "--runs", str(run_dir.parent)]) == 0
+    assert "re-run end to end" in capsys.readouterr().out
+    assert json.loads(dossier.read_text(encoding="utf-8"))["paper_id"] == "P01" and before
 
 
 def test_cli_rejects_missing_input_dir(tmp_path, capsys):

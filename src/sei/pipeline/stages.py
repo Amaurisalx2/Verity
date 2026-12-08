@@ -139,6 +139,13 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     """Fill `analysis` with claims, evidence edges, findings, verdicts, graph, questions and summary."""
     notes, log = analysis.notes, analysis.stage_log
 
+    if analysis.expired():
+        notes.append("The time budget for this paper was used up before the model stages started, so no claim was "
+                     "extracted or assessed.")
+        _timed(log, "S2", time.monotonic(), status="time_budget_exceeded")
+        combine_findings(index, paper_root, cfg, analysis, [], [], None, logs_dir)
+        return analysis
+
     t = time.monotonic()
     try:
         cr = extract_claims(index, llm, cfg, paper_id)
@@ -162,6 +169,8 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     t = time.monotonic()
     concern_list: list[Finding] = []
     try:
+        if analysis.expired():
+            raise BudgetExceeded("the time budget for this paper is used up")
         shown, concerns = audit_methodology(index, cr.claims, llm, paper_id)
         concern_list, concern_notes = concern_findings(concerns, shown, cr.claims, index, paper_root, llm, cfg, paper_id)
         notes += concern_notes
@@ -183,6 +192,10 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     for claim in cr.claims:
         if stopped:
             break
+        if analysis.expired():
+            notes.append(f"Evidence mapping stopped before claim {claim.claim_id}: the time budget for this paper is used up.")
+            stopped = True
+            continue
         try:
             er = map_evidence(index, claim, llm, cfg, bm25)
         except BudgetExceeded as exc:

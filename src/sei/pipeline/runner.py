@@ -19,9 +19,10 @@ from sei.config import Config, load_config
 from sei.dossier.build import PaperAnalysis, build_dossier
 from sei.dossier.render import render_html, render_markdown
 from sei.dossier.validate import validate_dossier
+from sei.checks.ingest_checks import ingest_not_run
 from sei.ingest.index import build_index
 from sei.ingest.intake import intake
-from sei.llm.client import LLMClient
+from sei.llm.client import BudgetGuard, LLMClient
 from sei.llm.provider import OpenAICompatClient, TokenLedger
 from sei.models import CollectionSummary, Dossier, EvidenceGraph, PaperManifest, RunManifest, SourceIndex
 from sei.pipeline.events import EventSink, StageLog
@@ -65,17 +66,21 @@ def analyze_paper(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClient 
                   logs_dir: Path | None = None, sink: EventSink | None = None) -> PaperAnalysis:
     """S1 (ingest and index), then the language-model stages unless `--no-llm`."""
     sink = sink or EventSink()
+    started = time.monotonic()
     sink.emit("stage_started", paper_id=pm.paper_id, stage="S1")
     index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
     notes = [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in _NOTE_CODES]
     if len(notes) > _MAX_NOTES:
         notes = notes[:_MAX_NOTES] + [f"Ingest: {len(notes) - _MAX_NOTES} more ingest notes are in source_index.json"]
-    analysis = PaperAnalysis(index=index, notes=notes)
+    analysis = PaperAnalysis(index=index, notes=notes, deadline=started + cfg.budgets.paper_wall_seconds)
     analysis.stage_log = StageLog(sink, pm.paper_id)
+    if llm is not None:
+        llm = BudgetGuard(llm, analysis.expired)
     sink.emit("stage_finished", paper_id=pm.paper_id, stage="S1", status="done",
               units=len(index.units), seconds=0.0)
     sink.emit("stage_started", paper_id=pm.paper_id, stage="S4a")
     run_check_stage(index, cfg, analysis)
+    analysis.checks += ingest_not_run(index)
     sink.emit("stage_started", paper_id=pm.paper_id, stage="S4b")
     run_data_stage(index, Path(pm.root), cfg, llm, analysis)
     sink.emit("stage_started", paper_id=pm.paper_id, stage="S4c")
@@ -131,6 +136,21 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
               confidence=dossier.recommendation.confidence,
               verified_findings=sum(f.status == "verified" for f in analysis.findings),
               discrepancies=sum(f.status == "verified" and f.class_ == "verified_discrepancy" for f in analysis.findings))
+    return dossier
+
+
+STAGE_NAMES = {"S1", "S2", "S3", "S4a", "S4b", "S4c", "S4d", "S5", "S6", "S7"}
+
+
+def rerun_paper(run_dir: Path, paper_id: str, cfg: Config, llm: LLMClient | None, sink: EventSink | None = None) -> Dossier:
+    """Re-run one paper of a finished run end to end and refresh the collection analysis. Model answers come from the
+    response cache, so unchanged inputs spend no tokens; re-executing a single stage on its own is not implemented."""
+    manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    pm = next(p for p in manifest.papers if p.paper_id == paper_id)
+    dossier = process_paper(pm, run_dir, cfg, dict(manifest.options), llm=llm, sink=sink)
+    dossiers = [Dossier.model_validate_json((run_dir / "papers" / p.paper_id / "dossier.json").read_text(encoding="utf-8"))
+                for p in manifest.papers if (run_dir / "papers" / p.paper_id / "dossier.json").is_file()]
+    analyze_collection(run_dir, manifest.papers, dossiers, cfg, llm)
     return dossier
 
 

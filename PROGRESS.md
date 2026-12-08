@@ -2,17 +2,15 @@
 
 ## Current milestone
 
-**M8 (API and viewer): done and verified, including a browser walk-through.** M0 to M7 are done. Every model-backed
-step is still tested only with scripted responses (no API keys). Next: M9 (hardening and delivery: README, failure-matrix
-tests, budget handling, a run on real papers).
+**M9 (hardening and delivery): done, with the limits below.** M0 to M8 are done. Every model-backed step is still tested
+only with scripted responses (no API keys). No real papers were supplied, so the "run on every real paper" step could not
+be done; crash testing used generated hostile inputs instead. All work is pushed to
+https://github.com/Amaurisalx2/Verity (branch `master`); the user authorised commits and pushes there.
 
-Verified after the last edit: full `pytest` (625 tests, about 3.7 min), and in `web/`: `npm test` (74 tests), `npm run
-typecheck` and `npm run build`. I also drove the built viewer in a real browser against `runs/demo` (start a run from the
-UI, run overview and papers table, a text citation highlighted on the PDF page, a code citation with the cited lines
-marked, the reported-versus-recomputed panel in Auditor view, the evidence graph tab, the collection screen with side by
-side conflicts, a cluster diagram and charts). Not driven in the browser: the live stage matrix mid-run (the reducer is
-unit-tested and the event stream is tested through the API), keyboard use of the tabs, file upload from the UI, and
-table-cell and figure highlights beyond one table cell. Nothing is committed since the M4 commits.
+Verified after the last edit: full `pytest` (638 tests, about 3.8 min), in `web/` `npm test` (74) and `npm run typecheck`,
+`sei eval` (36 papers: recall 18/18, false alarms 0, calibration 47/47, completeness 100%, unchanged by M9), and the README
+quick start in a freshly created virtualenv (`pip install -e ".[dev]"` took 65 s; `sei run` on the fixture 8 s; `sei stage`
+and `scripts/make_demo_run.py` ran). The README viewer steps were verified at M8.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -303,11 +301,33 @@ M8:
     full stop as an unbacked locator, so the demo summary carried a false validation note. The M7 tests now assert that no
     such note appears.
 
-## Still open after M8
+68. M9 failure matrix, each row has a test (`tests/integration/test_m9_robustness.py`): unparseable, empty, encrypted, image-only
+    and over-cap PDFs; folders with no PDF; binary, empty, wide and syntactically broken data and code files; archives that
+    are not archives; unicode folder names; an empty input folder. Each runs with no model and with a model that fails on
+    every call, and every paper must end with all output files, a dossier with the seven sections and a passing final
+    validator. No crash was found, so no parser change was needed.
+69. Failed table or figure extraction is now a `not_run` check K-I01 (`checks/ingest_checks.py`), a `not_run` finding that names
+    the table or figure and says it does not indicate an error, and a line in the "not run" list of the Data and code
+    section. This closes the plan's S1 failure behaviour that M8 listed as open.
+70. `budgets.paper_wall_seconds` is now enforced. `BudgetGuard` (`llm/client.py`) wraps each paper's client: after one
+    `BudgetExceeded`, or when the paper's time is used up, every later call fails at once without reaching the provider, so
+    the data planner, code reviewer and later stages stop together. The time check is between model calls; a call or a
+    sandbox script already running is not interrupted (the sandbox has its own wall-clock limit).
+71. `sei run` accepts `--budget-paper-tokens`, `--budget-run-tokens` and `--paper-wall-seconds`.
+72. `sei stage <stage> <paper_id> [--runs DIR] [--run-id ID]` exists. Like the API endpoint it re-runs the paper end to end from
+    cached model answers (`runner.rerun_paper`, shared with the API) and says that single-stage execution is not implemented.
+73. Packaging: the distribution is named `verity` (command and import package stay `sei`); `fastapi`, `uvicorn`,
+    `python-multipart` and `sqlalchemy` were missing from the dependencies and are added. A clean install now runs the
+    README quick start.
+74. Delivery files: `README.md` (install, keys, run, serve, sandbox, eval, limits, ideas list), `docs/DEMO.md` (plan 12.8 flow),
+    `.github/workflows/ci.yml` (pytest and web checks; not run on GitHub yet). Third-party skill folders `.agents/`, `.claude/`
+    and `skills-lock.json` are deliberately not committed.
 
-- Vision transcription of whole tables and figures (the S1 fallback for image-only tables) and `not_run` findings for
-  failed table extraction: on the plan's cut line, not built. The guard's vision step only re-reads single cells.
-- Hardening and delivery (M9). Research lineage (10.3) and the CI-overlap rule are not built. Keyboard and screen-reader
+## Still open after M9
+
+- Vision transcription of whole tables and figures (the S1 fallback for image-only tables): on the plan's cut line, not
+  built. The guard's vision step only re-reads single cells. Failed extraction is reported as `not_run` (decision 69).
+- A run on real papers, and any prompt tuning that needs one. Research lineage (10.3) and the CI-overlap rule are not built. Keyboard and screen-reader
   use of the viewer was designed for (ARIA tabs, text equivalents for charts and the graph) but not tested with assistive
   technology. The built bundle is large (the pdf.js worker is 1.4 MB).
 

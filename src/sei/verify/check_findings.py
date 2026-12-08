@@ -38,6 +38,7 @@ _TITLES = {
     "K-C04": "Package versions are not stated",
     "K-C05": "Code constant differs from the paper",
     "K-R01": "Supplied code could not be executed",
+    "K-I01": "A table or figure could not be extracted",
     "K-R02": "Code output differs from the reported value",
 }
 _STATIC_NOTES = {"K-C01", "K-C02", "K-C03", "K-C04"}  # facts about the files, not discrepancies with the paper
@@ -137,7 +138,7 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
             cls, section, role = "verified_discrepancy", "reporting_gap_documented", "contradicts"
         elif check.outcome == "pass":
             cls, section, role = "confirmation", "evidence_check", "supports"
-        elif check.outcome == "not_run" and cid == "K-R01":
+        elif check.outcome == "not_run" and cid in ("K-R01", "K-I01"):
             cls, section, role = "not_run", "data_code", "context"
         elif check.outcome == "not_applicable" and cid in _QUESTION_CHECKS:
             cls, section, role = "missing_information", "author_question", "context"

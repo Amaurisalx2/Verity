@@ -3,6 +3,7 @@ assessed) is also what every failure path produces (invariant 10): always comple
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 
 from sei.config import Config
@@ -32,6 +33,10 @@ class PaperAnalysis:
     summary_locators: set[str] = field(default_factory=set)
     notes: list[str] = field(default_factory=list)  # why the analysis is partial or absent
     stage_log: list[dict] = field(default_factory=list)  # per-step detail for logs/stages.json
+    deadline: float | None = None  # time.monotonic() value after which no new model stage starts (budgets.paper_wall_seconds)
+
+    def expired(self) -> bool:
+        return self.deadline is not None and time.monotonic() > self.deadline
 
 
 def _ingest_severe(index: SourceIndex | None) -> bool:
@@ -52,6 +57,8 @@ def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, gener
                if p in code_runs and code_runs[p].outcome == "not_run"]
     not_run += [NotRunItem(what=p, reason="code was not analysed (code stage did not complete)")
                 for p in code_files if p not in code_runs]
+    not_run += [NotRunItem(what=str(r.reported.get("what", "a table or figure")), reason=r.reason)
+                for r in analysis.checks if r.check_id == "K-I01" and r.outcome == "not_run"]
     if pm.main_pdf is None:
         notes.append("No main PDF was found in the paper folder.")
     shown = [f for f in analysis.findings if f.status == "verified"]

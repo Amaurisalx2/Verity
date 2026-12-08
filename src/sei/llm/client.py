@@ -69,6 +69,26 @@ class LLMClient(Protocol):
     def complete(self, request: LLMRequest, schema: type[T]) -> T: ...
 
 
+class BudgetGuard:
+    """Wraps a paper's client: once a budget error has been raised, or the paper's time budget is used up, every later
+    call fails at once with BudgetExceeded and never reaches the provider (plan failure matrix: finish with what exists)."""
+
+    def __init__(self, inner: "LLMClient", expired: Callable[[], bool]):
+        self.inner, self._expired = inner, expired
+        self.reason: str | None = None
+
+    def complete(self, request: LLMRequest, schema: type[T]) -> T:
+        if self.reason is None and self._expired():
+            self.reason = "the time budget for this paper is used up"
+        if self.reason is not None:
+            raise BudgetExceeded(self.reason)
+        try:
+            return self.inner.complete(request, schema)
+        except BudgetExceeded as exc:
+            self.reason = str(exc)
+            raise
+
+
 class MockCall(BaseModel):
     prompt_name: str
     key: str

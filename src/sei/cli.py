@@ -13,8 +13,6 @@ from sei.config import Config, load_config
 from sei.llm.client import LLMClient, LLMError, LLMRequest
 from sei.pipeline.runner import run_pipeline
 
-# Commands whose implementation belongs to a later milestone; they exit non-zero rather than pretend.
-_PENDING = {"stage": "M8"}
 
 
 class _Pong(BaseModel):
@@ -85,6 +83,36 @@ def run_eval(fixtures_dir: Path, llm: bool = False, out: Path | None = None, reg
     return 0
 
 
+def _stage(args) -> int:
+    from sei.pipeline.runner import STAGE_NAMES, make_llm_client, rerun_paper
+    from sei.llm.provider import TokenLedger
+
+    if args.stage not in STAGE_NAMES:
+        print(f"sei stage: unknown stage {args.stage!r}; choose one of {', '.join(sorted(STAGE_NAMES))}", file=sys.stderr)
+        return 2
+    runs = [d for d in args.runs.iterdir() if (d / "manifest.json").is_file()] if args.runs.is_dir() else []
+    if args.run_id:
+        runs = [d for d in runs if d.name == args.run_id]
+    if not runs:
+        print("sei stage: no such run", file=sys.stderr)
+        return 2
+    run_dir = max(runs, key=lambda d: d.stat().st_mtime)
+    import json
+
+    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    if args.paper_id not in {p["paper_id"] for p in manifest["papers"]}:
+        print(f"sei stage: paper {args.paper_id!r} is not in run {run_dir.name}", file=sys.stderr)
+        return 2
+    cfg = load_config()
+    options = manifest.get("options", {})
+    llm = None if options.get("no_llm") else make_llm_client(
+        cfg, options, run_dir, TokenLedger(cfg.budgets.tokens_per_paper, cfg.budgets.tokens_per_run))
+    rerun_paper(run_dir, args.paper_id, cfg, llm)
+    print(f"{args.paper_id} re-run end to end in {run_dir} (model answers come from the cache); "
+          f"re-running stage {args.stage} on its own is not implemented")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sei", description="Scientific Evidence Intelligence")
     sub = p.add_subparsers(dest="command", required=True)
@@ -97,10 +125,15 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--cheap", action="store_true", help="use the cheaper model tier for every LLM call")
     run.add_argument("--no-llm", action="store_true", help="run only ingestion and deterministic checks")
     run.add_argument("--run-id", help="override the generated run ID")
+    run.add_argument("--budget-paper-tokens", type=int, help="token budget per paper (default: config budgets.tokens_per_paper)")
+    run.add_argument("--budget-run-tokens", type=int, help="token budget for the whole run (default: config budgets.tokens_per_run)")
+    run.add_argument("--paper-wall-seconds", type=int, help="time budget per paper (default: config budgets.paper_wall_seconds)")
 
-    st = sub.add_parser("stage", help="re-run one stage for one paper")
-    st.add_argument("stage")
+    st = sub.add_parser("stage", help="re-run a paper of an earlier run from cached model answers")
+    st.add_argument("stage", help="S1 S2 S3 S4a S4b S4c S4d S5 S6 S7 (the paper is re-run end to end; see PROGRESS.md)")
     st.add_argument("paper_id")
+    st.add_argument("--runs", type=Path, default=Path("runs"))
+    st.add_argument("--run-id", help="run to use (default: the newest)")
 
     sv = sub.add_parser("serve", help="start the API and viewer")
     sv.add_argument("--runs", type=Path, default=Path("runs"))
@@ -125,9 +158,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.command in _PENDING:
-        print(f"sei {args.command}: not implemented yet (milestone {_PENDING[args.command]})", file=sys.stderr)
-        return 2
+    if args.command == "stage":
+        return _stage(args)
     if args.command == "serve":
         import uvicorn
 
@@ -157,7 +189,14 @@ def main(argv: list[str] | None = None) -> int:
         "papers": [x for x in args.papers.split(",") if x] if args.papers else None,
         "no_code": args.no_code, "cheap": args.cheap, "no_llm": args.no_llm,
     }
-    run_dir = run_pipeline(args.input_dir, args.out, options, run_id=args.run_id)
+    cfg = load_config()
+    if args.budget_paper_tokens is not None:
+        cfg.budgets.tokens_per_paper = args.budget_paper_tokens
+    if args.budget_run_tokens is not None:
+        cfg.budgets.tokens_per_run = args.budget_run_tokens
+    if args.paper_wall_seconds is not None:
+        cfg.budgets.paper_wall_seconds = args.paper_wall_seconds
+    run_dir = run_pipeline(args.input_dir, args.out, options, cfg, run_id=args.run_id)
     print(run_dir)
     return 0
 

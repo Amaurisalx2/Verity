@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sei"
+name = "verity"
 version = "0.1.0"
-description = "Scientific Evidence Intelligence: per-paper dossiers with validated citations"
+description = "Verity: per-paper evidence dossiers with validated citations (command: sei)"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.6",
@@ -19,6 +19,10 @@ dependencies = [
     "openpyxl>=3.1",
     "httpx>=0.27",
     "reportlab>=4.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0",
 ]
 
 [project.optional-dependencies]

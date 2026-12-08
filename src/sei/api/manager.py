@@ -13,17 +13,13 @@ from pathlib import Path
 from sqlalchemy.engine import Engine
 
 from sei.api.db import index_run
-from sei.collection.analyze import analyze_collection
 from sei.config import Config
 from sei.llm.client import LLMClient
 from sei.llm.provider import TokenLedger
-from sei.models import Dossier, RunManifest
+from sei.models import RunManifest
 from sei.pipeline.events import EventSink
 from sei.pipeline.jobs import InProcessJobRunner, JobRunner
-from sei.pipeline.runner import make_llm_client, process_paper, run_pipeline
-
-STAGES = {"S1", "S2", "S3", "S4a", "S4b", "S4c", "S4d", "S5", "S6", "S7"}
-
+from sei.pipeline.runner import STAGE_NAMES as STAGES, make_llm_client, rerun_paper, run_pipeline
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -98,15 +94,9 @@ class RunManager:
         run_dir = self.runs_dir / run_id
         sink = EventSink(run_dir / "events.jsonl")
         manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text(encoding="utf-8"))
-        pm = next(p for p in manifest.papers if p.paper_id == paper_id)
-        options = {**manifest.options, "isolated_ingest": manifest.options.get("isolated_ingest", True)}
         sink.emit("rerun_started", paper_id=paper_id, stage=stage)
         with self._lock:  # one rewrite of a run's files at a time
-            llm = self._llm(options, run_dir)
-            process_paper(pm, run_dir, self.cfg, options, llm=llm, sink=sink)
-            dossiers = [Dossier.model_validate_json((run_dir / "papers" / p.paper_id / "dossier.json").read_text(
-                encoding="utf-8")) for p in manifest.papers if (run_dir / "papers" / p.paper_id / "dossier.json").is_file()]
-            analyze_collection(run_dir, manifest.papers, dossiers, self.cfg, llm)
+            rerun_paper(run_dir, paper_id, self.cfg, self._llm(dict(manifest.options), run_dir), sink)
             index_run(self.engine, run_dir, read_status(run_dir).get("status", "done"))
         sink.emit("rerun_finished", paper_id=paper_id, stage=stage)
 
