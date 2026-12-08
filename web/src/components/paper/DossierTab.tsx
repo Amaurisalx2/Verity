@@ -11,6 +11,12 @@ import { Async, LinkedText, RecommendationBadge, SeverityBadge, VerdictBadge } f
 
 type FindingMap = ReadonlyMap<string, Finding>;
 
+const STATUS_TEXT: Record<string, string> = {
+  verified: "verified", partially_verified: "partially verified", failed: "failed", could_not_run: "could not run",
+  not_applicable: "not applicable", reproduced: "reproduced", partially_reproduced: "partially reproduced",
+  not_reproduced: "not reproduced", ran_no_comparison: "ran, but no output could be compared with a reported value",
+};
+
 function ClaimLocators({ claim }: { claim: Claim }) {
   const refs = claim.locators.map((l) => locatorRef(l.canonical));
   return (
@@ -64,13 +70,37 @@ export function DossierTab({
 
   return (
     <div className="dossier">
+      {d.paper_info ? (
+        <section aria-labelledby="ds-info">
+          <h3 id="ds-info">1. Paper information</h3>
+          <ul className="plain">
+            <li><strong>Title:</strong> {d.paper_info.title ?? "not identified in the PDF"}</li>
+            <li><strong>Paper identifier:</strong> {d.paper_id}</li>
+            <li><strong>Authors and publication details:</strong> not extracted from the PDF.</li>
+            <li><strong>Date of review:</strong> {d.paper_info.review_date}</li>
+            <li><strong>Scope:</strong> {d.paper_info.instruction ? `“${d.paper_info.instruction}” (${d.paper_info.instruction_source})` : "no specific instruction; the standard review was run"}
+              {" "}Depth: {d.paper_info.depth}.{d.paper_info.focus.length ? ` Emphasis: ${d.paper_info.focus.join(", ")}.` : ""}</li>
+          </ul>
+          <h4>Materials reviewed</h4>
+          {d.paper_info.materials.length === 0 ? <p className="muted">No files were supplied.</p> : (
+            <ul className="plain">{d.paper_info.materials.map((m) => <li key={m.path}>{m.path} <span className="muted">({m.cls}, {m.size} bytes{m.status === "ok" ? "" : `, ${m.status}`})</span></li>)}</ul>
+          )}
+          {d.paper_info.tasks_not_run.length ? (
+            <>
+              <h4>Review steps not run</h4>
+              <ul className="plain">{d.paper_info.tasks_not_run.map((n, i) => <li key={i}><strong>{n.what}</strong>: {n.reason}</li>)}</ul>
+            </>
+          ) : null}
+        </section>
+      ) : null}
+
       <section aria-labelledby="ds-summary">
-        <h3 id="ds-summary">1. Summary</h3>
+        <h3 id="ds-summary">2. Summary</h3>
         <p><LinkedText text={d.summary} /></p>
       </section>
 
       <section aria-labelledby="ds-claims">
-        <h3 id="ds-claims">2. Main claims</h3>
+        <h3 id="ds-claims">3. Main claims</h3>
         {d.claims.length === 0 ? <p className="muted">No claims were extracted.</p> : (
           <ol className="claims">
             {d.claims.map((c) => (
@@ -90,7 +120,7 @@ export function DossierTab({
           return (
             <>
               <section aria-labelledby="ds-evidence">
-                <h3 id="ds-evidence">3. Evidence check</h3>
+                <h3 id="ds-evidence">4. Evidence check</h3>
                 {d.claims.length === 0 ? <p className="muted">No claims to check.</p> : null}
                 <ol className="claims">
                   {d.claims.map((c) => {
@@ -111,23 +141,42 @@ export function DossierTab({
               </section>
 
               <section aria-labelledby="ds-data">
-                <h3 id="ds-data">4. Data and code check</h3>
+                <h3 id="ds-data">5. Data and code check</h3>
+                {d.data_code_check.data_status !== "not_applicable" || d.data_code_check.code_status !== "not_applicable" ? (
+                  <ul className="plain">
+                    <li><strong>Dataset:</strong> {STATUS_TEXT[d.data_code_check.data_status]}</li>
+                    <li><strong>Code:</strong> {STATUS_TEXT[d.data_code_check.code_status]}</li>
+                    <li><strong>Reproduction attempt:</strong> {STATUS_TEXT[d.data_code_check.reproduction]}</li>
+                  </ul>
+                ) : <p className="muted">No data or code were supplied, so no data or code checks apply.</p>}
                 <h4>Verified</h4>{refs(d.data_code_check.verified)}
                 <h4>Failed</h4>{refs(d.data_code_check.failed)}
                 <h4>Could not be run</h4>
                 {d.data_code_check.not_run.length === 0 ? <p className="muted">None.</p> : (
                   <ul className="plain">{d.data_code_check.not_run.map((n, i) => <li key={i}><strong>{n.what}</strong>: {n.reason}</li>)}</ul>
                 )}
+                {d.data_code_check.limitations.length ? (
+                  <>
+                    <h4>Technical limitations</h4>
+                    <ul className="plain">{d.data_code_check.limitations.map((l, i) => <li key={i}>{l}</li>)}</ul>
+                  </>
+                ) : null}
               </section>
 
               <section aria-labelledby="ds-gaps">
-                <h3 id="ds-gaps">5. Reporting gaps</h3>
-                <h4>Documented problems</h4>{refs(d.reporting_gaps_documented)}
-                <h4>Missing information</h4>{refs(d.reporting_gaps_missing)}
+                <h3 id="ds-gaps">6. Reporting gaps</h3>
+                <p className="muted">Information that is missing or insufficiently described. A gap is not a proven error.</p>
+                {refs(d.reporting_gaps_missing)}
+              </section>
+
+              <section aria-labelledby="ds-problems">
+                <h3 id="ds-problems">7. Documented problems</h3>
+                <p className="muted">Discrepancies and methodological problems that the paper itself supports, each with a source.</p>
+                {refs(d.reporting_gaps_documented)}
               </section>
 
               <section aria-labelledby="ds-questions">
-                <h3 id="ds-questions">6. Questions for the authors</h3>
+                <h3 id="ds-questions">8. Questions for the authors</h3>
                 {d.author_questions.length === 0 ? <p className="muted">None.</p> : (
                   <ol>
                     {d.author_questions.map((q, i) => (
@@ -145,7 +194,7 @@ export function DossierTab({
       </Async>
 
       <section aria-labelledby="ds-rec">
-        <h3 id="ds-rec">7. Recommendation</h3>
+        <h3 id="ds-rec">9. Recommendation</h3>
         <p><RecommendationBadge label={rec.label} /> <span>Confidence: {confidenceLabel(rec.confidence)}</span></p>
         <p>
           Driving findings:{" "}

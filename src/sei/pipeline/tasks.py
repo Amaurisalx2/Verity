@@ -230,6 +230,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
             analysis.notes += sc[k].notes
         for k in order:
             analysis.stage_log += sc[k].stage_log
+        analysis.plan = st["plan"]
         analysis.claims = list(st["claims"])
         analysis.edges = list(st["edges"])
         if (g := planned("guardian")) is not None and g.action != "run":

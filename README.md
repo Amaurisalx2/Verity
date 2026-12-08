@@ -13,10 +13,12 @@ The command line tool is called `sei` (Scientific Evidence Intelligence). `AGENT
 
 ## What you get per paper
 
-`dossier.json`, `dossier.md` and a self-contained `dossier.html` with the seven required sections: Summary (150 words or
-fewer), Main claims, Evidence check (Supported, Partially supported, Not supported or Cannot be assessed per claim),
-Data and code check, Reporting gaps, Questions for the authors, Recommendation (Accept, Minor revision, Major revision or
-Reject, with a confidence level and the findings that drove it). A paper that cannot be parsed, or whose code cannot run,
+`dossier.json`, `dossier.md` and a self-contained `dossier.html` with nine sections: Paper information (materials reviewed,
+scope and the user's instruction, review steps not run), Summary (150 words or fewer), Main claims, Evidence check
+(Supported, Partially supported, Not supported or Cannot be assessed per claim, with the verification methods and coverage),
+Data and code check (dataset, code and reproduction status), Reporting gaps (missing information), Documented problems
+(discrepancies and methodological problems the paper itself supports), Questions for the authors, Recommendation (Accept,
+Minor revision, Major revision or Reject, with a confidence level and the findings that drove it). A paper that cannot be parsed, or whose code cannot run,
 still gets a complete dossier that says what could not be assessed and why.
 
 Across the collection: conflicting findings, studies that share data, what further evidence is needed, and reporting

@@ -665,6 +665,34 @@ export interface components {
              * @default []
              */
             not_run: components["schemas"]["NotRunItem"][];
+            /**
+             * Data Status
+             * @default not_applicable
+             * @enum {string}
+             */
+            data_status: "verified" | "partially_verified" | "failed" | "could_not_run" | "not_applicable";
+            /**
+             * Code Status
+             * @default not_applicable
+             * @enum {string}
+             */
+            code_status: "verified" | "partially_verified" | "failed" | "could_not_run" | "not_applicable";
+            /**
+             * Reproduction
+             * @default not_applicable
+             * @enum {string}
+             */
+            reproduction: "reproduced" | "partially_reproduced" | "not_reproduced" | "could_not_run" | "ran_no_comparison" | "not_applicable";
+            /**
+             * Limitations
+             * @default []
+             */
+            limitations: string[];
+            /**
+             * Files Reviewed
+             * @default []
+             */
+            files_reviewed: string[];
         };
         /** DataWindow */
         DataWindow: {
@@ -681,6 +709,7 @@ export interface components {
         Dossier: {
             /** Paper Id */
             paper_id: string;
+            paper_info?: components["schemas"]["PaperInfo"] | null;
             /** Summary */
             summary: string;
             /**
@@ -952,6 +981,20 @@ export interface components {
              */
             canonical: string;
         };
+        /** Material */
+        Material: {
+            /** Path */
+            path: string;
+            /** Cls */
+            cls: string;
+            /** Size */
+            size: number;
+            /**
+             * Status
+             * @default ok
+             */
+            status: string;
+        };
         /** NotRunItem */
         NotRunItem: {
             /** What */
@@ -973,6 +1016,48 @@ export interface components {
             comparator: "=" | "<" | ">" | "<=" | ">=" | "approx";
             /** Population */
             population?: string | null;
+        };
+        /**
+         * PaperInfo
+         * @description Section A (spec 6.3.1). Authors and publication details are not extracted from the PDF, so they are absent.
+         */
+        PaperInfo: {
+            /** Title */
+            title?: string | null;
+            /**
+             * Materials
+             * @default []
+             */
+            materials: components["schemas"]["Material"][];
+            /** Review Date */
+            review_date: string;
+            /**
+             * Instruction
+             * @default
+             */
+            instruction: string;
+            /**
+             * Instruction Source
+             * @default default
+             * @enum {string}
+             */
+            instruction_source: "text" | "voice" | "default";
+            /**
+             * Depth
+             * @default standard
+             * @enum {string}
+             */
+            depth: "quick" | "standard" | "thorough";
+            /**
+             * Focus
+             * @default []
+             */
+            focus: string[];
+            /**
+             * Tasks Not Run
+             * @default []
+             */
+            tasks_not_run: components["schemas"]["NotRunItem"][];
         };
         /** PaperRow */
         PaperRow: {

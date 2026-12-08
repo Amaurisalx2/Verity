@@ -37,7 +37,7 @@ def test_every_dossier_section_present_in_order_and_non_empty(tmp_path):
     md = (run_dir / "papers" / "P01" / "dossier.md").read_text(encoding="utf-8")
     assert _section_titles(md) == SECTION_NAMES
     sections = re.split(r"^## \d+\. .+$", md, flags=re.M)[1:]
-    assert len(sections) == 7
+    assert len(sections) == len(SECTION_NAMES) == 9
     for body in sections:
         assert body.replace("---", "").strip(), "a section is empty"
     html_text = (run_dir / "papers" / "P01" / "dossier.html").read_text(encoding="utf-8")

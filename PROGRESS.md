@@ -2,14 +2,12 @@
 
 ## Current milestone
 
-**X2 (findings lifecycle and Evidence Guardian): done.** X1 and M0 to M9 are done and pushed. Next: X3 (the nine-section dossier, including
-the five reproduction outcomes that the plan listed under X2) and X4 (investigation API). Every model-backed step is still tested
-only with scripted responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`
-(milestones X1 to X11; defaults accepted, shadcn/ui included, name stays Verity).
+**X3 (the nine-section dossier): done.** X1, X2 and M0 to M9 are done and pushed. Next: X4 (investigation API and persistence). Every
+model-backed step is still tested only with scripted responses (no API keys); no real papers were supplied. The user approved
+`docs/PRODUCT_SPEC_PLAN.md` (milestones X1 to X11; defaults accepted, shadcn/ui included, name stays Verity).
 
-Verified after the last edit: full `pytest` (see the count in the commit message), `npm test` (73) and `npm run typecheck` after
-regenerating the API types; `tests/integration/test_x1_orchestration.py` and `test_x2_findings.py` pass (16 tests). `sei eval` was not
-rerun for X2: findings, checks and dossiers are unchanged apart from the new fields, which the acceptance tests cover.
+Verified after the last edit: see the commit message for the full `pytest` count and the `sei eval` result; web `npm test` (73),
+`npm run typecheck` and `npm run build` pass after regenerating the API types and updating the dossier tab.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -355,6 +353,19 @@ M8:
     through), `contributors` (agents), `ref` and `demoted_reason`. Dispositions are bookkeeping over the validators' decisions
     (`verify/guardian.py`) and never change a verdict. This replaces the plan's separate `review_status` field. Unverified findings
     are `downgraded`, never `accepted`.
+
+83. X3 dossier: sections A to I of the spec (`dossier/render.py` `SECTION_NAMES`): Paper information, Summary, Main claims, Evidence
+    check, Data and code check, Reporting gaps, Documented problems, Questions, Recommendation. The old "Reporting gaps" section
+    held both lists; they are now two sections over the same two finding lists (`reporting_gaps_missing`, `reporting_gaps_documented`),
+    so the records did not change. Authors and publication details are not extracted from the PDF and the dossier says so.
+84. Data and code statuses use the spec's words (`dossier/status.py`): dataset and code are verified, partially verified, failed, could
+    not run or not applicable; the reproduction attempt is reproduced, partially reproduced, not reproduced, could not run or not
+    applicable. I added a sixth reproduction value, `ran_no_comparison` (scripts ran but no output could be compared with a reported
+    value), because calling it any of the five would be untrue. Statuses are derived from the recorded checks; a run that could not
+    execute is never `failed`.
+85. Each claim in the Evidence check lists its verification methods and coverage (independently verified, or text evidence only),
+    read from the findings its verdict cites. `PaperInfo` records the materials, the instruction, depth, focus and the agents the
+    plan did not run, with reasons. Dossiers written before X3 stay readable (new fields default).
 
 ## Still open after M9
 

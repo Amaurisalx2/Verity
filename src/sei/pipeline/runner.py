@@ -82,7 +82,7 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
 
     for note in pm.warnings:
         analysis.notes.append(f"Intake warning: {note}")
-    dossier = build_dossier(pm, analysis, cfg, clock())
+    dossier = build_dossier(pm, analysis, cfg, clock(), intent)
     problems = validate_dossier(dossier, analysis.findings, analysis.summary_locators)
     if problems:  # should not happen: everything rendered is validated; surface it rather than hide it
         dossier.assessment_notes.append("Dossier validation reported: " + "; ".join(problems[:5]))

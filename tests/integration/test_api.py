@@ -116,7 +116,7 @@ def test_collection_downloads_and_export(env):
     c = get(env, "/api/runs/r1/collection").json()
     assert c["summary"]["paper_count"] == 3 and isinstance(c["relations"], list)
     md = get(env, "/api/runs/r1/papers/I02-1/dossier.md")
-    assert md.status_code == 200 and "## 1. Summary" in md.text and "attachment" in md.headers["content-disposition"]
+    assert md.status_code == 200 and "## 2. Summary" in md.text and "attachment" in md.headers["content-disposition"]
     html = get(env, "/api/runs/r1/papers/I02-1/dossier.html")
     assert html.status_code == 200 and "default-src 'none'" in html.headers["content-security-policy"]
     z = zipfile.ZipFile(io.BytesIO(get(env, "/api/runs/r1/export.zip").content))

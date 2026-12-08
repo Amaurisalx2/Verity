@@ -13,9 +13,28 @@ from typing import Literal
 from sei.models import Dossier, Finding
 
 SECTION_NAMES = [
-    "Summary", "Main claims", "Evidence check", "Data and code check", "Reporting gaps",
-    "Questions for the authors", "Recommendation",
+    "Paper information", "Summary", "Main claims", "Evidence check", "Data and code check", "Reporting gaps",
+    "Documented problems", "Questions for the authors", "Recommendation",
 ]
+
+_STATUS_TEXT = {
+    "verified": "verified", "partially_verified": "partially verified", "failed": "failed",
+    "could_not_run": "could not run", "not_applicable": "not applicable",
+    "reproduced": "reproduced", "partially_reproduced": "partially reproduced", "not_reproduced": "not reproduced",
+    "ran_no_comparison": "ran, but no output could be compared with a reported value",
+}
+_INDEPENDENT = {"code_recompute", "text_comparison", "code_run"}
+
+
+def _profile(v, by_id: dict) -> str:
+    """Verification methods and coverage for one claim (spec 6.2.9), read from the findings the verdict cites."""
+    methods = sorted({by_id[i].verification_method for i in v.finding_ids if i in by_id and by_id[i].verification_method != "none"})
+    if not methods:
+        return "Verification: no check was completed for this claim."
+    names = {"code_recompute": "code recomputation", "text_comparison": "text comparison", "code_run": "code execution",
+             "llm_entailed": "model judgment, checked against the cited text", "llm_only": "model judgment only"}
+    cover = "independently verified" if _INDEPENDENT & set(methods) else "text evidence only"
+    return f"Verification: {', '.join(names[m] for m in methods)}; coverage: {cover}."
 
 FOOTER = (
     "This review is automated. Each finding is marked with how it was verified (code recomputation, "
@@ -53,6 +72,26 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
     why = _why(d)
     sections: list[tuple[str, list[Block]]] = []
 
+    pi = d.paper_info
+    if pi is None:
+        info: list[Block] = [("p", f"Paper {d.paper_id}. Generated {d.generated_at}.")]
+    else:
+        scope = (f"Instruction ({pi.instruction_source}): {pi.instruction.replace('#', ' # ')}" if pi.instruction
+                 else "No specific instruction was given; the standard review was run.")
+        scope += f" Depth: {pi.depth}." + (f" Emphasis: {', '.join(pi.focus)}." if pi.focus else "")
+        info = [("ul", [
+            f"Title: {pi.title or 'not identified in the PDF'}",
+            f"Paper identifier: {d.paper_id}",
+            "Authors and publication details: not extracted from the PDF.",
+            f"Date of review: {pi.review_date}",
+            f"Scope: {scope}"]),
+            ("h3", "Materials reviewed"),
+            ("ul", [f"{m.path} ({m.cls}, {m.size} bytes)" + ("" if m.status == "ok" else f", {m.status}")
+                    for m in pi.materials] or ["No files were supplied."])]
+        if pi.tasks_not_run:
+            info += [("h3", "Review steps not run"), ("ul", [f"{n.what}: {n.reason}" for n in pi.tasks_not_run])]
+    sections.append(("Paper information", info))
+
     sections.append(("Summary", [("p", d.summary)]))
 
     if d.claims:
@@ -66,6 +105,7 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
         items = []
         for v in d.claim_verdicts:
             items.append(f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale}")
+            items.append(f"\u21b3 {_profile(v, by_id)}")
             items += [f"\u21b3 {line}" for line in lines(v.finding_ids)]
         sections.append(("Evidence check", [("ul", items)]))
     else:
@@ -75,6 +115,13 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
 
     dc = d.data_code_check
     dc_blocks: list[Block] = []
+    if dc.data_status != "not_applicable" or dc.code_status != "not_applicable":
+        dc_blocks.append(("ul", [
+            f"Dataset: {_STATUS_TEXT[dc.data_status]}.", f"Code: {_STATUS_TEXT[dc.code_status]}.",
+            f"Reproduction attempt: {_STATUS_TEXT[dc.reproduction]}. Reproducing a number does not show the study is "
+            f"sound, and failing to run code does not show the paper is wrong."]))
+        if dc.files_reviewed:
+            dc_blocks.append(("p", "Code files inspected: " + ", ".join(dc.files_reviewed) + "."))
     if dc.verified:
         dc_blocks += [("h3", "Verified"), ("ul", lines(dc.verified))]
     if dc.failed:
@@ -83,15 +130,16 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
         dc_blocks += [("h3", "Could not be run"), ("ul", [f"{n.what}: {n.reason}" for n in dc.not_run])]
     if not dc_blocks:
         dc_blocks = [("p", "No data or code were supplied, so no data or code checks apply.")]
+    if dc.limitations:
+        dc_blocks += [("h3", "Technical limitations"), ("ul", dc.limitations)]
     sections.append(("Data and code check", dc_blocks))
 
-    gaps: list[Block] = [("h3", "Documented problems")]
-    gaps.append(("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
-                ("p", _empty("No documented problems were identified", d)))
-    gaps.append(("h3", "Missing information"))
-    gaps.append(("ul", lines(d.reporting_gaps_missing)) if d.reporting_gaps_missing else
-                ("p", _empty("No missing information was identified", d)))
-    sections.append(("Reporting gaps", gaps))
+    sections.append(("Reporting gaps", [
+        ("ul", lines(d.reporting_gaps_missing)) if d.reporting_gaps_missing else
+        ("p", _empty("No missing information was identified", d))]))
+    sections.append(("Documented problems", [
+        ("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
+        ("p", _empty("No documented problems were identified", d))]))
 
     if d.author_questions:
         sections.append(("Questions for the authors", [("ul", [

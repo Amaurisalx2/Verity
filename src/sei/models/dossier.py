@@ -26,10 +26,41 @@ class NotRunItem(BaseModel):
     reason: str
 
 
+Status = Literal["verified", "partially_verified", "failed", "could_not_run", "not_applicable"]
+Reproduction = Literal["reproduced", "partially_reproduced", "not_reproduced", "could_not_run", "ran_no_comparison",
+                       "not_applicable"]
+
+
 class DataCodeCheck(BaseModel):
     verified: list[str] = []  # finding_ids
     failed: list[str] = []  # finding_ids
     not_run: list[NotRunItem] = []
+    # Spec 6.2.6 and 6.3.1 E. Defaults keep dossiers written before X3 readable.
+    data_status: Status = "not_applicable"
+    code_status: Status = "not_applicable"
+    reproduction: Reproduction = "not_applicable"
+    limitations: list[str] = []
+    files_reviewed: list[str] = []  # supplied code files that were inspected
+
+
+class Material(BaseModel):
+    path: str
+    cls: str
+    size: int
+    status: str = "ok"
+
+
+class PaperInfo(BaseModel):
+    """Section A (spec 6.3.1). Authors and publication details are not extracted from the PDF, so they are absent."""
+
+    title: str | None = None
+    materials: list[Material] = []
+    review_date: str
+    instruction: str = ""
+    instruction_source: Literal["text", "voice", "default"] = "default"
+    depth: Literal["quick", "standard", "thorough"] = "standard"
+    focus: list[str] = []
+    tasks_not_run: list[NotRunItem] = []  # agents the plan did not run, with the reason
 
 
 class AuthorQuestion(BaseModel):
@@ -66,6 +97,7 @@ class Coverage(BaseModel):
 
 class Dossier(BaseModel):
     paper_id: str
+    paper_info: PaperInfo | None = None  # None only for dossiers written before X3
     summary: str  # <= 150 words, validated by code
     claims: list[Claim] = []
     claim_verdicts: list[ClaimVerdict] = []

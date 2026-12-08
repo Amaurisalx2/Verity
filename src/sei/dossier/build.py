@@ -10,8 +10,10 @@ from sei.config import Config
 from sei.dossier.recommend import recommend
 from sei.models import (
     AuthorQuestion, CheckResult, Claim, ClaimVerdict, DataCodeCheck, Dossier, EvidenceEdge, EvidenceGraph, Finding,
-    NotRunItem, PaperManifest, SourceIndex,
+    Material, NotRunItem, PaperInfo, PaperManifest, ReviewIntent, ReviewPlan, SourceIndex,
 )
+from sei.models.orchestration import AGENTS
+from sei.dossier.status import code_status, data_status, limitations, reproduction
 from sei.verify.confidence import compute_coverage
 
 _SEVERE_INGEST = {"pdf_parse_failed", "no_main_pdf"}
@@ -33,6 +35,7 @@ class PaperAnalysis:
     summary_locators: set[str] = field(default_factory=set)
     notes: list[str] = field(default_factory=list)  # why the analysis is partial or absent
     stage_log: list[dict] = field(default_factory=list)  # per-step detail for logs/stages.json
+    plan: ReviewPlan | None = None  # the Lead Investigator's plan, when one was made
     deadline: float | None = None  # time.monotonic() value after which no new model stage starts (budgets.paper_wall_seconds)
 
     def expired(self) -> bool:
@@ -49,7 +52,20 @@ def _ingest_severe(index: SourceIndex | None) -> bool:
     return bool(pages and 2 * low >= pages)
 
 
-def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str) -> Dossier:
+def _paper_info(pm: PaperManifest, analysis: PaperAnalysis, intent: ReviewIntent | None, generated_at: str) -> PaperInfo:
+    idx = analysis.index
+    title = next((u.text for u in idx.units if u.kind == "heading" and (u.structured or {}).get("title")), None) if idx else None
+    skipped = [NotRunItem(what=AGENTS[p.agent]["name"] + f" ({p.key})", reason=p.reason or p.action)
+               for p in (analysis.plan.tasks if analysis.plan else []) if p.action != "run"]
+    intent = intent or ReviewIntent()
+    return PaperInfo(
+        title=title, materials=[Material(path=f.path, cls=f.cls, size=f.size, status=f.status) for f in pm.files],
+        review_date=generated_at[:10], instruction=intent.instruction, instruction_source=intent.source,
+        depth=intent.depth, focus=list(intent.focus), tasks_not_run=skipped)
+
+
+def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str,
+                  intent: ReviewIntent | None = None) -> Dossier:
     notes = list(analysis.notes)
     code_files = [f.path for f in pm.files if f.cls == "code"]
     code_runs = {r.reported.get("script"): r for r in analysis.checks if r.check_id == "K-R01"}
@@ -81,15 +97,19 @@ def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, gener
         analysis.claims, analysis.claim_verdicts, shown, coverage, cfg,
         has_data=any(f.cls == "data" for f in pm.files), has_code=bool(code_files),
         ingest_severe=_ingest_severe(analysis.index))
+    has_data, has_code = any(f.cls == "data" for f in pm.files), bool(code_files)
     return Dossier(
         paper_id=pm.paper_id,
+        paper_info=_paper_info(pm, analysis, intent, generated_at),
         summary=summary.strip(),
         claims=analysis.claims,
         claim_verdicts=analysis.claim_verdicts,
         data_code_check=DataCodeCheck(
             verified=[f.finding_id for f in shown if f.section == "data_code" and f.class_ == "confirmation"],
             failed=[f.finding_id for f in shown if f.section == "data_code" and f.class_ == "verified_discrepancy"],
-            not_run=not_run),
+            not_run=not_run, data_status=data_status(analysis.checks, has_data),
+            code_status=code_status(analysis.checks, has_code), reproduction=reproduction(analysis.checks, has_code),
+            limitations=limitations(analysis.checks), files_reviewed=code_files),
         reporting_gaps_documented=[f.finding_id for f in shown if f.section == "reporting_gap_documented"
                                    or (f.section == "data_code" and f.class_ == "verified_discrepancy")],
         reporting_gaps_missing=[f.finding_id for f in shown if f.section == "reporting_gap_missing"],
