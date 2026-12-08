@@ -24,20 +24,20 @@ export function ClusterView({ runId, relations }: { runId: string; relations: Re
             return (
               <g key={k}>
                 <rect x={minX} y={minY} width={maxX - minX} height={maxY - minY} rx={12} fill="none" stroke="#8a93a6" strokeDasharray="1 4" />
-                <text x={minX + 8} y={minY + 15} fontSize={12} fill="#444">Cluster {k + 1}: {members.length} papers, one source of evidence</text>
+                <text x={minX + 8} y={minY + 15} fontSize={12} fill="currentColor">Cluster {k + 1}: {members.length} papers, one source of evidence</text>
               </g>
             );
           })}
           {layout.edges.map((e) => (
-            <line key={`${e.a}-${e.b}`} x1={e.ax} y1={e.ay} x2={e.bx} y2={e.by} stroke="#1d2330" strokeWidth={2}
+            <line key={`${e.a}-${e.b}`} x1={e.ax} y1={e.ay} x2={e.bx} y2={e.by} stroke="currentColor" strokeWidth={2}
               strokeDasharray={DASH[e.types[0]]}>
               <title>{`${e.a} and ${e.b}: ${e.types.map(typeLabel).join(", ")}`}</title>
             </line>
           ))}
           {layout.nodes.map((n) => (
             <Link key={n.id} to={`/run/${encodeURIComponent(runId)}/paper/${encodeURIComponent(n.id)}`} aria-label={`Open paper ${n.id}`}>
-              <rect className="node" x={n.x - W / 2} y={n.y - H / 2} width={W} height={H} rx={6} fill="#fff" stroke="#1d2330" strokeWidth={2} />
-              <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#1d2330">{n.id}</text>
+              <rect className="node" x={n.x - W / 2} y={n.y - H / 2} width={W} height={H} rx={6} fill="var(--surface)" stroke="currentColor" strokeWidth={2} />
+              <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="currentColor">{n.id}</text>
             </Link>
           ))}
         </svg>

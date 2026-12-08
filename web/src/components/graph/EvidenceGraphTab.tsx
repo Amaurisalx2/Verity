@@ -107,9 +107,9 @@ function GraphBody({ graph }: { graph: EvidenceGraph }) {
     target: e.dst,
     label: `${REL[e.relation].icon} ${e.relation}`,
     markerEnd: { type: MarkerType.ArrowClosed },
-    style: { strokeDasharray: REL[e.relation].dash || undefined, strokeWidth: 2, stroke: "#1d2330" },
-    labelStyle: { fontSize: 10, fontWeight: 600 },
-    labelBgStyle: { fill: "#fff" },
+    style: { strokeDasharray: REL[e.relation].dash || undefined, strokeWidth: 2, stroke: "var(--fg)" },
+    labelStyle: { fontSize: 10, fontWeight: 600, fill: "var(--fg)" },
+    labelBgStyle: { fill: "var(--surface)" },
     ariaLabel: `${claimLabel.get(e.src) ?? e.src} ${e.relation} ${claimLabel.get(e.dst) ?? e.dst}`,
   }));
 
@@ -130,7 +130,7 @@ function GraphBody({ graph }: { graph: EvidenceGraph }) {
       <ul className="legend" aria-label="Legend">
         {(Object.keys(REL) as EvidenceEdge["relation"][]).map((r) => (
           <li key={r}>
-            <svg width="40" height="8" aria-hidden="true"><line x1="0" y1="4" x2="40" y2="4" stroke="#1d2330" strokeWidth="2" strokeDasharray={REL[r].dash || undefined} /></svg>{" "}
+            <svg width="40" height="8" aria-hidden="true"><line x1="0" y1="4" x2="40" y2="4" stroke="currentColor" strokeWidth="2" strokeDasharray={REL[r].dash || undefined} /></svg>{" "}
             {REL[r].icon} {r}
           </li>
         ))}

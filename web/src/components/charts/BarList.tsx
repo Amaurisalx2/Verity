@@ -27,7 +27,7 @@ export function BarList({ title, data, colours, headingLevel = 3, max }: {
             <Bar dataKey="value" isAnimationActive={false} minPointSize={2}>
               {data.map((d) => <Cell key={d.name} fill={colours?.[d.name] ?? "#1f5fbf"} />)}
               <LabelList dataKey="label" content={(p: BarLabelProps) => (
-                <text x={Number(p.x) + Number(p.width) + 6} y={Number(p.y) + Number(p.height) / 2} dominantBaseline="middle" fontSize={12} fill="#1d2330">{String(p.value)}</text>
+                <text x={Number(p.x) + Number(p.width) + 6} y={Number(p.y) + Number(p.height) / 2} dominantBaseline="middle" fontSize={12} fill="currentColor">{String(p.value)}</text>
               )} />
             </Bar>
           </BarChart>

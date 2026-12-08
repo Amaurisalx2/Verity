@@ -158,3 +158,24 @@ def test_cited_data_and_code_are_fetched_into_a_copy_and_the_input_folder_is_unt
     assert (run_dir / "papers" / "P1" / "material" / "fetched" / "zenodo_1234567" / "results.csv").is_file()
     assert any("Fetched 1 file(s) the paper cites" in n and "zenodo_1234567/results.csv" in n for n in d.assessment_notes)
     assert any(m.path.endswith("fetched/zenodo_1234567/results.csv") for m in d.paper_info.materials)
+
+
+def test_usage_report_counts_the_tokens_of_a_client_the_caller_supplied(tmp_path):
+    """The web server builds its own client; llm_usage.json must show that client's calls, not zero."""
+    from sei.llm.client import LLMError
+    from sei.llm.provider import TokenLedger
+    from tests.pdfgen import references_pdf
+
+    class Stub:
+        def __init__(self):
+            self.ledger = TokenLedger(10**6, 10**6)
+            self.ledger.add("P1", "model-x", 700, 300, cost=0.01)
+
+        def complete(self, request, schema):
+            raise LLMError("stub provider")
+
+    (tmp_path / "papers" / "P1").mkdir(parents=True)
+    references_pdf(tmp_path / "papers" / "P1" / "paper.pdf")
+    run_dir = runner.run_pipeline(tmp_path / "papers", tmp_path / "out", {**OPTS, "no_llm": False}, run_id="r", llm=Stub())
+    usage = json.loads((run_dir / "llm_usage.json").read_text(encoding="utf-8"))
+    assert usage["tokens_used"] == 1000 and usage["cost_usd"] == 0.01 and usage["by_paper"]["P1"]["tokens"] == 1000

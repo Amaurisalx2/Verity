@@ -1,0 +1,51 @@
+/* The audit screens (investigation, dossier, collection) in the command center's dark theme. Variables first, so every legacy rule
+   that reads them follows; then the few hard-coded light colours; then dossier-specific typography. */
+.audit-dark {
+  --bg: #070b14; --fg: #e6edf7; --muted: #93a1b8; --border: #223049; --surface: #0f1626; --surface-2: #151f35; --accent: #6aa9ff;
+  --accent-bg: #14233d; --ok: #4ade80; --warn: #f5b84a; --bad: #ff7a85;
+  color-scheme: dark; background: var(--bg); color: var(--fg); min-height: 100vh;
+}
+.audit-dark a { color: var(--accent); }
+.audit-dark .topbar { background: #0b1220; border-bottom: 1px solid var(--border); }
+.audit-dark .topbar .brand { color: var(--fg); letter-spacing: .04em; }
+.audit-dark main { max-width: 1500px; padding: 1.4rem 1.6rem 3rem; }
+.audit-dark th { background: var(--surface-2); color: var(--fg); }
+.audit-dark td, .audit-dark th { border-color: var(--border); }
+.audit-dark tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
+.audit-dark button, .audit-dark .btn { background: var(--surface-2); color: var(--fg); border-color: var(--border); }
+.audit-dark button:hover:not(:disabled), .audit-dark .btn:hover { border-color: var(--accent); }
+.audit-dark button.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+.audit-dark input, .audit-dark select, .audit-dark textarea { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--fg); }
+.audit-dark .chip.cite.active { color: #06121f; }
+.audit-dark .card { border-radius: 10px; }
+.audit-dark .notes { background: #2a2210; border-color: #6b5518; color: #f3deaa; }
+.audit-dark .notice { background: #2a2210; color: #f3deaa; }
+.audit-dark .error-banner { background: #2c1316; color: #ffc7cc; border-color: var(--bad); }
+.audit-dark .bar-track { background: #1b2740; }
+.audit-dark .finding.focused { background: #1f2a44; outline-color: var(--accent); }
+.audit-dark .artifacts pre { background: #0a1120; color: var(--fg); }
+.audit-dark .stage-cell.running { background: #3a3012; } .audit-dark .stage-cell.done { background: #12301f; }
+.audit-dark .stage-cell.failed { background: #3a1519; } .audit-dark .stage-cell.skipped, .audit-dark .stage-cell.pending { background: #151f35; }
+.audit-dark .gnode.impacted, .audit-dark .graph-tab tr.impacted td { background: #3a3012; }
+.audit-dark .gnode { border-color: var(--border); color: var(--fg); }
+.audit-dark .react-flow__edge-textbg { fill: var(--surface); }
+.audit-dark .react-flow__edge-text { fill: var(--fg); }
+.audit-dark .react-flow__controls button { background: var(--surface-2); color: var(--fg); }
+.audit-dark .vt-header { background: var(--surface-2); }
+.audit-dark .pdf-scroll { background: #0a1120; }
+
+/* The dossier reads like a document: one column, numbered sections with a rule, clear recommendation. */
+.audit-dark .dossier { max-width: 1020px; }
+.audit-dark .dossier > section, .audit-dark .dossier section { border-top: 1px solid var(--border); padding-top: .4rem; }
+.audit-dark .dossier h3 { font-size: 1.1rem; letter-spacing: .01em; color: #cfe0ff; margin: .9rem 0 .5rem; }
+.audit-dark .dossier h4 { color: var(--muted); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; margin: 1rem 0 .3rem; }
+.audit-dark .dossier p, .audit-dark .dossier li { line-height: 1.6; }
+.audit-dark .paper-header { border: 1px solid var(--border); background: linear-gradient(180deg, #0f1626, #0b1220); border-radius: 12px; padding: 1rem 1.3rem; }
+.audit-dark .paper-header h1 { font-size: 1.5rem; letter-spacing: .005em; }
+.audit-dark .tablist { border-bottom: 1px solid var(--border); }
+.audit-dark .tablist [role="tab"] { background: transparent; border-color: transparent; color: var(--muted); }
+.audit-dark .tablist [role="tab"][aria-selected="true"] { background: var(--accent-bg); color: var(--fg); border-color: var(--border); border-bottom: 2px solid var(--accent); }
+.audit-dark .badge { border-radius: 999px; padding: .1rem .6rem; }
+.audit-dark .rec-badge { font-size: 1.05rem; padding: .25rem .8rem; }
+.audit-dark .downloads a { display: inline-block; padding: .15rem .6rem; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; margin-right: .2rem; background: var(--surface-2); }
+.audit-dark .downloads a:hover { border-color: var(--accent); }

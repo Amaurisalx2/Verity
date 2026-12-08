@@ -171,6 +171,8 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
     ledger = TokenLedger(cfg.budgets.tokens_per_paper, cfg.budgets.tokens_per_run)
     if llm is None and not options.get("no_llm"):
         llm = make_llm_client(cfg, options, run_dir, ledger)
+    elif isinstance(getattr(llm, "ledger", None), TokenLedger):
+        ledger = llm.ledger  # a client made by the caller (the web server) counts its own tokens; report those
 
     intent = interpret_instruction(options.get("instruction"), options.get("instruction_source", "text"), llm)
     (run_dir / "intent.json").write_text(intent.model_dump_json(indent=2), encoding="utf-8")

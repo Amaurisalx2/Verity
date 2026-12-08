@@ -1,10 +1,12 @@
 import { Link, Outlet } from "react-router-dom";
 import { ViewModeProvider } from "@/state/ViewMode";
+import "@/styles/audit-dark.css";
 
-/** The audit screens built before the command center: light, plain CSS. */
+/** The audit screens (investigation, dossier, collection) in the command center's dark theme (styles/audit-dark.css). */
 export function LegacyLayout() {
   return (
     <ViewModeProvider>
+      <div className="audit-dark">
       <header className="topbar">
         <Link to="/" className="brand">Verity</Link>
         <Link to="/runs">All investigations</Link>
@@ -13,6 +15,7 @@ export function LegacyLayout() {
       <main>
         <Outlet />
       </main>
+      </div>
     </ViewModeProvider>
   );
 }
