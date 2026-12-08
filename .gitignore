@@ -1,6 +1,6 @@
 .env
 .venv/
-runs/
+/runs/
 .cache/
 __pycache__/
 *.egg-info/
