@@ -1,0 +1,33 @@
+// Aliases for the types generated from the FastAPI OpenAPI schema (npm run gen:api). Never hand-write API shapes.
+import type { components } from "./schema";
+
+type S = components["schemas"];
+export type Finding = S["Finding"];
+export type Citation = S["Citation"];
+export type Claim = S["Claim"];
+export type ClaimVerdict = S["ClaimVerdict"];
+export type ClaimWithVerdict = S["ClaimWithVerdict"];
+export type CheckResult = S["CheckResult"];
+export type CheckDetail = S["CheckDetail"];
+export type Dossier = S["Dossier"];
+export type Coverage = S["Coverage"];
+export type EvidenceGraph = S["EvidenceGraph"];
+export type GraphNode = S["GraphNode"];
+export type EvidenceEdge = S["EvidenceEdge"];
+export type FindingDetail = S["FindingDetail"];
+export type Locator = S["Locator"];
+export type BBox = S["BBox"];
+export type ResolveResult = S["ResolveResult"];
+export type DataWindow = S["DataWindow"];
+export type RunInfo = S["RunInfo"];
+export type RunStatus = S["RunStatus"];
+export type PaperStatus = S["PaperStatus"];
+export type StageState = S["StageState"];
+export type PaperRow = S["PaperRow"];
+export type CollectionPayload = S["CollectionPayload"];
+export type CollectionSummary = S["CollectionSummary"];
+export type Relation = S["Relation"];
+export type Health = S["Health"];
+export type StartRunRequest = S["StartRunRequest"];
+export type StartRunResponse = S["StartRunResponse"];
+export type RerunResponse = S["RerunResponse"];

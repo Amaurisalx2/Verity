@@ -1,0 +1,6 @@
+.chart-block { margin: .6rem 0; }
+.chart-block h3 { font-size: 1rem; margin: .2rem 0; }
+.chart-table { width: auto; font-size: .9em; margin-top: .3rem; }
+.chart-table td:last-child, .chart-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: .6rem; font-size: .85em; margin: .2rem 0; }
+.chart-legend .sw { display: inline-block; width: .8rem; height: .8rem; border: 1px solid #0006; margin-right: .25rem; vertical-align: -1px; }

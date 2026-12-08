@@ -1,0 +1,21 @@
+.graph-tab .flow { height: 520px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.gnode { position: relative; min-width: 230px; max-width: 280px; padding: .35rem .8rem; background: var(--surface); border: 2px solid var(--fg); font-size: 12px; line-height: 1.3; }
+.gnode .gtype { font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: .04em; display: flex; gap: .4rem; align-items: center; }
+.gnode .gstatus { margin-left: auto; font-weight: 700; }
+.gnode .glabel { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.gnode.shape-claim { border-radius: 999px; padding-left: 1.1rem; padding-right: 1.1rem; }
+.gnode.shape-table { border-radius: 2px; }
+.gnode.shape-figure { border-radius: 14px 2px 14px 2px; }
+.gnode.shape-section { border-radius: 2px; border-style: dotted; }
+.gnode.shape-analysis { border-radius: 2px; border-style: double; border-width: 5px; }
+.gnode.shape-dataset { border-radius: 2px; border-bottom-width: 6px; }
+.gnode.shape-code_file { border-radius: 2px; border-style: dashed; }
+.gnode.shape-check { border-radius: 10px; border-style: dashed; border-width: 3px; }
+.gnode.impacted { background: #fff3c4; box-shadow: 0 0 0 3px #c98a00; }
+.gnode.selected { box-shadow: 0 0 0 3px var(--accent); }
+.gnode.dim { opacity: .55; }
+.graph-tab .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85em; margin: .4rem 0; padding: 0; list-style: none; }
+.graph-tab .legend svg { vertical-align: middle; }
+.graph-tab table button { padding: .1rem .5rem; }
+.graph-tab tr.impacted td { background: #fff3c4; }
+.graph-tab tr.selected td { outline: 2px solid var(--accent); outline-offset: -2px; }

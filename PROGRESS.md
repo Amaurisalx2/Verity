@@ -2,35 +2,50 @@
 
 ## Current milestone
 
-**M4 (data recomputation): done and verified offline with a scripted planner.** M0 to M3 are done. M2 and M4's planner
-are still not run against the live models (no API keys). Next: M5 (code execution and review). Docker Desktop is running
-now (server 28.3.2), so the sandbox tests can run.
+**M8 (API and viewer): done and verified, including a browser walk-through.** M0 to M7 are done. Every model-backed
+step is still tested only with scripted responses (no API keys). Next: M9 (hardening and delivery: README, failure-matrix
+tests, budget handling, a run on real papers).
 
-Verified after the last edit: full `pytest` (477 tests, about 1.5 min) passes; offline `sei eval` still meets every M3
-target. `tests/integration/test_m4_acceptance.py` runs the real interpreter, comparison, findings and dossier on
-generated papers with a scripted recompute plan: injection 3 is detected at the injected table cell, the clean paper
-recomputes all mapped values with no discrepancy, and a low-confidence mapping gives a question.
+Verified after the last edit: full `pytest` (625 tests, about 3.7 min), and in `web/`: `npm test` (74 tests), `npm run
+typecheck` and `npm run build`. I also drove the built viewer in a real browser against `runs/demo` (start a run from the
+UI, run overview and papers table, a text citation highlighted on the PDF page, a code citation with the cited lines
+marked, the reported-versus-recomputed panel in Auditor view, the evidence graph tab, the collection screen with side by
+side conflicts, a cluster diagram and charts). Not driven in the browser: the live stage matrix mid-run (the reducer is
+unit-tested and the event stream is tested through the API), keyboard use of the tabs, file upload from the UI, and
+table-cell and figure highlights beyond one table cell. Nothing is committed since the M4 commits.
+
+Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
+For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
+with scripted model answers. After an API change run `npm run gen:api` in `web/` with the project virtualenv active.
 
 **Before the first real run:** set `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` (Kimi K3 needs a one-off top-up of at least
 $1 to unlock), then run `sei check-llm`. It sends one tiny structured request per tier and prints OK or the reason.
 
-## Evaluation metrics (latest `sei eval`, mode `--no-llm`, 26 synthetic papers, seeds 7 and 21)
+## Evaluation metrics (latest `sei eval`, no model, sandbox on, 36 synthetic papers, seeds 7 and 21)
 
 | Metric | Value | Target |
 | --- | --- | --- |
-| Citation validity | 100% (34/34) | 100% |
-| Recall, deterministic types (1, 2, 4 to 8) | 100% (14/14) | at least 90% |
-| Locator accuracy | 100% (14/14) | at least 95% |
-| False-alarm rate (medium or above, clean and decoy papers) | 0.000 (0 alarms, 10 papers) | at most 0.05 |
-| Calibration (high-confidence findings that are correct) | 100% (22/22) | at least 95% |
-| Dossier completeness | 100% (26/26) | 100% |
-| Seconds per paper | 3.1 | reported |
+| Citation validity | 100% (84/84) | 100% |
+| Recall, deterministic types (1, 2, 4 to 10) | 100% (18/18) | at least 90% |
+| Locator accuracy | 100% (18/18) | at least 95% |
+| False-alarm rate (medium or above, clean and decoy papers) | 0.000 (10 papers) | at most 0.05 |
+| Unrunnable-code discrepancies (injection 14) | 0 of 2; both reported as `not_run` | 0 |
+| Calibration (high-confidence discrepancies that are correct) | 100% (47/47) | at least 95% |
+| Discrepancies on injection-15 papers | 0 (2 papers) | 0 |
+| Dossier completeness | 100% (36/36) | 100% |
+| Collection relation recall (scenario S12, injection 12) | 100% (1/1) | reported |
+| Spurious relations in the collection scenarios | 0 | 0 |
+| Relation citation coverage (a citation in every paper of each relation) | 100% (1/1) | 100% |
+| Collection summary within 600 words and four sections | 2/2 | all |
+| Seconds per paper | 6.5 (includes sandbox runs) | reported |
 | Verdict accuracy, injection 11 | not scored: needs the language model | reported |
 
-Injections 9, 10, 12 to 15 belong to M5 to M7. Injection 3 (M4) needs the recompute planner, so like 11 it is generated but skipped without `--llm`. Injection 11 (text says "no significant difference" while the table
-is significant) needs claim extraction and verdicts, so it is generated but skipped without `--llm`. Run
-`sei eval <dir> --llm` once keys exist. The synthetic set is small and deterministic: these numbers show the checks
-work on the paper layout the generator produces, not on arbitrary real papers.
+Injections 3, 11 and 15 need a model (recompute planner; claim extraction and verdicts; methodology auditor), so they are
+generated but skipped without `--llm`. Collection scenarios: S00 (control), S12 (injection 12, data reuse; scored
+without a model) and S13 (injection 13, opposing directions; needs a model, scripted in `test_m7_acceptance.py`). Calibration counts knock-on findings as correct through
+`collateral_check_ids` in the ground truth (for example, an injected p-value also makes the supplied code disagree with
+the paper). The synthetic set is small and deterministic: the numbers show the checks work on the layout the generator
+produces, not on arbitrary real papers.
 
 ## What exists
 
@@ -54,6 +69,24 @@ work on the paper layout the generator produces, not on arbitrary real papers.
 - M4: `checks/data_recompute.py` (declarative interpreter with an allowlist, comparison by the plan 7.1 rule,
   integrity checks), `agents/planner.py` and `llm/prompts/recompute.py` (strong-tier planner), `run_data_stage` in
   `pipeline/stages.py` (integrity always; recomputation only with a model), injection 3 in `eval/inject.py`.
+- M8: `api/` (`app.py` all endpoints of plan 11.1, `db.py` SQLite mirror via SQLAlchemy, `manager.py` run start and
+  re-run through the `JobRunner`, `store.py` validated read access, `schemas.py`), `pipeline/events.py` (progress events
+  in `runs/<id>/events.jsonl`), `sei serve`, `sei rebuild-db`, `scripts/export_openapi.py`, `scripts/make_demo_run.py`,
+  `web/` (React 18, TypeScript, Vite, React Router, TanStack Query, pdfjs-dist, Recharts, React Flow, CodeMirror 6;
+  API types generated from the OpenAPI schema), and the self-contained `dossier.html` appendix of citations with quotes
+  and page references (plan 12.7).
+- M7: `collection/load.py`, `data_relations.py` (hash, row overlap, identifiers, numeric conflict, clusters),
+  `conflicts.py` (claim tags, same-hypothesis pairing, conflict detection and classification, named cohorts), `gaps.py`,
+  `summary.py` (build, render, validate), `analyze.py` (orchestration, citation validation of every relation);
+  prompts `collection_tag`, `collection_hypothesis`, `collection_conflict`; `eval/collection.py`; `sei eval` scores the
+  collection scenarios too.
+- M6: `verify/guard.py` (parser-agreement guard), `verify/skeptic.py` (skeptic pass), `agents/methodology.py` with
+  `verify/concerns.py` (S4d), `ingest/render.py` (page and cell images), prompts `skeptic`, `vision_cell`, `methodology`,
+  `combine_findings` in `pipeline/stages.py` applies guard then skeptic before numbering, injection 15 in `eval/`.
+- M5: `checks/code_static.py` (ast-based static review, K-C01 to K-C05), `checks/code_runner.py` (Docker sandbox),
+  `checks/code_compare.py` (output against the paper), `checks/code_check.py` (orchestration, K-R01 and K-R02),
+  `agents/code_reviewer.py` with `llm/prompts/code_review.py` (strong-tier proposals of constant pairs),
+  `docker/sandbox/Dockerfile`, `sei build-sandbox`, injections 9, 10 and 14 in `eval/`.
 - M3, under `src/sei/checks/` and `eval/`:
   - `checks/rounding.py` (plan 7.1 rule and interval propagation), `view.py` (tables, group sizes, test statistics
     and group summaries parsed once per paper), `sample.py` (total N mentions), `stat_checks.py` (K-S01 to K-S08),
@@ -162,15 +195,125 @@ M4:
 44. Without a model, `--no-llm` runs only the integrity checks and the dossier says the recomputation was skipped. I did not
     add a heuristic planner: the plan assigns the mapping to the strong model, and a guess would risk false discrepancies.
 
-## Not in M2 (by plan or by choice)
+M5:
+45. Sandbox (plan 14.2) as specified: fresh container per run, `--network none`, `--read-only`, `--cap-drop ALL`,
+    `no-new-privileges`, user 65534, pids, memory and CPU limits, a 256 MB tmpfs, and a fresh copy of only the supplied
+    regular files mounted as `/work`. The host enforces the wall-clock limit and kills the container, and kills it on an
+    output flood. Tests prove: no network, read-only root, non-root, original folder untouched, host files and the Docker
+    socket invisible, timeout kill, output cap, and that a missing image runs nothing. There is no host fallback.
+46. Check ids: `K-R01` (type `code_run`, one per script: `pass` = ran to completion, `not_run` = could not run,
+    `not_applicable` = library module), `K-R02` (type `code_reproduction`, one per reported value that the output
+    reproduces or contradicts), `K-C01` missing input file, `K-C02` absolute path, `K-C03` unseeded randomness, `K-C04`
+    package versions not stated, `K-C05` constant differs from the paper. K-C01 to K-C04 are facts about the files, so
+    they become `missing_information` findings (section Reporting gaps, missing information), never discrepancies.
+47. Failure to run: `not_run` with the plan's wording ("The supplied code could not be executed in the review environment:
+    <reason>. This does not indicate an error in the reported results."), categories missing dependency, missing data
+    file, timeout, resource (memory, output flood, GPU libraries, data file above `sandbox.max_input_bytes`), runtime
+    error, unsupported language, sandbox unavailable, disabled (`--no-code`). It becomes a `not_run` finding and a line
+    in "Could not be run"; it never creates a discrepancy (injection 14 scores 0).
+48. Entry points: README commands in order, else scripts named main, run_all, run, analysis and similar, else all scripts
+    alphabetically; a module imported by another script is not run on its own; at most 10 scripts. Not implemented:
+    Makefile, notebooks (not indexed since M1) and R (the image has no R; R and other languages are `not_run` with
+    reason unsupported language).
+49. Comparison: a reported number (table cell mean, SD, count, percentage; text t, F, chi2, z, r, p, d) is reproduced if
+    an output number with the same label context is within the plan 7.1 tolerance, or, for values with two or more
+    decimals, any output number is. It is a mismatch only when exactly one output number matches its label context and
+    differs; with several label matches or none, the value is `not_found` (informational, never a failure). Output is
+    stdout plus new text files. Unseeded randomness: up to 3 runs; tolerance is widened by the spread between runs when
+    the runs print the same structure.
+50. K-R02 findings use method `code_run`: high confidence when reproduced, medium when not (high only if requirements
+    are pinned and the run is seeded); a K-R02 discrepancy is `medium`, `high` when linked to a primary claim. K-C05 is
+    `text_comparison` (code reads the constant with `ast` and the paper number from the parsed text) and `medium`. The
+    significance level is compared deterministically; other constants (thresholds, folds) are proposed by the strong
+    model and kept only if code verifies the constant name, its literal value, the paper number and that they differ
+    (a fraction against a percentage is ignored).
+51. Synthetic papers now ship a pinned `requirements.txt`, otherwise every clean paper would carry a K-C04 note. Dossier
+    effect: failed K-R02 and K-D findings list under Data and code check (Failed) and under documented reporting gaps.
 
-- Vision transcription of tables and figures (Kimi K3 has image input and the client supports images; the S1 fallback
-  and the parser-agreement guard that use it are M6, figure transcription is on the cut line).
-- Skeptic pass, methodology audit, code-derived candidates, missing-information findings, `not_run` findings for
-  failed table extraction (M3 to M6).
+M6:
+52. Parser-agreement guard: a verified discrepancy citing a table cell is kept only if both table extractors read the cell
+    the same way (`extractors_agree` is not false and `alt_value` equals `value` after normalising spaces, commas and
+    minus signs). On disagreement the cell is re-read from a 200 dpi crop of the page by the vision model; the finding
+    stays only if that reading equals the value the finding relied on. Otherwise (illegible, different, no model, page
+    budget used up) it is demoted in place to `missing_information` in the questions section, severity low, method none.
+    The synthetic papers never trigger it (their extractors agree); it is covered by unit tests with a disagreeing cell.
+53. Skeptic pass: runs only for verified discrepancies of severity high or critical, and for discrepancies citing
+    vision-transcribed cells (plan 9.5). The strong model gets the cited units (code lines included) and up to two page
+    images at 110 dpi, within `budgets.max_vision_pages_per_paper` (shared with the guard). `upheld` keeps the finding;
+    `weakened` lowers severity and confidence one level and appends a note; `overturned` drops it (`skeptic_overturned`,
+    kept in `findings.json`). Model-judged findings get confidence re-derived with plan 8.2; code-derived ones are lowered
+    one level. Without a model the pass is skipped and a note says how many findings were not re-examined.
+54. Methodology auditor (S4d): methods, abstract, discussion and conclusion paragraphs plus the claims go to the strong
+    model, at most 8 concerns. Code keeps a concern only if every cited unit was shown to the model, its quote validates,
+    the wording has no accusatory term (fraud, fabricated, deliberate, manipulated, misleading and similar), and the
+    entailment check passes (partial lowers severity to low). Findings are `methodological_concern`, severity at most
+    medium, method `llm_entailed` (confidence medium), listed under documented reporting gaps and fed to the author
+    questions. S4d runs after claim extraction, so it does not run when claim extraction failed.
+55. Not implemented: the `unstated_assumption` confidence modifier is never set (no check relies on an assumption the
+    paper leaves unstated); figure transcription and vision-based table fallback for image-only tables remain on the
+    plan's cut line (the guard's vision step covers only cells where the two extractors disagree).
+
+M7:
+56. S7 reads the finished run directory (source index, dossier, findings per paper) and writes `relations.json`,
+    `summary.json`, `summary.md` and, when a model tagged claims, `claim_tags.json`. A relation is kept only if each of its
+    papers has at least one citation that passes the citation validator (data cells are read back from the data file).
+    A failure inside S7 is a note in the summary, never a missing file.
+57. Shared data: `identical_data` (same SHA-256; method hash; high), `overlapping_data` (column-name Jaccard at least 0.8,
+    at least 3 shared columns, at least 5 identical rows and at least 20% of the smaller file by row hash on the shared
+    columns; high from 80% overlap, else medium), `same_source_cited` (the same Zenodo, Dryad, Figshare, OSF, GEO, GitHub
+    or NCT identifier found in a paper's text; DOIs, URLs and identifiers found only in reference lists are ignored
+    because two papers citing one article share no data, and reference entries have no locator to cite), and
+    `possible_overlap` (the same normalised cohort name tagged by the model; medium; the text says only "possible overlap").
+    Papers joined by a strong relation form a cluster and are described as one source of evidence. "Similar sample
+    description and author names" is not implemented (authors are not extracted).
+58. Conflicts: the model tags each claim (population, exposure, outcome, direction, significance); code pairs each claim
+    with its best-matching claim in every other paper by word overlap of exposure and outcome (at least 0.5; this replaces
+    embedding similarity, which is on the plan's cut line), the model confirms same-hypothesis pairs, and code decides
+    the conflict (different directions, or different significance). The model then says `direct` or `explained` and cites
+    documented differences; a difference counts only if every unit it cites was shown to the model and its wording is
+    not accusatory. Types: `conflict`, `subgroup_difference` (explained), `agreement`. Confidence is medium (model-tagged).
+    The CI non-overlap rule of plan 10.2 step 3 is not implemented (effect measures are not comparable without a scale).
+59. Numeric conflict: only the total sample size, for papers that share data (low confidence; different subsets can explain
+    it). Research lineage (plan 10.3, first on the cut line) is not implemented.
+60. Gaps and cross-cutting issues are written by code from the dossiers (no model), each naming papers and `Paper:F-nnn`
+    finding ids: no data, no code or code that could not run, total N below `collection.small_sample_n` (30), clusters
+    needing replication, conflicts needing resolution, populations studied once, recurring check families, claims never
+    verified by code. The plan has a model phrase these; templates avoid any unvalidated wording.
+61. The summary counts header, section titles and notes toward the 600-word limit, shortens by dropping trailing items
+    (said in a note and in the last bullet), and is checked by `validate_collection`: every locator must be backed by a
+    relation citation, every `Paper:F-nnn` must be a verified finding of that paper, four sections, within the limit.
+
+M8:
+62. The API is a thin layer over the run files; the SQLite mirror (`runs/sei.db`) holds runs, papers, stage runs, findings
+    and relations and serves the paper list and the findings filters. A run is indexed when it finishes (or on first
+    request for a run made by the CLI); `sei rebuild-db` recreates every row from the files.
+63. Security: the server has no login, so `sei serve` binds to 127.0.0.1 by default. `POST /api/runs` takes only folders
+    inside `--input-root` (default: the current folder). Uploads are extracted with the hostile-archive-safe extractor;
+    `/file` serves only paths listed in the paper's manifest; every id from a URL is validated; dossier HTML is served with a
+    restrictive Content-Security-Policy; the viewer renders paper text only as text nodes.
+64. Progress is published as events in `runs/<id>/events.jsonl` (run, paper and stage events) and streamed as SSE. The
+    per-stage events come from the stage log, so a stage appears as running only for the stages that the runner starts
+    itself (S1, S4a, S4b, S4c, S2 and S7); the others show as running when the paper does and as done when they finish.
+65. Added beyond the plan's endpoint list: `POST /api/runs/upload`, `GET .../checks` (all checks of a paper) and
+    `GET .../data` (windows of a data file for the virtualized table).
+66. `POST .../stages/{stage}/rerun` validates the stage and re-runs the whole paper (model answers come from the response
+    cache, so unchanged inputs cost no tokens), then refreshes the collection analysis. Re-running one stage on its own
+    from cached upstream outputs is not implemented, and the response says so.
+67. Bug found while checking the viewer and fixed: the collection and dossier validators treated a locator followed by a
+    full stop as an unbacked locator, so the demo summary carried a false validation note. The M7 tests now assert that no
+    such note appears.
+
+## Still open after M8
+
+- Vision transcription of whole tables and figures (the S1 fallback for image-only tables) and `not_run` findings for
+  failed table extraction: on the plan's cut line, not built. The guard's vision step only re-reads single cells.
+- Hardening and delivery (M9). Research lineage (10.3) and the CI-overlap rule are not built. Keyboard and screen-reader
+  use of the viewer was designed for (ARIA tabs, text equivalents for charts and the graph) but not tested with assistive
+  technology. The built bundle is large (the pdf.js worker is 1.4 MB).
 
 ## Known limits
 
+- K-S02 and K-A03 read the sign of an estimate written as "8.3 points lower" from the wording; an unsigned estimate next to a negative interval without such a word is `not_applicable`.
 - M3: K-S08 (plausibility) needs Min and Max columns in the same table row; a range stated only in prose is not used.
   K-A02 needs a row or column headed Total. K-A03 compares only labelled statistics, CIs and "X points higher" or
   "difference was X" phrasing, not percentages. These patterns are what the synthetic papers and the unit tests cover;

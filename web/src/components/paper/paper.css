@@ -1,0 +1,57 @@
+.audit-left { min-width: 0; }
+.paper-header h1 { font-size: 1.3rem; margin: .2rem 0; }
+.paper-header h2 { font-size: 1rem; }
+.title-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+.mode-toggle { display: inline-flex; gap: .3rem; }
+.fid { font-family: var(--mono); font-weight: 700; margin-right: .3rem; }
+.rec-badge { font-size: 1rem; }
+.notes { background: #fff8e1; border: 1px solid #e3c766; border-radius: 6px; padding: .4rem .8rem; margin: .5rem 0; }
+.notes ul { margin: .2rem 0; padding-left: 1.2rem; }
+.bars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.bars { margin: 0; }
+.bars figcaption { font-weight: 600; margin-bottom: .2rem; }
+.bars ul { list-style: none; margin: 0; padding: 0; }
+.bars li { display: grid; grid-template-columns: 11rem 1fr 4rem; gap: .5rem; align-items: center; font-size: .85rem; margin: .15rem 0; }
+.bar-track { background: #e8ebf2; height: .7rem; border-radius: 3px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); }
+.bar-num { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.tablist { display: flex; gap: .2rem; border-bottom: 2px solid var(--border); margin: .8rem 0 .6rem; flex-wrap: wrap; }
+.tablist [role="tab"] { border-radius: 6px 6px 0 0; border-bottom: none; margin-bottom: -2px; }
+.tablist [role="tab"][aria-selected="true"] { background: var(--accent-bg); border-color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--accent-bg); }
+[role="tabpanel"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.paper-error { border-color: var(--bad); color: var(--bad); }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-bottom: .5rem; }
+.filter { display: flex; flex-direction: column; font-size: .8rem; gap: .1rem; }
+.filter select { font: inherit; padding: .25rem; max-width: 16rem; }
+.finding-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.finding-head h4 { margin: 0; font-size: 1rem; flex: 1 1 12rem; }
+.finding .row { display: flex; flex-wrap: wrap; gap: .3rem .5rem; align-items: baseline; margin: .3rem 0; }
+.finding .label { font-weight: 600; min-width: 6.5rem; font-size: .85rem; }
+.finding.focused { outline: 3px solid #c98a00; background: #fffbea; }
+.finding.dropped { border-style: dashed; }
+.dropped-reason { color: var(--warn); }
+.cites { list-style: none; margin: 0; padding: 0; flex: 1; }
+.cites li { margin: .15rem 0; }
+.quote { display: block; margin: .1rem 0 .3rem 1rem; font-size: .85rem; color: var(--muted); }
+.finding-panel { margin-top: .6rem; border-top: 1px solid var(--border); padding-top: .4rem; }
+.pp-kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .6rem; }
+.pp-kv h5, .artifacts h5 { margin: .3rem 0; }
+.pp-kv dl { margin: 0; font-size: .85rem; }
+.pp-kv dl > div { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr; gap: .4rem; border-bottom: 1px dotted var(--border); padding: .1rem 0; }
+.pp-kv dt { font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.pp-kv dd { margin: 0; overflow-wrap: anywhere; }
+.artifacts ul { list-style: none; padding: 0; margin: 0; }
+.artifacts li { margin: .2rem 0; }
+.artifacts pre { max-height: 18rem; overflow: auto; background: #f1f3f8; border: 1px solid var(--border); padding: .5rem; font-size: .8rem; white-space: pre-wrap; }
+.plain { list-style: none; padding: 0; margin: 0; }
+.stmt { margin: .4rem 0; padding-left: .6rem; border-left: 3px solid var(--border); }
+.claims li { margin: .5rem 0; }
+.impact { padding-left: 1.2rem; }
+.dossier section { margin-bottom: 1.2rem; }
+.dossier h4 { margin: .6rem 0 .2rem; font-size: .95rem; }
+a.chip { text-decoration: none; font-family: var(--mono); }
+.downloads { margin-bottom: 0; }
+.audit-left button, .audit-left select { color: var(--fg); }
+.audit-left button.primary { color: #fff; }
+.audit-left button:disabled { color: var(--muted); cursor: not-allowed; }
+.pp-kv dd .chip { border-radius: 6px; overflow-wrap: anywhere; }
