@@ -1,6 +1,6 @@
 """Provider-backed LLM client for OpenAI-compatible chat completions (plan 9.1).
 
-One implementation serves both configured models (DeepSeek V4.1 Flash as `cheap`, Kimi K3 as `strong`):
+One implementation serves both configured models (DeepSeek V4.1 Flash as `cheap`, DeepSeek V4 Pro as `strong`):
 schema-constrained output (strict `json_schema` where supported, `json_object` plus the schema in the prompt
 otherwise), one repair call on invalid output, retries with backoff, a disk cache keyed on (model, prompt
 version, rendered inputs), per-paper and per-run token budgets, image input, and a full call log with the API
@@ -240,8 +240,10 @@ class OpenAICompatClient:
     def complete(self, request: LLMRequest, schema: type[T]) -> T:
         spec = self._spec(request.tier)
         tier: Tier = self.force_tier or request.tier
-        if request.images and not spec.supports_images and self.cfg.models.strong.supports_images:
-            spec, tier = self.cfg.models.strong, "strong"  # page images stay on the model that can read them, even under --cheap
+        if request.images and not spec.supports_images:  # page images go to whichever tier can read them, even under --cheap
+            other: Tier = "strong" if tier == "cheap" else "cheap"
+            if getattr(self.cfg.models, other).supports_images:
+                spec, tier = getattr(self.cfg.models, other), other
         key = cache_key(spec.name, request)
 
         path = self._cache_path(key)

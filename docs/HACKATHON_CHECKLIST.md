@@ -50,7 +50,7 @@ supplements, data and code. See `README.md`.
 | Output format: any clear format | Met | Markdown, JSON and HTML are all written |
 | Several papers in parallel is optional | Met | up to four papers run at once; each is reviewed independently |
 | Evaluation papers may be from any field and may lack data or supplements | Partly | the system does not need data or code (it then says what could not be checked) and fetches cited resources. The prompts and checks were written around statistics-reporting papers; other fields are untested |
-| API keys: do not store keys; read them from an environment variable; say which variable and model in the README | Met | `OPENROUTER_API_KEY`; models `deepseek/deepseek-v4-flash` and `moonshotai/kimi-k3`; both are set in `config/default.yaml`, so another provider is a config change. No key is in the repository (checked by `git grep`) |
+| API keys: do not store keys; read them from an environment variable; say which variable and model in the README | Met | `OPENROUTER_API_KEY`; models `deepseek/deepseek-v4.1-flash` and `deepseek/deepseek-v4-pro`; both are set in `config/default.yaml`, so another provider is a config change. No key is in the repository (checked by `git grep`) |
 | Speed and cost count; report time and estimated cost per paper in the write-up | Gap until measured | every run writes `llm_usage.json` with tokens, cost in US dollars (from OpenRouter) and seconds per paper. The numbers for the write-up must come from a real run and do not exist yet |
 | No time or cost limit is imposed | Met | `--budget-paper-tokens` and `--budget-run-tokens` exist as a safeguard, defaults are generous |
 | A user interface is optional; give clear run instructions | Met | `README.md` quick start; `docs/DEPLOY.md` for Docker |

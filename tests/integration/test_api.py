@@ -35,7 +35,7 @@ def get(env, url, **kw):
 
 def test_health_reports_models_keys_and_sandbox(env):
     h = get(env, "/api/health").json()
-    assert h["status"] == "ok" and h["models"]["strong"] == "moonshotai/kimi-k3" and set(h["keys_present"]) == {
+    assert h["status"] == "ok" and h["models"]["strong"] == "deepseek/deepseek-v4-pro" and set(h["keys_present"]) == {
         "OPENROUTER_API_KEY"} and isinstance(h["sandbox_usable"], bool)
 
 

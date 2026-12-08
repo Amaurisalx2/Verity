@@ -30,7 +30,7 @@ issues that recur.
 | For | You need |
 | --- | --- |
 | Everything | Python 3.11 or newer |
-| Model stages (claims, evidence mapping, entailment, skeptic, methodology audit, collection comparison) | One key, `OPENROUTER_API_KEY` (https://openrouter.ai), serves both tiers: `deepseek/deepseek-v4-flash` (cheap) and `moonshotai/kimi-k3` (strong). Without a key everything deterministic still runs |
+| Model stages (claims, evidence mapping, entailment, skeptic, methodology audit, collection comparison) | One key, `OPENROUTER_API_KEY` (https://openrouter.ai), serves both tiers: `deepseek/deepseek-v4.1-flash` (cheap) and `deepseek/deepseek-v4-pro` (strong). Without a key everything deterministic still runs |
 | Running the supplied code | Docker (Docker Desktop on Windows or macOS). Code never runs outside the container |
 | The viewer | Node 20 or newer, only to build it once |
 
@@ -75,12 +75,11 @@ for prompt iteration), `--no-llm` (ingestion and deterministic checks only), `--
 unchanged input spend no tokens. When a budget is used up the run still finishes: every paper gets a dossier and the
 notes and coverage say what was not assessed. Keys are read from the environment only and never logged.
 
-**Which variable and models.** `OPENROUTER_API_KEY` is the only variable. The cheap model is `deepseek/deepseek-v4-flash` and the
-strong model is `moonshotai/kimi-k3`, both through https://openrouter.ai/api/v1. To use a different OpenAI-compatible provider
+**Which variable and models.** `OPENROUTER_API_KEY` is the only variable. The cheap model is `deepseek/deepseek-v4.1-flash` and the
+strong model is `deepseek/deepseek-v4-pro`, both through https://openrouter.ai/api/v1. To use a different OpenAI-compatible provider
 or model, change `base_url`, `api_key_env` and `name` under `models:` in `config/default.yaml`; nothing else needs to change
 (`reasoning_style: native` sends DeepSeek/Moonshot-style fields instead of OpenRouter's `reasoning` object). The environment variables `SEI_LLM_BASE_URL`, `SEI_LLM_KEY_ENV` (the name of the variable that holds the key), `SEI_MODEL_CHEAP`
-and `SEI_MODEL_STRONG` override those settings without editing the file. Page images are always sent to the strong model (the cheap
-one is text only), also under `--cheap`.
+and `SEI_MODEL_STRONG` override those settings without editing the file. Page images always go to the cheap model, which reads them (the strong one is text only), also under `--cheap`.
 
 **Cited data and code.** After reading a paper, Verity downloads the repositories and data records the paper itself names
 (GitHub, Zenodo, Figshare, OSF) when the folder has no code or no data, within size limits and only from those hosts. They go into a

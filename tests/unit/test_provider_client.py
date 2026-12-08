@@ -297,7 +297,7 @@ def test_default_config_uses_openrouter_with_one_key_for_both_tiers():
     cfg = load_config()
     assert cfg.models.cheap.base_url == cfg.models.strong.base_url == "https://openrouter.ai/api/v1"
     assert cfg.models.cheap.api_key_env == cfg.models.strong.api_key_env == "OPENROUTER_API_KEY"
-    assert (cfg.models.cheap.name, cfg.models.strong.name) == ("deepseek/deepseek-v4-flash", "moonshotai/kimi-k3")
+    assert (cfg.models.cheap.name, cfg.models.strong.name) == ("deepseek/deepseek-v4.1-flash", "deepseek/deepseek-v4-pro")
 
 
 def test_openrouter_requests_use_the_reasoning_object_usage_accounting_and_provider_routing():
@@ -308,9 +308,9 @@ def test_openrouter_requests_use_the_reasoning_object_usage_accounting_and_provi
     assert str(cheap.requests[0].url) == "https://openrouter.ai/api/v1/chat/completions"
     assert cheap.requests[0].headers["authorization"] == f"Bearer {SECRET}" == strong.requests[0].headers["authorization"]
     assert cheap.requests[0].headers["x-title"] == "Verity"
-    assert cb["model"] == "deepseek/deepseek-v4-flash" and cb["reasoning"] == {"enabled": False} and cb["temperature"] == 0.0
+    assert cb["model"] == "deepseek/deepseek-v4.1-flash" and cb["reasoning"] == {"enabled": False} and cb["temperature"] == 0.0
     assert cb["response_format"] == {"type": "json_object"} and "thinking" not in cb and "reasoning_effort" not in cb
-    assert sb["model"] == "moonshotai/kimi-k3" and sb["reasoning"] == {"effort": "high"} and "temperature" not in sb
+    assert sb["model"] == "deepseek/deepseek-v4-pro" and sb["reasoning"] == {"effort": "high"} and "temperature" not in sb
     assert sb["response_format"]["type"] == "json_schema" and "thinking" not in sb and "reasoning_effort" not in sb
     for b in (cb, sb):
         assert b["usage"] == {"include": True} and b["provider"] == {"require_parameters": True}
@@ -334,16 +334,16 @@ def test_a_missing_openrouter_key_names_the_one_variable(capsys):
     assert "OPENROUTER_API_KEY" in out and s.requests == []
 
 
-def test_images_stay_on_the_strong_model_even_when_every_call_is_forced_to_the_cheap_tier(tmp_path):
+def test_images_go_to_the_tier_that_reads_them_even_when_the_request_names_the_other(tmp_path):
     png = tmp_path / "p.png"
     png.write_bytes(b"x")
     cfg = load_config()
     s = Server(_or_response(json.dumps(GOOD)))
-    _client(s, cfg=cfg, env=OR_ENV, force_tier="cheap").complete(_req("cheap", images=[LLMImage.from_file(png)]), Answer)
-    assert s.body()["model"] == "moonshotai/kimi-k3" and isinstance(s.body()["messages"][1]["content"], list)
+    _client(s, cfg=cfg, env=OR_ENV).complete(_req("strong", images=[LLMImage.from_file(png)]), Answer)  # the strong tier is text only
+    assert s.body()["model"] == "deepseek/deepseek-v4.1-flash" and isinstance(s.body()["messages"][1]["content"], list)
     s2 = Server(_or_response(json.dumps(GOOD)))
     _client(s2, cfg=cfg, env=OR_ENV, force_tier="cheap").complete(_req("cheap"), Answer)
-    assert s2.body()["model"] == "deepseek/deepseek-v4-flash"
+    assert s2.body()["model"] == "deepseek/deepseek-v4.1-flash"
 
 
 def test_environment_variables_connect_another_provider_without_editing_the_config(monkeypatch):
