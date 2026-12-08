@@ -2,12 +2,16 @@
 
 ## Current milestone
 
-**X5 (Ask the Auditor) and X10 (graph impact analysis): done** (X10 was done early because the viewer milestones use it). X1 to X5, X10 and
-M0 to M9 are done and pushed. Next: X6 (front-end foundation: Tailwind, shadcn/ui, Motion, app shell, event reducer), then X7 to X9
-(sphere, landing and voice, workspace), then X11 (deployment, demo replay, QA). Every model-backed step is still tested only with
-scripted responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`.
+**X6 to X11 (the command-center experience): built and checked in a real browser, with limits below.** All of M0 to M9 and X1 to X5 and X10
+are done. The product-spec plan (`docs/PRODUCT_SPEC_PLAN.md`) is now fully built: landing screen with the particle sphere, file
+upload with per-file status, voice or text instruction, the three-phase workspace (agent roster and inspector, live activity, findings that
+move from needs-verification to settled, claims, Ask the Auditor), dossier hand-off with export and share, replay of stored runs, Docker
+deployment files and a PostgreSQL-tested persistence layer. Every model-backed step is still tested only with scripted responses (no API
+keys); no real papers were supplied. A real microphone, real speech-to-text and a long live run with a real model were not exercised.
 
-Verified after the last edit: the tests of `test_x5_ask.py` and `test_x10_impact.py`; the full-suite result is in the commit message.
+Verified after the last edit: full `pytest`, `npm test` (191), `npm run typecheck`, `npm run build`; a real-browser walk-through (landing,
+upload of three files, start without a model, workspace to completion, replay of the demo run, a legacy audit screen); the Docker image
+build; migrations and the API against a real PostgreSQL 16 container (rebuild, sorted listing, findings query). Details in the commit message.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -404,6 +408,32 @@ M8:
     the dossier again with a visible "NEEDS REVIEW" marker and the note that the recommendation was not recomputed. It never changes
     a verdict. A re-run keeps the flags and recomputes their dependents. `source.flagged` and `source.unflagged` events are emitted.
     "Re-run relevant checks" is the existing paper re-run; re-running only the affected checks is not implemented.
+
+94. X6 foundation: Tailwind v4 without preflight (utilities only; the old audit screens keep their plain CSS, now inside `@layer legacy` so
+    utilities win on the dark screens), shadcn-style primitives written by hand (no CLI), Motion, Three.js with react-three-fiber 8.
+    `state/investigation.ts` is a pure fold of the stored events; every panel and the sphere read only that state. The sphere state is
+    derived (thinking while the paper is read, deploying after the plan, investigating while verification agents work); only `listening`
+    comes from the microphone. `useInvestigation` replays the stored history, resumes after the last sequence number and stops
+    reconnecting to an investigation that is finished or unknown.
+95. X7 sphere (`components/sphere`): 14000-point GLSL shader sphere with adaptive particle count (9000, 5500, 3200), eight states eased over
+    about 0.6 s, agent nodes with travelling packets, reduced-motion and no-WebGL fallbacks, pause when hidden. Measured on one machine
+    (RX 5700 XT): 6.1 ms per frame at 300 to 700 px, i.e. the 165 Hz refresh interval, so this says nothing about slow laptops; the
+    adaptive step-down was triggered once under 30x CPU throttling.
+96. X8 landing and voice: lazy draft creation, per-file table (status icon and text, probe detail, reason), inline paper assignment,
+    MediaRecorder plus AnalyserNode for the sphere, server transcription first and browser recognition only when the server has none,
+    editable transcript and explicit confirmation, no-model notice with a pre-set toggle. Probe errors no longer reveal server paths.
+97. X9 workspace: sphere on top of the centre column, phase bar, activity line, completion panel; agent roster with status icon and label;
+    inspector sheet; findings tab with the Guardian's reasons; claims tab; Ask the Auditor bar with example questions; interrupted
+    state with Resume; token field on 401; narrow-screen tabs. Not checked: reduced-motion behaviour of the card animations, a finding
+    changing state while watched live (the pipeline runs in about 3 s without a model), a real microphone.
+98. X11 delivery: `Dockerfile` (viewer built in a first stage, installed editable so config and viewer are found), `docker-compose.yml`
+    with PostgreSQL, `docs/DEPLOY.md` (including that hosted platforms cannot run the code sandbox), `sei serve` refuses a non-local
+    `--host` without `VERITY_TOKEN` unless `--no-auth`. Runs carry a provenance (live, cached, scripted) shown in the workspace
+    header; `/api/runs/{id}/events?replay=true&speed=N` replays stored events at their original pace (each gap capped at 2 s) after a
+    `replay.started` event, and the workspace labels it "Precomputed replay". PostgreSQL was exercised with a real container.
+99. Open items in the viewer: the legacy audit screens keep the older light design; the bundle is large (three.js sphere is lazy-loaded
+    at 905 kB); keyboard and screen-reader use is designed for but untested with assistive technology; the clarification question the
+    Lead Investigator may produce is displayed but cannot be answered yet.
 
 ## Still open after M9
 

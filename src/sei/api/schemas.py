@@ -71,6 +71,9 @@ class RunInfo(BaseModel):
     status: Literal["draft", "queued", "running", "interrupted", "done", "failed"]
     papers: int
     options: dict = {}
+    # live: model answers were fetched during this run; cached: some came from the response cache; scripted: recorded or
+    # scripted answers (a demo). Shown to the user so precomputed work is never presented as freshly executed (spec 17.3).
+    provenance: Literal["live", "cached", "scripted"] = "live"
 
 
 class RunStatus(BaseModel):

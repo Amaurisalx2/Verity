@@ -159,3 +159,14 @@ def test_a_restart_marks_unfinished_investigations_interrupted_and_resume_finish
     assert wait_done(c2, inv)["status"] == "done"
     assert c2.post(f"/api/runs/{inv}/resume").status_code == 409  # finished runs cannot be resumed
     assert c2.post("/api/runs/nope/resume").status_code == 404
+
+
+def test_a_run_made_by_the_cli_is_an_investigation_too(env, tmp_path):
+    from sei.pipeline import runner
+    _, fx, _, _ = env
+    runs = tmp_path / "runs"
+    runner.run_pipeline(fx / "papers", runs, {"papers": ["I02-1"], "no_llm": True, "no_code": True, "isolated_ingest": False}, run_id="cli")
+    c = TestClient(create_app(runs, input_roots=[tmp_path]))
+    st = c.get("/api/investigations/cli").json()
+    assert st["status"] == "done" and st["papers"][0]["paper_id"] == "I02-1" and st["last_seq"] > 5
+    assert {t["key"] for t in st["papers"][0]["tasks"]} >= {"stat", "guardian"}

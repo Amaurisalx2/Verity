@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -83,6 +84,14 @@ def run_eval(fixtures_dir: Path, llm: bool = False, out: Path | None = None, reg
     return 0
 
 
+def bind_problem(host: str, token: str | None, no_auth: bool) -> str | None:
+    """Why this bind address is refused: the API can read folders and start runs, so a non-local address needs a token."""
+    if host in ("127.0.0.1", "localhost", "::1") or token or no_auth:
+        return None
+    return (f"refusing to listen on {host} without VERITY_TOKEN: anyone who can reach the port could use the API. "
+            f"Set VERITY_TOKEN, or pass --no-auth if the network is trusted.")
+
+
 def _stage(args) -> int:
     from sei.pipeline.runner import STAGE_NAMES, make_llm_client, rerun_paper
     from sei.llm.provider import TokenLedger
@@ -140,6 +149,8 @@ def build_parser() -> argparse.ArgumentParser:
     sv.add_argument("--runs", type=Path, default=Path("runs"))
     sv.add_argument("--host", default="127.0.0.1", help="bind address (the API has no login: keep it local)")
     sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument("--no-auth", action="store_true",
+                    help="allow a non-local bind address without VERITY_TOKEN (anyone who can reach the port can use the API)")
     sv.add_argument("--input-root", type=Path, action="append",
                     help="a folder the API may read paper folders from (repeatable; default: the current folder)")
     rb = sub.add_parser("rebuild-db", help="recreate the SQLite mirror of the run files")
@@ -166,6 +177,10 @@ def main(argv: list[str] | None = None) -> int:
 
         from sei.api.app import create_app
 
+        problem = bind_problem(args.host, os.environ.get("VERITY_TOKEN"), args.no_auth)
+        if problem:
+            print(f"sei serve: {problem}", file=sys.stderr)
+            return 2
         uvicorn.run(create_app(args.runs, input_roots=args.input_root), host=args.host, port=args.port)
         return 0
     if args.command == "rebuild-db":

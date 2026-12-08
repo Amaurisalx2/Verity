@@ -127,8 +127,15 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             created, papers, options = m.get("created_at", ""), len(m.get("papers", [])), m.get("options", {})
         except (OSError, ValueError):
             created, papers, options = st.get("created_at", ""), 0, st.get("options", {})
+        provenance = "scripted" if options.get("provenance") == "scripted" else "live"
+        try:
+            usage = json.loads((d / "llm_usage.json").read_text(encoding="utf-8"))
+            if provenance == "live" and usage.get("cache_hits", 0) > 0:
+                provenance = "cached"
+        except (OSError, ValueError):
+            pass
         return S.RunInfo(run_id=d.name, created_at=created or st.get("created_at", ""), status=st.get("status", "done"),
-                         papers=papers, options=options)
+                         papers=papers, options=options, provenance=provenance)
 
     @app.post("/api/voice/transcribe", response_model=S.Transcript, tags=["voice"])
     async def voice_transcribe(audio: UploadFile = File(...), investigation_id: str = Form("")):
@@ -353,7 +360,8 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         return S.RunStatus(run=info, papers=papers, collection_state=coll, tokens=usage, error=st.get("error"))  # type: ignore[arg-type]
 
     @app.get("/api/runs/{run_id}/events")
-    def run_events(run_id: str, request: Request, after: int = Query(0, ge=0)):
+    def run_events(run_id: str, request: Request, after: int = Query(0, ge=0), replay: bool = False,
+                   speed: float = Query(1.0, ge=0.25, le=1000.0)):
         """Server-sent events. `after` (or the `Last-Event-ID` header of a reconnecting client) skips events already seen."""
         try:
             after = max(after, int(request.headers.get("last-event-id", 0)))
@@ -362,6 +370,19 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         d = runs_dir / check_id(run_id, "run")
         if not d.is_dir():
             raise HTTPException(404, "unknown run")
+
+        def replayed():
+            """The stored events again at their original pace (each gap capped at 2 s, divided by `speed`), announced
+            by a first event that says this is precomputed work (spec 17.3)."""
+            events = [e for e in _read_events(d / "events.jsonl") if e.get("seq", 0) > after]
+            yield "data: " + json.dumps({"seq": 0, "type": "replay.started", "precomputed": True, "events": len(events)}) + "\n\n"
+            prev = None
+            for e in events:
+                if prev is not None and isinstance(e.get("ts"), (int, float)):
+                    time.sleep(min(max(e["ts"] - prev, 0.0), 2.0) / speed)
+                prev = e.get("ts", prev)
+                yield f"id: {e.get('seq', 0)}\ndata: {json.dumps(e, ensure_ascii=False)}\n\n"
+            yield 'event: end\ndata: {}\n\n'
 
         def stream():
             path, offset, idle = d / "events.jsonl", 0, 0.0
@@ -391,7 +412,8 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
                     yield ": keepalive\n\n"
                     idle = 0.0
 
-        return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+        return StreamingResponse(replayed() if replay else stream(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache"})
 
     # --- papers ------------------------------------------------------------------------------------------------
 

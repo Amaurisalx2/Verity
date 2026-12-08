@@ -128,7 +128,8 @@ def _probe(path: Path, kind: str) -> tuple[Literal["accepted", "unreadable"], st
             return "accepted", f"{len(path.read_bytes().splitlines())} line(s)"
         return "accepted", ""
     except Exception as exc:  # noqa: BLE001 - any failure to open the file is the finding
-        return "unreadable", f"could not be read: {type(exc).__name__}: {str(exc)[:120]}"
+        msg = re.sub(r"[A-Za-z]:[\\/][^\s'\"]+|(?:/[^\s'\"/]+){2,}", path.name, str(exc))  # never reveal server paths
+        return "unreadable", f"could not be read: {type(exc).__name__}: {msg[:120]}"
 
 
 def unpack_papers(archive: Path, dest: Path, cfg: Config) -> list[Path]:
@@ -162,7 +163,7 @@ class InvestigationService:
 
     def dir(self, inv_id: str) -> Path:
         d = self.runs_dir / check_id(inv_id, "investigation")
-        if not (d / "status.json").is_file():
+        if not ((d / "status.json").is_file() or (d / "manifest.json").is_file()):  # a run made by the CLI has no status file
             raise HTTPException(404, "unknown investigation")
         return d
 
@@ -290,7 +291,8 @@ class InvestigationService:
         except (OSError, ValueError):
             pass
         ids = {f.paper_id for f in files if f.paper_id}
-        ids |= {p.name for p in (d / "input").iterdir() if p.is_dir() and p.name != "_unassigned"}
+        if (d / "input").is_dir():
+            ids |= {p.name for p in (d / "input").iterdir() if p.is_dir() and p.name != "_unassigned"}
         if (d / "papers").is_dir():
             ids |= {p.name for p in (d / "papers").iterdir()}
         papers = []

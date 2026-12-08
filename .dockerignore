@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+runs
+.cache
+**/__pycache__
+**/node_modules
+web/dist
+.agents
+.claude
+tests
+eval

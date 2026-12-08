@@ -66,7 +66,7 @@ def build(out_runs: Path, run_id: str = "demo") -> Path:
     default.on("collection_hypothesis", lambda req: {"pairs": [{"pair": i, "same_hypothesis": True} for i in pairs(req)]})
     default.on("collection_conflict", lambda req: {"items": [{"pair": i, "kind": "direct", "differences": []} for i in pairs(req)]})
     shutil.rmtree(out_runs / run_id, ignore_errors=True)
-    run_dir = runner.run_pipeline(inp, out_runs, {"isolated_ingest": False}, CFG, run_id=run_id, llm=Routed(per, default))
+    run_dir = runner.run_pipeline(inp, out_runs, {"isolated_ingest": False, "provenance": "scripted"}, CFG, run_id=run_id, llm=Routed(per, default))
     return run_dir
 
 

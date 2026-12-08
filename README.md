@@ -52,8 +52,10 @@ cd web && npm install && npm run build && cd ..
 sei serve --runs runs                      # open http://127.0.0.1:8000
 ```
 
-In the viewer open run `demo`, then a paper, then a finding, and click a citation: the source is highlighted on the PDF
-page, on the code lines or on the data row. `docs/DEMO.md` walks through the full demo.
+The viewer opens on a landing screen: add a paper (and its data or code), say or type what to look at, and start. The workspace then
+shows the Lead Investigator's plan, the agents at work, findings as they are verified, and finally the dossier. Open
+`/i/demo?replay=1` to watch the stored demo run again at its original pace (it is labelled as precomputed). In a dossier, click a
+citation: the source is highlighted on the PDF page, on the code lines or on the data row. `docs/DEMO.md` walks through the demo.
 
 Run the tests: `pytest` (offline, a few minutes; the tests marked `docker` skip when Docker is missing) and, in `web/`,
 `npm test`.
@@ -131,6 +133,12 @@ prints the metrics table (also written to `eval/report.json`). Add `--llm` once 
 injections (3, 11, 15 and the conflict scenario). Latest offline result on 36 synthetic papers: recall 18/18 on the
 deterministic injection types, 0 false alarms on clean and decoy papers, calibration 47/47, citation validity 100%.
 These show the checks work on the layout the generator produces, not on arbitrary real papers.
+
+## Deployment
+
+`docs/DEPLOY.md`: Docker Compose with PostgreSQL, a VPS, Coolify, Render or Railway, and the one limit of hosted platforms (the
+code sandbox needs Docker, so supplied code is reported as not executed there). `sei serve --host 0.0.0.0` is refused unless
+`VERITY_TOKEN` is set.
 
 ## Ask the Auditor
 
