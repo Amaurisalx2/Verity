@@ -24,6 +24,7 @@ from sei.llm.client import BudgetExceeded, LLMClient, LLMError
 from sei.models import Claim, EvidenceEdge, Finding, PaperManifest, SourceIndex
 from sei.verify.check_findings import findings_from_checks
 from sei.verify.concerns import concern_findings
+from sei.verify.guardian import apply_dispositions
 from sei.verify.guard import PageBudget, parser_guard
 from sei.verify.skeptic import run_skeptic
 from sei.verify.graph import build_graph
@@ -185,7 +186,7 @@ def stage_methodology(index: SourceIndex, claims: list[Claim], paper_id: str, pa
 
 def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LLMClient, analysis: PaperAnalysis,
                    on_claim=None) -> tuple[list[CandidateFinding], list[EvidenceEdge]]:
-    """S3: map each claim to evidence. `on_claim(claim, edges)` is called after each claim that was mapped."""
+    """S3: map each claim to evidence. `on_claim(claim, evidence_result)` is called after each claim that was mapped."""
     notes, log = analysis.notes, analysis.stage_log
     t = time.monotonic()
     bm25 = BM25Index(index.units)
@@ -208,7 +209,7 @@ def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LL
         candidates += er.candidates
         evidence_dropped += er.dropped
         if on_claim is not None:
-            on_claim(claim, er.edges)
+            on_claim(claim, er)
     _timed(log, "S3", t, status="done", candidates=len(candidates), dropped=evidence_dropped)
     return candidates, edges
 
@@ -220,11 +221,13 @@ def stage_guardian(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     and the evidence graph. With no claims only the check findings exist."""
     if not claims:
         combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
+        apply_dispositions(analysis.findings)
         return
     t = time.monotonic()
     vr = verify_candidates(candidates, claims, index, paper_root, llm, cfg)
     combine_findings(index, paper_root, cfg, analysis, claims, vr.findings + concern_list, llm, logs_dir)
     analysis.notes += vr.notes
+    apply_dispositions(analysis.findings)
     _timed(analysis.stage_log, "S5", t, status="done", verified=sum(f.status == "verified" for f in analysis.findings),
            dropped=[f.dropped_reason for f in analysis.findings if f.status == "dropped"])
     analysis.claim_verdicts = [claim_verdict(c, analysis.findings) for c in claims]

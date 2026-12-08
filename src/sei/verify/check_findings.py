@@ -14,6 +14,7 @@ from sei.config import Config
 from sei.models import (
     Citation, CheckResult, Claim, Finding, SourceIndex, SourceUnit, Validation, parse_locator,
 )
+from sei.verify.refs import stamp_ref
 from sei.verify.confidence import ConfidenceInputs, derive_confidence
 from sei.verify.validator import validate_citation
 
@@ -168,4 +169,6 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
             verification_method="none" if (cls == "missing_information" and cid not in _STATIC_NOTES) else method,
             check_ids=[cid], validation=Validation(citation_valid=not bad, entailment="skipped", skeptic="not_run"),
             confidence=confidence, status=status, dropped_reason=bad))  # type: ignore[arg-type]
+    for f in out:
+        stamp_ref(f)
     return out

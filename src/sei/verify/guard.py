@@ -54,6 +54,7 @@ def _reread(unit: SourceUnit, paper_root: Path, llm: LLMClient, budget: PageBudg
 
 
 def _demote(f: Finding, unit: SourceUnit, why: str) -> None:
+    f.demoted_reason = "parser_disagreement"
     f.class_ = "missing_information"
     f.section = "author_question"
     f.severity = "low"

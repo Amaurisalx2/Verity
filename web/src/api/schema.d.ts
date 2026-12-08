@@ -822,6 +822,19 @@ export interface components {
             status: "verified" | "unverified" | "dropped";
             /** Dropped Reason */
             dropped_reason?: string | null;
+            /**
+             * Ref
+             * @default
+             */
+            ref: string;
+            /**
+             * Contributors
+             * @default []
+             */
+            contributors: string[];
+            guardian?: components["schemas"]["Guardian"] | null;
+            /** Demoted Reason */
+            demoted_reason?: string | null;
         };
         /** FindingDetail */
         FindingDetail: {
@@ -844,6 +857,27 @@ export interface components {
             node_type: "claim" | "table" | "figure" | "section" | "analysis" | "dataset" | "code_file" | "check";
             /** Label */
             label: string;
+        };
+        /**
+         * Guardian
+         * @description The Evidence Guardian's decision on a finding (product spec 6.2.7, 7.7).
+         */
+        Guardian: {
+            /**
+             * Disposition
+             * @enum {string}
+             */
+            disposition: "accepted" | "revised" | "downgraded" | "rejected";
+            /**
+             * Reasons
+             * @default []
+             */
+            reasons: string[];
+            /**
+             * Checks
+             * @default []
+             */
+            checks: string[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {

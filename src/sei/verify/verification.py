@@ -17,6 +17,7 @@ from sei.agents.repair import repair_quote
 from sei.config import Config
 from sei.llm.client import BudgetExceeded, LLMClient, LLMError
 from sei.models import Citation, Claim, Finding, SourceIndex, Validation
+from sei.verify.refs import stamp_ref
 from sei.verify.confidence import ConfidenceInputs, derive_confidence
 from sei.verify.validator import validate_citation
 
@@ -68,13 +69,13 @@ def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], i
         def make(status: str, entailment: str, method: str, cit: Citation = citation, reason: str | None = None,
                  statement: str | None = None, sev: str | None = None, confidence: str = "low",
                  valid: bool = True, fid: str = "") -> Finding:
-            return Finding(
+            return stamp_ref(Finding(
                 finding_id=fid, paper_id=claim.paper_id, class_=cls, section="evidence_check",
                 claim_ids=[claim.claim_id], title=cand.title or "Evidence relates to the claim",
                 statement=statement or cand.statement, severity=sev or severity, citations=[cit],
                 verification_method=method, check_ids=[],
                 validation=Validation(citation_valid=valid, entailment=entailment, skeptic="not_run"),
-                confidence=confidence, status=status, dropped_reason=reason)
+                confidence=confidence, status=status, dropped_reason=reason))
 
         # 1. citation validator, with one repair attempt for a quote that does not match
         check = validate_citation(citation, index, paper_root, cfg)

@@ -24,6 +24,14 @@ class Validation(BaseModel):
     skeptic: Literal["upheld", "weakened", "overturned", "not_run"]
 
 
+class Guardian(BaseModel):
+    """The Evidence Guardian's decision on a finding (product spec 6.2.7, 7.7)."""
+
+    disposition: Literal["accepted", "revised", "downgraded", "rejected"]
+    reasons: list[str] = []
+    checks: list[str] = []  # the challenges this finding went through
+
+
 class Finding(BaseModel):
     finding_id: str  # "F-001"
     paper_id: str
@@ -46,6 +54,10 @@ class Finding(BaseModel):
     confidence: Level  # derived by code (plan section 8)
     status: Literal["verified", "unverified", "dropped"]
     dropped_reason: str | None = None
+    ref: str = ""  # stable across the whole review: ties `finding.detected` to the final record (verify/refs.py)
+    contributors: list[str] = []  # agents whose work produced or checked the finding
+    guardian: Guardian | None = None
+    demoted_reason: str | None = None  # set when the parser-agreement guard turned a discrepancy into a question
 
 
 class ClaimVerdict(BaseModel):

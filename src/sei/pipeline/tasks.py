@@ -20,6 +20,9 @@ from sei.ingest.index import build_index
 from sei.llm.client import BudgetGuard, LLMClient
 from sei.models import AgentTask, PaperManifest, ReviewIntent, ReviewPlan, SourceIndex
 from sei.pipeline.events import EventSink
+from sei.verify.check_findings import findings_from_checks
+from sei.verify.refs import candidate_ref
+from sei.verify.verification import _initial_severity
 from sei.pipeline.lead import build_plan
 from sei.pipeline.scheduler import PaperScheduler, TaskResult, TaskSpec
 from sei.pipeline.stages import (
@@ -71,6 +74,24 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         if p is not None and p.action != "run":
             return TaskResult("not_applicable" if p.action in ("skip", "not_applicable") else "blocked", reason=p.reason)
         return None
+
+    announced: set[str] = set()
+
+    def detect(ref: str, agent: str, *, class_: str, title: str, statement: str, severity: str, claim_ids: list[str],
+               locators: list[str]) -> None:
+        """Publish a finding the moment an agent has it. It stays 'needs verification' until the guardian decides."""
+        if ref in announced:
+            return
+        announced.add(ref)
+        sink.emit("finding.detected", paper_id=pm.paper_id, ref=ref, agent=agent, class_=class_, title=title,
+                  statement=statement, severity=severity, claim_ids=claim_ids, locators=locators,
+                  status="needs_verification")
+
+    def detect_from_checks(s: PaperAnalysis, agent: str) -> None:
+        for f in findings_from_checks(s.checks, st["claims"], st["index"], root, cfg):
+            if f.class_ != "confirmation" and f.status != "dropped":
+                detect(f.ref, agent, class_=f.class_, title=f.title, statement=f.statement, severity=f.severity,
+                       claim_ids=f.claim_ids, locators=[c.locator.canonical for c in f.citations])
 
     def gate_claims() -> TaskResult | None:
         if llm is None:
@@ -151,23 +172,29 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         s = scratch("stat")
         sink.emit("verification.started", paper_id=pm.paper_id, agent="statistical", check="statistical and arithmetic checks")
         run_check_stage(st["index"], cfg, s)
+        detect_from_checks(s, "statistical")
         return check_result("stat", "S4a", s, "statistical and arithmetic checks")
 
     def t_data(task: AgentTask) -> TaskResult:
         s = scratch("data")
         sink.emit("verification.started", paper_id=pm.paper_id, agent="data", check="data integrity and recomputation")
         run_data_stage(st["index"], root, cfg, llm, s)
+        detect_from_checks(s, "data")
         return check_result("data", "S4b", s, "data integrity and recomputation")
 
     def t_code(task: AgentTask) -> TaskResult:
         s = scratch("code")
         sink.emit("verification.started", paper_id=pm.paper_id, agent="reproducibility", check="code review and execution")
         run_code_checks(pm, st["index"], cfg, llm, logs_dir, options, s)
+        detect_from_checks(s, "reproducibility")
         return check_result("code", "S4c", s, "code review and execution")
 
     def t_method(task: AgentTask) -> TaskResult:
         s = scratch("method")
         st["concerns"] = stage_methodology(st["index"], st["claims"], pm.paper_id, root, cfg, llm, s)
+        for f in st["concerns"]:
+            detect(f.ref, "methodology", class_=f.class_, title=f.title, statement=f.statement, severity=f.severity,
+                   claim_ids=f.claim_ids, locators=[c.locator.canonical for c in f.citations])
         e = _entry(s, "S4d")
         bad = e.get("status") in _BAD
         return TaskResult("failed" if bad else "completed", outputs=_counts(e), checks_run=["methodology audit"],
@@ -176,8 +203,14 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
     def t_evidence(task: AgentTask) -> TaskResult:
         s = scratch("evidence")
 
-        def mapped(claim, edges):
-            sink.emit("evidence.mapped", paper_id=pm.paper_id, claim_id=claim.claim_id, edges=len(edges))
+        def mapped(claim, er):
+            sink.emit("evidence.mapped", paper_id=pm.paper_id, claim_id=claim.claim_id, edges=len(er.edges))
+            for cand in er.candidates:
+                if cand.relation != "supported_by":
+                    detect(candidate_ref(pm.paper_id, cand.claim_id, cand.relation, cand.unit.locator.canonical, cand.title),
+                           "research", class_="verified_discrepancy" if cand.relation == "contradicted_by" else "confirmation",
+                           title=cand.title or "Evidence relates to the claim", statement=cand.statement, severity=_initial_severity(cand.relation, claim),
+                           claim_ids=[cand.claim_id], locators=[cand.unit.locator.canonical])
 
         st["candidates"], st["edges"] = stage_evidence(st["index"], st["claims"], cfg, llm, s, on_claim=mapped)
         return TaskResult("partial" if s.notes else "completed", outputs=_counts(_entry(s, "S3")),
@@ -205,12 +238,34 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
                   check="citation validation, challenge and merge of findings")
         stage_guardian(st["index"], pm.paper_id, root, cfg, llm, logs_dir, analysis, st["claims"],
                        st["candidates"], st["concerns"])
+        settle_findings(analysis.findings)
         verified = sum(f.status == "verified" for f in analysis.findings)
         out = {"findings": len(analysis.findings), "verified": verified,
                "dropped": sum(f.status == "dropped" for f in analysis.findings)}
         sink.emit("verification.completed", paper_id=pm.paper_id, agent="evidence_guardian",
                   check="citation validation, challenge and merge of findings", **out)
         return TaskResult(outputs=out, checks_run=["citation validation", "parser agreement", "skeptic pass"])
+
+    def settle_findings(findings) -> None:
+        """One terminal event per finding, and per announced finding that did not survive into the review."""
+        final = set()
+        for f in findings:
+            final.add(f.ref)
+            if f.ref not in announced:  # first seen here (for example a confirmation): announce it before settling it
+                detect(f.ref, f.contributors[0] if f.contributors else "research", class_=f.class_, title=f.title,
+                       statement=f.statement, severity=f.severity, claim_ids=f.claim_ids,
+                       locators=[c.locator.canonical for c in f.citations])
+            g = f.guardian
+            kind = ("finding.rejected" if g.disposition == "rejected" else
+                    "finding.verified" if g.disposition == "accepted" else "finding.revised")
+            sink.emit(kind, paper_id=pm.paper_id, ref=f.ref, finding_id=f.finding_id, class_=f.class_, title=f.title,
+                      severity=f.severity, confidence=f.confidence, status=f.status, claim_ids=f.claim_ids,
+                      disposition=g.disposition, reasons=g.reasons, checks=g.checks, contributors=f.contributors,
+                      locators=[c.locator.canonical for c in f.citations])
+        for ref in sorted(announced - final):
+            sink.emit("finding.rejected", paper_id=pm.paper_id, ref=ref, finding_id=None, disposition="rejected",
+                      reasons=["it was not carried into the review after validation and merging"], checks=[],
+                      contributors=["evidence_guardian"])
 
     def t_writers(task: AgentTask) -> TaskResult:
         analysis = st["analysis"]

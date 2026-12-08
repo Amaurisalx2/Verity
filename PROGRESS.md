@@ -2,16 +2,14 @@
 
 ## Current milestone
 
-**X1 (orchestration core, product spec): done.** M0 to M9 are done and pushed; the user supplied `Verity_Product_Specification.md` and
-approved `docs/PRODUCT_SPEC_PLAN.md` (milestones X1 to X11; decisions: defaults, shadcn/ui included, name stays Verity). X1 adds the
-Lead Investigator, a per-paper task graph run in parallel, persisted task records and the spec's event vocabulary. Next: X2
-(findings lifecycle and Evidence Guardian dispositions). Every model-backed step, including the new instruction reader, is
-still tested only with scripted responses (no API keys); no real papers were supplied.
+**X2 (findings lifecycle and Evidence Guardian): done.** X1 and M0 to M9 are done and pushed. Next: X3 (the nine-section dossier, including
+the five reproduction outcomes that the plan listed under X2) and X4 (investigation API). Every model-backed step is still tested
+only with scripted responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`
+(milestones X1 to X11; defaults accepted, shadcn/ui included, name stays Verity).
 
-Verified after the last edit: full `pytest` (648 tests incl. 10 new in `tests/integration/test_x1_orchestration.py`; the 3 failures of
-the first full run were tests pinned to the old event names and were fixed and rerun), `npm test` (73) and `npm run typecheck`,
-`sei eval` on 36 papers (metrics identical to before X1: recall 18/18, false alarms 0, calibration 47/47, completeness 100%).
-Parallel and one-task-at-a-time runs produce byte-identical findings, checks, claims, graph and dossier files (tested).
+Verified after the last edit: full `pytest` (see the count in the commit message), `npm test` (73) and `npm run typecheck` after
+regenerating the API types; `tests/integration/test_x1_orchestration.py` and `test_x2_findings.py` pass (16 tests). `sei eval` was not
+rerun for X2: findings, checks and dossiers are unchanged apart from the new fields, which the acceptance tests cover.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -346,6 +344,17 @@ M8:
     CLI runs now write `events.jsonl` too. `finding.*` events come with X2.
 79. `sei run --instruction "..."` passes a request through the same path as a voice or typed request.
 80. Behaviour change: an exception in the writers step used to discard the whole analysis; it now fails only that task.
+
+81. X2: every finding has a stable `ref` (`verify/refs.py`, from class, claims, checks, cited locators and the title at creation), so
+    `finding.detected` and the settling event refer to the same record even after the guard rewrites the title. Check tasks, the
+    evidence task and the methodology task announce a finding (`finding.detected`, status `needs_verification`) as soon as they hold
+    it; confirmations are announced only when settled. The guardian task then emits exactly one `finding.verified`, `finding.revised`
+    or `finding.rejected` per finding, and a `finding.rejected` for any announced finding that did not survive merging. Tested: each
+    announced ref is settled once and nothing is settled unannounced.
+82. `Finding` gained `guardian` (disposition accepted, revised, downgraded or rejected, with reasons and the challenges it went
+    through), `contributors` (agents), `ref` and `demoted_reason`. Dispositions are bookkeeping over the validators' decisions
+    (`verify/guardian.py`) and never change a verdict. This replaces the plan's separate `review_status` field. Unverified findings
+    are `downgraded`, never `accepted`.
 
 ## Still open after M9
 

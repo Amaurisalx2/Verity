@@ -12,6 +12,7 @@ from sei.config import Config
 from sei.llm.client import BudgetExceeded, LLMClient, LLMError
 from sei.llm.schemas import MethodConcern
 from sei.models import Citation, Claim, Finding, SourceIndex, SourceUnit, Validation
+from sei.verify.refs import stamp_ref
 from sei.verify.confidence import ConfidenceInputs, derive_confidence
 from sei.verify.validator import validate_citation
 
@@ -90,4 +91,6 @@ def concern_findings(concerns: list[MethodConcern], shown: list[SourceUnit], cla
             severity = "low"
             statement += " The cited text supports only part of this statement."
         out.append(make("verified", verdict, cites, severity, statement=statement))
+    for f in out:
+        stamp_ref(f)
     return out, notes
