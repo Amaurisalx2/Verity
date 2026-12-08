@@ -4,6 +4,91 @@
  */
 
 export interface paths {
+    "/api/investigations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create */
+        post: operations["create_api_investigations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/investigations/{inv_id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Files */
+        post: operations["add_files_api_investigations__inv_id__files_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/investigations/{inv_id}/files/{file_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Assign */
+        patch: operations["assign_api_investigations__inv_id__files__file_id__patch"];
+        trace?: never;
+    };
+    "/api/investigations/{inv_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** State */
+        get: operations["state_api_investigations__inv_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/investigations/{inv_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start */
+        post: operations["start_api_investigations__inv_id__start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -15,6 +100,58 @@ export interface paths {
         get: operations["health_api_health_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/voice/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Voice Transcribe */
+        post: operations["voice_transcribe_api_voice_transcribe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run_id}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Share Run */
+        post: operations["share_run_api_runs__run_id__share_post"];
+        /** Unshare Run */
+        delete: operations["unshare_run_api_runs__run_id__share_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume Run */
+        post: operations["resume_run_api_runs__run_id__resume_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -80,7 +217,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Run Events */
+        /**
+         * Run Events
+         * @description Server-sent events. `after` (or the `Last-Event-ID` header of a reconnecting client) skips events already seen.
+         */
         get: operations["run_events_api_runs__run_id__events_get"];
         put?: never;
         post?: never;
@@ -383,6 +523,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AssignFile */
+        AssignFile: {
+            /** Paper Id */
+            paper_id: string;
+        };
         /** AuthorQuestion */
         AuthorQuestion: {
             /** Question */
@@ -405,6 +550,21 @@ export interface components {
             x1: number;
             /** Y1 */
             y1: number;
+        };
+        /** Body_add_files_api_investigations__inv_id__files_post */
+        Body_add_files_api_investigations__inv_id__files_post: {
+            /** Files */
+            files: string[];
+            /**
+             * Paper Id
+             * @default
+             */
+            paper_id: string;
+            /**
+             * Role
+             * @default auto
+             */
+            role: string;
         };
         /** Body_upload_run_api_runs_upload_post */
         Body_upload_run_api_runs_upload_post: {
@@ -433,6 +593,19 @@ export interface components {
              * @default
              */
             papers: string;
+        };
+        /** Body_voice_transcribe_api_voice_transcribe_post */
+        Body_voice_transcribe_api_voice_transcribe_post: {
+            /**
+             * Audio
+             * Format: binary
+             */
+            audio: string;
+            /**
+             * Investigation Id
+             * @default
+             */
+            investigation_id: string;
         };
         /** CheckDetail */
         CheckDetail: {
@@ -647,6 +820,11 @@ export interface components {
              * @default 0
              */
             scripts_failed_to_run: number;
+        };
+        /** CreateInvestigation */
+        CreateInvestigation: {
+            /** Name */
+            name?: string | null;
         };
         /** DataCodeCheck */
         DataCodeCheck: {
@@ -934,6 +1112,94 @@ export interface components {
             sandbox_reason: string;
             /** Runs Dir */
             runs_dir: string;
+            /**
+             * Stt Configured
+             * @default false
+             */
+            stt_configured: boolean;
+            /**
+             * Auth Required
+             * @default false
+             */
+            auth_required: boolean;
+        };
+        /** InvestigationFile */
+        InvestigationFile: {
+            /** File Id */
+            file_id: string;
+            /** Name */
+            name: string;
+            /** Paper Id */
+            paper_id: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "paper" | "supplement";
+            /** Size */
+            size: number;
+            /** Kind */
+            kind: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accepted" | "unreadable" | "unsupported" | "unassigned";
+            /**
+             * Detail
+             * @default
+             */
+            detail: string;
+        };
+        /** InvestigationState */
+        InvestigationState: {
+            /** Investigation Id */
+            investigation_id: string;
+            /** Status */
+            status: string;
+            /**
+             * Created At
+             * @default
+             */
+            created_at: string;
+            /**
+             * Instruction
+             * @default
+             */
+            instruction: string;
+            /**
+             * Instruction Source
+             * @default text
+             */
+            instruction_source: string;
+            /** Intent */
+            intent?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Options
+             * @default {}
+             */
+            options: {
+                [key: string]: unknown;
+            };
+            /**
+             * Papers
+             * @default []
+             */
+            papers: components["schemas"]["PaperState"][];
+            /**
+             * Unassigned
+             * @default []
+             */
+            unassigned: components["schemas"]["InvestigationFile"][];
+            /**
+             * Last Seq
+             * @default 0
+             */
+            last_seq: number;
+            /** Error */
+            error?: string | null;
         };
         /** Locator */
         Locator: {
@@ -1086,6 +1352,25 @@ export interface components {
              */
             assessment_notes: string[];
         };
+        /** PaperState */
+        PaperState: {
+            /** Paper Id */
+            paper_id: string;
+            /**
+             * Files
+             * @default []
+             */
+            files: components["schemas"]["InvestigationFile"][];
+            /** Plan */
+            plan?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Tasks
+             * @default []
+             */
+            tasks: components["schemas"]["TaskView"][];
+        };
         /** PaperStatus */
         PaperStatus: {
             /** Paper Id */
@@ -1203,7 +1488,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "queued" | "running" | "done" | "failed";
+            status: "draft" | "queued" | "running" | "interrupted" | "done" | "failed";
             /** Papers */
             papers: number;
             /**
@@ -1232,6 +1517,13 @@ export interface components {
             /** Error */
             error?: string | null;
         };
+        /** ShareInfo */
+        ShareInfo: {
+            /** Share Token */
+            share_token: string;
+            /** Query */
+            query: string;
+        };
         /** StageState */
         StageState: {
             /** Stage */
@@ -1250,6 +1542,35 @@ export interface components {
             detail: {
                 [key: string]: unknown;
             };
+        };
+        /** StartInvestigation */
+        StartInvestigation: {
+            /**
+             * Instruction
+             * @default
+             */
+            instruction: string;
+            /**
+             * Instruction Source
+             * @default text
+             * @enum {string}
+             */
+            instruction_source: "text" | "voice";
+            /**
+             * No Code
+             * @default false
+             */
+            no_code: boolean;
+            /**
+             * No Llm
+             * @default false
+             */
+            no_llm: boolean;
+            /**
+             * Cheap
+             * @default false
+             */
+            cheap: boolean;
         };
         /** StartRunRequest */
         StartRunRequest: {
@@ -1277,6 +1598,61 @@ export interface components {
         StartRunResponse: {
             /** Run Id */
             run_id: string;
+        };
+        /** TaskView */
+        TaskView: {
+            /** Task Id */
+            task_id: string;
+            /** Agent */
+            agent: string;
+            /** Key */
+            key: string;
+            /** Stage */
+            stage: string;
+            /** Phase */
+            phase: string;
+            /** Title */
+            title: string;
+            /** Status */
+            status: string;
+            /**
+             * Depends On
+             * @default []
+             */
+            depends_on: string[];
+            /**
+             * Outputs
+             * @default {}
+             */
+            outputs: {
+                [key: string]: unknown;
+            };
+            /**
+             * Checks Run
+             * @default []
+             */
+            checks_run: string[];
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
+            /**
+             * Limitations
+             * @default []
+             */
+            limitations: string[];
+            /** Reason */
+            reason?: string | null;
+            /** Seconds */
+            seconds?: number | null;
+        };
+        /** Transcript */
+        Transcript: {
+            /** Text */
+            text: string;
+            /** Provider */
+            provider: string;
         };
         /** Validation */
         Validation: {
@@ -1315,6 +1691,178 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    create_api_investigations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateInvestigation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_files_api_investigations__inv_id__files_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_files_api_investigations__inv_id__files_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvestigationFile"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assign_api_investigations__inv_id__files__file_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inv_id: string;
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignFile"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvestigationFile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    state_api_investigations__inv_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvestigationState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_api_investigations__inv_id__start_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inv_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartInvestigation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvestigationState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -1331,6 +1879,130 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    voice_transcribe_api_voice_transcribe_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_voice_transcribe_api_voice_transcribe_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Transcript"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    share_run_api_runs__run_id__share_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareInfo"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unshare_run_api_runs__run_id__share_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resume_run_api_runs__run_id__resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartRunResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -1454,7 +2126,9 @@ export interface operations {
     };
     run_events_api_runs__run_id__events_get: {
         parameters: {
-            query?: never;
+            query?: {
+                after?: number;
+            };
             header?: never;
             path: {
                 run_id: string;
