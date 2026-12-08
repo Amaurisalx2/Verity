@@ -262,3 +262,26 @@ def test_every_result_has_a_reason_and_targets_that_resolve():
         assert r.reason
         for loc in r.targets:
             assert idx.get_unit(loc.canonical) is not None
+
+
+# --- negative effects: the sign may be carried by a word ("8.3 points lower") ------------------------------------
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("The score was 8.3 points lower (95% CI [-14.9, -1.6]).", "pass"),                 # word carries the sign
+    ("The score was -8.3 points lower (95% CI [-14.9, -1.6]).", "pass"),                # signed form
+    ("The difference was -8.3 points (95% CI [-14.9, -1.6]).", "pass"),
+    ("The difference was -8.3 points (95% CI [-7.0, 2.0]).", "fail"),                   # signed estimate outside
+    ("The score was 8.3 points lower (95% CI [-7.0, -1.0]).", "fail"),                  # wording says negative, outside
+    ("The score fell by 8.3 (95% CI [-14.9, -1.6]).", "not_applicable"),                # unsigned, no negative word: ask
+    ("The score was 8.3 points lower (95% CI [1.6, 14.9]).", "pass"),                   # magnitude convention
+])
+def test_k_s02_sign_carried_by_a_word_never_gives_a_false_failure(text, expected):
+    assert outcomes(results_para(text), check="K-S02") == [expected]
+
+
+def test_k_a03_compares_a_worded_negative_abstract_effect_with_the_signed_results():
+    results = "The difference was -8.3 points (95% CI [-14.9, -1.6]), t(58) = -2.50, p = .015."
+    sections = lambda a: [("abstract", "abstract", [a]), ("s3", "results", [results])]  # noqa: E731
+    assert outcomes(sections("Well-being was 8.3 points lower with coaching."), check="K-A03") == ["pass"]
+    assert outcomes(sections("Well-being was 3.0 points lower with coaching."), check="K-A03") == ["fail"]

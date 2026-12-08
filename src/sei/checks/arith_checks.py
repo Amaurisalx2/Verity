@@ -175,10 +175,11 @@ class Assertion:
 
 
 _NUM = r"(\d*\.?\d+)"
+_SIGNED = r"([-\u2212+]?\d*\.?\d+)"
 _EFFECT_A = re.compile(rf"{_NUM}\s*(?:[A-Za-z%]{{1,14}}\s+)?(?:higher|lower|greater|less|more|fewer|better|worse|"
                        rf"larger|smaller)\b", re.IGNORECASE)
 _EFFECT_B = re.compile(rf"\b(?:difference|change|effect|improvement|reduction|increase|decrease)\s+"
-                       rf"(?:in\s+[\w\s-]{{1,30}}?\s+)?(?:was|of|=)\s*{_NUM}", re.IGNORECASE)
+                       rf"(?:in\s+[\w\s-]{{1,30}}?\s+)?(?:was|of|=)\s*{_SIGNED}", re.IGNORECASE)
 _STAT_KEYS = ("t", "F", "chi2", "z", "d", "r", "p")
 
 

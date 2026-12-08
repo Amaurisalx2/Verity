@@ -21,7 +21,7 @@ from sei.verify.validator import validate_citation
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "papers"
 CFG = load_config()
-OPTS = {"isolated_ingest": False}
+OPTS = {"isolated_ingest": False, "no_code": True}  # offline: no dependence on a Docker daemon
 
 
 @pytest.fixture(scope="module")
@@ -88,7 +88,8 @@ def test_dossier_has_numbered_claims_with_verdicts_findings_and_citations(run_di
     assert [v.verdict for v in d.claim_verdicts] == ["Supported", "Supported"]
     findings = [Finding.model_validate(f) for f in json.loads((_paper(run_dir) / "findings.json").read_text(encoding="utf-8"))]
     verified = {f.finding_id: f for f in findings if f.status == "verified"}
-    assert set(verified) == {"F-001", "F-002"}
+    # F-001 is the not_run finding for the supplied script (the tests run with no_code); F-002 and F-003 are model findings
+    assert set(verified) == {"F-001", "F-002", "F-003"} and verified["F-001"].class_ == "not_run"
     for v in d.claim_verdicts:
         assert v.finding_ids and all(i in verified for i in v.finding_ids)
     assert d.recommendation.label == "Cannot be determined" and d.recommendation.confidence == "low"
@@ -125,7 +126,7 @@ def test_summary_is_within_150_words_and_every_sentence_carries_a_locator(run_di
 def test_rendered_markdown_has_all_sections_citations_and_no_unvalidated_locator(run_dir):
     md = (_paper(run_dir) / "dossier.md").read_text(encoding="utf-8")
     assert re.findall(r"^## \d+\. (.+)$", md, flags=re.M) == SECTION_NAMES
-    assert "\u21b3 F-001" in md and "P01/paper.pdf#p1/s3/para1" in md
+    assert "\u21b3 F-002" in md and "P01/paper.pdf#p1/s3/para1" in md
     html_text = (_paper(run_dir) / "dossier.html").read_text(encoding="utf-8")
     assert 'class="cite" data-locator="P01/paper.pdf#p1/s3/para1"' in html_text
     d = _load(run_dir, "dossier.json", Dossier)
@@ -160,7 +161,7 @@ def test_entailed_contradiction_makes_the_claim_not_supported_and_triggers_a_que
     d = _load(rd, "dossier.json", Dossier)
     assert [v.verdict for v in d.claim_verdicts] == ["Supported", "Not supported"]
     assert d.recommendation.label == "Reject"  # half of the primary claims are Not supported
-    assert d.author_questions and d.author_questions[0].finding_ids == ["F-002"]
+    assert d.author_questions and d.author_questions[0].finding_ids == ["F-003"]
 
 
 def test_model_failure_in_claim_extraction_still_yields_a_complete_dossier(tmp_path):

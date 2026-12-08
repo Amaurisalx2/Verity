@@ -15,7 +15,7 @@ TREE = ["source_index.json", "claims.json", "evidence_graph.json", "checks.json"
 
 
 def _run(tmp_path, input_dir=FIXTURES, **kw):
-    return runner.run_pipeline(input_dir, tmp_path / "runs", {"isolated_ingest": False, "no_llm": True}, run_id="r1", **kw)
+    return runner.run_pipeline(input_dir, tmp_path / "runs", {"isolated_ingest": False, "no_llm": True, "no_code": True}, run_id="r1", **kw)
 
 
 def _section_titles(md: str) -> list[str]:
@@ -84,10 +84,10 @@ def test_analysis_exception_degrades_that_paper_and_other_papers_still_run(tmp_p
         (inp / pid / "paper.pdf").write_bytes(b"%PDF-1.4\n")
     real = runner.analyze_paper
 
-    def flaky(pm, cfg, options, llm=None):
+    def flaky(pm, cfg, options, llm=None, logs_dir=None, sink=None):
         if pm.paper_id == "P01":
             raise RuntimeError("boom")
-        return real(pm, cfg, options, llm)
+        return real(pm, cfg, options, llm, logs_dir, sink)
 
     monkeypatch.setattr(runner, "analyze_paper", flaky)
     run_dir = _run(tmp_path, inp)
@@ -108,12 +108,12 @@ def test_many_intake_warnings_cannot_break_the_summary_word_limit(tmp_path):
     assert len(d.summary.split()) <= 150
 
 
-def test_collection_summary_has_four_required_sections_and_states_what_was_not_run(tmp_path):
+def test_collection_summary_has_four_required_sections_and_states_what_was_not_evaluated(tmp_path):
     run_dir = _run(tmp_path)
     md = (run_dir / "collection" / "summary.md").read_text(encoding="utf-8")
     assert _section_titles(md) == ["Conflicting findings", "Shared data and independence",
                                    "Evidence still needed", "Cross-cutting reporting issues"]
-    assert "milestone M7" in md
+    assert "Not evaluated: comparing claims across papers needs a language model" in md  # no model: said, not blank
 
 
 def test_loose_file_without_a_matching_pdf_is_reported_not_ignored_silently(tmp_path):
@@ -134,7 +134,7 @@ def test_cli_run_writes_tree_and_prints_run_dir(tmp_path, capsys):
     assert m["options"]["cheap"] is True and m["options"]["papers"] == ["P01"]
 
 
-@pytest.mark.parametrize("argv", [["stage", "S1", "P01"], ["serve"]])
+@pytest.mark.parametrize("argv", [["stage", "S1", "P01"]])
 def test_commands_of_later_milestones_exit_nonzero_with_message(argv, capsys):
     assert cli.main(argv) == 2
     assert "not implemented yet" in capsys.readouterr().err

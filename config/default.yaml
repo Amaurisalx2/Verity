@@ -70,6 +70,16 @@ confidence:
   coverage_low: 0.25                # plan 8.5
   min_concerns_for_major_revision: 3  # plan 8.5
 
+collection:
+  column_jaccard_min: 0.8           # plan 10.1
+  row_overlap_min: 0.2              # plan 10.1
+  min_shared_columns: 3             # assumption
+  min_overlap_rows: 5               # assumption
+  max_rows: 200000                  # assumption
+  hypothesis_min_jaccard: 0.5       # assumption
+  max_hypothesis_pairs: 40          # assumption
+  small_sample_n: 30                # assumption (plan 10.4 says "thresholds in config")
+
 sandbox:
   network: none
   wall_seconds_per_script: 300      # plan 7.4
@@ -78,6 +88,7 @@ sandbox:
   cpus: 2
   pids_limit: 256                   # assumption
   max_output_bytes: 1048576         # assumption
+  max_input_bytes: 209715200        # assumption: 200 MB; a larger data file triggers the resource guard
   image: sei-sandbox:latest
 
 cache:

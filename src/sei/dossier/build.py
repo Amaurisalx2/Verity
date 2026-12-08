@@ -47,8 +47,11 @@ def _ingest_severe(index: SourceIndex | None) -> bool:
 def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str) -> Dossier:
     notes = list(analysis.notes)
     code_files = [f.path for f in pm.files if f.cls == "code"]
-    not_run = [NotRunItem(what=p, reason="code execution and static review are not part of this build (M5)")
-               for p in code_files]
+    code_runs = {r.reported.get("script"): r for r in analysis.checks if r.check_id == "K-R01"}
+    not_run = [NotRunItem(what=p, reason=code_runs[p].reason) for p in code_files
+               if p in code_runs and code_runs[p].outcome == "not_run"]
+    not_run += [NotRunItem(what=p, reason="code was not analysed (code stage did not complete)")
+                for p in code_files if p not in code_runs]
     if pm.main_pdf is None:
         notes.append("No main PDF was found in the paper folder.")
     shown = [f for f in analysis.findings if f.status == "verified"]

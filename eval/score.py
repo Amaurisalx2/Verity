@@ -13,6 +13,7 @@ import argparse
 import json
 from pathlib import Path
 
+from sei.collection.summary import SECTIONS as COLLECTION_SECTIONS
 from sei.config import Config, load_config
 from sei.dossier.render import SECTION_NAMES, build_sections
 from sei.models import Citation, Dossier, Finding, Locator, SourceIndex, count_words, parse_locator
@@ -20,11 +21,13 @@ from sei.verify.validator import validate_citation
 
 DEFAULT_REPORT = Path(__file__).resolve().parent / "report.json"
 SUMMARY_MAX_WORDS = 150
+COLLECTION_SUMMARY_MAX_WORDS = 600
+DATA_REUSE_TYPES = {"identical_data", "overlapping_data", "same_source_cited"}
 DISCREPANCY_CLASSES = ("verified_discrepancy", "methodological_concern")
 ALARM_SEVERITIES = ("medium", "high", "critical")
 TARGETS = {
     "citation_validity": 1.0, "recall_deterministic": 0.90, "locator_accuracy": 0.95,
-    "false_alarm_rate": 0.05, "unrunnable_code_discrepancies": 0, "calibration_high": 0.95,
+    "false_alarm_rate": 0.05, "unrunnable_code_discrepancies": 0, "discrepancies_on_concern_papers": 0, "calibration_high": 0.95,
     "dossier_completeness": 1.0,
 }
 
@@ -46,10 +49,14 @@ def _table_key(loc: Locator) -> tuple | None:
 
 
 def locators_overlap(found: Locator, expected: str) -> bool:
-    """Identical canonical locator, or one is a table and the other a cell (or table) of that same table."""
+    """Identical canonical locator, or one is a table and the other a cell (or table) of that same table, or
+    both are code locators of the same file with intersecting line ranges."""
     if found.canonical == expected:
         return True
     exp = parse_locator(expected)
+    if found.kind == "code" and exp.kind == "code":
+        return (found.paper_id == exp.paper_id and found.file == exp.file
+                and found.line_start <= exp.line_end and exp.line_start <= found.line_end)
     key = _table_key(found)
     return key is not None and key == _table_key(exp) and "table" in (found.kind, exp.kind)
 
@@ -59,8 +66,9 @@ def _overlaps_any(f: Finding, expected: list[str]) -> bool:
 
 
 def _is_detection_candidate(f: Finding, gt: dict) -> bool:
+    """Expected class and, when the injection names one, expected check (methodological concerns have none)."""
     return (f.class_ == gt["expected_class"] and f.status == "verified"
-            and gt["expected_check_id"] in f.check_ids)
+            and (not gt.get("expected_check_id") or gt["expected_check_id"] in f.check_ids))
 
 
 def _matches_injection(f: Finding, gt: dict) -> bool:
@@ -85,6 +93,13 @@ class _Paper:
         self.dir = run_dir / "papers" / pid
         self.root = Path(roots.get(pid) or fixtures_dir / "papers" / pid)
         self.findings: list[Finding] = []
+        self.checks: list[dict] = []
+        checks_path = self.dir / "checks.json"
+        if checks_path.is_file():
+            try:
+                self.checks = [c for c in _load(checks_path) if isinstance(c, dict)]
+            except Exception:  # noqa: BLE001 - an unreadable checks.json only means no sandbox evidence
+                self.errors.append("checks.json unreadable")
         self.index: SourceIndex | None = None
         self.dossier: Dossier | None = None
         for name, attr in (("findings.json", "findings"), ("source_index.json", "index"),
@@ -137,7 +152,19 @@ def _citation_validity(papers: list[_Paper], cfg: Config) -> dict:
             "rate": _ratio(cites_valid + loc_valid, cites_total + loc_total), "invalid": invalid[:50]}
 
 
-def _recall(papers: list[_Paper], no_llm: bool) -> tuple[dict, dict, list[dict]]:
+def _sandbox_unavailable(p: _Paper) -> bool:
+    """The run recorded that the code runner could not execute this paper's script (no Docker or image)."""
+    return any(c.get("check_id") == "K-R01" and "sandbox_unavailable" in str(c.get("reason") or "")
+               for c in p.checks)
+
+
+def _sandbox(papers: list[_Paper], no_code: bool) -> dict:
+    needing = [p for p in papers if p.gt.get("requires_docker")]
+    return {"no_code": no_code, "papers_requiring_docker": len(needing),
+            "unavailable": [p.pid for p in needing if _sandbox_unavailable(p)]}
+
+
+def _recall(papers: list[_Paper], no_llm: bool, no_code: bool = False) -> tuple[dict, dict, list[dict]]:
     by_type: dict[str, dict] = {}
     skipped: list[dict] = []
     matched = located = 0
@@ -149,7 +176,12 @@ def _recall(papers: list[_Paper], no_llm: bool) -> tuple[dict, dict, list[dict]]
             skipped.append({"paper_id": p.pid, "injection_type": gt.get("injection_type"),
                             "reason": "requires the language model; the run used no_llm"})
             continue
-        if not (gt.get("expected_class") and gt.get("expected_check_id")):
+        if gt.get("requires_docker") and (no_code or _sandbox_unavailable(p)):
+            skipped.append({"paper_id": p.pid, "injection_type": gt.get("injection_type"),
+                            "reason": "code execution disabled or sandbox unavailable"})
+            continue
+        if not (gt.get("expected_class") and (gt.get("expected_check_id")
+                                              or gt["expected_class"] == "methodological_concern")):
             continue  # scored by verdict accuracy, not by recall
         row = by_type.setdefault(str(gt["injection_type"]), {
             "name": gt.get("injection_name"), "expected": 0, "detected": 0, "missed": []})
@@ -174,7 +206,7 @@ def _recall(papers: list[_Paper], no_llm: bool) -> tuple[dict, dict, list[dict]]
     return overall, locator, skipped
 
 
-DETERMINISTIC_TYPES = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12}
+DETERMINISTIC_TYPES = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
 
 
 def _false_alarms(papers: list[_Paper]) -> dict:
@@ -194,7 +226,20 @@ def _unrunnable_safety(papers: list[_Paper]) -> dict:
     cases = [p for p in papers if p.gt.get("injection_type") == 14]
     bad = [p.pid for p in cases if any(f.class_ == "verified_discrepancy" and f.status == "verified"
                                        for f in p.findings)]
-    return {"cases": len(cases), "discrepancies": len(bad) if cases else None, "papers": bad}
+    reported = [p.pid for p in cases if any(f.class_ == "not_run" and f.status == "verified"
+                                            and "K-R01" in f.check_ids for f in p.findings)]
+    return {"cases": len(cases), "discrepancies": len(bad) if cases else None, "papers": bad,
+            "not_run_reported": len(reported) if cases else None, "not_run_papers": reported}
+
+
+def _concern_papers(papers: list[_Paper]) -> dict:
+    """Verified discrepancies on papers whose injection is a methodological concern (never a discrepancy)."""
+    cases = [p for p in papers if p.gt.get("expected_class") == "methodological_concern"]
+    bad = {p.pid: [f.finding_id for f in p.findings
+                   if f.class_ == "verified_discrepancy" and f.status == "verified"] for p in cases}
+    bad = {k: v for k, v in bad.items() if v}
+    return {"cases": len(cases), "discrepancies": sum(len(v) for v in bad.values()) if cases else None,
+            "papers": bad}
 
 
 def _verdict_accuracy(papers: list[_Paper]) -> dict:
@@ -284,12 +329,110 @@ def _cost(papers: list[_Paper]) -> dict:
             "per_paper": per_paper}
 
 
+# --- collection scenarios ----------------------------------------------------------------------
+
+def _relation_paper_ids(rel: dict) -> set[str]:
+    return set(rel.get("paper_ids") or [])
+
+
+def _cited_paper_ids(rel: dict) -> set[str]:
+    ids: set[str] = set()
+    for c in rel.get("citations") or []:
+        loc = c.get("locator") or {}
+        pid = loc.get("paper_id") or str(loc.get("canonical", "")).split("/", 1)[0]
+        if pid:
+            ids.add(pid)
+    return ids
+
+
+def _violates(rel: dict, entry: dict) -> bool:
+    if rel.get("type") not in entry["types"]:
+        return False
+    papers, listed = _relation_paper_ids(rel), set(entry["paper_ids"])
+    return bool(papers & listed) if entry.get("match", "any") == "any" else bool(papers) and papers <= listed
+
+
+def score_collection(run_dir: Path, scenario_dir: Path) -> dict:
+    """Score `<run_dir>/collection/*` against `<scenario_dir>/ground_truth/collection.json` (one scenario)."""
+    run_dir, scenario_dir = Path(run_dir), Path(scenario_dir)
+    gt = _load(scenario_dir / "ground_truth" / "collection.json")
+    out: dict = {"scenario": gt["scenario"], "requires_llm": bool(gt.get("requires_llm")), "skipped": None}
+    manifest_path = run_dir / "manifest.json"
+    options = (_load(manifest_path) if manifest_path.is_file() else {}).get("options") or {}
+    if out["requires_llm"] and options.get("no_llm"):
+        out["skipped"] = "requires the language model; the run used no_llm"
+        return out
+    errors: list[str] = []
+    coll = run_dir / "collection"
+    relations: list[dict] = []
+    if (coll / "relations.json").is_file():
+        try:
+            relations = [r for r in _load(coll / "relations.json") if isinstance(r, dict)]
+        except Exception as exc:  # noqa: BLE001 - a corrupt output is a scoring fact, not a crash
+            errors.append(f"relations.json unreadable: {type(exc).__name__}")
+    else:
+        errors.append("relations.json missing")
+
+    expected = gt.get("expected_relations") or []
+    found, missed = 0, []
+    for e in expected:
+        hit = any(r.get("type") == e["type"] and _relation_paper_ids(r) == set(e["paper_ids"]) for r in relations)
+        if hit:
+            found += 1
+        else:
+            missed.append({"type": e["type"], "paper_ids": e["paper_ids"]})
+    spurious = []
+    for r in relations:
+        is_expected = any(r.get("type") == e["type"] and _relation_paper_ids(r) == set(e["paper_ids"])
+                          for e in expected)
+        forbidden = any(_violates(r, f) for f in gt.get("forbidden") or [])
+        if forbidden or (r.get("type") in DATA_REUSE_TYPES and not is_expected):
+            spurious.append(r.get("relation_id") or f"{r.get('type')}:{sorted(_relation_paper_ids(r))}")
+    covered = [r for r in relations if _relation_paper_ids(r) and _relation_paper_ids(r) <= _cited_paper_ids(r)]
+    uncovered = [r.get("relation_id") for r in relations if r not in covered]
+
+    summary_words, missing_sections = None, list(COLLECTION_SECTIONS)
+    if (coll / "summary.md").is_file() and (coll / "summary.json").is_file():
+        text = (coll / "summary.md").read_text(encoding="utf-8")
+        summary_words = count_words(text)
+        missing_sections = [n for n in COLLECTION_SECTIONS if n not in text]
+    else:
+        errors.append("summary.md or summary.json missing")
+    out.update({
+        "expected": len(expected), "found": found, "missed": missed,
+        "recall": _ratio(found, len(expected)),
+        "relations": len(relations), "spurious": len(spurious), "spurious_ids": spurious,
+        "citation_covered": len(covered), "citation_uncovered": uncovered,
+        "summary_words": summary_words, "missing_sections": missing_sections,
+        "summary_ok": summary_words is not None and summary_words <= COLLECTION_SUMMARY_MAX_WORDS
+        and not missing_sections,
+        "errors": errors,
+    })
+    return out
+
+
+def aggregate_collection(results: list[dict]) -> dict:
+    """Combine `score_collection` results; skipped scenarios are listed and left out of every rate."""
+    scored = [r for r in results if not r.get("skipped")]
+    exp, fnd = sum(r["expected"] for r in scored), sum(r["found"] for r in scored)
+    rels, cov = sum(r["relations"] for r in scored), sum(r["citation_covered"] for r in scored)
+    return {
+        "scenarios": {r["scenario"]: r for r in results},
+        "skipped": [{"scenario": r["scenario"], "reason": r["skipped"]} for r in results if r.get("skipped")],
+        "expected": exp, "found": fnd, "recall": _ratio(fnd, exp),
+        "spurious": sum(r["spurious"] for r in scored) if scored else None,
+        "relations": rels, "citation_covered": cov, "citation_coverage": _ratio(cov, rels),
+        "summaries": len(scored), "summaries_ok": sum(1 for r in scored if r["summary_ok"]),
+    }
+
+
 def score_run(run_dir: Path, fixtures_dir: Path, cfg: Config | None = None) -> dict:
     run_dir, fixtures_dir = Path(run_dir), Path(fixtures_dir)
     cfg = cfg or load_config()
     manifest_path = run_dir / "manifest.json"
     manifest = _load(manifest_path) if manifest_path.is_file() else {}
     no_llm = bool((manifest.get("options") or {}).get("no_llm"))
+    no_code = bool((manifest.get("options") or {}).get("no_code"))
     roots = {p["paper_id"]: p["root"] for p in manifest.get("papers", [])}
 
     papers: list[_Paper] = []
@@ -301,7 +444,7 @@ def score_run(run_dir: Path, fixtures_dir: Path, cfg: Config | None = None) -> d
             continue
         papers.append(_Paper(gt["paper_id"], run_dir, fixtures_dir, roots, gt))
 
-    recall, locator, skipped = _recall(papers, no_llm)
+    recall, locator, skipped = _recall(papers, no_llm, no_code)
     return {
         "run_dir": str(run_dir), "fixtures_dir": str(fixtures_dir),
         "mode": "no_llm" if no_llm else "llm",
@@ -311,6 +454,8 @@ def score_run(run_dir: Path, fixtures_dir: Path, cfg: Config | None = None) -> d
         "recall": recall, "locator_accuracy": locator, "skipped": skipped,
         "false_alarm": _false_alarms(papers),
         "unrunnable_code": _unrunnable_safety(papers),
+        "sandbox": _sandbox(papers, no_code),
+        "concern_papers": _concern_papers(papers),
         "verdict_accuracy": _verdict_accuracy(papers),
         "calibration": _calibration(papers),
         "dossier_completeness": _dossier_completeness(papers),
@@ -333,6 +478,7 @@ def _flag(value: float | None, target: float, at_most: bool = False) -> str:
 
 def format_report(r: dict) -> str:
     cv, rc, la, fa = r["citation_validity"], r["recall"], r["locator_accuracy"], r["false_alarm"]
+    cp = r["concern_papers"]
     ur, va, cal, dc, cost = (r["unrunnable_code"], r["verdict_accuracy"], r["calibration"],
                              r["dossier_completeness"], r["cost"])
     rows = [
@@ -346,7 +492,11 @@ def format_report(r: dict) -> str:
          _flag(fa["rate"], 0.05, at_most=True), f"{fa['alarms']} alarms / {fa['papers']} papers"),
         ("Unrunnable-code discrepancies", "n/a" if ur["discrepancies"] is None else str(ur["discrepancies"]),
          "0", "" if ur["discrepancies"] is None else ("ok" if ur["discrepancies"] == 0 else "ABOVE TARGET"),
-         f"{ur['cases']} cases"),
+         f"{ur['cases']} cases, {ur['not_run_reported']}/{ur['cases']} reported as not_run"
+         if ur["cases"] else "0 cases"),
+        ("Discrepancies on concern papers", "n/a" if cp["discrepancies"] is None else str(cp["discrepancies"]),
+         "0", "" if cp["discrepancies"] is None else ("ok" if cp["discrepancies"] == 0 else "ABOVE TARGET"),
+         f"{cp['cases']} cases"),
         ("Verdict accuracy", _pct(va["accuracy"]), "reported", "", f"{va['correct']}/{va['assessed']}"),
         ("Calibration (high confidence)", _pct(cal["share_correct"]), ">= 95%",
          _flag(cal["share_correct"], 0.95), f"{cal['correct']}/{cal['high_confidence_discrepancies']}"),
@@ -357,6 +507,20 @@ def format_report(r: dict) -> str:
         ("Seconds per paper", "n/a" if cost["seconds_per_paper"] is None else f"{cost['seconds_per_paper']:.2f}",
          "reported", "", ""),
     ]
+    col = r.get("collection")
+    if col:
+        done = col["summaries"]
+        rows += [
+            ("Collection relation recall", _pct(col["recall"]), "reported", "", f"{col['found']}/{col['expected']}"),
+            ("Spurious relations (target 0)", "n/a" if col["spurious"] is None else str(col["spurious"]), "0",
+             "" if col["spurious"] is None else ("ok" if col["spurious"] == 0 else "ABOVE TARGET"),
+             f"{col['relations']} relations"),
+            ("Relation citation coverage (target 100%)", _pct(col["citation_coverage"]), "100%",
+             _flag(col["citation_coverage"], 1.0), f"{col['citation_covered']}/{col['relations']}"),
+            ("Collection summary within limit", f"{col['summaries_ok']}/{done}" if done else "n/a",
+             f"<= {COLLECTION_SUMMARY_MAX_WORDS} words", "" if not done else
+             ("ok" if col["summaries_ok"] == done else "BELOW TARGET"), ""),
+        ]
     w = max(len(x[0]) for x in rows)
     lines = [f"Evaluation of {r['run_dir']} (mode {r['mode']}, {r['papers_scored']} papers scored)", ""]
     lines.append(f"{'Metric':<{w}}  {'Value':>8}  {'Target':>8}  {'Status':<13}  Detail")
@@ -367,6 +531,8 @@ def format_report(r: dict) -> str:
                      f"{_pct(row['recall'])}" + (f"  missed: {', '.join(row['missed'])}" if row["missed"] else ""))
     if r["skipped"]:
         lines += ["", "Skipped:"] + [f"  {s['paper_id']}: {s['reason']}" for s in r["skipped"]]
+    if col and col["skipped"]:
+        lines += ["", "Skipped collection scenarios:"] + [f"  {x['scenario']}: {x['reason']}" for x in col["skipped"]]
     if r["papers_not_run"]:
         lines += ["", "Papers in ground truth but not in the run: " + ", ".join(r["papers_not_run"])]
     if fa["per_paper"]:

@@ -47,7 +47,7 @@ def evaluated(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("m4")
     fx = tmp / "fx"
     records = {r["paper_id"]: r for r in build_fixture_set(fx, seeds=(7,), include_llm_only=True)}
-    run_dir = runner.run_pipeline(fx / "papers", tmp / "runs", {"papers": ["C01", "I03-1"], "isolated_ingest": False},
+    run_dir = runner.run_pipeline(fx / "papers", tmp / "runs", {"papers": ["C01", "I03-1"], "isolated_ingest": False, "no_code": True},
                                   run_id="m4", llm=planner())
     return run_dir, records, score_run(run_dir, fx)
 
@@ -95,7 +95,7 @@ def test_without_a_model_only_integrity_checks_run_and_the_dossier_says_so(tmp_p
     fx = tmp_path / "fx"
     build_fixture_set(fx, seeds=(7,), include_llm_only=False)
     rd = runner.run_pipeline(fx / "papers", tmp_path / "runs", {"papers": ["C01"], "no_llm": True,
-                                                                 "isolated_ingest": False}, run_id="n")
+                                                                 "isolated_ingest": False, "no_code": True}, run_id="n")
     dossier = Dossier.model_validate_json((rd / "papers" / "C01" / "dossier.json").read_text(encoding="utf-8"))
     assert any("Data recomputation was skipped" in n for n in dossier.assessment_notes)
     checks = json.loads((rd / "papers" / "C01" / "checks.json").read_text(encoding="utf-8"))

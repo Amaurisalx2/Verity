@@ -36,14 +36,16 @@ def fmt_p(p: float) -> str:
     return "< .001" if p < 0.001 else "= " + f"{p:.3f}".lstrip("0")
 
 
-def build_values(seed: int = 7) -> tuple[list[dict], dict]:
+def build_values(seed: int = 7, direction: str = "positive") -> tuple[list[dict], dict]:
     """Return (csv rows, ground-truth values). Seeds are searched so the clean paper has a
-    clearly significant, non-borderline primary result."""
+    clearly significant, non-borderline primary result. `direction` "negative" swaps the group means so
+    the Treatment group scores lower than Control."""
+    means = (68.0, 76.0) if direction == "positive" else (76.0, 68.0)
     for s in range(seed, seed + 200):
         rng = np.random.RandomState(s)
         rows: list[dict] = []
         pid = 0
-        for group, mu in zip(GROUPS, (68.0, 76.0)):
+        for group, mu in zip(GROUPS, means):
             scores = np.round(rng.normal(mu, 11.0, N_PER_GROUP), 1)
             symptoms = rng.binomial(10, 0.45 if group == "Control" else 0.30, N_PER_GROUP)
             for sc, sy in zip(scores, symptoms):
@@ -83,6 +85,8 @@ def build_values(seed: int = 7) -> tuple[list[dict], dict]:
         "responders": resp,
         "responder_pct": {g: round(100.0 * resp[g] / N_PER_GROUP, 1) for g in GROUPS},
     }
+    if direction != "positive":
+        values["direction"] = direction
     return rows, values
 
 
@@ -92,6 +96,9 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+REQUIREMENTS = "numpy==2.0.2\npandas==2.2.3\nscipy==1.14.1\n"  # pinned, so a clean paper has no version note
 
 
 def analysis_script() -> str:
@@ -176,7 +183,7 @@ def _pieces(v: dict, printed: dict | None, style: dict | None) -> dict:
 
     return {
         "n_participants": str(pr.get("n_participants", v["n_total"])),
-        "abs_diff": str(pr.get("abs_diff", f"{v['diff']:.1f}")),
+        "abs_diff": str(pr.get("abs_diff", f"{abs(v['diff']):.1f}")),
         "abs_ci": ci_part("abs"), "res_ci": ci_part("res"),
         "abs_p": p_part("abs"), "res_p": p_part("res"),
         "res_t": str(pr.get("res_t", f"{v['t']:.2f}")), "res_df": str(pr.get("res_df", v["df"])),
@@ -201,6 +208,26 @@ def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, s
     pc = _pieces(v, printed, style)
     num = pc["num"]
     extra = f" {pc['extra_results']}" if pc["extra_results"] else ""
+    obs = (style or {}).get("design") == "observational"
+    neg = (style or {}).get("direction") == "negative"
+    higher, improved = ("lower", "reduced") if neg else ("higher", "improved")
+    # a negative effect is described by a word in the abstract ("8.3 points lower") and signed in the results
+    lead = (f"Well-being at follow-up was {abs(v['diff']):.1f} points lower with coaching than with usual care"
+            if neg else
+            f"Well-being at follow-up was {pc['abs_diff']} points higher with coaching than with usual care")
+    title = ("Structured Sleep Coaching and Well-Being: A Cohort Study" if obs
+             else "Structured Sleep Coaching and Well-Being: A Randomized Trial")
+    enrolment = (f"We followed {v['n_total']} adults who chose structured sleep coaching or usual care. " if obs
+                 else f"We randomized {v['n_total']} adults to structured sleep coaching or usual care. ")
+    participants = (f"Adults chose their own programme (coaching or usual care), {v['n_per_group']} per group "
+                    f"(N = {pc['n_participants']}). All participants completed follow-up and were analyzed."
+                    if obs else
+                    f"Adults were randomized in a 1:1 ratio, {v['n_per_group']} per group "
+                    f"(N = {pc['n_participants']}). All participants completed follow-up and were analyzed.")
+    discussion = (f"Structured sleep coaching {improved} well-being compared with usual care. "
+                  "The sample was small and follow-up was short." if obs else
+                  f"Structured sleep coaching was associated with {higher} well-being than usual care in this "
+                  "randomized comparison. The sample was small and follow-up was short.")
     if (style or {}).get("table1_layout") == "mean_pm_sd":
         table1 = [["Group", "Mean \u00b1 SD", "n"],
                   ["Control", f"{num(m['Control'])} \u00b1 {num(sd['Control'])}", str(v["n_per_group"])],
@@ -221,19 +248,18 @@ def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, s
         return t
 
     story = [
-        Paragraph("Structured Sleep Coaching and Well-Being: A Randomized Trial", ss["Title"]),
+        Paragraph(title, ss["Title"]),
         Paragraph("Abstract", h1),
         Paragraph(
-            f"We randomized {v['n_total']} adults to structured sleep coaching or usual care. "
-            f"Well-being at follow-up was {pc['abs_diff']} points higher with coaching than with usual care "
-            f"(95% CI {pc['abs_ci']}, {pc['abs_p']}). Coaching improved well-being.", body),
+            f"{enrolment}"
+            f"{lead} "
+            f"(95% CI {pc['abs_ci']}, {pc['abs_p']}). Coaching {improved} well-being.", body),
         Paragraph("1 Introduction", h1),
         Paragraph("Poor sleep is associated with lower well-being. We tested whether a structured coaching "
                   "programme improves a 0-100 well-being score.", body),
         Paragraph("2 Methods", h1),
         Paragraph("2.1 Participants", h2),
-        Paragraph(f"Adults were randomized in a 1:1 ratio, {v['n_per_group']} per group "
-                  f"(N = {pc['n_participants']}). All participants completed follow-up and were analyzed.", body),
+        Paragraph(participants, body),
         Paragraph("2.2 Outcomes", h2),
         Paragraph("The primary outcome was the well-being score (0-100) at follow-up. Secondary outcomes were "
                   "a symptom count (integer, 0-10) and the proportion of responders, defined as a "
@@ -265,8 +291,7 @@ def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, s
         _bar_figure(v),
         Paragraph("Figure 1. Mean well-being score by group.", cap),
         Paragraph("4 Discussion", h1),
-        Paragraph("Structured sleep coaching was associated with higher well-being than usual care in this "
-                  "randomized comparison. The sample was small and follow-up was short.", body),
+        Paragraph(discussion, body),
         Paragraph("Data availability", h1),
         Paragraph("The data file data/results.csv and the script code/analysis.py reproduce every statistic "
                   "reported here.", body),
@@ -278,16 +303,27 @@ def write_pdf(path: Path, paper_id: str, v: dict, printed: dict | None = None, s
     doc.build(story)
 
 
+def apply_code_edits(script: str, code_edits: list[tuple[str, str]]) -> str:
+    """Apply exact old -> new replacements to the analysis script; each old string must occur exactly once."""
+    for old, new in code_edits:
+        assert script.count(old) == 1, f"code edit target {old!r} occurs {script.count(old)} times"
+        script = script.replace(old, new)
+    return script
+
+
 def write_paper(out_dir: Path, paper_id: str, seed: int = 7, printed: dict | None = None,
-                style: dict | None = None) -> dict:
+                style: dict | None = None, code_edits: list[tuple[str, str]] | None = None) -> dict:
     """Write papers/<paper_id>/ and ground_truth/<paper_id>.json; return the ground-truth record.
-    The CSV and script always carry the true data; `printed` / `style` only change the PDF."""
-    rows, values = build_values(seed)
+    The CSV and script carry the true data unless `code_edits` change the script; `printed` / `style` only
+    change the PDF."""
+    rows, values = build_values(seed, (style or {}).get("direction", "positive"))
     root = out_dir / "papers" / paper_id
     write_pdf(root / "paper.pdf", paper_id, values, printed, style)
     write_csv(root / "data" / "results.csv", rows)
     (root / "code").mkdir(parents=True, exist_ok=True)
-    (root / "code" / "analysis.py").write_text(analysis_script(), encoding="utf-8", newline="\n")
+    (root / "code" / "analysis.py").write_text(
+        apply_code_edits(analysis_script(), code_edits or []), encoding="utf-8", newline="\n")
+    (root / "requirements.txt").write_text(REQUIREMENTS, encoding="utf-8", newline="\n")
     truth = {"paper_id": paper_id, "variant": "clean", "injection_type": None, "should_flag": False,
              "values": values}
     gt = out_dir / "ground_truth"

@@ -21,7 +21,7 @@ def evaluated(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("m3")
     fixtures = tmp / "fx"
     build_fixture_set(fixtures, seeds=(7, 21), include_llm_only=False)
-    run_dir = runner.run_pipeline(fixtures / "papers", tmp / "runs", {"no_llm": True, "isolated_ingest": False},
+    run_dir = runner.run_pipeline(fixtures / "papers", tmp / "runs", {"no_llm": True, "no_code": True, "isolated_ingest": False},
                                   run_id="m3")
     return run_dir, score_run(run_dir, fixtures)
 
@@ -56,3 +56,15 @@ def test_an_injected_discrepancy_reaches_the_dossier_with_its_check_and_both_sou
     assert dossier.coverage.stat_reports_checked >= 1
     md = (paper / "dossier.md").read_text(encoding="utf-8")
     assert "The two-tailed p for t(58)" in md and hit.citations[0].locator.canonical in md
+
+
+def test_dossier_html_is_self_contained_with_citations_quotes_and_page_references(evaluated):
+    run_dir, _ = evaluated
+    html_text = (run_dir / "papers" / "I02-1" / "dossier.html").read_text(encoding="utf-8")
+    assert "Appendix: cited evidence" in html_text and "page 1" in html_text
+    assert "<script" not in html_text and "http://" not in html_text and "https://" not in html_text  # no server or CDN
+    findings = [Finding.model_validate(f) for f in json.loads(
+        (run_dir / "papers" / "I02-1" / "findings.json").read_text(encoding="utf-8"))]
+    hit = next(f for f in findings if f.check_ids == ["K-S01"])
+    import html as h
+    assert h.escape(hit.citations[0].quote) in html_text

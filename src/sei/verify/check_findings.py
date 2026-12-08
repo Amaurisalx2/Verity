@@ -32,11 +32,20 @@ _TITLES = {
     "K-A04": "Figure number differs from the table",
     "K-D01": "Reported value does not match the supplied data",
     "K-D02": "Supplied data file has an integrity problem",
+    "K-C01": "Code reads a file that was not supplied",
+    "K-C02": "Code uses an absolute file path",
+    "K-C03": "Code uses randomness without a seed",
+    "K-C04": "Package versions are not stated",
+    "K-C05": "Code constant differs from the paper",
+    "K-R01": "Supplied code could not be executed",
+    "K-R02": "Code output differs from the reported value",
 }
+_STATIC_NOTES = {"K-C01", "K-C02", "K-C03", "K-C04"}  # facts about the files, not discrepancies with the paper
 _BASE_SEVERITY = {"K-S01": "medium", "K-S02": "medium", "K-S03": "medium", "K-S04": "medium", "K-S05": "medium",
                   "K-S06": "medium", "K-S07": "low", "K-S08": "medium", "K-A01": "high", "K-A02": "medium",
-                  "K-A03": "high", "K-A04": "medium", "K-D01": "medium", "K-D02": "low"}
-_TEXT_COMPARISON = {"K-A01", "K-A03", "K-A04"}
+                  "K-A03": "high", "K-A04": "medium", "K-D01": "medium", "K-D02": "low",
+                  "K-C05": "medium", "K-R02": "medium"}
+_TEXT_COMPARISON = {"K-A01", "K-A03", "K-A04", "K-C01", "K-C02", "K-C03", "K-C04", "K-C05"}
 _QUESTION_CHECKS = {"K-A01", "K-A03", "K-D01"}  # attribution doubts that deserve a question to the authors
 _TEXT_KINDS = {"paragraph", "caption", "heading"}
 
@@ -76,7 +85,8 @@ def linked_claims(check: CheckResult, claims: list[Claim], *, by_location: bool)
 
 def _confidence(check: CheckResult, units: list[SourceUnit], severity: str, cfg: Config):
     threshold = cfg.ingest.extraction_confidence_threshold
-    method = "text_comparison" if check.check_id in _TEXT_COMPARISON else "code_recompute"
+    method = ("text_comparison" if check.check_id in _TEXT_COMPARISON else "code_run"
+              if check.check_id == "K-R02" else "code_recompute")
     cells = [u for u in units if u.kind == "table_cell"]
     if any((u.structured or {}).get("vision_transcribed") for u in cells):
         inputs_from = "vision"
@@ -87,6 +97,8 @@ def _confidence(check: CheckResult, units: list[SourceUnit], severity: str, cfg:
     text_sides = "two_text_quotes" if all(u.kind in _TEXT_KINDS for u in units) else "one_table_side"
     return derive_confidence(ConfidenceInputs(
         method=method, severity=severity, inputs_from=inputs_from if method == "code_recompute" else None,
+        code_run_reproduced=check.outcome == "pass" if method == "code_run" else None,
+        pinned_and_seeded=bool(check.reported.get("pinned_and_seeded")),
         text_sides=text_sides if method == "text_comparison" else None,
         low_extraction=any(u.extraction_confidence < threshold for u in units))) or "low"
 
@@ -102,7 +114,7 @@ def _citations(check: CheckResult, role: str, index: SourceIndex, paper_root: Pa
         except ValueError:
             return [], [], f"citation_invalid: locator_not_found {e['locator']}"
         res = validate_citation(Citation(locator=locator, quote=e.get("quote"), values=e.get("values") or None,
-                                         role=role), index, paper_root, cfg)  # type: ignore[arg-type]
+                                         role=e.get("role", role)), index, paper_root, cfg)  # type: ignore[arg-type]
         if not res.valid:
             return [], [], f"citation_invalid: {res.reason}"
         cites.append(res.citation)
@@ -119,33 +131,40 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
         cid = check.check_id
         if cid not in _TITLES:
             continue
-        if check.outcome == "fail":
+        if check.outcome == "fail" and cid in _STATIC_NOTES:
+            cls, section, role = "missing_information", "reporting_gap_missing", "context"
+        elif check.outcome == "fail":
             cls, section, role = "verified_discrepancy", "reporting_gap_documented", "contradicts"
         elif check.outcome == "pass":
             cls, section, role = "confirmation", "evidence_check", "supports"
+        elif check.outcome == "not_run" and cid == "K-R01":
+            cls, section, role = "not_run", "data_code", "context"
         elif check.outcome == "not_applicable" and cid in _QUESTION_CHECKS:
             cls, section, role = "missing_information", "author_question", "context"
         else:
             continue
-        if cid.startswith("K-D") and cls in ("verified_discrepancy", "confirmation"):
-            section = "data_code"  # results of recomputing from supplied data belong to the data and code check
+        if cid.startswith(("K-D", "K-R")) and cls in ("verified_discrepancy", "confirmation"):
+            section = "data_code"  # results from supplied data and code belong to the data and code check
         claim_ids = linked_claims(check, claims, by_location=cls == "verified_discrepancy")
         if cls == "confirmation" and not claim_ids:
             continue  # a passing check that no claim rests on stays in checks.json only
         cites, units, bad = _citations(check, role, index, paper_root, cfg)
-        method = "text_comparison" if cid in _TEXT_COMPARISON else "code_recompute"
+        method = ("text_comparison" if cid in _TEXT_COMPARISON else "code_run" if cid == "K-R02"
+                  else "none" if cls == "not_run" else "code_recompute")
         severity = severity_of(check) if cls == "verified_discrepancy" else ("low" if cls == "missing_information"
                                                                               else "info")
         primary = {c.claim_id for c in claims if c.kind == "primary"}
-        if cid == "K-D01" and cls == "verified_discrepancy" and primary & set(claim_ids):
+        if cid in ("K-D01", "K-R02") and cls == "verified_discrepancy" and primary & set(claim_ids):
             severity = "high"  # a reported result that a primary claim rests on cannot be reproduced (plan 8.1)
-        confidence = _confidence(check, units, severity, cfg) if cls != "missing_information" and not bad else "low"
+        derived = (cls not in ("missing_information", "not_run") or cid in _STATIC_NOTES) and not bad
+        confidence = _confidence(check, units, severity, cfg) if derived else "low"
         status = "dropped" if bad else "verified"
         out.append(Finding(
             finding_id="", paper_id=check.paper_id, class_=cls, section=section, claim_ids=claim_ids,
-            title=_TITLES[cid] if cls != "confirmation" else "Recomputation agrees with the reported value",
+            title=(_TITLES[cid] if cls != "confirmation" else "Code output reproduces the reported value"
+                   if cid == "K-R02" else "Recomputation agrees with the reported value"),
             statement=check.reason, severity=severity, citations=cites,
-            verification_method="none" if cls == "missing_information" else method,
+            verification_method="none" if (cls == "missing_information" and cid not in _STATIC_NOTES) else method,
             check_ids=[cid], validation=Validation(citation_valid=not bad, entailment="skipped", skeptic="not_run"),
             confidence=confidence, status=status, dropped_reason=bad))  # type: ignore[arg-type]
     return out

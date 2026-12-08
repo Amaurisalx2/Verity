@@ -84,6 +84,17 @@ class ConfidenceConfig(_Section):
     min_concerns_for_major_revision: int
 
 
+class CollectionConfig(_Section):
+    column_jaccard_min: float  # plan 10.1: overlapping data needs this share of column names in common
+    row_overlap_min: float  # plan 10.1: and this share of rows (by hash on the shared columns)
+    min_shared_columns: int  # assumption: fewer shared columns make a row match meaningless
+    min_overlap_rows: int  # assumption: fewer matching rows is not evidence of overlap
+    max_rows: int  # data files are sampled to this many rows for the overlap test
+    hypothesis_min_jaccard: float  # assumption: word overlap of exposure and outcome tags to pair two claims
+    max_hypothesis_pairs: int
+    small_sample_n: int  # plan 10.4: a paper with a smaller total N is listed as a small-sample gap
+
+
 class SandboxConfig(_Section):
     network: str
     wall_seconds_per_script: int
@@ -92,6 +103,7 @@ class SandboxConfig(_Section):
     cpus: int
     pids_limit: int
     max_output_bytes: int
+    max_input_bytes: int  # a supplied data file above this is not run (resource guard, plan 7.4)
     image: str
 
 
@@ -109,6 +121,7 @@ class Config(_Section):
     checks: ChecksConfig
     confidence: ConfidenceConfig
     sandbox: SandboxConfig
+    collection: CollectionConfig
     cache: CacheConfig
 
 

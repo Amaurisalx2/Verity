@@ -34,7 +34,7 @@ def validate_dossier(d: Dossier, findings: list[Finding], summary_locators: set[
     allowed = {c.locator.canonical for f in findings if f.status == "verified" for c in f.citations}
     allowed |= {loc.canonical for c in d.claims for loc in c.locators}
     allowed |= set(summary_locators or ())
-    for token in sorted(set(_LOCATOR.findall(md))):
+    for token in sorted({t.rstrip(".") for t in _LOCATOR.findall(md)}):  # a sentence's full stop is not part of a locator
         if token not in allowed:
             problems.append(f"locator {token} appears in the dossier without a validated citation")
 

@@ -28,6 +28,7 @@ _RATIO_LABELS = {"or", "hr", "rr"}
 _ESTIMATE_LABELS = {None, "or", "hr", "rr", "d", "g", "beta", "mean", "pm_value"}
 _DIFF_WORDS = re.compile(r"difference|\bmean\b|higher|lower|greater|\bless\b|change|increase|decrease|reduction|"
                          r"\bgain\b|\bloss\b|improv|\bdiff\b", re.IGNORECASE)
+_NEG_WORDS = re.compile(r"\b(lower|less|fewer|smaller|decreas\w*|reduc\w*|declin\w*|drop\w*)\b", re.IGNORECASE)
 _RATIO_WORDS = re.compile(r"odds ratio|hazard ratio|risk ratio|relative risk|rate ratio", re.IGNORECASE)
 
 
@@ -191,7 +192,19 @@ def k_s02(view: PaperView) -> list[CheckResult]:
             p_n = next((n for n in u.numbers if n.label == "p" and hi_n.span[1] <= n.span[0] <= hi_n.span[1] + 40),
                        None)
             ev = [text_evidence(u, {**named, **({"p": p_n} if p_n else {})})]
-            e_i, l_i, h_i = (input_interval(n.value, n.decimals, num) for n in (est, lo_n, hi_n))
+            e_val = est.value
+            if e_val > 0 and not re.search(r"[-\u2212]", est.raw) and hi_n.value < 0:
+                # "8.3 points lower (95% CI [-14.9, -1.6])": the sign is carried by a word, not by the number
+                if _NEG_WORDS.search(u.text[max(0, est.span[0] - 40):cut]):
+                    e_val = -e_val
+                else:
+                    out.append(make_result(
+                        view, "K-S02", "ci_consistency", ev, "not_applicable",
+                        f"The estimate {est.raw} is printed without a sign while its interval [{lo_n.raw}, {hi_n.raw}] "
+                        f"is negative, so the direction of the estimate cannot be attributed with confidence."))
+                    continue
+            e_i, l_i, h_i = (input_interval(v_, n.decimals, num) for v_, n in
+                             ((e_val, est), (lo_n.value, lo_n), (hi_n.value, hi_n)))
             problems: list[str] = []
             recomputed: dict = {"checks": []}
             if e_i[1] < l_i[0] or e_i[0] > h_i[1]:
@@ -229,7 +242,7 @@ def k_s02(view: PaperView) -> list[CheckResult]:
                     if not consistent(p_n.value, p_n.decimals, rng, num):
                         problems.append(f"The interval implies p between {fmt_p_value(rng[0])} and "
                                         f"{fmt_p_value(rng[1])}, but the paper reports {p_text(p_n)}.")
-            reported = {"estimate": est.value, "ci_low": lo_n.value, "ci_high": hi_n.value, "measure": kind}
+            reported = {"estimate": e_val, "ci_low": lo_n.value, "ci_high": hi_n.value, "measure": kind}
             if problems:
                 out.append(make_result(view, "K-S02", "ci_consistency", ev, "fail", " ".join(problems), reported,
                                        recomputed, {"rule": "plan 7.1"}))

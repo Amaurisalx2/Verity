@@ -12,15 +12,20 @@ from pathlib import Path
 from sei.agents.claims import extract_claims
 from sei.agents.evidence import CandidateFinding, map_evidence
 from sei.agents.writers import write_questions, write_summary
+from sei.agents.methodology import audit_methodology
 from sei.agents.planner import plan_recompute
 from sei.checks import run_stat_checks
+from sei.checks.code_check import run_code_stage
 from sei.checks.data_recompute import run_integrity, run_plan
 from sei.config import Config
 from sei.dossier.build import PaperAnalysis
 from sei.ingest.index import BM25Index
 from sei.llm.client import BudgetExceeded, LLMClient, LLMError
-from sei.models import Claim, EvidenceEdge, Finding, SourceIndex
+from sei.models import Claim, EvidenceEdge, Finding, PaperManifest, SourceIndex
 from sei.verify.check_findings import findings_from_checks
+from sei.verify.concerns import concern_findings
+from sei.verify.guard import PageBudget, parser_guard
+from sei.verify.skeptic import run_skeptic
 from sei.verify.graph import build_graph
 from sei.verify.verdicts import claim_verdict
 from sei.verify.verification import number_findings, verify_candidates
@@ -77,17 +82,47 @@ def run_data_stage(index: SourceIndex, paper_root: Path, cfg: Config, llm: LLMCl
            not_applicable=sum(c.outcome == "not_applicable" for c in new), **extra)
 
 
+def run_code_checks(pm: PaperManifest, index: SourceIndex, cfg: Config, llm: LLMClient | None, logs_dir: Path,
+                    options: dict, analysis: PaperAnalysis) -> None:
+    """S4c: static code review always; sandbox execution unless disabled or unavailable."""
+    if not any(f.cls == "code" for f in pm.files):
+        return
+    t = time.monotonic()
+    try:
+        stage = run_code_stage(pm, index, cfg, llm, logs_dir, options)
+    except Exception as exc:  # noqa: BLE001 - invariant 10: degrade, never abort the paper
+        analysis.notes.append(f"Code checks failed: {type(exc).__name__}: {exc}")
+        _timed(analysis.stage_log, "S4c", t, status="error", error=f"{type(exc).__name__}: {exc}"[:300])
+        return
+    analysis.checks += stage.results
+    analysis.notes += stage.notes
+    c = stage.results
+    _timed(analysis.stage_log, "S4c", t, status="done", checks=len(c), passed=sum(x.outcome == "pass" for x in c),
+           failed=sum(x.outcome == "fail" for x in c), not_run=sum(x.outcome == "not_run" for x in c), **stage.detail)
+
+
 def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis: PaperAnalysis,
-                     claims: list[Claim], llm_findings: list[Finding]) -> None:
-    """Merge check-derived findings (S5 step 1) with the model-derived ones, number them once, and record the
-    code-derived evidence edges. Check findings come first: they are the independently verified ones."""
+                     claims: list[Claim], llm_findings: list[Finding], llm: LLMClient | None = None,
+                     logs_dir: Path | None = None) -> None:
+    """Merge check-derived findings (S5 step 1) with the model-derived ones, apply the parser-agreement guard and
+    the skeptic pass (S5 steps 4 and 5), number them once, and record the code-derived evidence edges. Check
+    findings come first: they are the independently verified ones."""
     check_findings = findings_from_checks(analysis.checks, claims, index, paper_root, cfg)
     merged = check_findings + llm_findings
+    budget = PageBudget(cfg.budgets.max_vision_pages_per_paper)
+    t = time.monotonic()
+    before = sum(f.class_ == "verified_discrepancy" and f.status == "verified" for f in merged)
+    parser_guard(merged, index, paper_root, llm, budget, logs_dir, analysis.notes)
+    after_guard = sum(f.class_ == "verified_discrepancy" and f.status == "verified" for f in merged)
+    run_skeptic(merged, index, paper_root, llm, cfg, budget, logs_dir, analysis.notes)
+    outcomes = [f.validation.skeptic for f in merged]
+    _timed(analysis.stage_log, "S5-guard-skeptic", t, status="done", demoted_by_guard=before - after_guard,
+           skeptic={o: outcomes.count(o) for o in ("upheld", "weakened", "overturned")})
     number_findings(merged)
     analysis.findings = merged
     n = 0
     for f in check_findings:
-        if f.status != "verified":
+        if f.status != "verified" or f.class_ not in ("confirmation", "verified_discrepancy"):
             continue
         for claim_id in f.claim_ids:
             for cite in f.citations:
@@ -99,6 +134,7 @@ def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis
 
 
 def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Config, llm: LLMClient,
+                   logs_dir: Path | None,
                    analysis: PaperAnalysis) -> PaperAnalysis:
     """Fill `analysis` with claims, evidence edges, findings, verdicts, graph, questions and summary."""
     notes, log = analysis.notes, analysis.stage_log
@@ -109,19 +145,35 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     except BudgetExceeded as exc:
         notes.append(f"Claim extraction stopped: {exc}.")
         _timed(log, "S2", t, status="budget_exceeded")
-        combine_findings(index, paper_root, cfg, analysis, [], [])
+        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
         return analysis
     except LLMError as exc:
         notes.append(f"Claim extraction failed, so no claim could be assessed: {exc}")
         _timed(log, "S2", t, status="error", error=str(exc)[:300])
-        combine_findings(index, paper_root, cfg, analysis, [], [])
+        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
         return analysis
     analysis.claims = cr.claims
     _timed(log, "S2", t, status="done", claims=len(cr.claims), dropped=cr.dropped)
     if not cr.claims:
         notes.append("No claims could be extracted from the paper text.")
-        combine_findings(index, paper_root, cfg, analysis, [], [])
+        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
         return analysis
+
+    t = time.monotonic()
+    concern_list: list[Finding] = []
+    try:
+        shown, concerns = audit_methodology(index, cr.claims, llm, paper_id)
+        concern_list, concern_notes = concern_findings(concerns, shown, cr.claims, index, paper_root, llm, cfg, paper_id)
+        notes += concern_notes
+        _timed(log, "S4d", t, status="done", proposed=len(concerns),
+               kept=sum(f.status == "verified" for f in concern_list),
+               dropped=[f.dropped_reason for f in concern_list if f.status == "dropped"])
+    except BudgetExceeded as exc:
+        notes.append(f"The methodology audit stopped: {exc}.")
+        _timed(log, "S4d", t, status="budget_exceeded")
+    except LLMError as exc:
+        notes.append(f"The methodology audit failed: {exc}")
+        _timed(log, "S4d", t, status="error", error=str(exc)[:300])
 
     t = time.monotonic()
     bm25 = BM25Index(index.units)
@@ -147,7 +199,7 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
 
     t = time.monotonic()
     vr = verify_candidates(candidates, cr.claims, index, paper_root, llm, cfg)
-    combine_findings(index, paper_root, cfg, analysis, cr.claims, vr.findings)
+    combine_findings(index, paper_root, cfg, analysis, cr.claims, vr.findings + concern_list, llm, logs_dir)
     notes += vr.notes
     _timed(log, "S5", t, status="done", verified=sum(f.status == "verified" for f in analysis.findings),
            dropped=[f.dropped_reason for f in analysis.findings if f.status == "dropped"])

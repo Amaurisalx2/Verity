@@ -1,9 +1,9 @@
 """Error-injection fixture set (plan 13.2).
 
 `build_fixture_set(out_dir)` writes, for each seed, one clean paper, one paper per injection type that the
-deterministic checks and the claim verdicts can be scored on (1, 2, 4 to 8, 11) and four decoys (16a to 16d). An
-injection changes exactly one printed fragment of the PDF (see `_Spec`); the CSV and the script stay true to
-the data, and every other printed number stays consistent. `expected_locators` are never hand-written: each
+deterministic checks, the code checks and the claim verdicts can be scored on (1 to 11, 14) and four decoys
+(16a to 16d). An injection changes exactly one printed fragment of the PDF (see `_Spec`), or, for the code
+injections 9, 10 and 14, one line of the script and nothing in the PDF; the CSV stays true to the data, and every other printed number stays consistent. `expected_locators` are never hand-written: each
 paper is ingested after writing and the locators come from the units that contain the injected snippet.
 
 Paper ids: `C<nn>` clean, `I<injection>-<k>` injected, `D16<letter>-<k>` decoy (k is the 1-based seed position).
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -49,10 +50,16 @@ class _Spec:
     # (snippet, unit kind) pairs: units of that kind whose text contains the snippet carry the injection
     snippets: list[tuple[str, str]] = field(default_factory=list)
     notes: str = ""
+    # exact old -> new replacements in code/analysis.py; the PDF is left untouched
+    code_edits: list[tuple[str, str]] = field(default_factory=list)
+    requires_docker: bool = False
+    # (index, edited script) -> locators, for injections not found by a printed snippet
+    locate_fn: Callable[[SourceIndex, str, str], list[str]] | None = None
+    flag: bool | None = None  # overrides "injected papers are flagged" (injection 14 must not be)
 
     @property
     def should_flag(self) -> bool:
-        return self.variant == "injected"
+        return self.variant == "injected" if self.flag is None else self.flag
 
 
 def grim_inconsistent_mean(mean: float, n: int) -> float:
@@ -83,7 +90,7 @@ def _specs(v: dict, include_llm_only: bool) -> list[_Spec]:
     bad_p = ".008" if p >= 0.02 else ".048"  # always clearly different from the true p
     out.append(_Spec(
         "I02", "injected", 2, "p-value", "verified_discrepancy", "K-S01",
-        collateral_check_ids=["K-S02", "K-A03"],
+        collateral_check_ids=["K-S02", "K-A03", "K-R02"],  # K-R02: the supplied code prints the true p
         printed={"res_p": f"= {bad_p}"}, snippets=[(f"t({df}) = {t:.2f}, p = {bad_p}", "paragraph")],
         notes=f"Results text p = {bad_p}; t, df and abstract unchanged (true p {fmt_p(p)})."))
 
@@ -99,6 +106,7 @@ def _specs(v: dict, include_llm_only: bool) -> list[_Spec]:
     cell = f"{v['responders']['Treatment']} ({bad_pct:.1f}%)"
     out.append(_Spec(
         "I05", "injected", 5, "percentage", "verified_discrepancy", "K-S04",
+        collateral_check_ids=["K-R02"],  # the supplied code prints the true percentage
         printed={"cell_responder_treatment": cell}, snippets=[(cell, "table_cell")],
         notes=f"Table 2 Treatment responder cell {cell}; count/n gives {v['responder_pct']['Treatment']:.1f}%."))
 
@@ -114,6 +122,7 @@ def _specs(v: dict, include_llm_only: bool) -> list[_Spec]:
     new_p = round(float(2 * stats.t.sf(abs(t), bad_df)), 3)
     out.append(_Spec(
         "I07", "injected", 7, "df inconsistent with n", "verified_discrepancy", "K-S05",
+        collateral_check_ids=["K-R02"],  # the supplied code prints the true p
         printed={"res_df": bad_df, "res_p": fmt_p(new_p), "abs_p": fmt_p(new_p)},
         snippets=[(f"t({bad_df}) = {t:.2f}", "paragraph")],
         notes=f"Results text t({bad_df}) instead of t({df}) with N = {n_tot}; p recomputed for df {bad_df} "
@@ -124,19 +133,47 @@ def _specs(v: dict, include_llm_only: bool) -> list[_Spec]:
     gcell = f"{bad_mean:.2f} ({v['symptom_sd']['Control']:.2f})"
     out.append(_Spec(
         "I08", "injected", 8, "GRIM", "verified_discrepancy", "K-S03",
+        collateral_check_ids=["K-R02"],  # the supplied code prints the true mean
         printed={"cell_symptom_control": gcell}, snippets=[(gcell, "table_cell")],
         notes=f"Table 2 Control symptom mean {bad_mean:.2f} (true {v['symptom_mean']['Control']:.2f}); "
               f"no integer total over n = {n_pg} gives it."))
+
+    out.append(_Spec(
+        "I09", "injected", 9, "code bug (off-by-one filter)", "verified_discrepancy", "K-R02",
+        requires_docker=True, locate_fn=_table1_treatment_cells,
+        collateral_check_ids=["K-R02"],  # the bug also shifts every statistic computed from the Treatment group
+        code_edits=[('treat = df[df["group"] == "Treatment"]', 'treat = df[df["group"] == "Treatment"].iloc[1:]')],
+        notes="The script drops the first Treatment row, so it no longer reproduces the printed Table 1 "
+              "Treatment n and Mean (SD); the PDF is unchanged."))
+    out.append(_Spec(
+        "I10", "injected", 10, "code constant differs from paper", "verified_discrepancy", "K-C05",
+        "medium", collateral_check_ids=["K-R02"], requires_docker=True,
+        locate_fn=lambda _idx, script, pid: [_code_locator(pid, script, "ALPHA = 0.01")],
+        code_edits=[("ALPHA = 0.05", "ALPHA = 0.01")],
+        notes="The script uses ALPHA = 0.01 while the paper states alpha = 0.05; the 95% CI the script prints changes."))
+    out.append(_Spec(
+        "I14", "injected", 14, "unrunnable code", "not_run", "K-R01", requires_docker=True, flag=False,
+        code_edits=[("\"\"\"Reproduces", "import sei_missing_dependency_xyz\n\"\"\"Reproduces")],
+        notes="The script's first line imports a module that does not exist: it cannot run and must produce "
+              "a not_run result, never a discrepancy."))
 
     if include_llm_only:
         bad_mean_t = round(v["score_mean"]["Treatment"] + 3.0, 1)
         mcell = f"{bad_mean_t:.1f} ({v['score_sd']['Treatment']:.1f})"
         out.append(_Spec(
             "I03", "injected", 3, "table mean differs from data", "verified_discrepancy", "K-D01",
-            collateral_check_ids=["K-S06", "K-S07"], requires_llm=True,
+            collateral_check_ids=["K-S06", "K-S07", "K-R02"], requires_llm=True,
             printed={"cell_score_treatment": mcell}, snippets=[(mcell, "table_cell")],
             notes=f"Table 1 Treatment mean {bad_mean_t:.1f} (data and text give {v['score_mean']['Treatment']:.1f}). "
                   f"Needs the recompute planner."))
+        out.append(_Spec(
+            "I15", "injected", 15, "causal wording for observational design", "methodological_concern", None,
+            requires_llm=True, style={"design": "observational"},
+            snippets=[("Adults chose their own programme", "paragraph"),
+                      ("Structured sleep coaching improved well-being compared with usual care", "paragraph")],
+            notes="The paper is a cohort study (participants chose their programme) but the Discussion says "
+                  "coaching improved well-being; every number is unchanged. A methodological concern, never a "
+                  "discrepancy."))
         out.append(_Spec(
             "I11", "injected", 11, "text contradiction", None, None,
             expected_verdicts={"any_of": ["Not supported", "Partially supported"]}, requires_llm=True,
@@ -182,6 +219,25 @@ def locate(index: SourceIndex, snippets: list[tuple[str, str]]) -> list[str]:
     return found
 
 
+def _code_locator(pid: str, script: str, snippet: str) -> str:
+    """Single-line code locator of the (only) script line containing the snippet."""
+    hits = [i for i, line in enumerate(script.splitlines(), start=1) if snippet in line]
+    if len(hits) != 1:
+        raise RuntimeError(f"code snippet {snippet!r} occurs on {len(hits)} lines")
+    return f"{pid}/code/analysis.py#L{hits[0]}-{hits[0]}"
+
+
+def _table1_treatment_cells(index: SourceIndex, _script: str, pid: str) -> list[str]:
+    """The n and Mean (SD) cells of the Treatment row of Table 1 (the cells an off-by-one filter changes)."""
+    cells = {(u.locator.row, u.locator.col): u for u in index.units
+             if u.kind == "table_cell" and u.locator.table_id == "1"}
+    heads = [rc for rc, u in cells.items() if _norm(u.text) == "Treatment"]
+    if len(heads) != 1:
+        raise RuntimeError(f"Table 1 of {pid} has {len(heads)} Treatment row labels")
+    row, col = heads[0]
+    return [cells[(row, col + 1)].unit_id, cells[(row, col + 2)].unit_id]
+
+
 def ingest_index(paper_dir: Path) -> SourceIndex:
     cfg = load_config()
     return build_index(intake_paper(paper_dir, cfg), cfg, isolated=False)
@@ -203,16 +259,20 @@ def build_fixture_set(out_dir: Path, seeds: tuple[int, ...] = (7, 21), include_l
         cid = f"C{k:02d}"
         truth = write_paper(out_dir, cid, seed)
         truth.update(injection_name=None, expected_class=None, expected_check_id=None, expected_locators=[],
-                     expected_min_severity=None, expected_verdicts=None, requires_llm=False, collateral_check_ids=[],
-                     snippets=[],
+                     expected_min_severity=None, expected_verdicts=None, requires_llm=False, requires_docker=False,
+                     collateral_check_ids=[], snippets=[],
                      notes="Clean paper: no injected error.")
         _write_truth(out_dir, truth)
         records.append(truth)
         for spec in _specs(values, include_llm_only):
             pid = f"{spec.key}-{k}"
             assert re.fullmatch(r"[A-Za-z0-9_.-]+", pid)
-            write_paper(out_dir, pid, seed, spec.printed, spec.style)
-            locators = locate(ingest_index(out_dir / "papers" / pid), spec.snippets)
+            write_paper(out_dir, pid, seed, spec.printed, spec.style, spec.code_edits)
+            index = ingest_index(out_dir / "papers" / pid)
+            locators = locate(index, spec.snippets)
+            if spec.locate_fn:
+                script = (out_dir / "papers" / pid / "code" / "analysis.py").read_text(encoding="utf-8")
+                locators += spec.locate_fn(index, script, pid)
             record = {
                 "paper_id": pid, "variant": spec.variant,
                 "injection_type": spec.injection_type, "injection_name": spec.injection_name,
@@ -221,10 +281,13 @@ def build_fixture_set(out_dir: Path, seeds: tuple[int, ...] = (7, 21), include_l
                 "expected_locators": locators if spec.should_flag else [],
                 "expected_min_severity": spec.expected_min_severity,
                 "expected_verdicts": spec.expected_verdicts, "requires_llm": spec.requires_llm,
+                "requires_docker": spec.requires_docker,
                 "collateral_check_ids": spec.collateral_check_ids,
                 "values": values, "printed": spec.printed, "style": spec.style,
                 "snippets": [s for s, _ in spec.snippets], "notes": spec.notes,
             }
+            if spec.code_edits:
+                record["code_edits"] = [list(e) for e in spec.code_edits]
             if not spec.should_flag:
                 record["changed_locators"] = locators  # where the notation changed; no finding expected there
             _write_truth(out_dir, record)

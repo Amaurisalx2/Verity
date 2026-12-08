@@ -112,3 +112,4 @@ class CollectionSummary(BaseModel):
     evidence_needed: list[str] = []
     cross_cutting_issues: list[str] = []
     notes: list[str] = []  # why a section is empty (for example, analysis not run)
+    clusters: list[list[str]] = []  # papers that share a data source (one line of evidence each)

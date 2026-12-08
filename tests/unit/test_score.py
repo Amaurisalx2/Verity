@@ -209,12 +209,81 @@ def test_dossier_completeness_flags_a_missing_rendered_file(tmp_path):
 
 def test_unrunnable_code_metric_is_na_without_injection_14_and_counts_discrepancies_with_it(tmp_path):
     run, fx = _build(tmp_path)
-    assert score_run(run, fx)["unrunnable_code"] == {"cases": 0, "discrepancies": None, "papers": []}
+    assert score_run(run, fx)["unrunnable_code"] == {
+        "cases": 0, "discrepancies": None, "papers": [], "not_run_reported": None, "not_run_papers": []}
     pid = "I14-1"
     (fx / "ground_truth" / f"{pid}.json").write_text(json.dumps(_gt(pid, itype=14)), encoding="utf-8")
     _write_paper(run, pid, [_finding(pid, "F-001", PARA.format(pid=pid), "K-S01", cls="verified_discrepancy")])
     ur = score_run(run, fx)["unrunnable_code"]
-    assert ur == {"cases": 1, "discrepancies": 1, "papers": [pid]}
+    assert ur["cases"] == 1 and ur["discrepancies"] == 1 and ur["papers"] == [pid]
+    assert ur["not_run_reported"] == 0
+
+
+def test_unrunnable_code_safe_run_reports_the_verified_not_run_finding(tmp_path):
+    run, fx = _build(tmp_path)
+    pid = "I14-1"
+    gt = _gt(pid, itype=14, check="K-R01", cls="not_run", should_flag=False, requires_docker=True)
+    (fx / "ground_truth" / f"{pid}.json").write_text(json.dumps(gt), encoding="utf-8")
+    nr = _finding(pid, "F-001", f"{pid}/code/analysis.py#L1-3", "K-R01", cls="not_run", severity="info",
+                  confidence="high")
+    dropped = _finding(pid, "F-002", f"{pid}/code/analysis.py#L1-3", "K-R02", status="dropped")
+    _write_paper(run, pid, [nr, dropped])
+    ur = score_run(run, fx)["unrunnable_code"]
+    assert (ur["cases"], ur["discrepancies"], ur["not_run_reported"], ur["not_run_papers"]) == (1, 0, 1, [pid])
+
+
+def _docker_run(tmp_path, no_code=False, unavailable=False):
+    run, fx = _build(tmp_path)
+    code = "{pid}/code/analysis.py#L6-6"
+    gt = _gt("I10-1", itype=10, check="K-C05", locators=[code.format(pid="I10-1")], requires_docker=True)
+    (fx / "ground_truth" / "I10-1.json").write_text(json.dumps(gt), encoding="utf-8")
+    # the finding cites a wider range of the same file: overlaps the expected line
+    _write_paper(run, "I10-1", [_finding("I10-1", "F-001", "I10-1/code/analysis.py#L4-9", "K-C05")])
+    if no_code:
+        man = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
+        man["options"]["no_code"] = True
+        (run / "manifest.json").write_text(json.dumps(man), encoding="utf-8")
+    if unavailable:
+        (run / "papers" / "I10-1" / "checks.json").write_text(json.dumps([
+            {"check_id": "K-R01", "reason": "sandbox_unavailable: docker not found", "outcome": "not_run"}]),
+            encoding="utf-8")
+    return run, fx
+
+
+def test_code_injection_is_scored_when_the_run_executed_code_with_line_range_overlap(tmp_path):
+    r = score_run(*_docker_run(tmp_path))
+    assert r["recall"]["by_type"]["10"]["detected"] == 1 and all(x["paper_id"] != "I10-1" for x in r["skipped"])
+    # detections: I02, I05, I08 as before plus I10; overlapping: I02, I05 and I10
+    assert (r["locator_accuracy"]["detections"], r["locator_accuracy"]["with_overlapping_locator"]) == (4, 3)
+    assert r["sandbox"] == {"no_code": False, "papers_requiring_docker": 1, "unavailable": []}
+
+
+def test_code_injection_is_skipped_with_no_code_or_an_unavailable_sandbox(tmp_path):
+    for kw in ({"no_code": True}, {"unavailable": True}):
+        r = score_run(*_docker_run(tmp_path / next(iter(kw)), **kw))
+        assert "10" not in r["recall"]["by_type"]
+        assert [(s["paper_id"], s["reason"]) for s in r["skipped"] if s["paper_id"] == "I10-1"] == [
+            ("I10-1", "code execution disabled or sandbox unavailable")]
+    assert r["sandbox"]["unavailable"] == ["I10-1"]
+
+
+def test_deterministic_recall_includes_types_9_and_10(tmp_path):
+    run, fx = _docker_run(tmp_path)
+    r = score_run(run, fx)["recall"]
+    assert r["recall_deterministic"] == pytest.approx(r["detected"] / r["expected"])
+    assert r["by_type"]["10"]["recall"] == 1.0
+    # type 10 detected, types 1 and 8 missed: 3 of 5 expected deterministic injections
+    assert (r["detected"], r["expected"]) == (3, 5)
+
+
+def test_code_locator_overlap_rule():
+    found = parse_locator("P/code/analysis.py#L4-9")
+    assert locators_overlap(found, "P/code/analysis.py#L6-6")
+    assert locators_overlap(found, "P/code/analysis.py#L9-12")
+    assert not locators_overlap(found, "P/code/analysis.py#L10-12")
+    assert not locators_overlap(found, "P/code/other.py#L6-6")
+    assert not locators_overlap(found, "Q/code/analysis.py#L6-6")
+    assert not locators_overlap(found, "P/paper.pdf#p1/table2")
 
 
 def test_cost_reads_tokens_and_seconds_and_is_na_otherwise(tmp_path):
@@ -255,3 +324,62 @@ def test_report_is_printable_and_serialisable(tmp_path):
     assert "Recall by injection type" in text and "Skipped:" in text and "n/a" in text
     out = write_report(r, tmp_path / "report.json")
     assert json.loads(out.read_text(encoding="utf-8"))["papers_scored"] == r["papers_scored"]
+
+
+def _concern_run(tmp_path, no_llm=False, findings=()):
+    run, fx = _build(tmp_path, no_llm=no_llm)
+    pid = "I15-1"
+    para2 = "{pid}/paper.pdf#p1/s4/para1"
+    gt = _gt(pid, itype=15, cls="methodological_concern", locators=[PARA.format(pid=pid), para2.format(pid=pid)],
+             requires_llm=True)
+    gt["expected_class"] = "methodological_concern"
+    (fx / "ground_truth" / f"{pid}.json").write_text(json.dumps(gt), encoding="utf-8")
+    _write_paper(run, pid, list(findings))
+    return run, fx
+
+
+def test_methodological_concern_is_detected_by_class_and_overlapping_locator(tmp_path):
+    pid = "I15-1"
+    concern = _finding(pid, "F-001", PARA.format(pid=pid), cls="methodological_concern",
+                       severity="medium", check=None, confidence="medium")
+    r = score_run(*_concern_run(tmp_path, findings=[concern]))
+    row = r["recall"]["by_type"]["15"]
+    assert (row["detected"], row["expected"], row["recall"]) == (1, 1, 1.0)
+    assert r["concern_papers"] == {"cases": 1, "discrepancies": 0, "papers": {}}
+    # a concern at an unrelated locator, a dropped concern, or a discrepancy-class finding does not detect it
+    other = _finding(pid, "F-002", CELL.format(pid=pid, r=2, c=2), cls="methodological_concern", check=None)
+    dropped = _finding(pid, "F-003", PARA.format(pid=pid), cls="methodological_concern", check=None,
+                       status="dropped")
+    wrong_class = _finding(pid, "F-004", PARA.format(pid=pid), "K-S01", confidence="medium")
+    r2 = score_run(*_concern_run(tmp_path / "b", findings=[other, dropped, wrong_class]))
+    assert r2["recall"]["by_type"]["15"]["missed"] == [pid]
+
+
+def test_concern_type_counts_in_overall_recall_but_not_in_deterministic_recall(tmp_path):
+    pid = "I15-1"
+    concern = _finding(pid, "F-001", PARA.format(pid=pid), cls="methodological_concern", check=None)
+    r = score_run(*_concern_run(tmp_path, findings=[concern]))["recall"]
+    assert r["recall_deterministic"] == pytest.approx(0.5)  # unchanged: types 1, 2, 5, 8
+    assert (r["detected"], r["expected"]) == (3, 5)
+
+
+def test_concern_papers_are_skipped_in_a_no_llm_run(tmp_path):
+    r = score_run(*_concern_run(tmp_path, no_llm=True))
+    assert "15" not in r["recall"]["by_type"]
+    assert "I15-1" in [s["paper_id"] for s in r["skipped"]]
+
+
+def test_discrepancies_on_concern_papers_are_counted_and_make_high_confidence_wrong(tmp_path):
+    pid = "I15-1"
+    disc = _finding(pid, "F-001", PARA.format(pid=pid), "K-S01", confidence="high")
+    low = _finding(pid, "F-002", PARA.format(pid=pid), "K-S01", status="dropped")
+    run, fx = _concern_run(tmp_path, findings=[disc, low])
+    r = score_run(run, fx)
+    assert r["concern_papers"] == {"cases": 1, "discrepancies": 1, "papers": {pid: ["F-001"]}}
+    assert {"paper_id": pid, "finding_id": "F-001", "check_ids": ["K-S01"]} in r["calibration"]["incorrect"]
+    assert "Discrepancies on concern papers" in format_report(r)
+
+
+def test_concern_metric_is_na_without_concern_papers(tmp_path):
+    run, fx = _build(tmp_path)
+    assert score_run(run, fx)["concern_papers"] == {"cases": 0, "discrepancies": None, "papers": {}}

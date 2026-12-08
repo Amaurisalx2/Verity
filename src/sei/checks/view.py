@@ -134,6 +134,7 @@ class PaperView:
         self.section_slug = {u.locator.section: str((u.structured or {}).get("slug") or "")
                              for u in index.units if u.kind == "heading" and u.locator.section}
         self.tables = self._build_tables()
+        self.alpha_source = self._alpha_source()
         self.alpha = self._alpha()
         self.has_exclusions = bool(_EXCLUSION.search(self.full_text))
         self.one_sided_stated = bool(_ONE_SIDED.search(self.full_text))
@@ -143,12 +144,21 @@ class PaperView:
 
     # -- construction ---------------------------------------------------------------------------
 
+    def _alpha_source(self) -> tuple[SourceUnit, ParsedNumber] | None:
+        """The unit and number where the paper states its significance level, if it does."""
+        for u in self.text_units:
+            m = _ALPHA.search(u.text)
+            if not m:
+                continue
+            g = 1 if m.group(1) else 2
+            n = next((x for x in u.numbers if x.span == m.span(g)), None)
+            if n is not None and 0 < n.value < 1:
+                return u, n
+        return None
+
     def _alpha(self) -> float:
-        m = _ALPHA.search(self.full_text)
-        if m:
-            v = float(m.group(1) or m.group(2))
-            if 0 < v < 1:
-                return v
+        if self.alpha_source is not None:
+            return self.alpha_source[1].value
         return self.cfg.checks.default_alpha
 
     def _build_tables(self) -> list[Table]:

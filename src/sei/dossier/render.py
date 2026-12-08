@@ -34,8 +34,8 @@ def _empty(what: str, d: Dossier) -> str:
     """Explicit text for an empty list: what ran, and what could not run (never a bare 'none')."""
     if not d.claim_verdicts:
         return "Not assessed: no checks were completed for this paper."
-    return (f"{what} by the checks available in this build. Code execution and methodology "
-            f"checks are not implemented yet, so absence here is not evidence of absence.")
+    return (f"{what} by the checks that could be run. Checks that need a language model, or that were skipped, "
+            f"are listed in the assessment notes, so absence here is not evidence of absence.")
 
 
 def _finding_line(f: Finding) -> str:
@@ -147,6 +147,40 @@ def _cite_html(text: str) -> str:
     return "".join(out)
 
 
+def _page_ref(loc) -> str:
+    if loc.kind == "code":
+        return f"{loc.file}, lines {loc.line_start} to {loc.line_end}"
+    if loc.kind == "data_cell":
+        return f"{loc.file}, record {loc.data_row}, column {loc.data_col}"
+    return f"{loc.file}, page {loc.page}" if loc.page is not None else loc.file
+
+
+def _evidence_appendix(d: Dossier, findings: list[Finding]) -> str:
+    """Every citation of a verified finding with its page reference and quote, so the file stands alone
+    (plan 12.7): a reader can check each statement against the source without the viewer."""
+    e = html.escape
+    rows = []
+    for f in findings:
+        if f.status != "verified":
+            continue
+        for c in f.citations:
+            vals = ", ".join(f"{k} = {v:g}" for k, v in (c.values or {}).items())
+            rows.append(
+                f"<tr><td>{e(f.finding_id)}</td><td>{e(c.role)}</td><td><span class=\"cite\" data-locator=\"{e(c.locator.canonical, quote=True)}\">"
+                f"{e(c.locator.canonical)}</span></td><td>{e(_page_ref(c.locator))}</td>"
+                f"<td>{e(c.quote or '')}</td><td>{e(vals)}</td></tr>")
+    claim_rows = [f"<tr><td>{e(c.claim_id)}</td><td>{e(', '.join(l.canonical for l in c.locators))}</td>"
+                  f"<td>{e(', '.join(_page_ref(l) for l in c.locators))}</td><td>{e(c.text)}</td></tr>" for c in d.claims]
+    out = ['<section id="evidence-appendix"><h2>Appendix: cited evidence</h2>']
+    out.append("<h3>Claims</h3>" + ("<table><tr><th>Claim</th><th>Locator</th><th>Source</th><th>Text</th></tr>"
+                                    + "".join(claim_rows) + "</table>" if claim_rows else "<p>No claims were extracted.</p>"))
+    out.append("<h3>Citations of verified findings</h3>" + (
+        "<table><tr><th>Finding</th><th>Role</th><th>Locator</th><th>Source</th><th>Quote</th><th>Values</th></tr>"
+        + "".join(rows) + "</table>" if rows else "<p>No verified finding cites the source.</p>"))
+    out.append("</section>")
+    return "".join(out)
+
+
 def render_html(d: Dossier, findings: list[Finding]) -> str:
     e = html.escape
     out = [
@@ -163,5 +197,6 @@ def render_html(d: Dossier, findings: list[Finding]) -> str:
             else:
                 out.append("<ul>" + "".join(f"<li>{_cite_html(item)}</li>" for item in content) + "</ul>")
         out.append("</section>")
+    out.append(_evidence_appendix(d, findings))
     out += [f"<footer><em>{e(FOOTER)}</em></footer>", "</body></html>", ""]
     return "\n".join(out)

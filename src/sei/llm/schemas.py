@@ -103,3 +103,95 @@ class PlanTarget(BaseModel):
 
 class RecomputePlan(BaseModel):
     targets: list[PlanTarget]
+
+
+class ConstantComparison(BaseModel):
+    code_unit_id: str  # code unit containing the assignment
+    constant_name: str  # exact name of a numeric constant assigned in that unit
+    paper_unit_id: str  # paper unit that states the corresponding value
+    paper_value: float  # the number as printed in that paper unit
+
+
+class CodeReviewOutput(BaseModel):
+    comparisons: list[ConstantComparison]
+
+
+class SkepticOutput(BaseModel):
+    outcome: Literal["upheld", "weakened", "overturned"]
+    reason: str  # one or two sentences; logged, never shown as a verdict
+
+
+class VisionCellOutput(BaseModel):
+    legible: bool
+    value: str | None  # the cell text exactly as printed, or null when illegible
+
+
+ChecklistItem = Literal[
+    "sample_size_justification", "control_group", "inclusion_exclusion", "assignment_randomization",
+    "selection_bias", "statistical_test_appropriateness", "causal_wording", "multiple_comparisons",
+    "missing_data", "limitations_coverage",
+]
+
+
+class MethodConcern(BaseModel):
+    item: ChecklistItem
+    statement: str  # neutral, phrased as a potential limitation
+    unit_ids: list[str]  # the methods text relied on
+    quote: str | None  # verbatim from the first cited unit, at most 200 characters
+    severity: Literal["low", "medium"]
+    claim_ids: list[str]  # claims whose wording or support this affects
+    question: str  # a suggested question for the authors
+
+
+class MethodologyOutput(BaseModel):
+    concerns: list[MethodConcern]
+
+
+Direction = Literal["positive", "negative", "null", "unclear"]
+
+
+class ClaimTag(BaseModel):
+    claim_id: str
+    population: str  # short noun phrase, lower case
+    exposure: str  # exposure or intervention, normalised noun phrase
+    outcome: str  # normalised noun phrase
+    subgroup: str | None
+    direction: Direction  # outcome higher/better with the exposure, lower/worse, no difference, or unclear
+    significant: bool | None  # whether the paper reports the result as statistically significant
+    effect_measure: str | None  # for example "mean difference" or "odds ratio"
+
+
+class CohortTag(BaseModel):
+    name: str  # a named cohort, registry or dataset the paper analyses
+    unit_id: str  # unit that names it
+    quote: str | None  # verbatim, at most 200 characters
+
+
+class PaperTags(BaseModel):
+    claims: list[ClaimTag]
+    cohorts: list[CohortTag]
+
+
+class PairVerdict(BaseModel):
+    pair: int
+    same_hypothesis: bool
+
+
+class HypothesisOutput(BaseModel):
+    pairs: list[PairVerdict]
+
+
+class Difference(BaseModel):
+    aspect: Literal["population", "measure", "follow_up", "subgroup", "other"]
+    description: str  # neutral, one sentence
+    unit_ids: list[str]  # where the papers document the difference
+
+
+class ConflictClass(BaseModel):
+    pair: int
+    kind: Literal["direct", "explained"]
+    differences: list[Difference]
+
+
+class ConflictOutput(BaseModel):
+    items: list[ConflictClass]
