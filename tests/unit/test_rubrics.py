@@ -264,3 +264,11 @@ def test_all_supported_but_nothing_independently_verified_is_not_an_endorsement(
 
 def test_zero_coverage_does_not_hide_a_contradiction():
     assert rec([P1, P2], [("C01", "Not supported"), ("C02", "Supported")], coverage=cov(2, 0)).label == "Reject"
+
+
+def test_a_partial_model_reading_does_not_demote_a_claim_that_code_recomputed():
+    code = finding("F-001", method="code_recompute", entail="skipped", confidence="high")
+    partial = finding("F-002", method="llm_entailed", entail="partial", confidence="low")
+    v = verdict([code, partial])
+    assert v.detail == "Supported" and v.finding_ids == ["F-001"] and v.confidence == "high"
+    assert verdict([partial]).detail == "Partially supported"

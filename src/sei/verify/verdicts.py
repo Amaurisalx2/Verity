@@ -54,9 +54,13 @@ def claim_verdict(claim: Claim, findings: list[Finding]) -> ClaimVerdict:
     medium_discrepancy = [f for f in live if f.class_ == "verified_discrepancy"
                           and (f.severity == "medium" or (f not in blockers and (serious(f) or _is_contradiction(f))))]
     medium_concern = [f for f in live if f.class_ == "methodological_concern" and f.severity in ("medium", "high", "critical")]
-    partial_support = [f for f in support if f.validation.entailment == "partial"]
+    # A model's partial reading of one source does not outrank code that recomputed or reproduced the claim's numbers.
+    code_verified = any(f.verification_method in ("code_recompute", "code_run") for f in support)
+    partial_support = [] if code_verified else [f for f in support if f.validation.entailment == "partial"]
     if partial_support or medium_discrepancy or medium_concern:
         return make("Partially supported", support + medium_discrepancy + medium_concern)
 
     # 4. Supported
+    if code_verified:  # the verdict rests on the code results, so their confidence is the verdict's
+        return make("Supported", [f for f in support if f.verification_method in ("code_recompute", "code_run")])
     return make("Supported", support)
