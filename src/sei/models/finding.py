@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from .locator import Locator
 
@@ -61,10 +61,35 @@ class Finding(BaseModel):
     demoted_reason: str | None = None  # set when the parser-agreement guard turned a discrepancy into a question
 
 
+VERDICT_OF_DETAIL = {"Supported": "Verified", "Partially supported": "Verified", "Not supported": "Contradicted",
+                     "Cannot be assessed": "Cannot be assessed"}
+DETAIL_OF_VERDICT = {"Verified": "Supported", "Contradicted": "Not supported", "Cannot be assessed": "Cannot be assessed"}
+
+
 class ClaimVerdict(BaseModel):
+    """`verdict` is the label the hackathon rubric uses (Verified, Contradicted, Cannot be assessed). `detail` keeps the finer
+    grade the recommendation rule works from: "Partially supported" is reported as Verified with qualifications."""
+
     claim_id: str
-    verdict: Literal["Supported", "Partially supported", "Not supported", "Cannot be assessed"]
+    verdict: Literal["Verified", "Contradicted", "Cannot be assessed"]
+    detail: Literal["Supported", "Partially supported", "Not supported", "Cannot be assessed"]
     finding_ids: list[str] = []  # every verdict cites findings, never free text
     confidence: Level
     rationale: str  # rendered from findings, <= 80 words
     needs_review: bool = False  # a source this verdict depends on was marked unreliable after the review ran
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_label_and_grade(cls, data):
+        """Accept either the grade ("Supported") or the label ("Verified") and derive the other."""
+        if isinstance(data, dict) and "verdict" in data:
+            v = data["verdict"]
+            if v in VERDICT_OF_DETAIL and "detail" not in data:
+                data = {**data, "detail": v, "verdict": VERDICT_OF_DETAIL[v]}
+            elif v in DETAIL_OF_VERDICT and "detail" not in data:
+                data = {**data, "detail": DETAIL_OF_VERDICT[v]}
+        return data
+
+    @property
+    def qualified(self) -> bool:
+        return self.detail == "Partially supported"

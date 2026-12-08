@@ -253,10 +253,10 @@ def _verdict_accuracy(papers: list[_Paper]) -> dict:
             continue
         primary = {c.claim_id for c in p.dossier.claims if c.kind == "primary"}
         verdicts = [v for v in p.dossier.claim_verdicts if not primary or v.claim_id in primary]
-        ok = any(v.verdict in ev["any_of"] for v in verdicts)
+        ok = any(v.detail in ev["any_of"] for v in verdicts)
         total += 1
         correct += ok
-        detail[p.pid] = {"verdicts": {v.claim_id: v.verdict for v in verdicts}, "correct": ok}
+        detail[p.pid] = {"verdicts": {v.claim_id: v.detail for v in verdicts}, "correct": ok}
     return {"assessed": total, "correct": correct, "accuracy": _ratio(correct, total), "papers": detail}
 
 

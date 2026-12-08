@@ -1,14 +1,14 @@
 import type { Coverage, PaperRow } from "../../api/types";
 
-export const VERDICT_ORDER = ["Supported", "Partially supported", "Not supported", "Cannot be assessed"] as const;
-export const RECOMMENDATION_ORDER = ["Accept", "Minor revision", "Major revision", "Reject", "Cannot be determined"] as const;
+export const VERDICT_ORDER = ["Verified", "Contradicted", "Cannot be assessed"] as const;
+export const RECOMMENDATION_ORDER = ["Accept", "Minor revision", "Major revision", "Reject"] as const;
 
 /** Fixed colours are only a second cue: every bar carries its name and number as text. */
 export const VERDICT_COLOURS: Record<string, string> = {
-  Supported: "#17794a", "Partially supported": "#b7791f", "Not supported": "#b3261e", "Cannot be assessed": "#6b7280",
+  Verified: "#17794a", Contradicted: "#b3261e", "Cannot be assessed": "#6b7280",
 };
 export const RECOMMENDATION_COLOURS: Record<string, string> = {
-  Accept: "#17794a", "Minor revision": "#4f8a3c", "Major revision": "#b7791f", Reject: "#b3261e", "Cannot be determined": "#6b7280",
+  Accept: "#17794a", "Minor revision": "#4f8a3c", "Major revision": "#b7791f", Reject: "#b3261e",
 };
 
 export interface CountDatum { name: string; value: number }

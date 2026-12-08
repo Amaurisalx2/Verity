@@ -12,6 +12,6 @@ describe("labels", () => {
   });
   it("gives every recommendation an icon and unknown ones a neutral tone", () => {
     expect(recommendationBadge("Reject")).toEqual({ tone: "bad", icon: "✖" });
-    expect(recommendationBadge("Cannot be determined").tone).toBe("neutral");
+    expect(recommendationBadge("Not stated").tone).toBe("neutral");
   });
 });

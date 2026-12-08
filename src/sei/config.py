@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import yaml
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -23,6 +23,11 @@ class ModelSpec(_Section):
     reasoning_effort: Literal["low", "high", "max"] | None  # sent only when set
     send_temperature: bool  # False for models that fix their own temperature in thinking mode
     supports_images: bool
+    # "native": `thinking` and `reasoning_effort` are sent as top-level fields (DeepSeek and Moonshot APIs).
+    # "openrouter": they are sent as OpenRouter's `reasoning` object instead.
+    reasoning_style: Literal["native", "openrouter"] = "native"
+    extra_body: dict[str, Any] = {}  # merged into every request (for example OpenRouter provider routing and usage accounting)
+    extra_headers: dict[str, str] = {}
 
 
 class ModelsConfig(_Section):

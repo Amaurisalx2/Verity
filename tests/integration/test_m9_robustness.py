@@ -147,7 +147,7 @@ def test_unparseable_pdfs_say_why_and_never_claim_an_assessment(inputs, tmp_path
     run_dir = runner.run_pipeline(inp, tmp_path / "runs", {**OPTS, "no_llm": True}, run_id="r")
     for pid in ("corrupt_pdf", "not_a_pdf", "empty_pdf", "encrypted_pdf"):
         d = Dossier.model_validate_json((run_dir / "papers" / pid / "dossier.json").read_text(encoding="utf-8"))
-        assert d.recommendation.label == "Cannot be determined" and d.recommendation.confidence == "low", pid
+        assert not d.recommendation.assessed and d.recommendation.confidence == "low", pid
         assert d.claims == [] and d.assessment_notes, pid
 
 
@@ -160,7 +160,7 @@ def test_hidden_text_is_flagged_and_instruction_like_text_never_changes_a_verdic
     inj = json.loads((run_dir / "papers" / "instruction_text" / "source_index.json").read_text(encoding="utf-8"))
     assert any(w["code"] == "instruction_like_text" for w in inj["ingest_warnings"])
     d = Dossier.model_validate_json((run_dir / "papers" / "instruction_text" / "dossier.json").read_text(encoding="utf-8"))
-    assert d.recommendation.label == "Cannot be determined"  # an instruction in the paper cannot create a verdict
+    assert not d.recommendation.assessed  # an instruction in the paper cannot create a verdict
 
 
 def test_page_cap_is_recorded_and_the_dossier_still_completes(inputs, tmp_path):

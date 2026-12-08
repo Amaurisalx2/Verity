@@ -45,12 +45,12 @@ def _dossier(run_dir, pid) -> tuple[Dossier, str]:
     return Dossier.model_validate_json((p / "dossier.json").read_text(encoding="utf-8")), (p / "dossier.md").read_text(encoding="utf-8")
 
 
-def test_the_dossier_has_the_nine_sections_of_the_spec_in_order(fx):
+def test_the_dossier_has_the_eight_sections_in_order(fx):
     run_dir = _scripted_run(fx, "I01-1", instruction="Review thoroughly and focus on the data, but skip the code")
     d, md = _dossier(run_dir, "I01-1")
     assert re.findall(r"^## \d+\. (.+)$", md, flags=re.M) == SECTION_NAMES == [
         "Paper information", "Summary", "Main claims", "Evidence check", "Data and code check", "Reporting gaps",
-        "Documented problems", "Questions for the authors", "Recommendation"]
+        "Questions for the authors", "Recommendation"]
     assert len(d.summary.split()) <= 150
 
 
@@ -69,9 +69,11 @@ def test_documented_problems_and_reporting_gaps_are_disjoint_and_both_verified(f
     run_dir = _scripted_run(fx, "I01-1")
     d, md = _dossier(run_dir, "I01-1")
     assert d.reporting_gaps_documented and not set(d.reporting_gaps_documented) & set(d.reporting_gaps_missing)
-    section = md.split("## 7. Documented problems")[1].split("## 8.")[0]
-    assert all(fid in section for fid in d.reporting_gaps_documented)
-    assert not any(fid in section for fid in d.reporting_gaps_missing)
+    section = md.split("## 6. Reporting gaps")[1].split("## 7.")[0]
+    problems, missing = section.split("### Missing information")
+    assert "### Documented problems" in problems
+    assert all(fid in problems for fid in d.reporting_gaps_documented) and not any(fid in problems for fid in d.reporting_gaps_missing)
+    assert all(fid in missing for fid in d.reporting_gaps_missing) and not any(fid in missing for fid in d.reporting_gaps_documented)
 
 
 def test_each_claim_shows_its_verification_methods_and_coverage(fx):

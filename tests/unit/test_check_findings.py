@@ -47,7 +47,7 @@ def test_passing_check_confirms_the_claim_whose_numeric_assertion_it_recomputed(
     assert (f.class_, f.claim_ids, f.severity, f.verification_method) == ("confirmation", ["C01"], "info", "code_recompute")
     number_findings([f])
     verdict = claim_verdict(claim, [f])
-    assert verdict.verdict == "Supported" and verdict.confidence == "high"
+    assert verdict.detail == "Supported" and verdict.confidence == "high"
     cov = compute_coverage([claim], [verdict], [f], checks, idx, 0)
     assert cov.claims_independently_verified == 1 and cov.stat_reports_checked == 1
 
@@ -58,7 +58,7 @@ def test_discrepancy_makes_the_claim_not_supported_through_the_rubric(tmp_path):
     _, _, (f,) = build(BAD, tmp_path, [claim])
     number_findings([f])
     assert f.claim_ids == ["C01"]
-    assert claim_verdict(claim, [f]).verdict == "Not supported"
+    assert claim_verdict(claim, [f]).detail == "Not supported"
 
 
 def test_attribution_doubt_in_the_abstract_becomes_a_question_not_a_discrepancy(tmp_path):

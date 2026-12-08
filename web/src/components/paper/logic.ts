@@ -220,7 +220,7 @@ export function coverageRows(c: Coverage): BarRow[] {
   ];
 }
 
-export const VERDICT_ORDER = ["Supported", "Partially supported", "Not supported", "Cannot be assessed"] as const;
+export const VERDICT_ORDER = ["Verified", "Contradicted", "Cannot be assessed"] as const;
 export function verdictRows(verdicts: Record<string, number>): BarRow[] {
   const total = Object.values(verdicts).reduce((a, b) => a + b, 0);
   const known = VERDICT_ORDER.map((v) => ({ label: v, value: verdicts[v] ?? 0, max: total }));

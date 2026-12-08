@@ -14,7 +14,7 @@ from sei.models import Dossier, Finding
 
 SECTION_NAMES = [
     "Paper information", "Summary", "Main claims", "Evidence check", "Data and code check", "Reporting gaps",
-    "Documented problems", "Questions for the authors", "Recommendation",
+    "Questions for the authors", "Recommendation",
 ]
 
 _STATUS_TEXT = {
@@ -105,7 +105,8 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
     if d.claim_verdicts:
         items = []
         for v in d.claim_verdicts:
-            items.append(f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale}"
+            label = v.verdict + (", with qualifications" if v.qualified else "")
+            items.append(f"{v.claim_id}: {label} (confidence {v.confidence}). {v.rationale}"
                          + (" [NEEDS REVIEW: it depends on a source marked unreliable]" if v.needs_review else ""))
             items.append(f"\u21b3 {_profile(v, by_id)}")
             items += [f"\u21b3 {line}" for line in lines(v.finding_ids)]
@@ -136,12 +137,14 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
         dc_blocks += [("h3", "Technical limitations"), ("ul", dc.limitations)]
     sections.append(("Data and code check", dc_blocks))
 
+    # One section, two parts kept apart: problems the paper itself documents, and information that is missing.
     sections.append(("Reporting gaps", [
+        ("h3", "Documented problems"),
+        ("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
+        ("p", _empty("No documented problems were identified", d)),
+        ("h3", "Missing information"),
         ("ul", lines(d.reporting_gaps_missing)) if d.reporting_gaps_missing else
         ("p", _empty("No missing information was identified", d))]))
-    sections.append(("Documented problems", [
-        ("ul", lines(d.reporting_gaps_documented)) if d.reporting_gaps_documented else
-        ("p", _empty("No documented problems were identified", d))]))
 
     if d.author_questions:
         sections.append(("Questions for the authors", [("ul", [
@@ -153,7 +156,7 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
              "No questions for the authors were generated, because no finding or gap supports one.")]))
 
     r = d.recommendation
-    rec = [("p", f"{r.label} (confidence: {r.confidence}).")]
+    rec = [("p", f"{r.label} (confidence: {r.confidence})." + ("" if r.assessed else " Not assessed: see the reason below."))]
     if d.review_flags:
         rec.append(("p", "Needs review: " + "; ".join(
             f"{fl.source} was marked unreliable ({fl.reason}), affecting {', '.join(fl.findings) or 'no finding'}"

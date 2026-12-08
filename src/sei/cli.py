@@ -37,10 +37,10 @@ def check_llm(cfg: Config, client: LLMClient | None = None) -> int:
         try:
             out = client.complete(req, _Pong)
             ok = out.ok and out.word.strip().lower() == "pong"
-            print(f"{tier:6} {spec.name:15} {'OK' if ok else 'UNEXPECTED ANSWER'}  {time.monotonic() - t0:.1f}s")
+            print(f"{tier:6} {spec.name:28} {'OK' if ok else 'UNEXPECTED ANSWER'}  {time.monotonic() - t0:.1f}s")
             failed += 0 if ok else 1
         except LLMError as exc:
-            print(f"{tier:6} {spec.name:15} FAILED  {exc}")
+            print(f"{tier:6} {spec.name:28} FAILED  {exc}")
             failed += 1
     return 1 if failed else 0
 

@@ -13,12 +13,13 @@ The command line tool is called `sei` (Scientific Evidence Intelligence). `AGENT
 
 ## What you get per paper
 
-`dossier.json`, `dossier.md` and a self-contained `dossier.html` with nine sections: Paper information (materials reviewed,
+`dossier.json`, `dossier.md` and a self-contained `dossier.html` with eight sections: Paper information (materials reviewed,
 scope and the user's instruction, review steps not run), Summary (150 words or fewer), Main claims, Evidence check
-(Supported, Partially supported, Not supported or Cannot be assessed per claim, with the verification methods and coverage),
-Data and code check (dataset, code and reproduction status), Reporting gaps (missing information), Documented problems
-(discrepancies and methodological problems the paper itself supports), Questions for the authors, Recommendation (Accept,
-Minor revision, Major revision or Reject, with a confidence level and the findings that drove it). A paper that cannot be parsed, or whose code cannot run,
+(Verified, Contradicted or Cannot be assessed per claim, with citations, the verification methods and coverage; a claim that
+holds only with caveats is Verified, with qualifications),
+Data and code check (dataset, code and reproduction status: what was verified, what failed, what could not be run),
+Reporting gaps (documented problems the paper itself supports, kept apart from missing information), Questions for the authors,
+Recommendation (Accept, Minor revision, Major revision or Reject, with a confidence level and the findings that drove it). A paper that cannot be parsed, or whose code cannot run,
 still gets a complete dossier that says what could not be assessed and why.
 
 Across the collection: conflicting findings, studies that share data, what further evidence is needed, and reporting
@@ -29,7 +30,7 @@ issues that recur.
 | For | You need |
 | --- | --- |
 | Everything | Python 3.11 or newer |
-| Model stages (claims, evidence mapping, entailment, skeptic, methodology audit, collection comparison) | API keys: `DEEPSEEK_API_KEY` (cheap tier) and `MOONSHOT_API_KEY` (strong tier, Kimi K3 needs a one-off top-up of at least $1). Without keys everything deterministic still runs |
+| Model stages (claims, evidence mapping, entailment, skeptic, methodology audit, collection comparison) | One key, `OPENROUTER_API_KEY` (https://openrouter.ai), serves both tiers: `deepseek/deepseek-v4-flash` (cheap) and `moonshotai/kimi-k3` (strong). Without a key everything deterministic still runs |
 | Running the supplied code | Docker (Docker Desktop on Windows or macOS). Code never runs outside the container |
 | The viewer | Node 20 or newer, only to build it once |
 
@@ -63,8 +64,7 @@ Run the tests: `pytest` (offline, a few minutes; the tests marked `docker` skip 
 ## Using real models
 
 ```bash
-set DEEPSEEK_API_KEY=...            # PowerShell: $env:DEEPSEEK_API_KEY="..."   bash: export DEEPSEEK_API_KEY=...
-set MOONSHOT_API_KEY=...
+$env:OPENROUTER_API_KEY="sk-or-..."   # PowerShell, in the same terminal that runs sei; bash: export OPENROUTER_API_KEY=...
 sei check-llm                       # one tiny request per tier: confirms keys, endpoints and structured output
 sei run path/to/papers --out runs   # full pipeline
 ```

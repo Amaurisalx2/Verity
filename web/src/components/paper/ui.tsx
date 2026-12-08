@@ -35,17 +35,17 @@ export function SeverityBadge({ severity }: { severity: string }) {
 }
 
 const VERDICT_TONE: Record<string, [string, string]> = {
-  Supported: ["ok", "✓"],
-  "Partially supported": ["warn", "◐"],
-  "Not supported": ["bad", "✗"],
+  Verified: ["ok", "✓"],
+  Contradicted: ["bad", "✗"],
   "Cannot be assessed": ["neutral", "?"],
 };
-export function VerdictBadge({ verdict }: { verdict: string }) {
-  const [tone, icon] = VERDICT_TONE[verdict] ?? ["neutral", "?"];
+/** `qualified`: verified, but only with qualifications (shown in amber so it is not read as a clean pass). */
+export function VerdictBadge({ verdict, qualified = false }: { verdict: string; qualified?: boolean }) {
+  const [tone, icon] = qualified ? ["warn", "◐"] : (VERDICT_TONE[verdict] ?? ["neutral", "?"]);
   return (
     <span className={`badge ${tone}`}>
       <span aria-hidden="true">{icon} </span>
-      {verdict}
+      {verdict}{qualified ? ", with qualifications" : ""}
     </span>
   );
 }

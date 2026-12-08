@@ -87,53 +87,53 @@ def test_no_findings_is_cannot_be_assessed_with_low_confidence():
 
 def test_only_not_run_findings_is_cannot_be_assessed():
     v = verdict([finding(cls="not_run", severity="info", entail="skipped", method="none")])
-    assert v.verdict == "Cannot be assessed" and v.finding_ids == ["F-001"]
+    assert v.detail == "Cannot be assessed" and v.finding_ids == ["F-001"]
 
 
 def test_entailed_support_alone_is_supported_and_capped_at_medium():
     v = verdict([finding(confidence="high")])
-    assert (v.verdict, v.finding_ids, v.confidence) == ("Supported", ["F-001"], "medium")
+    assert (v.detail, v.finding_ids, v.confidence) == ("Supported", ["F-001"], "medium")
 
 
 def test_high_severity_discrepancy_is_not_supported_even_with_support_present():
     d = finding("F-002", cls="verified_discrepancy", severity="high", role="contradicts", method="code_recompute",
                 entail="skipped", confidence="high")
     v = verdict([finding(), d])
-    assert v.verdict == "Not supported" and "F-002" in v.finding_ids and v.confidence == "high"
+    assert v.detail == "Not supported" and "F-002" in v.finding_ids and v.confidence == "high"
 
 
 def test_entailed_contradiction_is_not_supported_even_at_medium_severity():
     d = finding("F-002", cls="verified_discrepancy", severity="medium", role="contradicts", entail="entailed")
-    assert verdict([finding(), d]).verdict == "Not supported"
+    assert verdict([finding(), d]).detail == "Not supported"
 
 
 def test_medium_discrepancy_without_contradiction_makes_support_partial():
     d = finding("F-002", cls="verified_discrepancy", severity="medium", role="context", method="code_recompute",
                 entail="skipped", confidence="high")
     v = verdict([finding(), d])
-    assert v.verdict == "Partially supported"
+    assert v.detail == "Partially supported"
 
 
 def test_partial_entailment_is_partially_supported():
-    assert verdict([finding(entail="partial")]).verdict == "Partially supported"
+    assert verdict([finding(entail="partial")]).detail == "Partially supported"
 
 
 def test_medium_methodological_concern_undercutting_the_claim_is_partial():
     m = finding("F-002", cls="methodological_concern", severity="medium", entail="entailed", role="context")
-    assert verdict([finding(), m]).verdict == "Partially supported"
+    assert verdict([finding(), m]).detail == "Partially supported"
 
 
 def test_low_severity_discrepancy_does_not_prevent_supported():
     d = finding("F-002", cls="verified_discrepancy", severity="low", role="context", method="code_recompute",
                 entail="skipped", confidence="high")
-    assert verdict([finding(), d]).verdict == "Supported"
+    assert verdict([finding(), d]).detail == "Supported"
 
 
 def test_dropped_findings_and_findings_of_other_claims_are_ignored():
     dropped = finding("F-002", cls="verified_discrepancy", severity="critical", role="contradicts",
                       status="dropped")
     other = finding("F-003", claims=("C02",), cls="verified_discrepancy", severity="critical", role="contradicts")
-    assert verdict([finding(), dropped, other]).verdict == "Supported"
+    assert verdict([finding(), dropped, other]).detail == "Supported"
 
 
 def test_verdict_confidence_is_the_lowest_among_driving_findings():
@@ -163,11 +163,11 @@ def rec(claims, verdicts, findings=(), coverage=None, data=True, code=True, seve
 P1, P2, S1 = claim("C01"), claim("C02"), claim("C03", "secondary")
 
 
-def test_no_claims_or_nothing_assessed_cannot_be_determined():
+def test_no_claims_or_nothing_assessed_gives_a_flagged_placeholder_label():
     r = rec([], [])
-    assert (r.label, r.confidence) == ("Cannot be determined", "low")
+    assert (r.label, r.confidence, r.assessed) == ("Major revision", "low", False) and "placeholder" in r.reason
     r2 = rec([P1], [("C01", "Cannot be assessed")])
-    assert r2.label == "Cannot be determined"
+    assert r2.label == "Major revision" and not r2.assessed
 
 
 def test_reject_on_critical_high_confidence_finding_on_primary_claim():
@@ -256,7 +256,7 @@ def test_half_of_claims_cannot_be_assessed_makes_confidence_low():
 
 def test_all_supported_but_nothing_independently_verified_is_not_an_endorsement():
     r = rec([P1], [("C01", "Supported")], coverage=cov(1, 0))
-    assert r.label == "Cannot be determined" and "independently verified" in r.reason
+    assert r.label == "Minor revision" and r.assessed and "independently verified" in r.reason
     assert rec([P1], [("C01", "Supported")], coverage=cov(1, 1)).label == "Accept"
 
 

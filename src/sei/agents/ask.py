@@ -82,7 +82,7 @@ def _paper_records(run_dir: Path, pid: str) -> tuple[list[Record], set[str], set
         v = verdicts.get(c.claim_id)
         text = f"Claim {c.claim_id} ({c.kind}): {c.text}"
         if v:
-            text += f" Verdict: {v.verdict}, confidence {v.confidence}. {v.rationale}"
+            text += f" Verdict: {v.verdict}{" (with qualifications)" if v.qualified else ""}, confidence {v.confidence}. {v.rationale}"
         l = [x.canonical for x in c.locators]
         locs |= set(l)
         recs.append(Record(id=f"{pid}:{c.claim_id}", kind="claim", paper_id=pid, text=text, locators=l))

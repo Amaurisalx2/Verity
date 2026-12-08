@@ -2,25 +2,33 @@
 # Values marked "assumption" are not fixed by the plan; see PROGRESS.md.
 
 models:
-  # Chosen by the user. Keys are read from the environment, never stored here.
-  cheap:  # DeepSeek V4.1 Flash: claim extraction, summaries, question writing, prompt iteration
-    name: deepseek-flash
-    base_url: https://api.deepseek.com
-    api_key_env: DEEPSEEK_API_KEY
-    structured: json_object   # DeepSeek supports json_object only; the schema is placed in the prompt
+  # One OpenRouter key serves both tiers (https://openrouter.ai). To use another OpenAI-compatible provider, change base_url,
+  # api_key_env and the model names here; reasoning_style "native" sends DeepSeek/Moonshot-style fields instead.
+  # The key is read from the environment, never stored here.
+  cheap:  # DeepSeek V4 Flash: claim extraction, summaries, question writing, request reading, Ask the Auditor
+    name: deepseek/deepseek-v4-flash
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    structured: json_object   # the schema is placed in the prompt; works on every provider route
     thinking: disabled        # assumption: extraction needs no chain of thought, and disabling it allows temperature 0
     reasoning_effort: null
     send_temperature: true
-    supports_images: true
+    supports_images: false    # text only on OpenRouter; image reading uses the strong tier
+    reasoning_style: openrouter
+    extra_body: {usage: {include: true}, provider: {require_parameters: true}}  # report cost; route only to providers that honour response_format
+    extra_headers: {X-Title: Verity}
   strong:  # Kimi K3: evidence mapping, entailment, methodology audit, table and figure reading
-    name: kimi-k3
-    base_url: https://api.moonshot.ai/v1
-    api_key_env: MOONSHOT_API_KEY
+    name: moonshotai/kimi-k3
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
     structured: json_schema   # strict schema, constrained decoding
     thinking: always          # K3 cannot disable thinking
     reasoning_effort: high    # assumption: low | high | max (K3 default is max); high balances cost and care
     send_temperature: false   # thinking mode fixes the temperature, so determinism comes from the cache
     supports_images: true
+    reasoning_style: openrouter
+    extra_body: {usage: {include: true}, provider: {require_parameters: true}}
+    extra_headers: {X-Title: Verity}
   prose_temperature: 0.2
   max_output_tokens: 8192     # assumption
   request_timeout_seconds: 300

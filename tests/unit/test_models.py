@@ -31,7 +31,7 @@ def _dossier(**over):
     base = dict(
         paper_id="P01", summary="A short summary.", data_code_check=DataCodeCheck(
             not_run=[NotRunItem(what="code", reason="sandbox_unavailable")]),
-        recommendation=Recommendation(label="Cannot be determined", confidence="low"),
+        recommendation=Recommendation(label="Major revision", confidence="low", assessed=False),
         coverage=Coverage(), generated_at="2026-12-07T00:00:00+00:00", model_versions={},
     )
     base.update(over)

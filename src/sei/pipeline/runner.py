@@ -171,7 +171,9 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
 
     (run_dir / "llm_usage.json").write_text(json.dumps({
         "calls": ledger.calls, "cache_hits": ledger.cache_hits, "tokens_used": ledger.run_used,
-        "by_model": ledger.by_model}, indent=2), encoding="utf-8")
+        "by_model": ledger.by_model, "cost_usd": round(ledger.cost_usd, 6),
+        "by_paper": {pm.paper_id: {"tokens": ledger.used(pm.paper_id), "cost_usd": round(ledger.paper_cost(pm.paper_id), 6)}
+                     for pm in papers}}, indent=2), encoding="utf-8")
     coll = run_dir / "collection"
     coll.mkdir(parents=True, exist_ok=True)
     sink.emit("collection.started", papers=len(dossiers))

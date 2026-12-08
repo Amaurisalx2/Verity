@@ -129,7 +129,7 @@ export function DossierTab({
                       <li key={c.claim_id}>
                         <p>
                           <span className="fid">Claim {number(c.claim_id)}</span> {c.text}{" "}
-                          {v ? <VerdictBadge verdict={v.verdict} /> : <span className="badge neutral">No verdict</span>}
+                          {v ? <VerdictBadge verdict={v.verdict} qualified={v.detail === "Partially supported"} /> : <span className="badge neutral">No verdict</span>}
                           {v ? <span className="muted"> Confidence: {confidenceLabel(v.confidence)}</span> : null}
                         </p>
                         {v ? <p className="rationale"><LinkedText text={v.rationale} /></p> : null}
@@ -165,18 +165,16 @@ export function DossierTab({
 
               <section aria-labelledby="ds-gaps">
                 <h3 id="ds-gaps">6. Reporting gaps</h3>
+                <h4>Documented problems</h4>
+                <p className="muted">Discrepancies and methodological problems that the paper itself supports, each with a source.</p>
+                {refs(d.reporting_gaps_documented)}
+                <h4>Missing information</h4>
                 <p className="muted">Information that is missing or insufficiently described. A gap is not a proven error.</p>
                 {refs(d.reporting_gaps_missing)}
               </section>
 
-              <section aria-labelledby="ds-problems">
-                <h3 id="ds-problems">7. Documented problems</h3>
-                <p className="muted">Discrepancies and methodological problems that the paper itself supports, each with a source.</p>
-                {refs(d.reporting_gaps_documented)}
-              </section>
-
               <section aria-labelledby="ds-questions">
-                <h3 id="ds-questions">8. Questions for the authors</h3>
+                <h3 id="ds-questions">7. Questions for the authors</h3>
                 {d.author_questions.length === 0 ? <p className="muted">None.</p> : (
                   <ol>
                     {d.author_questions.map((q, i) => (
@@ -194,7 +192,7 @@ export function DossierTab({
       </Async>
 
       <section aria-labelledby="ds-rec">
-        <h3 id="ds-rec">9. Recommendation</h3>
+        <h3 id="ds-rec">8. Recommendation</h3>
         <p><RecommendationBadge label={rec.label} /> <span>Confidence: {confidenceLabel(rec.confidence)}</span></p>
         <p>
           Driving findings:{" "}

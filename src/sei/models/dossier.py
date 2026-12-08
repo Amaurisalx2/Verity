@@ -79,8 +79,10 @@ class AuthorQuestion(BaseModel):
 
 
 class Recommendation(BaseModel):
-    # "Cannot be determined" is used only when no claim could be assessed (M0 decision, see PROGRESS.md).
-    label: Literal["Accept", "Minor revision", "Major revision", "Reject", "Cannot be determined"]
+    # The rubric allows exactly these four labels. `assessed` is False when nothing could be assessed: the label is then a
+    # placeholder (Major revision, low confidence) and the reason says that the review could not judge the paper.
+    label: Literal["Accept", "Minor revision", "Major revision", "Reject"]
+    assessed: bool = True
     confidence: Level
     drivers: list[str] = []  # finding_ids
     reason: str | None = None

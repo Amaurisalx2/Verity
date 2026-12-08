@@ -9,7 +9,7 @@ Verity is a Python API (FastAPI) that also serves the built React viewer, plus a
 | API and viewer | the image built by `Dockerfile` (Python 3.12, the viewer is built in a first stage) |
 | Database | SQLite file by default; PostgreSQL through `DATABASE_URL` (migrations run automatically at start) |
 | Run files | a persistent volume mounted at `/data` (`/data/runs` holds every investigation, uploads and logs) |
-| Model stages | `DEEPSEEK_API_KEY` and `MOONSHOT_API_KEY` in the environment |
+| Model stages | `OPENROUTER_API_KEY` in the environment (one key serves both model tiers) |
 | Voice (optional) | `STT_API_KEY` (and `STT_BASE_URL`, `STT_MODEL`); without it the browser's recognition or typing is used |
 | Code execution (optional) | a Docker daemon: see the limit below |
 
@@ -18,7 +18,7 @@ Verity is a Python API (FastAPI) that also serves the built React viewer, plus a
 ```bash
 export VERITY_TOKEN=$(openssl rand -hex 24)      # required: the server refuses to listen publicly without a token
 export POSTGRES_PASSWORD=$(openssl rand -hex 16)
-export DEEPSEEK_API_KEY=... MOONSHOT_API_KEY=...  # optional until you want model stages
+export OPENROUTER_API_KEY=...  # optional until you want model stages
 docker compose up --build
 ```
 

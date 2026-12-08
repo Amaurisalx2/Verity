@@ -798,7 +798,11 @@ export interface components {
              */
             numeric_assertions: components["schemas"]["NumericAssertion"][];
         };
-        /** ClaimVerdict */
+        /**
+         * ClaimVerdict
+         * @description `verdict` is the label the hackathon rubric uses (Verified, Contradicted, Cannot be assessed). `detail` keeps the finer
+         *     grade the recommendation rule works from: "Partially supported" is reported as Verified with qualifications.
+         */
         ClaimVerdict: {
             /** Claim Id */
             claim_id: string;
@@ -806,7 +810,12 @@ export interface components {
              * Verdict
              * @enum {string}
              */
-            verdict: "Supported" | "Partially supported" | "Not supported" | "Cannot be assessed";
+            verdict: "Verified" | "Contradicted" | "Cannot be assessed";
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "Supported" | "Partially supported" | "Not supported" | "Cannot be assessed";
             /**
              * Finding Ids
              * @default []
@@ -1536,7 +1545,12 @@ export interface components {
              * Label
              * @enum {string}
              */
-            label: "Accept" | "Minor revision" | "Major revision" | "Reject" | "Cannot be determined";
+            label: "Accept" | "Minor revision" | "Major revision" | "Reject";
+            /**
+             * Assessed
+             * @default true
+             */
+            assessed: boolean;
             /**
              * Confidence
              * @enum {string}

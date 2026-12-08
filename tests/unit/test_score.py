@@ -46,7 +46,7 @@ def _dossier(pid, claims=(), verdicts=()) -> Dossier:
     return Dossier(
         paper_id=pid, summary="A short summary.", claims=list(claims), claim_verdicts=list(verdicts),
         data_code_check=DataCodeCheck(),
-        recommendation=Recommendation(label="Cannot be determined", confidence="low"),
+        recommendation=Recommendation(label="Major revision", confidence="low", assessed=False),
         coverage=Coverage(), generated_at="2026-01-01T00:00:00+00:00", model_versions={})
 
 

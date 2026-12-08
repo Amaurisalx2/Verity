@@ -67,8 +67,8 @@ describe("labels and numbers", () => {
     expect(coverageHeadline({ claims_total: 0, claims_independently_verified: 0 } as never)).toContain("0 of 0");
   });
   it("orders verdict rows and keeps unknown keys", () => {
-    expect(verdictRows({ "Not supported": 2, Supported: 1, Odd: 1 }).map((r) => [r.label, r.value])).toEqual([
-      ["Supported", 1], ["Partially supported", 0], ["Not supported", 2], ["Cannot be assessed", 0], ["Odd", 1],
+    expect(verdictRows({ Contradicted: 2, Verified: 1, Odd: 1 }).map((r) => [r.label, r.value])).toEqual([
+      ["Verified", 1], ["Contradicted", 2], ["Cannot be assessed", 0], ["Odd", 1],
     ]);
   });
   it("clamps bar width", () => {

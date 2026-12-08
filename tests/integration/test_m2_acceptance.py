@@ -85,14 +85,14 @@ def test_dossier_has_numbered_claims_with_verdicts_findings_and_citations(run_di
     d = _load(run_dir, "dossier.json", Dossier)
     assert [c.claim_id for c in d.claims] == ["C01", "C02"]
     assert all(c.locators and c.locators[0].bboxes for c in d.claims)
-    assert [v.verdict for v in d.claim_verdicts] == ["Supported", "Supported"]
+    assert [v.detail for v in d.claim_verdicts] == ["Supported", "Supported"]
     findings = [Finding.model_validate(f) for f in json.loads((_paper(run_dir) / "findings.json").read_text(encoding="utf-8"))]
     verified = {f.finding_id: f for f in findings if f.status == "verified"}
     # F-001 is the not_run finding for the supplied script (the tests run with no_code); F-002 and F-003 are model findings
     assert set(verified) == {"F-001", "F-002", "F-003"} and verified["F-001"].class_ == "not_run"
     for v in d.claim_verdicts:
         assert v.finding_ids and all(i in verified for i in v.finding_ids)
-    assert d.recommendation.label == "Cannot be determined" and d.recommendation.confidence == "low"
+    assert d.recommendation.label == "Minor revision" and d.recommendation.assessed and d.recommendation.confidence == "low"
     assert "independently verified" in d.recommendation.reason
     assert d.coverage.claims_total == 2 and d.coverage.claims_independently_verified == 0
 
@@ -149,8 +149,8 @@ def test_stage_log_records_timings_and_dropped_items(run_dir):
 def test_entailment_failure_drops_findings_and_the_claim_becomes_cannot_be_assessed(tmp_path, fixture_index):
     rd = runner.run_pipeline(FIXTURES, tmp_path / "runs", OPTS, run_id="n", llm=scripted(fixture_index, entail="not_entailed"))
     d = _load(rd, "dossier.json", Dossier)
-    assert [v.verdict for v in d.claim_verdicts] == ["Cannot be assessed", "Cannot be assessed"]
-    assert d.recommendation.label == "Cannot be determined"
+    assert [v.detail for v in d.claim_verdicts] == ["Cannot be assessed", "Cannot be assessed"]
+    assert not d.recommendation.assessed
     assert any("dropped" in n for n in d.assessment_notes)
     md = (_paper(rd) / "dossier.md").read_text(encoding="utf-8")
     assert re.findall(r"^## \d+\. (.+)$", md, flags=re.M) == SECTION_NAMES
@@ -159,7 +159,7 @@ def test_entailment_failure_drops_findings_and_the_claim_becomes_cannot_be_asses
 def test_entailed_contradiction_makes_the_claim_not_supported_and_triggers_a_question(tmp_path, fixture_index):
     rd = runner.run_pipeline(FIXTURES, tmp_path / "runs", OPTS, run_id="c", llm=scripted(fixture_index, contradict=True))
     d = _load(rd, "dossier.json", Dossier)
-    assert [v.verdict for v in d.claim_verdicts] == ["Supported", "Not supported"]
+    assert [v.detail for v in d.claim_verdicts] == ["Supported", "Not supported"]
     assert d.recommendation.label == "Reject"  # half of the primary claims are Not supported
     assert d.author_questions and d.author_questions[0].finding_ids == ["F-003"]
 
@@ -169,7 +169,7 @@ def test_model_failure_in_claim_extraction_still_yields_a_complete_dossier(tmp_p
     llm.on("claims", lambda req: (_ for _ in ()).throw(LLMError("provider unreachable")))
     rd = runner.run_pipeline(FIXTURES, tmp_path / "runs", OPTS, run_id="f", llm=llm)
     d = _load(rd, "dossier.json", Dossier)
-    assert d.claims == [] and d.recommendation.label == "Cannot be determined"
+    assert d.claims == [] and not d.recommendation.assessed
     assert any("provider unreachable" in n for n in d.assessment_notes)
     md = (_paper(rd) / "dossier.md").read_text(encoding="utf-8")
     assert re.findall(r"^## \d+\. (.+)$", md, flags=re.M) == SECTION_NAMES
@@ -185,13 +185,12 @@ def test_budget_exhaustion_during_evidence_mapping_keeps_claims_and_marks_them_u
 
 
 def test_missing_api_keys_degrade_every_paper_and_name_the_variable(tmp_path, monkeypatch):
-    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
-    monkeypatch.delenv("MOONSHOT_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     cfg = load_config()
     cfg.cache.llm_dir = str(tmp_path / "cache")
     rd = runner.run_pipeline(FIXTURES, tmp_path / "runs", OPTS, cfg=cfg, run_id="k")
     d = _load(rd, "dossier.json", Dossier)
-    assert d.claims == [] and any("DEEPSEEK_API_KEY" in n for n in d.assessment_notes)
+    assert d.claims == [] and any("OPENROUTER_API_KEY" in n for n in d.assessment_notes)
 
 
 def test_cheap_flag_routes_every_call_to_the_cheap_model(tmp_path):

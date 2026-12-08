@@ -151,7 +151,7 @@ def index_run(engine: Engine, run_dir: Path, status: str = "done") -> None:
                 findings = [Finding.model_validate(f) for f in json.loads((d / "findings.json").read_text(encoding="utf-8"))]
             except (OSError, ValueError):
                 continue
-            v = [x.verdict for x in dossier.claim_verdicts]
+            v = [x.detail for x in dossier.claim_verdicts]
             s.add(PaperRow(
                 run_id=run_id, paper_id=pid, recommendation=dossier.recommendation.label,
                 confidence=dossier.recommendation.confidence, coverage_ratio=dossier.coverage.ratio,

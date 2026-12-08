@@ -61,6 +61,8 @@ class TokenLedger:
         self.calls = 0
         self.cache_hits = 0
         self.by_model: dict[str, dict[str, int]] = {}
+        self._paper_cost: dict[str, float] = {}
+        self.cost_usd = 0.0  # as reported by the provider (OpenRouter returns it with usage accounting); 0 when not reported
 
     def used(self, paper_id: str | None) -> int:
         with self._lock:
@@ -78,8 +80,14 @@ class TokenLedger:
             if self._paper.get(paper_id or "", 0) >= self.per_paper:
                 raise BudgetExceeded(f"token budget of {self.per_paper} exhausted for paper {paper_id}")
 
-    def add(self, paper_id: str | None, model: str, prompt_tokens: int, completion_tokens: int) -> None:
+    def paper_cost(self, paper_id: str | None) -> float:
         with self._lock:
+            return self._paper_cost.get(paper_id or "", 0.0)
+
+    def add(self, paper_id: str | None, model: str, prompt_tokens: int, completion_tokens: int, cost: float = 0.0) -> None:
+        with self._lock:
+            self._paper_cost[paper_id or ""] = self._paper_cost.get(paper_id or "", 0.0) + cost
+            self.cost_usd += cost
             n = prompt_tokens + completion_tokens
             self._paper[paper_id or ""] = self._paper.get(paper_id or "", 0) + n
             self._run += n
@@ -173,17 +181,25 @@ class OpenAICompatClient:
                 "name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}
         else:
             body["response_format"] = {"type": "json_object"}
-        if spec.thinking == "disabled":
-            body["thinking"] = {"type": "disabled"}
-        if spec.reasoning_effort:
-            body["reasoning_effort"] = spec.reasoning_effort
+        if spec.reasoning_style == "openrouter":
+            if spec.thinking == "disabled":
+                body["reasoning"] = {"enabled": False}
+            elif spec.reasoning_effort:
+                body["reasoning"] = {"effort": spec.reasoning_effort}
+        else:
+            if spec.thinking == "disabled":
+                body["thinking"] = {"type": "disabled"}
+            if spec.reasoning_effort:
+                body["reasoning_effort"] = spec.reasoning_effort
         if spec.send_temperature:
             body["temperature"] = request.temperature
+        for k, v in spec.extra_body.items():
+            body.setdefault(k, v)
         return body
 
     def _post(self, spec: ModelSpec, body: dict, key: str, tier: Tier) -> dict:
         url = spec.base_url.rstrip("/") + "/chat/completions"
-        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        headers = {**spec.extra_headers, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
         attempts = 1 + self.cfg.models.max_retries
         last = "no attempt made"
         for i in range(attempts):
@@ -243,6 +259,7 @@ class OpenAICompatClient:
         messages = self._messages(request, spec, schema)
         t0 = time.monotonic()
         calls = ptok = ctok = 0
+        cost = 0.0
         content = ""
         error = ""
         for attempt in range(2):  # the original call plus one repair call
@@ -251,6 +268,7 @@ class OpenAICompatClient:
             usage = data.get("usage") or {}
             ptok += int(usage.get("prompt_tokens") or 0)
             ctok += int(usage.get("completion_tokens") or 0)
+            cost += float(usage.get("cost") or 0.0)
             choice = (data.get("choices") or [{}])[0]
             content = (choice.get("message") or {}).get("content") or ""
             try:
@@ -267,19 +285,19 @@ class OpenAICompatClient:
                                                     f"Return only the corrected JSON object."},
                     ]
         else:
-            self.ledger.add(request.paper_id, spec.name, ptok, ctok)
+            self.ledger.add(request.paper_id, spec.name, ptok, ctok, cost)
             self._log(request, spec, key, api_key, cached=False, attempts=calls, prompt_tokens=ptok,
                       completion_tokens=ctok, latency_s=round(time.monotonic() - t0, 3), response=content,
-                      error=error)
+                      error=error, cost_usd=cost)
             raise LLMResponseError(f"{spec.name} output for {request.prompt_name!r} stayed invalid after "
                                    f"one repair call: {error}")
 
-        self.ledger.add(request.paper_id, spec.name, ptok, ctok)
+        self.ledger.add(request.paper_id, spec.name, ptok, ctok, cost)
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": spec.name, "prompt_name": request.prompt_name,
                                         "parsed": parsed.model_dump(mode="json")}, ensure_ascii=False),
                             encoding="utf-8")
         self._log(request, spec, key, api_key, cached=False, attempts=calls, prompt_tokens=ptok,
-                  completion_tokens=ctok, latency_s=round(time.monotonic() - t0, 3), response=content)
+                  completion_tokens=ctok, latency_s=round(time.monotonic() - t0, 3), response=content, cost_usd=cost)
         return parsed

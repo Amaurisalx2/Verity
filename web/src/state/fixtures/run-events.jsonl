@@ -42,7 +42,7 @@
 {"seq": 42, "type": "agent.skipped", "ts": 1796728609.899, "investigation_id": "fixture", "paper_id": "I02-1", "task_id": "I02-1:writers", "agent": "dossier_writer", "key": "writers", "stage": "S6", "phase": "dossier", "title": "Write the summary and author questions", "status": "blocked", "outputs": {}, "reason": "no claims were assessed, so no summary can be written", "errors": [], "seconds": null}
 {"seq": 43, "type": "phase.dossier.started", "ts": 1796728609.904, "investigation_id": "fixture", "paper_id": "I02-1", "phase": "dossier"}
 {"seq": 44, "type": "phase.dossier.completed", "ts": 1796728609.909, "investigation_id": "fixture", "paper_id": "I02-1", "phase": "dossier"}
-{"seq": 45, "type": "dossier.generated", "ts": 1796728610.003, "investigation_id": "fixture", "paper_id": "I02-1", "recommendation": "Cannot be determined", "confidence": "low", "verified_findings": 4, "discrepancies": 3}
+{"seq": 45, "type": "dossier.generated", "ts": 1796728610.003, "investigation_id": "fixture", "paper_id": "I02-1", "recommendation": "Major revision", "confidence": "low", "verified_findings": 4, "discrepancies": 3}
 {"seq": 46, "type": "paper.finished", "ts": 1796728610.008, "investigation_id": "fixture", "paper_id": "I02-1"}
 {"seq": 47, "type": "collection.started", "ts": 1796728610.018, "investigation_id": "fixture", "papers": 1}
 {"seq": 48, "type": "collection.completed", "ts": 1796728610.047, "investigation_id": "fixture", "papers": 1}

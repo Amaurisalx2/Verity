@@ -20,8 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://verity:${POSTGRES_PASSWORD}@db:5432/verity
       VERITY_TOKEN: ${VERITY_TOKEN:?set VERITY_TOKEN}
-      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
-      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       STT_API_KEY: ${STT_API_KEY:-}
     volumes: ["verity-data:/data"]
 volumes:

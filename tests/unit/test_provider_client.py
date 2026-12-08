@@ -44,8 +44,21 @@ class Server:
         return json.loads(self.requests[i].content)
 
 
+def native_config():
+    """The direct DeepSeek and Moonshot setup (what the default config was before OpenRouter): top-level `thinking` and
+    `reasoning_effort` fields, one key per provider."""
+    cfg = load_config()
+    cfg.models.cheap = cfg.models.cheap.model_copy(update=dict(
+        name="deepseek-flash", base_url="https://api.deepseek.com", api_key_env="DEEPSEEK_API_KEY", reasoning_style="native",
+        extra_body={}, extra_headers={}, supports_images=True))
+    cfg.models.strong = cfg.models.strong.model_copy(update=dict(
+        name="kimi-k3", base_url="https://api.moonshot.ai/v1", api_key_env="MOONSHOT_API_KEY", reasoning_style="native",
+        extra_body={}, extra_headers={}))
+    return cfg
+
+
 def _client(server, tmp_path=None, cfg=None, env=ENV, **kw):
-    cfg = cfg or load_config()
+    cfg = cfg or native_config()
     return OpenAICompatClient(cfg, transport=httpx.MockTransport(server), env=env, sleep=lambda s: None,
                               cache_dir=tmp_path / "cache" if tmp_path else None, **kw)
 
@@ -239,7 +252,7 @@ def test_call_log_has_prompt_response_tokens_and_redacts_the_key(tmp_path):
 
 
 def test_images_to_a_tier_without_image_support_are_refused(tmp_path):
-    cfg = load_config()
+    cfg = native_config()
     cfg.models.cheap.supports_images = False
     png = tmp_path / "p.png"
     png.write_bytes(b"x")
@@ -259,11 +272,63 @@ def test_check_llm_reports_each_tier_and_returns_nonzero_when_one_fails(capsys):
     from sei.cli import check_llm
 
     s = Server(_resp(json.dumps({"ok": True, "word": "pong"})))
-    assert check_llm(load_config(), _client(s)) == 0
+    assert check_llm(native_config(), _client(s)) == 0
     out = capsys.readouterr().out
     assert "deepseek-flash" in out and "kimi-k3" in out and out.count("OK") == 2
 
     s2 = Server(_resp(json.dumps({"ok": True, "word": "pong"})))
-    assert check_llm(load_config(), _client(s2, env={"DEEPSEEK_API_KEY": SECRET})) == 1
+    assert check_llm(native_config(), _client(s2, env={"DEEPSEEK_API_KEY": SECRET})) == 1
     out = capsys.readouterr().out
     assert "MOONSHOT_API_KEY" in out and SECRET not in out
+
+
+# --- OpenRouter: one key for both tiers (the default configuration) --------------------------------------------------
+
+
+OR_ENV = {"OPENROUTER_API_KEY": SECRET}
+
+
+def _or_response(content, cost=0.0042):
+    return httpx.Response(200, json={"choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+                                     "usage": {"prompt_tokens": 100, "completion_tokens": 20, "cost": cost}})
+
+
+def test_default_config_uses_openrouter_with_one_key_for_both_tiers():
+    cfg = load_config()
+    assert cfg.models.cheap.base_url == cfg.models.strong.base_url == "https://openrouter.ai/api/v1"
+    assert cfg.models.cheap.api_key_env == cfg.models.strong.api_key_env == "OPENROUTER_API_KEY"
+    assert (cfg.models.cheap.name, cfg.models.strong.name) == ("deepseek/deepseek-v4-flash", "moonshotai/kimi-k3")
+
+
+def test_openrouter_requests_use_the_reasoning_object_usage_accounting_and_provider_routing():
+    cheap, strong = Server(_or_response(json.dumps(GOOD))), Server(_or_response(json.dumps(GOOD)))
+    _client(cheap, cfg=load_config(), env=OR_ENV).complete(_req("cheap"), Answer)
+    _client(strong, cfg=load_config(), env=OR_ENV).complete(_req("strong"), Answer)
+    cb, sb = cheap.body(), strong.body()
+    assert str(cheap.requests[0].url) == "https://openrouter.ai/api/v1/chat/completions"
+    assert cheap.requests[0].headers["authorization"] == f"Bearer {SECRET}" == strong.requests[0].headers["authorization"]
+    assert cheap.requests[0].headers["x-title"] == "Verity"
+    assert cb["model"] == "deepseek/deepseek-v4-flash" and cb["reasoning"] == {"enabled": False} and cb["temperature"] == 0.0
+    assert cb["response_format"] == {"type": "json_object"} and "thinking" not in cb and "reasoning_effort" not in cb
+    assert sb["model"] == "moonshotai/kimi-k3" and sb["reasoning"] == {"effort": "high"} and "temperature" not in sb
+    assert sb["response_format"]["type"] == "json_schema" and "thinking" not in sb and "reasoning_effort" not in sb
+    for b in (cb, sb):
+        assert b["usage"] == {"include": True} and b["provider"] == {"require_parameters": True}
+
+
+def test_cost_reported_by_the_provider_is_accumulated_per_paper_and_run():
+    ledger = TokenLedger(10_000, 100_000)
+    s = Server(_or_response(json.dumps(GOOD), cost=0.01))
+    c = _client(s, cfg=load_config(), env=OR_ENV, ledger=ledger)
+    c.complete(_req(user="a"), Answer)
+    c.complete(_req(user="b", paper_id="P02"), Answer)
+    assert round(ledger.paper_cost("P01"), 6) == 0.01 and round(ledger.cost_usd, 6) == 0.02
+
+
+def test_a_missing_openrouter_key_names_the_one_variable(capsys):
+    from sei.cli import check_llm
+
+    s = Server(_or_response(json.dumps(GOOD)))
+    assert check_llm(load_config(), _client(s, cfg=load_config(), env={})) == 1
+    out = capsys.readouterr().out
+    assert "OPENROUTER_API_KEY" in out and s.requests == []

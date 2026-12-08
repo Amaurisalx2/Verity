@@ -10,9 +10,9 @@ const cov: Coverage = {
 
 describe("chart data", () => {
   it("orders known keys canonically, keeps zeros and appends unknown keys", () => {
-    expect(orderedCounts({ "Not supported": 2, Odd: 1 }, VERDICT_ORDER)).toEqual([
-      { name: "Supported", value: 0 }, { name: "Partially supported", value: 0 },
-      { name: "Not supported", value: 2 }, { name: "Cannot be assessed", value: 0 }, { name: "Odd", value: 1 },
+    expect(orderedCounts({ Odd: 1 }, VERDICT_ORDER)).toEqual([
+      { name: "Verified", value: 0 }, { name: "Contradicted", value: 0 },
+      { name: "Cannot be assessed", value: 0 }, { name: "Odd", value: 1 },
     ]);
   });
   it("states the coverage ratio with its counts", () => {

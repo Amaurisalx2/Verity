@@ -64,7 +64,7 @@ def test_injection_15_gives_a_concern_not_a_discrepancy(fx):
     (c,) = [f for f in findings if f.class_ == "methodological_concern" and f.status == "verified"]
     assert c.severity == "medium" and c.finding_id in dossier.reporting_gaps_documented
     assert any(c.finding_id in q.finding_ids for q in dossier.author_questions)
-    verdicts = {v.claim_id: v.verdict for v in dossier.claim_verdicts}
+    verdicts = {v.claim_id: v.detail for v in dossier.claim_verdicts}
     assert verdicts["C02"] == "Partially supported" and dossier.recommendation.label == "Major revision"  # plan 8.5: half of the primary claims are partial
     assert next(e for e in log if e["stage"] == "S4d" and "kept" in e)["kept"] == 1
 
