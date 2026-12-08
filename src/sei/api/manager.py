@@ -71,11 +71,41 @@ class RunManager:
         self.jobs.submit(self._run, input_dir, run_id, options)
         return run_id
 
-    def _run(self, input_dir: Path, run_id: str, options: dict) -> None:
+    def start_existing(self, run_id: str, input_dir: Path, options: dict) -> None:
+        """Start an investigation that was set up as a draft (its run directory and `investigation.created` exist)."""
+        run_dir = self.runs_dir / run_id
+        write_status(run_dir, "queued", options=options, input_dir=str(input_dir), queued_at=_now())
+        self.jobs.submit(self._run, input_dir, run_id, options, True)
+
+    def recover(self) -> list[str]:
+        """After a restart, runs that were queued or running did not finish: mark them interrupted and say so in
+        their event stream, so a viewer shows the truth and the user can resume them."""
+        interrupted = []
+        for d in sorted(self.runs_dir.iterdir()):
+            if d.is_dir() and read_status(d).get("status") in ("queued", "running"):
+                write_status(d, "interrupted", interrupted_at=_now())
+                EventSink(d / "events.jsonl", d.name).emit("investigation.interrupted", run_id=d.name,
+                                                           reason="the server restarted before the review finished")
+                interrupted.append(d.name)
+        return interrupted
+
+    def resume(self, run_id: str) -> None:
+        """Run an interrupted or failed investigation again from its stored input; model answers come from the cache."""
+        run_dir = self.runs_dir / run_id
+        st = read_status(run_dir)
+        if st.get("status") not in ("interrupted", "failed"):
+            raise ValueError("only an interrupted or failed investigation can be resumed")
+        write_status(run_dir, "queued", error=None, resumed_at=_now())
+        self.jobs.submit(self._run, Path(st["input_dir"]), run_id, dict(st.get("options", {})), True)
+
+    def _run(self, input_dir: Path, run_id: str, options: dict, announced: bool = False) -> None:
         run_dir = self.runs_dir / run_id
         sink = EventSink(run_dir / "events.jsonl", run_id)
         write_status(run_dir, "running", started_at=_now())
-        sink.emit("investigation.created", run_id=run_id)
+        if not announced:
+            sink.emit("investigation.created", run_id=run_id)
+        else:
+            sink.emit("investigation.started", run_id=run_id)
         try:
             llm = self._llm(options, run_dir)
             run_pipeline(input_dir, self.runs_dir, options, self.cfg, run_id=run_id, llm=llm, sink=sink)

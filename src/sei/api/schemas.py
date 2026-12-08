@@ -17,6 +17,16 @@ class StartRunRequest(BaseModel):
     papers: list[str] | None = None
 
 
+class Transcript(BaseModel):
+    text: str
+    provider: str
+
+
+class ShareInfo(BaseModel):
+    share_token: str
+    query: str  # append to any GET url of the run, for example /api/runs/<id>/papers?share=<token>
+
+
 class StartRunResponse(BaseModel):
     run_id: str
 
@@ -41,7 +51,7 @@ class PaperStatus(BaseModel):
 class RunInfo(BaseModel):
     run_id: str
     created_at: str
-    status: Literal["queued", "running", "done", "failed"]
+    status: Literal["draft", "queued", "running", "interrupted", "done", "failed"]
     papers: int
     options: dict = {}
 
@@ -120,6 +130,8 @@ class Health(BaseModel):
     sandbox_usable: bool
     sandbox_reason: str
     runs_dir: str
+    stt_configured: bool = False  # server-side speech-to-text is available (otherwise the browser or typing is used)
+    auth_required: bool = False
 
 
 class RerunResponse(BaseModel):

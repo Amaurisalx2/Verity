@@ -132,6 +132,15 @@ injections (3, 11, 15 and the conflict scenario). Latest offline result on 36 sy
 deterministic injection types, 0 false alarms on clean and decoy papers, calibration 47/47, citation validity 100%.
 These show the checks work on the layout the generator produces, not on arbitrary real papers.
 
+## Server settings
+
+Environment variables read by `sei serve`: `DATABASE_URL` (default: SQLite at `runs/sei.db`; for PostgreSQL install
+`pip install -e ".[postgres]"` and use `postgresql+psycopg://user:pass@host/db`; the schema is migrated automatically with
+Alembic), `VERITY_TOKEN` (when set, every `/api` call except `/api/health` needs `Authorization: Bearer <token>` or
+`?token=`; there are no user accounts), and `STT_API_KEY` with optional `STT_BASE_URL` and `STT_MODEL` (server-side speech to
+text through an OpenAI-compatible `/audio/transcriptions` endpoint; without it the viewer uses the browser's recognition or
+typing). A run can be shared read-only with `POST /api/runs/{id}/share`.
+
 ## Configuration
 
 All thresholds, tolerances, model names, budgets and sandbox limits are in `config/default.yaml`. Values marked

@@ -24,7 +24,11 @@ from sqlalchemy.orm import Session
 
 from sei.api import schemas as S
 from sei.api.db import PaperRow as PaperDb, STAGE_ORDER, index_run, make_engine, query_findings
-from sei.api.manager import STAGES, RunManager, read_status, safe_upload_name
+from sei.api.investigations import InvestigationService, build_router as build_investigations_router
+from sei.pipeline.events import EventSink
+from sei.api.security import make_auth_middleware, new_share_token, share_token_of
+from sei.api.voice import MAX_AUDIO_BYTES, SttError, SttSettings, transcribe
+from sei.api.manager import STAGES, RunManager, read_status, safe_upload_name, write_status
 from sei.api.store import MAX_TEXT_BYTES, RunStore, check_id, load_json
 from sei.checks.code_runner import sandbox_status
 from sei.config import Config, load_config
@@ -69,17 +73,24 @@ def _read_events(path: Path) -> list[dict]:
 
 
 def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path] | None = None,
-               llm_factory=None, web_dist: Path | None = None) -> FastAPI:
+               llm_factory=None, web_dist: Path | None = None, token: str | None = None, stt_transport=None,
+               database_url: str | None = None) -> FastAPI:
     cfg = cfg or load_config()
     runs_dir = Path(runs_dir)
     runs_dir.mkdir(parents=True, exist_ok=True)
     store = RunStore(runs_dir)
-    engine = make_engine(runs_dir / "sei.db")
+    engine = make_engine(database_url or os.environ.get("DATABASE_URL") or runs_dir / "sei.db")
+    token = token if token is not None else (os.environ.get("VERITY_TOKEN") or None)
+    stt = SttSettings.from_env()
     manager = RunManager(runs_dir, cfg, engine, llm_factory=llm_factory)
+    manager.recover()
+    investigations = InvestigationService(runs_dir, cfg, manager)
     roots = [r.resolve() for r in (input_roots if input_roots is not None else [Path.cwd()])]
     app = FastAPI(title="Scientific Evidence Intelligence", version="0.1.0")
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                       allow_methods=["GET", "POST"], allow_headers=["*"])
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["*"])
+    app.middleware("http")(make_auth_middleware(token, runs_dir))
+    app.include_router(build_investigations_router(investigations, cfg.ingest.max_archive_bytes))
     sandbox_cache: dict[str, tuple[float, tuple[bool, str]]] = {}
 
     def indexed(run_id: str) -> None:
@@ -102,7 +113,8 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         return S.Health(
             status="ok", models={"cheap": cfg.models.cheap.name, "strong": cfg.models.strong.name},
             keys_present={m.api_key_env: bool(os.environ.get(m.api_key_env)) for m in (cfg.models.cheap, cfg.models.strong)},
-            sandbox_usable=ok, sandbox_reason=why, runs_dir=str(runs_dir))
+            sandbox_usable=ok, sandbox_reason=why, runs_dir=str(runs_dir),
+            stt_configured=stt.configured, auth_required=token is not None)
 
     def _run_info(d: Path) -> S.RunInfo:
         st = read_status(d)
@@ -113,6 +125,49 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             created, papers, options = st.get("created_at", ""), 0, st.get("options", {})
         return S.RunInfo(run_id=d.name, created_at=created or st.get("created_at", ""), status=st.get("status", "done"),
                          papers=papers, options=options)
+
+    @app.post("/api/voice/transcribe", response_model=S.Transcript, tags=["voice"])
+    async def voice_transcribe(audio: UploadFile = File(...), investigation_id: str = Form("")):
+        if not stt.configured:
+            raise HTTPException(503, "no speech-to-text provider is configured; use the browser's recognition or type")
+        data = await audio.read(MAX_AUDIO_BYTES + 1)
+        if len(data) > MAX_AUDIO_BYTES:
+            raise HTTPException(413, "the recording is too large")
+        try:
+            text = transcribe(data, audio.filename or "speech.webm", audio.content_type or "", stt, stt_transport)
+        except SttError as exc:
+            raise HTTPException(502, str(exc)) from exc
+        if investigation_id:
+            d = runs_dir / check_id(investigation_id, "investigation")
+            if (d / "status.json").is_file():
+                EventSink(d / "events.jsonl", d.name).emit("voice.transcribed", investigation=d.name, text=text)
+        return S.Transcript(text=text, provider=stt.model)
+
+    @app.post("/api/runs/{run_id}/share", response_model=S.ShareInfo)
+    def share_run(run_id: str):
+        d = runs_dir / check_id(run_id, "run")
+        if not (d / "status.json").is_file() and not (d / "manifest.json").is_file():
+            raise HTTPException(404, "unknown run")
+        tok = share_token_of(runs_dir, run_id) or new_share_token()
+        write_status(d, read_status(d).get("status", "done"), share_token=tok)
+        return S.ShareInfo(share_token=tok, query=f"share={tok}")
+
+    @app.delete("/api/runs/{run_id}/share", status_code=204)
+    def unshare_run(run_id: str):
+        d = runs_dir / check_id(run_id, "run")
+        if (d / "status.json").is_file() or (d / "manifest.json").is_file():
+            write_status(d, read_status(d).get("status", "done"), share_token=None)
+
+    @app.post("/api/runs/{run_id}/resume", response_model=S.StartRunResponse)
+    def resume_run(run_id: str):
+        d = runs_dir / check_id(run_id, "run")
+        if not (d / "status.json").is_file():
+            raise HTTPException(404, "unknown run")
+        try:
+            manager.resume(run_id)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return S.StartRunResponse(run_id=run_id)
 
     @app.get("/api/runs", response_model=list[S.RunInfo])
     def list_runs():
@@ -234,7 +289,12 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         return S.RunStatus(run=info, papers=papers, collection_state=coll, tokens=usage, error=st.get("error"))  # type: ignore[arg-type]
 
     @app.get("/api/runs/{run_id}/events")
-    def run_events(run_id: str):
+    def run_events(run_id: str, request: Request, after: int = Query(0, ge=0)):
+        """Server-sent events. `after` (or the `Last-Event-ID` header of a reconnecting client) skips events already seen."""
+        try:
+            after = max(after, int(request.headers.get("last-event-id", 0)))
+        except ValueError:
+            pass
         d = runs_dir / check_id(run_id, "run")
         if not d.is_dir():
             raise HTTPException(404, "unknown run")
@@ -250,9 +310,15 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
                     complete = chunk[: chunk.rfind(b"\n") + 1]
                     offset += len(complete)
                     for line in complete.decode("utf-8").splitlines():
-                        yield f"data: {line}\n\n"
+                        try:
+                            seq = json.loads(line).get("seq", 0)
+                        except ValueError:
+                            continue
+                        if seq <= after:
+                            continue
+                        yield f"id: {seq}\ndata: {line}\n\n"
                         idle = 0.0
-                if read_status(d).get("status", "done") in ("done", "failed") and not chunk:
+                if read_status(d).get("status", "done") in ("done", "failed", "interrupted") and not chunk:
                     yield 'event: end\ndata: {}\n\n'
                     return
                 time.sleep(0.3)

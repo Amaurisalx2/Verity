@@ -7,7 +7,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from sqlalchemy import Float, Integer, String, Text, create_engine, delete, select
+from alembic import command as alembic_command
+from alembic.config import Config as AlembicConfig
+from sqlalchemy import Float, Integer, String, Text, create_engine, delete, inspect, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
@@ -79,10 +81,36 @@ class RelationRow(Base):
 STAGE_ORDER = ["S1", "S4a", "S4b", "S4c", "S2", "S4d", "S3", "S5", "S6"]
 
 
-def make_engine(path: Path) -> Engine:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    engine = create_engine(f"sqlite:///{path.as_posix()}", connect_args={"check_same_thread": False})
-    Base.metadata.create_all(engine)
+MIGRATIONS = Path(__file__).parent / "migrations"
+
+
+def alembic_config(connection) -> AlembicConfig:
+    cfg = AlembicConfig()
+    cfg.set_main_option("script_location", str(MIGRATIONS))
+    cfg.attributes["connection"] = connection
+    return cfg
+
+
+def migrate(engine: Engine) -> None:
+    """Bring the schema to the newest revision. A database created before migrations existed (tables, no revision
+    record) is stamped as the first revision instead of being created again."""
+    with engine.begin() as conn:
+        tables = set(inspect(conn).get_table_names())
+        cfg = alembic_config(conn)
+        if "runs" in tables and "alembic_version" not in tables:
+            alembic_command.stamp(cfg, "0001")
+        alembic_command.upgrade(cfg, "head")
+
+
+def make_engine(target: Path | str) -> Engine:
+    """A SQLite file (a path) or any SQLAlchemy URL such as postgresql+psycopg://..., migrated to the newest schema."""
+    if isinstance(target, str) and "://" in target:
+        engine = create_engine(target, pool_pre_ping=True)
+    else:
+        path = Path(target)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        engine = create_engine(f"sqlite:///{path.as_posix()}", connect_args={"check_same_thread": False})
+    migrate(engine)
     return engine
 
 
@@ -150,8 +178,9 @@ def index_run(engine: Engine, run_dir: Path, status: str = "done") -> None:
 
 def rebuild_db(engine: Engine, runs_dir: Path) -> int:
     """Drop and recreate every row from the run files; returns the number of runs indexed."""
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
+    with engine.begin() as conn:  # keep the schema (and its revision), empty the rows
+        for table in reversed(Base.metadata.sorted_tables):
+            conn.execute(delete(table))
     n = 0
     for d in sorted(runs_dir.iterdir()) if runs_dir.is_dir() else []:
         if (d / "manifest.json").is_file():

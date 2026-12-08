@@ -2,12 +2,12 @@
 
 ## Current milestone
 
-**X3 (the nine-section dossier): done.** X1, X2 and M0 to M9 are done and pushed. Next: X4 (investigation API and persistence). Every
+**X4 (investigation API and persistence): done.** X1 to X3 and M0 to M9 are done and pushed. Next: X5 (Ask the Auditor). Every
 model-backed step is still tested only with scripted responses (no API keys); no real papers were supplied. The user approved
 `docs/PRODUCT_SPEC_PLAN.md` (milestones X1 to X11; defaults accepted, shadcn/ui included, name stays Verity).
 
-Verified after the last edit: see the commit message for the full `pytest` count and the `sei eval` result; web `npm test` (73),
-`npm run typecheck` and `npm run build` pass after regenerating the API types and updating the dossier tab.
+Verified after the last edit: the 14 new tests of `test_x4_investigations.py` and `test_x4b_platform.py` and `test_api.py` pass; the
+full-suite result is in the commit message. PostgreSQL itself was not run (only the migration path on SQLite).
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -366,6 +366,27 @@ M8:
 85. Each claim in the Evidence check lists its verification methods and coverage (independently verified, or text evidence only),
     read from the findings its verdict cites. `PaperInfo` records the materials, the instruction, depth, focus and the agents the
     plan did not run, with reasons. Dossiers written before X3 stay readable (new fields default).
+
+86. X4 investigations (`api/investigations.py`): `POST /api/investigations` makes a draft run directory, `POST .../files` adds files one by
+    one (classified and probed: page count, columns, lines, archive size; unsupported and unreadable files are listed with the
+    reason, supplements with several papers present are `unassigned` until `PATCH .../files/{id}`), `GET /api/investigations/{id}` is the
+    state snapshot (status, intent, files, plan and tasks per paper, last event sequence), `POST .../start` runs the same pipeline with
+    the instruction. The investigation id is the run id. Archives with no paper id are unpacked into papers (a root PDF makes one
+    paper); with a paper id they are kept as supplements and extracted by intake.
+87. Events are resumable: SSE lines carry `id: <seq>`, and `?after=` or `Last-Event-ID` skips what a client has seen. A draft's events
+    (`investigation.created`, `document.uploaded`) continue into the run's stream (`investigation.started` follows).
+88. Restart recovery: starting the app marks runs that were queued or running as `interrupted` and appends `investigation.interrupted`;
+    `POST /api/runs/{id}/resume` runs an interrupted or failed run again from its stored input (cached model answers). This replaces a
+    real job queue; a crashed run is re-run, not continued mid-stage.
+89. Persistence: `DATABASE_URL` (SQLite by default, any SQLAlchemy URL), Alembic migrations in `api/migrations` (first revision
+    `0001`; a database made before migrations is stamped, not recreated); `rebuild_db` keeps the schema. PostgreSQL is supported
+    through the `postgres` extra but was not exercised here.
+90. Access control: optional `VERITY_TOKEN` (bearer or `?token=`), `/api/health` open, and a per-run read-only share token (GET only,
+    that run only, revocable). No user accounts and no `owner` field: the plan's owner field was dropped because a single shared
+    token has no owners.
+91. Voice: `POST /api/voice/transcribe` forwards audio to an OpenAI-compatible endpoint when `STT_API_KEY` is set (503 otherwise, so the
+    viewer falls back to browser recognition or typing), records `voice.transcribed` on the investigation, never echoes the key, and
+    is tested with a mock transport only. `/api/health` reports `stt_configured` and `auth_required`.
 
 ## Still open after M9
 
