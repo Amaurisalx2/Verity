@@ -144,8 +144,8 @@ def test_start_run_from_a_folder_streams_events_and_finishes(env):
         body = "".join(resp.iter_text())
     events = [json.loads(line[6:]) for line in body.splitlines() if line.startswith("data: ") and line != "data: {}"]
     types = [e["type"] for e in events]
-    assert types[0] == "run_started" and "paper_started" in types and types[-1] == "run_finished"
-    assert any(e["type"] == "stage_finished" and e["stage"] == "S4a" for e in events) and "event: end" in body
+    assert types[0] == "investigation.created" and "paper.started" in types and types[-1] == "investigation.completed"
+    assert any(e["type"] == "agent.completed" and e["stage"] == "S4a" for e in events) and "event: end" in body
     st = wait_done(env, run_id)
     assert st["run"]["status"] == "done" and st["papers"][0]["recommendation"] and st["papers"][0]["state"] == "done"
     assert get(env, f"/api/runs/{run_id}/papers").json()[0]["paper_id"] == "C01"  # indexed on completion
@@ -184,10 +184,10 @@ def test_rerun_validates_the_stage_and_rewrites_the_paper(env):
     r = client.post("/api/runs/r1/papers/C01/stages/S4a/rerun")
     assert r.status_code == 200 and "end to end" in r.json()["note"]
     end = time.time() + 120
-    while time.time() < end and not any(json.loads(l)["type"] == "rerun_finished"
+    while time.time() < end and not any(json.loads(l)["type"] == "paper.rerun.finished"
                                         for l in (runs / "r1" / "events.jsonl").read_text().splitlines() if l):
         time.sleep(0.5)
-    assert any(json.loads(l)["type"] == "rerun_finished" for l in (runs / "r1" / "events.jsonl").read_text().splitlines())
+    assert any(json.loads(l)["type"] == "paper.rerun.finished" for l in (runs / "r1" / "events.jsonl").read_text().splitlines())
 
 
 def test_the_database_mirror_can_be_rebuilt_from_the_files(env):

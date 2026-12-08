@@ -2,15 +2,16 @@
 
 ## Current milestone
 
-**M9 (hardening and delivery): done, with the limits below.** M0 to M8 are done. Every model-backed step is still tested
-only with scripted responses (no API keys). No real papers were supplied, so the "run on every real paper" step could not
-be done; crash testing used generated hostile inputs instead. All work is pushed to
-https://github.com/Amaurisalx2/Verity (branch `master`); the user authorised commits and pushes there.
+**X1 (orchestration core, product spec): done.** M0 to M9 are done and pushed; the user supplied `Verity_Product_Specification.md` and
+approved `docs/PRODUCT_SPEC_PLAN.md` (milestones X1 to X11; decisions: defaults, shadcn/ui included, name stays Verity). X1 adds the
+Lead Investigator, a per-paper task graph run in parallel, persisted task records and the spec's event vocabulary. Next: X2
+(findings lifecycle and Evidence Guardian dispositions). Every model-backed step, including the new instruction reader, is
+still tested only with scripted responses (no API keys); no real papers were supplied.
 
-Verified after the last edit: full `pytest` (638 tests, about 3.8 min), in `web/` `npm test` (74) and `npm run typecheck`,
-`sei eval` (36 papers: recall 18/18, false alarms 0, calibration 47/47, completeness 100%, unchanged by M9), and the README
-quick start in a freshly created virtualenv (`pip install -e ".[dev]"` took 65 s; `sei run` on the fixture 8 s; `sei stage`
-and `scripts/make_demo_run.py` ran). The README viewer steps were verified at M8.
+Verified after the last edit: full `pytest` (648 tests incl. 10 new in `tests/integration/test_x1_orchestration.py`; the 3 failures of
+the first full run were tests pinned to the old event names and were fixed and rerun), `npm test` (73) and `npm run typecheck`,
+`sei eval` on 36 papers (metrics identical to before X1: recall 18/18, false alarms 0, calibration 47/47, completeness 100%).
+Parallel and one-task-at-a-time runs produce byte-identical findings, checks, claims, graph and dossier files (tested).
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -322,6 +323,29 @@ M8:
 74. Delivery files: `README.md` (install, keys, run, serve, sandbox, eval, limits, ideas list), `docs/DEMO.md` (plan 12.8 flow),
     `.github/workflows/ci.yml` (pytest and web checks; not run on GitHub yet). Third-party skill folders `.agents/`, `.claude/`
     and `skills-lock.json` are deliberately not committed.
+
+75. X1 task graph (`pipeline/tasks.py`, `pipeline/scheduler.py`): ingest, claims, plan (Phase 1); stat, data, code, method, evidence in
+    parallel, then guardian (Phase 2); writers (Phase 3). The dossier is assembled by `process_paper` after the writers task. Each task
+    runs an existing stage on a private scratch analysis and the guardian merges them in a fixed order, so parallel output equals
+    sequential output. `options["task_workers"]` sets the pool size (default 4).
+76. Task statuses: queued, working, completed, partial, failed, blocked, not_applicable, needs_review. A `requires` dependency that did
+    not complete makes a task `blocked` without running it; a task that raises is `failed` and the paper continues. A task the Lead
+    Investigator decides not to run is finished before it starts (`agent.skipped`, no start event, no timing), so no agent is ever shown
+    working on something it did not do. This is tested.
+77. Lead Investigator (`pipeline/lead.py`): the request becomes a `ReviewIntent` (depth, focus, skip, optional clarification), by the
+    cheap model when one is available and by a keyword reading otherwise. Focus is emphasis only. Only an explicit "skip/don't/without X"
+    removes an agent, and "quick" removes the methodology audit; both appear in `plan.json` with the reason. Data and code tasks are
+    `not_applicable` when nothing was supplied; model tasks are `blocked` with `--no-llm` or when no claim was extracted. The plan is
+    built after the claims exist (`papers/<id>/plan.json`); `intent.json` is written per run. The clarification question is stored and
+    published but nothing asks the user yet (X8).
+78. Events (`pipeline/events.py`) now use the spec vocabulary and carry a run-wide `seq` and `investigation_id`: `investigation.created`,
+    `investigation.intent`, `paper.started`, `document.parsing.started`, `document.parsed`, `phase.<phase>.started|completed`,
+    `claim.extracted`, `investigation.plan.created`, `agent.started|completed|failed|skipped`, `verification.started|completed`,
+    `evidence.mapped`, `dossier.generated`, `paper.finished`, `collection.started|completed`, `investigation.completed|failed`,
+    `paper.rerun.started|finished`. The old `stage_*` and `run_*` events are gone; the API stage matrix and the web reducer were migrated.
+    CLI runs now write `events.jsonl` too. `finding.*` events come with X2.
+79. `sei run --instruction "..."` passes a request through the same path as a voice or typed request.
+80. Behaviour change: an exception in the writers step used to discard the whole analysis; it now fails only that task.
 
 ## Still open after M9
 

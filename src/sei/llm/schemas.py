@@ -195,3 +195,10 @@ class ConflictClass(BaseModel):
 
 class ConflictOutput(BaseModel):
     items: list[ConflictClass]
+
+
+class InstructionOutput(BaseModel):
+    depth: Literal["quick", "standard", "thorough"] = "standard"
+    focus: list[Literal["statistics", "methodology", "data", "reproducibility", "claims", "collection"]] = []
+    skip: list[Literal["methodology", "statistical", "data", "reproducibility"]] = []
+    clarification: str | None = None

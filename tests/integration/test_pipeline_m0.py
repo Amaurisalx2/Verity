@@ -84,10 +84,10 @@ def test_analysis_exception_degrades_that_paper_and_other_papers_still_run(tmp_p
         (inp / pid / "paper.pdf").write_bytes(b"%PDF-1.4\n")
     real = runner.analyze_paper
 
-    def flaky(pm, cfg, options, llm=None, logs_dir=None, sink=None):
+    def flaky(pm, cfg, options, llm=None, logs_dir=None, sink=None, **kw):
         if pm.paper_id == "P01":
             raise RuntimeError("boom")
-        return real(pm, cfg, options, llm, logs_dir, sink)
+        return real(pm, cfg, options, llm, logs_dir, sink, **kw)
 
     monkeypatch.setattr(runner, "analyze_paper", flaky)
     run_dir = _run(tmp_path, inp)

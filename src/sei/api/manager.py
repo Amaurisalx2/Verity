@@ -73,18 +73,18 @@ class RunManager:
 
     def _run(self, input_dir: Path, run_id: str, options: dict) -> None:
         run_dir = self.runs_dir / run_id
-        sink = EventSink(run_dir / "events.jsonl")
+        sink = EventSink(run_dir / "events.jsonl", run_id)
         write_status(run_dir, "running", started_at=_now())
-        sink.emit("run_started", run_id=run_id)
+        sink.emit("investigation.created", run_id=run_id)
         try:
             llm = self._llm(options, run_dir)
             run_pipeline(input_dir, self.runs_dir, options, self.cfg, run_id=run_id, llm=llm, sink=sink)
         except Exception as exc:  # noqa: BLE001 - the run is marked failed; the API keeps serving
             write_status(run_dir, "failed", finished_at=_now(), error=f"{type(exc).__name__}: {exc}"[:500])
-            sink.emit("run_finished", run_id=run_id, status="failed")
+            sink.emit("investigation.failed", run_id=run_id, status="failed")
             return
         write_status(run_dir, "done", finished_at=_now())
-        sink.emit("run_finished", run_id=run_id, status="done")
+        sink.emit("investigation.completed", run_id=run_id, status="done")
         index_run(self.engine, run_dir, "done")
 
     def rerun_paper(self, run_id: str, paper_id: str, stage: str) -> str:
@@ -92,13 +92,13 @@ class RunManager:
 
     def _rerun(self, run_id: str, paper_id: str, stage: str) -> None:
         run_dir = self.runs_dir / run_id
-        sink = EventSink(run_dir / "events.jsonl")
+        sink = EventSink(run_dir / "events.jsonl", run_id)
         manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text(encoding="utf-8"))
-        sink.emit("rerun_started", paper_id=paper_id, stage=stage)
+        sink.emit("paper.rerun.started", paper_id=paper_id, stage=stage)
         with self._lock:  # one rewrite of a run's files at a time
             rerun_paper(run_dir, paper_id, self.cfg, self._llm(dict(manifest.options), run_dir), sink)
             index_run(self.engine, run_dir, read_status(run_dir).get("status", "done"))
-        sink.emit("rerun_finished", paper_id=paper_id, stage=stage)
+        sink.emit("paper.rerun.finished", paper_id=paper_id, stage=stage)
 
 
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9_.\-]")

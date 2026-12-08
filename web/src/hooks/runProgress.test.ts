@@ -5,55 +5,47 @@ import { fromStatus, initialProgress, parseEvent, reduceEvent, type RunEvent } f
 const play = (events: RunEvent[], from = initialProgress()) => events.reduce(reduceEvent, from);
 
 describe("reduceEvent", () => {
-  it("tracks a stage from started to finished with seconds", () => {
-    let s = play([{ type: "run_started" }, { type: "stage_started", paper_id: "P1", stage: "S1" }]);
+  it("tracks a task from started to completed with seconds", () => {
+    let s = play([{ type: "investigation.created" }, { type: "agent.started", paper_id: "P1", stage: "S1" }]);
     expect(s.status).toBe("running");
     expect(s.papers[0].stages.S1.state).toBe("running");
     expect(s.papers[0].state).toBe("running");
-    s = play([{ type: "stage_finished", paper_id: "P1", stage: "S1", status: "done", seconds: 1.5 }], s);
+    s = play([{ type: "agent.completed", paper_id: "P1", stage: "S1", status: "completed", seconds: 1.5 }], s);
     expect(s.papers[0].stages.S1).toEqual({ state: "done", seconds: 1.5 });
   });
 
-  it("maps error statuses and error payloads to failed, skipped to skipped", () => {
+  it("maps failed and skipped agents and ignores stages outside the matrix", () => {
     const s = play([
-      { type: "stage_finished", paper_id: "P1", stage: "S4c", status: "planner_error", seconds: 2 },
-      { type: "stage_finished", paper_id: "P1", stage: "S2", error: "boom" },
-      { type: "stage_finished", paper_id: "P1", stage: "S3", status: "skipped" },
+      { type: "agent.failed", paper_id: "P1", stage: "S4c", seconds: 2 },
+      { type: "agent.skipped", paper_id: "P1", stage: "S3", status: "blocked" },
+      { type: "agent.completed", paper_id: "P1", stage: "S0", seconds: 0.1 },
     ]);
     expect(s.papers[0].stages.S4c.state).toBe("failed");
-    expect(s.papers[0].stages.S2.state).toBe("failed");
     expect(s.papers[0].stages.S3.state).toBe("skipped");
-  });
-
-  it("maps the skeptic sub-stage onto S5 and ignores non-matrix stages", () => {
-    const s = play([
-      { type: "stage_finished", paper_id: "P1", stage: "S5-guard-skeptic", status: "done", seconds: 3 },
-      { type: "stage_finished", paper_id: "P1", stage: "analysis", seconds: 9 },
-    ]);
-    expect(s.papers[0].stages.S5.state).toBe("done");
     expect(Object.keys(s.papers[0].stages)).toHaveLength(9);
   });
 
   it("does not regress a finished stage when a snapshot is replayed", () => {
     const s = play(
-      [{ type: "stage_started", paper_id: "P1", stage: "S1" }],
-      play([{ type: "stage_finished", paper_id: "P1", stage: "S1", status: "done", seconds: 1 }]),
+      [{ type: "agent.started", paper_id: "P1", stage: "S1" }],
+      play([{ type: "agent.completed", paper_id: "P1", stage: "S1", seconds: 1 }]),
     );
     expect(s.papers[0].stages.S1.state).toBe("done");
   });
 
-  it("routes S7 without a paper to the collection cell", () => {
-    let s = play([{ type: "stage_started", paper_id: null, stage: "S7" }]);
+  it("routes the collection events to the collection cell", () => {
+    let s = play([{ type: "collection.started" }]);
     expect(s.collection.state).toBe("running");
     expect(s.papers).toHaveLength(0);
-    s = play([{ type: "stage_finished", paper_id: null, stage: "S7", status: "done", seconds: 4 }], s);
-    expect(s.collection).toEqual({ state: "done", seconds: 4 });
+    s = play([{ type: "collection.completed" }], s);
+    expect(s.collection.state).toBe("done");
   });
 
-  it("paper_finished records the outcome and marks unrun stages skipped", () => {
+  it("dossier.generated records the outcome and paper.finished marks unrun stages skipped", () => {
     const s = play([
-      { type: "stage_finished", paper_id: "P1", stage: "S1", status: "done", seconds: 1 },
-      { type: "paper_finished", paper_id: "P1", recommendation: "Reject", confidence: "high", verified_findings: 3, discrepancies: 2 },
+      { type: "agent.completed", paper_id: "P1", stage: "S1", seconds: 1 },
+      { type: "dossier.generated", paper_id: "P1", recommendation: "Reject", confidence: "high", verified_findings: 3, discrepancies: 2 },
+      { type: "paper.finished", paper_id: "P1" },
     ]);
     const p = s.papers[0];
     expect(p).toMatchObject({ state: "done", recommendation: "Reject", confidence: "high", verified_findings: 3, discrepancies: 2 });
@@ -61,9 +53,9 @@ describe("reduceEvent", () => {
     expect(p.stages.S6.state).toBe("skipped");
   });
 
-  it("run_finished sets the final status", () => {
-    expect(play([{ type: "run_finished", status: "failed" }]).status).toBe("failed");
-    expect(play([{ type: "run_finished", status: "done" }]).status).toBe("done");
+  it("investigation.completed and investigation.failed set the final status", () => {
+    expect(play([{ type: "investigation.failed", status: "failed" }]).status).toBe("failed");
+    expect(play([{ type: "investigation.completed", status: "done" }]).status).toBe("done");
   });
 });
 
@@ -81,7 +73,7 @@ describe("fromStatus and parseEvent", () => {
   });
 
   it("parses only JSON objects with a type", () => {
-    expect(parseEvent('{"type":"run_started"}')).toEqual({ type: "run_started" });
+    expect(parseEvent('{"type":"investigation.created"}')).toEqual({ type: "investigation.created" });
     expect(parseEvent("nope")).toBeNull();
     expect(parseEvent("{}")).toBeNull();
   });

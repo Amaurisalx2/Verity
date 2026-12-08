@@ -125,6 +125,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--cheap", action="store_true", help="use the cheaper model tier for every LLM call")
     run.add_argument("--no-llm", action="store_true", help="run only ingestion and deterministic checks")
     run.add_argument("--run-id", help="override the generated run ID")
+    run.add_argument("--instruction", help="what the review should focus on, in plain language (voice or text request)")
     run.add_argument("--budget-paper-tokens", type=int, help="token budget per paper (default: config budgets.tokens_per_paper)")
     run.add_argument("--budget-run-tokens", type=int, help="token budget for the whole run (default: config budgets.tokens_per_run)")
     run.add_argument("--paper-wall-seconds", type=int, help="time budget per paper (default: config budgets.paper_wall_seconds)")
@@ -189,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
         "papers": [x for x in args.papers.split(",") if x] if args.papers else None,
         "no_code": args.no_code, "cheap": args.cheap, "no_llm": args.no_llm,
     }
+    if args.instruction:
+        options["instruction"] = args.instruction
     cfg = load_config()
     if args.budget_paper_tokens is not None:
         cfg.budgets.tokens_per_paper = args.budget_paper_tokens

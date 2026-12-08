@@ -176,14 +176,16 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             if e.get("paper_id") != paper_id:
                 continue
             t = e["type"]
-            if t == "paper_started":
+            if t == "paper.started":
                 paper_state = "running"
-            elif t == "stage_started":
+            elif t == "agent.started":
                 started.add(e["stage"])
-            elif t == "stage_finished":
-                done[_STAGE_FOR_EVENT.get(e["stage"], e["stage"])] = e
-            elif t == "paper_finished":
-                paper_state, info = "done", e
+            elif t in ("agent.completed", "agent.failed", "agent.skipped"):
+                done[e["stage"]] = e
+            elif t == "dossier.generated":
+                info = e
+            elif t == "paper.finished":
+                paper_state = "done"
         if paper_state != "done" and not events and logs.is_file():  # a run made by the CLI: use the stage log
             try:
                 for e in json.loads(logs.read_text(encoding="utf-8")):
@@ -196,10 +198,10 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
         for st in STAGE_ORDER:
             e = done.get(st)
             if e is not None:
-                failed = e.get("status") in ("error", "budget_exceeded", "planner_error") or "error" in e
-                detail = {k: v for k, v in e.items() if k not in ("type", "ts", "paper_id", "stage", "seconds", "status")}
-                stages.append(S.StageState(stage=st, state="failed" if failed else "done",
-                                           seconds=e.get("seconds"), detail=detail))
+                state = ("failed" if e.get("type") == "agent.failed" or e.get("status") in ("error", "budget_exceeded", "planner_error")
+                         or "error" in e else "skipped" if e.get("type") == "agent.skipped" else "done")
+                detail = {k: v for k, v in e.items() if k in ("outputs", "reason", "errors", "title", "agent", "task_id")}
+                stages.append(S.StageState(stage=st, state=state, seconds=e.get("seconds"), detail=detail))
             elif st in started and paper_state != "done":
                 stages.append(S.StageState(stage=st, state="running"))
             else:
@@ -223,7 +225,7 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
                 papers.append(_paper_stage_states(events, p.paper_id, info.status == "done",
                                                   d / "papers" / p.paper_id / "logs" / "stages.json"))
         coll = "done" if (d / "collection" / "summary.json").is_file() else (
-            "running" if any(e["type"] == "stage_started" and e.get("stage") == "S7" for e in events) else "pending")
+            "running" if any(e["type"] == "collection.started" for e in events) else "pending")
         usage = None
         try:
             usage = json.loads((d / "llm_usage.json").read_text(encoding="utf-8"))

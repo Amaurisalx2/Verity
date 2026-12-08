@@ -224,7 +224,7 @@ def test_failed_table_extraction_becomes_a_not_run_finding_naming_the_table(tmp_
 
 
 def test_not_run_extraction_reaches_the_findings_and_the_data_and_code_section(tmp_path, monkeypatch):
-    import sei.pipeline.runner as r
+    import sei.pipeline.tasks as r
     from sei.checks.ingest_checks import ingest_not_run as real
 
     def forced(index):

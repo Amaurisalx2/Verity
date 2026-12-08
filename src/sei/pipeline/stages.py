@@ -133,46 +133,43 @@ def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis
                     locators=[cite.locator], origin="code"))
 
 
-def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Config, llm: LLMClient,
-                   logs_dir: Path | None,
-                   analysis: PaperAnalysis) -> PaperAnalysis:
-    """Fill `analysis` with claims, evidence edges, findings, verdicts, graph, questions and summary."""
+def stage_claims(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient, analysis: PaperAnalysis):
+    """S2: claim extraction. Returns the extraction result, or None after recording why no claim exists."""
     notes, log = analysis.notes, analysis.stage_log
-
     if analysis.expired():
         notes.append("The time budget for this paper was used up before the model stages started, so no claim was "
                      "extracted or assessed.")
         _timed(log, "S2", time.monotonic(), status="time_budget_exceeded")
-        combine_findings(index, paper_root, cfg, analysis, [], [], None, logs_dir)
-        return analysis
-
+        return None
     t = time.monotonic()
     try:
         cr = extract_claims(index, llm, cfg, paper_id)
     except BudgetExceeded as exc:
         notes.append(f"Claim extraction stopped: {exc}.")
         _timed(log, "S2", t, status="budget_exceeded")
-        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
-        return analysis
+        return None
     except LLMError as exc:
         notes.append(f"Claim extraction failed, so no claim could be assessed: {exc}")
         _timed(log, "S2", t, status="error", error=str(exc)[:300])
-        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
-        return analysis
-    analysis.claims = cr.claims
+        return None
     _timed(log, "S2", t, status="done", claims=len(cr.claims), dropped=cr.dropped)
     if not cr.claims:
         notes.append("No claims could be extracted from the paper text.")
-        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
-        return analysis
+        return None
+    return cr
 
+
+def stage_methodology(index: SourceIndex, claims: list[Claim], paper_id: str, paper_root: Path, cfg: Config,
+                      llm: LLMClient, analysis: PaperAnalysis) -> list[Finding]:
+    """S4d: methodology audit; every proposed concern is verified before it becomes a finding."""
+    notes, log = analysis.notes, analysis.stage_log
     t = time.monotonic()
     concern_list: list[Finding] = []
     try:
         if analysis.expired():
             raise BudgetExceeded("the time budget for this paper is used up")
-        shown, concerns = audit_methodology(index, cr.claims, llm, paper_id)
-        concern_list, concern_notes = concern_findings(concerns, shown, cr.claims, index, paper_root, llm, cfg, paper_id)
+        shown, concerns = audit_methodology(index, claims, llm, paper_id)
+        concern_list, concern_notes = concern_findings(concerns, shown, claims, index, paper_root, llm, cfg, paper_id)
         notes += concern_notes
         _timed(log, "S4d", t, status="done", proposed=len(concerns),
                kept=sum(f.status == "verified" for f in concern_list),
@@ -183,50 +180,66 @@ def run_llm_stages(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Con
     except LLMError as exc:
         notes.append(f"The methodology audit failed: {exc}")
         _timed(log, "S4d", t, status="error", error=str(exc)[:300])
+    return concern_list
 
+
+def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LLMClient, analysis: PaperAnalysis,
+                   on_claim=None) -> tuple[list[CandidateFinding], list[EvidenceEdge]]:
+    """S3: map each claim to evidence. `on_claim(claim, edges)` is called after each claim that was mapped."""
+    notes, log = analysis.notes, analysis.stage_log
     t = time.monotonic()
     bm25 = BM25Index(index.units)
     candidates: list[CandidateFinding] = []
+    edges: list[EvidenceEdge] = []
     evidence_dropped: list[str] = []
-    stopped = False
-    for claim in cr.claims:
-        if stopped:
-            break
+    for claim in claims:
         if analysis.expired():
             notes.append(f"Evidence mapping stopped before claim {claim.claim_id}: the time budget for this paper is used up.")
-            stopped = True
-            continue
+            break
         try:
             er = map_evidence(index, claim, llm, cfg, bm25)
         except BudgetExceeded as exc:
             notes.append(f"Evidence mapping stopped before claim {claim.claim_id}: {exc}.")
-            stopped = True
-            continue
+            break
         except LLMError as exc:
             notes.append(f"Evidence mapping failed for claim {claim.claim_id}: {exc}")
             continue
-        analysis.edges += er.edges
+        edges += er.edges
         candidates += er.candidates
         evidence_dropped += er.dropped
+        if on_claim is not None:
+            on_claim(claim, er.edges)
     _timed(log, "S3", t, status="done", candidates=len(candidates), dropped=evidence_dropped)
+    return candidates, edges
 
+
+def stage_guardian(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Config, llm: LLMClient | None,
+                   logs_dir: Path | None, analysis: PaperAnalysis, claims: list[Claim],
+                   candidates: list[CandidateFinding], concern_list: list[Finding]) -> None:
+    """S5: validate the candidates, merge with the check findings, run the guard and skeptic, then the claim verdicts
+    and the evidence graph. With no claims only the check findings exist."""
+    if not claims:
+        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
+        return
     t = time.monotonic()
-    vr = verify_candidates(candidates, cr.claims, index, paper_root, llm, cfg)
-    combine_findings(index, paper_root, cfg, analysis, cr.claims, vr.findings + concern_list, llm, logs_dir)
-    notes += vr.notes
-    _timed(log, "S5", t, status="done", verified=sum(f.status == "verified" for f in analysis.findings),
+    vr = verify_candidates(candidates, claims, index, paper_root, llm, cfg)
+    combine_findings(index, paper_root, cfg, analysis, claims, vr.findings + concern_list, llm, logs_dir)
+    analysis.notes += vr.notes
+    _timed(analysis.stage_log, "S5", t, status="done", verified=sum(f.status == "verified" for f in analysis.findings),
            dropped=[f.dropped_reason for f in analysis.findings if f.status == "dropped"])
+    analysis.claim_verdicts = [claim_verdict(c, analysis.findings) for c in claims]
+    analysis.graph = build_graph(paper_id, claims, analysis.edges, analysis.findings, index)
 
-    analysis.claim_verdicts = [claim_verdict(c, analysis.findings) for c in cr.claims]
-    analysis.graph = build_graph(paper_id, cr.claims, analysis.edges, analysis.findings, index)
 
+def stage_writers(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient, analysis: PaperAnalysis,
+                  claims: list[Claim]) -> None:
+    """S6: author questions and the summary, written from the validated findings."""
     t = time.monotonic()
     analysis.author_questions = write_questions(analysis.findings, llm, cfg, paper_id)
     try:
-        sr = write_summary(cr.claims, index, llm, cfg, paper_id)
+        sr = write_summary(claims, index, llm, cfg, paper_id)
         analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators
-        notes += sr.notes
+        analysis.notes += sr.notes
     except LLMError as exc:
-        notes.append(f"The summary could not be generated: {exc}")
-    _timed(log, "S6", t, status="done")
-    return analysis
+        analysis.notes.append(f"The summary could not be generated: {exc}")
+    _timed(analysis.stage_log, "S6", t, status="done")

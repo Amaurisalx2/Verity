@@ -6,6 +6,7 @@ from .dossier import (
 )
 from .finding import Citation, ClaimVerdict, Finding, Validation
 from .graph import EvidenceGraph, GraphNode
+from .orchestration import AgentTask, PlannedTask, ReviewIntent, ReviewPlan
 from .locator import BBox, Locator, canonical_string, parse_locator
 from .source import (
     ColumnProfile, DataProfile, Identifier, IngestWarning, ManifestFile, PaperManifest, ParsedNumber,
@@ -13,6 +14,7 @@ from .source import (
 )
 
 __all__ = [
+    "AgentTask", "PlannedTask", "ReviewIntent", "ReviewPlan",
     "AuthorQuestion", "BBox", "CheckResult", "Citation", "Claim", "ClaimVerdict", "CollectionSummary",
     "ColumnProfile", "Coverage", "DataCodeCheck", "DataProfile", "Dossier", "EvidenceEdge", "EvidenceGraph",
     "Finding", "GraphNode", "Identifier", "IngestWarning", "Locator", "ManifestFile", "NotRunItem",

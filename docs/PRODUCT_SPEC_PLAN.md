@@ -45,12 +45,14 @@ unchanged from the existing plan.
 | 17.3 Be transparent about precomputed work | Demo run uses scripted answers | Visible "precomputed replay" label, replay mode with original timing |
 | 9.3 Docling, GROBID, OCR | PyMuPDF and pdfplumber only | OCR remains out of scope (spec says "evaluate"); documented |
 
-## 3. Decisions I need from you (recommended default in bold)
+## 3. Decisions (answered by the user: defaults accepted, except item 4 where shadcn/ui is included, and item 6 where the name stays Verity)
+
+Original options, kept for the record (recommended default in bold):
 
 1. **Priority under the deadline.** Spec section 16 puts the sphere and voice at priority 5 and Ask the Auditor at 6. Default: **build in spec order, so X1 to X4 (engine) before X5 to X8 (experience)**.
 2. **Database and auth.** Default: **SQLite stays the default, PostgreSQL works through `DATABASE_URL`, Alembic migrations, one optional shared access token and an `owner` field, no user accounts**. Say if you need real accounts.
 3. **Speech to text.** Neither DeepSeek nor Kimi transcribes audio. Default: **server transcription through an OpenAI-compatible `/audio/transcriptions` endpoint when `STT_API_KEY` is set, otherwise the browser's built-in speech recognition (Chrome and Edge), and text always works**. A Deepgram adapter is possible if you prefer it.
-4. **Front-end stack.** Spec recommends Tailwind, shadcn/ui, Motion, Three.js, Recharts. Default: **add Tailwind, Motion, Three.js and `@react-three/fiber`; skip shadcn/ui and use small accessible components of my own; keep Recharts and the existing screens**.
+4. **Front-end stack.** Decided: **Tailwind, shadcn/ui, Motion, Three.js with `@react-three/fiber`, Recharts; the existing screens stay and are restyled later**.
 5. **Hosting and the sandbox.** Managed platforms (Railway, Render) cannot run Docker-in-Docker, so code execution would report "could not be executed". Default: **document both a Docker-capable VPS or Coolify (full features) and Railway (no code execution)**. Which do you want first?
 6. **Naming.** Default: **the Python package and command stay `sei`; the product is Verity everywhere a user sees it**.
 
@@ -177,4 +179,4 @@ X1 to X5 are the engine and need no new front-end work; X6 to X9 are the experie
 
 ## 8. Not planned
 
-OCR for scanned papers, Docling or GROBID integration, user accounts and sign-up, a message queue such as Celery (the `JobRunner` interface keeps that open), and shadcn/ui.
+OCR for scanned papers, Docling or GROBID integration, user accounts and sign-up, and a message queue such as Celery (the `JobRunner` interface keeps that open).

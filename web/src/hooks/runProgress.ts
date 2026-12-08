@@ -40,8 +40,6 @@ export interface RunEvent {
 }
 
 const pending = (): Cell => ({ state: "pending", seconds: null });
-const FAILED_STATUSES = new Set(["error", "failed", "budget_exceeded", "planner_error"]);
-const STAGE_ALIASES: Record<string, string> = { "S5-guard-skeptic": "S5" };
 
 export const emptyPaper = (paper_id: string): PaperProgress => ({
   paper_id, state: "pending", recommendation: null, confidence: null, verified_findings: null, discrepancies: null,
@@ -87,7 +85,7 @@ function withPaper(state: RunProgress, id: string, f: (p: PaperProgress) => Pape
 const isTerminal = (c: Cell) => c.state === "done" || c.state === "failed";
 
 function withStage(state: RunProgress, ev: RunEvent, cell: (old: Cell) => Cell): RunProgress {
-  const stage = STAGE_ALIASES[ev.stage ?? ""] ?? ev.stage ?? "";
+  const stage = ev.stage ?? "";
   if (stage === COLLECTION_STAGE) return { ...state, collection: cell(state.collection) };
   if (!ev.paper_id || !(PAPER_STAGES as readonly string[]).includes(stage)) return state;
   return withPaper(state, ev.paper_id, (p) => ({
@@ -100,36 +98,48 @@ function withStage(state: RunProgress, ev: RunEvent, cell: (old: Cell) => Cell):
 /** Pure reduction of one event into the progress state (replaying events over a status snapshot is safe). */
 export function reduceEvent(state: RunProgress, ev: RunEvent): RunProgress {
   switch (ev.type) {
-    case "run_started":
+    case "investigation.created":
       return { ...state, status: "running" };
-    case "paper_started":
+    case "paper.started":
       return ev.paper_id ? withPaper(state, ev.paper_id, (p) => (p.state === "pending" ? { ...p, state: "running" } : p)) : state;
-    case "stage_started":
+    case "agent.started":
       return withStage(state, ev, (c) => (isTerminal(c) ? c : { state: "running", seconds: null }));
-    case "stage_finished": {
-      const failed = FAILED_STATUSES.has(ev.status ?? "") || ev.error !== undefined;
-      const st: CellState = failed ? "failed" : ev.status === "skipped" ? "skipped" : "done";
-      return withStage(state, ev, () => ({ state: st, seconds: typeof ev.seconds === "number" ? ev.seconds : null }));
-    }
-    case "paper_finished":
+    case "agent.completed":
+      return withStage(state, ev, () => ({ state: "done", seconds: typeof ev.seconds === "number" ? ev.seconds : null }));
+    case "agent.failed":
+      return withStage(state, ev, () => ({ state: "failed", seconds: typeof ev.seconds === "number" ? ev.seconds : null }));
+    case "agent.skipped":
+      return withStage(state, ev, () => ({ state: "skipped", seconds: null }));
+    case "collection.started":
+      return { ...state, collection: { state: "running", seconds: null } };
+    case "collection.completed":
+      return { ...state, collection: { state: "done", seconds: null } };
+    case "dossier.generated":
       return ev.paper_id
         ? withPaper(state, ev.paper_id, (p) => ({
             ...p,
-            state: "done",
             recommendation: ev.recommendation ?? p.recommendation,
             confidence: ev.confidence ?? p.confidence,
             verified_findings: ev.verified_findings ?? p.verified_findings,
             discrepancies: ev.discrepancies ?? p.discrepancies,
+          }))
+        : state;
+    case "paper.finished":
+      return ev.paper_id
+        ? withPaper(state, ev.paper_id, (p) => ({
+            ...p,
+            state: "done",
             stages: Object.fromEntries(
               Object.entries(p.stages).map(([k, c]) => [k, c.state === "pending" || c.state === "running" ? { ...c, state: "skipped" as const } : c]),
             ),
           }))
         : state;
-    case "run_finished":
+    case "investigation.completed":
+    case "investigation.failed":
       return {
         ...state,
-        status: ev.status === "failed" ? "failed" : "done",
-        collection: state.collection.state === "running" ? { ...state.collection, state: ev.status === "failed" ? "failed" : "done" } : state.collection,
+        status: ev.type === "investigation.failed" || ev.status === "failed" ? "failed" : "done",
+        collection: state.collection.state === "running" ? { ...state.collection, state: ev.type === "investigation.failed" ? "failed" : "done" } : state.collection,
       };
     default:
       return state;

@@ -7,7 +7,6 @@ complete, degraded dossier.
 from __future__ import annotations
 
 import json
-import tempfile
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -19,26 +18,18 @@ from sei.config import Config, load_config
 from sei.dossier.build import PaperAnalysis, build_dossier
 from sei.dossier.render import render_html, render_markdown
 from sei.dossier.validate import validate_dossier
-from sei.checks.ingest_checks import ingest_not_run
-from sei.ingest.index import build_index
 from sei.ingest.intake import intake
-from sei.llm.client import BudgetGuard, LLMClient
+from sei.llm.client import LLMClient
 from sei.llm.provider import OpenAICompatClient, TokenLedger
-from sei.models import CollectionSummary, Dossier, EvidenceGraph, PaperManifest, RunManifest, SourceIndex
-from sei.pipeline.events import EventSink, StageLog
+from sei.models import CollectionSummary, Dossier, EvidenceGraph, PaperManifest, ReviewIntent, RunManifest, SourceIndex
+from sei.pipeline.events import EventSink
 from sei.pipeline.jobs import InProcessJobRunner
-from sei.pipeline.stages import combine_findings, run_check_stage, run_code_checks, run_data_stage, run_llm_stages
+from sei.pipeline.lead import interpret_instruction
+from sei.pipeline.tasks import run_paper_tasks
 
 # Stages that exist in this build. Later milestones move stages from pending to implemented.
 STAGES_IMPLEMENTED = ["S0", "S1", "S2", "S3", "S4a", "S4b", "S4c", "S4d", "S5", "S6", "S7"]
 STAGES_PENDING: list[str] = []
-
-# Ingest warnings that a reader of the dossier should see (neutral wording is set where they are raised).
-_NOTE_CODES = {"pdf_parse_failed", "no_main_pdf", "unreadable_file", "table_extraction_failed", "hidden_text",
-               "low_text_page", "page_cap", "figure_region_not_found", "table_without_caption",
-               "rotated_text_excluded"}
-_MAX_NOTES = 10
-
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -63,42 +54,17 @@ def make_llm_client(cfg: Config, options: dict, run_dir: Path, ledger: TokenLedg
 
 
 def analyze_paper(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClient | None = None,
-                  logs_dir: Path | None = None, sink: EventSink | None = None) -> PaperAnalysis:
-    """S1 (ingest and index), then the language-model stages unless `--no-llm`."""
-    sink = sink or EventSink()
-    started = time.monotonic()
-    sink.emit("stage_started", paper_id=pm.paper_id, stage="S1")
-    index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
-    notes = [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in _NOTE_CODES]
-    if len(notes) > _MAX_NOTES:
-        notes = notes[:_MAX_NOTES] + [f"Ingest: {len(notes) - _MAX_NOTES} more ingest notes are in source_index.json"]
-    analysis = PaperAnalysis(index=index, notes=notes, deadline=started + cfg.budgets.paper_wall_seconds)
-    analysis.stage_log = StageLog(sink, pm.paper_id)
-    if llm is not None:
-        llm = BudgetGuard(llm, analysis.expired)
-    sink.emit("stage_finished", paper_id=pm.paper_id, stage="S1", status="done",
-              units=len(index.units), seconds=0.0)
-    sink.emit("stage_started", paper_id=pm.paper_id, stage="S4a")
-    run_check_stage(index, cfg, analysis)
-    analysis.checks += ingest_not_run(index)
-    sink.emit("stage_started", paper_id=pm.paper_id, stage="S4b")
-    run_data_stage(index, Path(pm.root), cfg, llm, analysis)
-    sink.emit("stage_started", paper_id=pm.paper_id, stage="S4c")
-    logs_dir = logs_dir or Path(tempfile.mkdtemp(prefix="sei-logs-"))
-    run_code_checks(pm, index, cfg, llm, logs_dir, options, analysis)
-    if llm is None:
-        notes.append("Language-model stages were skipped (--no-llm): no claims were extracted or assessed.")
-        combine_findings(index, Path(pm.root), cfg, analysis, [], [], None, logs_dir)
-    else:
-        sink.emit("stage_started", paper_id=pm.paper_id, stage="S2")
-        run_llm_stages(index, pm.paper_id, Path(pm.root), cfg, llm, logs_dir, analysis)
-    return analysis
+                  logs_dir: Path | None = None, sink: EventSink | None = None, *, intent: ReviewIntent | None = None,
+                  paper_dir: Path | None = None) -> PaperAnalysis:
+    """Run the paper's task graph (ingest, claims, plan, parallel verification, guardian, writers)."""
+    return run_paper_tasks(pm, cfg, options, llm, logs_dir, sink or EventSink(), intent or ReviewIntent(), paper_dir)
 
 
 def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, clock=_now,
-                  llm: LLMClient | None = None, sink: EventSink | None = None) -> Dossier:
+                  llm: LLMClient | None = None, sink: EventSink | None = None,
+                  intent: ReviewIntent | None = None) -> Dossier:
     sink = sink or EventSink()
-    sink.emit("paper_started", paper_id=pm.paper_id)
+    sink.emit("paper.started", paper_id=pm.paper_id)
     paper_dir = run_dir / "papers" / pm.paper_id
     logs = paper_dir / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -107,7 +73,7 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
 
     t0 = time.monotonic()
     try:
-        analysis = analyze_paper(pm, cfg, options, llm, logs, sink)
+        analysis = analyze_paper(pm, cfg, options, llm, logs, sink, intent=intent, paper_dir=paper_dir)
     except Exception as exc:  # invariant 10: degrade, never abort the paper
         analysis = PaperAnalysis(notes=[f"Analysis failed with {type(exc).__name__}: {exc}"])
         stage_log.append({"stage": "analysis", "status": "error", "error": f"{type(exc).__name__}: {exc}"})
@@ -132,14 +98,20 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
     (paper_dir / "dossier.md").write_text(render_markdown(dossier, shown), encoding="utf-8")
     (paper_dir / "dossier.html").write_text(render_html(dossier, shown), encoding="utf-8")
     (logs / "stages.json").write_text(json.dumps(stage_log, indent=2, ensure_ascii=False), encoding="utf-8")
-    sink.emit("paper_finished", paper_id=pm.paper_id, recommendation=dossier.recommendation.label,
+    sink.emit("dossier.generated", paper_id=pm.paper_id, recommendation=dossier.recommendation.label,
               confidence=dossier.recommendation.confidence,
               verified_findings=sum(f.status == "verified" for f in analysis.findings),
               discrepancies=sum(f.status == "verified" and f.class_ == "verified_discrepancy" for f in analysis.findings))
+    sink.emit("paper.finished", paper_id=pm.paper_id)
     return dossier
 
 
 STAGE_NAMES = {"S1", "S2", "S3", "S4a", "S4b", "S4c", "S4d", "S5", "S6", "S7"}
+
+
+def _load_intent(run_dir: Path) -> ReviewIntent:
+    path = run_dir / "intent.json"
+    return ReviewIntent.model_validate_json(path.read_text(encoding="utf-8")) if path.is_file() else ReviewIntent()
 
 
 def rerun_paper(run_dir: Path, paper_id: str, cfg: Config, llm: LLMClient | None, sink: EventSink | None = None) -> Dossier:
@@ -147,7 +119,8 @@ def rerun_paper(run_dir: Path, paper_id: str, cfg: Config, llm: LLMClient | None
     response cache, so unchanged inputs spend no tokens; re-executing a single stage on its own is not implemented."""
     manifest = RunManifest.model_validate_json((run_dir / "manifest.json").read_text(encoding="utf-8"))
     pm = next(p for p in manifest.papers if p.paper_id == paper_id)
-    dossier = process_paper(pm, run_dir, cfg, dict(manifest.options), llm=llm, sink=sink)
+    intent = _load_intent(run_dir)
+    dossier = process_paper(pm, run_dir, cfg, dict(manifest.options), llm=llm, sink=sink, intent=intent)
     dossiers = [Dossier.model_validate_json((run_dir / "papers" / p.paper_id / "dossier.json").read_text(encoding="utf-8"))
                 for p in manifest.papers if (run_dir / "papers" / p.paper_id / "dossier.json").is_file()]
     analyze_collection(run_dir, manifest.papers, dossiers, cfg, llm)
@@ -166,7 +139,10 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run_dir = out_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    sink = sink or EventSink()
+    own_sink = sink is None
+    if own_sink:  # a caller that supplies a sink has already announced the investigation
+        sink = EventSink(run_dir / "events.jsonl", run_id)
+        sink.emit("investigation.created", run_id=run_id)
 
     only = options.get("papers") or None
     papers, warnings = intake(input_dir, cfg, only, work_dir=run_dir / "staged")
@@ -178,9 +154,14 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
     if llm is None and not options.get("no_llm"):
         llm = make_llm_client(cfg, options, run_dir, ledger)
 
+    intent = interpret_instruction(options.get("instruction"), options.get("instruction_source", "text"), llm)
+    (run_dir / "intent.json").write_text(intent.model_dump_json(indent=2), encoding="utf-8")
+    sink.emit("investigation.intent", instruction=intent.instruction, source=intent.source, depth=intent.depth,
+              focus=intent.focus, skip=intent.skip, clarification=intent.clarification,
+              interpreted_by=intent.interpreted_by, papers=[p.paper_id for p in papers])
     runner = InProcessJobRunner(max_workers=min(4, max(1, len(papers))))
     try:
-        job_ids = [runner.submit(process_paper, pm, run_dir, cfg, options, clock, llm, sink) for pm in papers]
+        job_ids = [runner.submit(process_paper, pm, run_dir, cfg, options, clock, llm, sink, intent) for pm in papers]
         dossiers = [runner.result(j) for j in job_ids]
     finally:
         runner.shutdown()
@@ -190,7 +171,7 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
         "by_model": ledger.by_model}, indent=2), encoding="utf-8")
     coll = run_dir / "collection"
     coll.mkdir(parents=True, exist_ok=True)
-    sink.emit("stage_started", paper_id=None, stage="S7")
+    sink.emit("collection.started", papers=len(dossiers))
     try:
         analyze_collection(run_dir, papers, dossiers, cfg, llm)
     except Exception as exc:  # noqa: BLE001 - invariant 10: the collection files always exist
@@ -202,4 +183,7 @@ def run_pipeline(input_dir: Path, out_dir: Path, options: dict | None = None, cf
         _dump(coll / "summary.json", summary)
         _dump(coll / "relations.json", [])
         (coll / "summary.md").write_text(render_collection_markdown(summary), encoding="utf-8")
+    sink.emit("collection.completed", papers=len(dossiers))
+    if own_sink:
+        sink.emit("investigation.completed", run_id=run_id, status="done")
     return run_dir
