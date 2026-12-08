@@ -96,7 +96,7 @@ def claim_input_units(index: SourceIndex) -> list[SourceUnit]:
     total = 0
     for u in chosen:
         if total + len(u.text) > MAX_CLAIM_INPUT_CHARS:
-            break
+            continue  # one very long paragraph must not cut off the shorter ones after it
         out.append(u)
         total += len(u.text)
     return out
