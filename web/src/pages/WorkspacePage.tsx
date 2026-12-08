@@ -4,7 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "motion/react";
 import { api } from "@/api/client";
 import type { Health } from "@/api/types";
-import { AgentRoster } from "@/components/workspace/AgentRoster";
+import { LiveActivity } from "@/components/live/LiveActivity";
+import { PhaseStrip } from "@/components/live/PhaseStrip";
+import { ResearchTeam } from "@/components/live/ResearchTeam";
+import { liveSteps, progressOf, stripItems, teamMembers, unusedAgents } from "@/components/live/liveModel";
 import { AgentSheet } from "@/components/workspace/AgentSheet";
 import { AskBar } from "@/components/workspace/AskBar";
 import { ClaimsPanel } from "@/components/workspace/ClaimsPanel";
@@ -15,7 +18,6 @@ import { StatusPill, StatusIcon } from "@/components/workspace/icons";
 import {
   ClarificationNotice, EmptyNotice, FailedNotice, InterruptedNotice, LoadFailure, ReconnectNotice, ScopeArea,
 } from "@/components/workspace/Notices";
-import { PhaseBar } from "@/components/workspace/PhaseBar";
 import { FEED_KIND_VIEW, INVESTIGATION_STATUS_VIEW, activityLine, emptyStateKind, scopeState, visibleFindings } from "@/components/workspace/present";
 import { useAskVoice } from "@/components/workspace/useAskVoice";
 import { useMediaQuery } from "@/components/workspace/useMediaQuery";
@@ -61,16 +63,20 @@ function SidePanels({ state, scoped, runId, paper, desktop, onSelectAgent, agent
   const inactive = "data-[state=inactive]:hidden";
   const trig = "border-0 bg-transparent data-[state=active]:bg-background";
   const panel = cn("mt-3", desktop ? "min-h-0 flex-1 overflow-y-auto pr-1" : "");
-  const roster = <AgentRoster state={scoped} onSelect={onSelectAgent} selected={agent} />;
+  const roster = <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} onSelect={onSelectAgent} selected={agent} />;
   return (
-    <Tabs defaultValue={desktop ? "activity" : "agents"} className={cn("flex flex-col", desktop && "min-h-0 flex-1")}>
+    <Tabs defaultValue="live" className={cn("flex flex-col", desktop && "min-h-0 flex-1")}>
       <TabsList className="flex w-full flex-wrap">
         {desktop ? null : <TabsTrigger value="agents" className={trig}>Agents</TabsTrigger>}
-        <TabsTrigger value="activity" className={trig}>Activity</TabsTrigger>
+        <TabsTrigger value="live" className={trig}>Live Activity</TabsTrigger>
+        <TabsTrigger value="activity" className={trig}>Log</TabsTrigger>
         <TabsTrigger value="findings" className={trig}>Findings ({findings.length})</TabsTrigger>
         <TabsTrigger value="claims" className={trig}>Claims ({claims})</TabsTrigger>
       </TabsList>
       {desktop ? null : <TabsContent value="agents" forceMount className={cn(panel, inactive)}>{roster}</TabsContent>}
+      <TabsContent value="live" forceMount className={cn(panel, inactive, desktop && "overflow-hidden")}>
+        <LiveActivity steps={liveSteps(scoped)} progress={progressOf(scoped)} className={desktop ? "h-full" : "h-96"} />
+      </TabsContent>
       <TabsContent value="activity" forceMount className={cn(panel, inactive)}>
         <FeedPanel feed={scoped.feed} empty="No activity yet. Each step the agents take is listed here as it is recorded." />
       </TabsContent>
@@ -152,17 +158,18 @@ export function WorkspacePage() {
       <main className="flex min-h-0 flex-1 flex-col gap-4 p-4 lg:grid lg:grid-cols-[320px_minmax(0,1fr)_400px] lg:gap-5 lg:p-5">
         {desktop ? (
           <aside aria-label="Agent roster" className="flex min-h-0 flex-col">
-            <h2 className="m-0 mb-2 text-sm font-semibold">Agents</h2>
-            <div className="min-h-0 flex-1 overflow-y-auto pr-1"><AgentRoster state={scoped} onSelect={setAgent} selected={agent} /></div>
+                        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+              <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} onSelect={setAgent} selected={agent} />
+            </div>
           </aside>
         ) : null}
 
         <section aria-label="Investigation" className="flex min-h-0 flex-col gap-3 lg:overflow-y-auto lg:px-1">
-          <div className="relative mx-auto aspect-square w-[min(100%,260px)] shrink-0 lg:w-[min(100%,36vh,420px)] lg:min-w-[200px]">
+          <div className="relative mx-auto aspect-square w-[min(100%,260px)] shrink-0 lg:w-[min(100%,46vh,520px)] lg:min-w-[200px]">
             <ParticleSphere state={sphereState(state, { listening: voice.recording })} audioLevel={voice.level} audioBands={voice.recording ? voice.bands : undefined}
               agents={agents} reducedMotion={reduce ?? false} className="h-full w-full" />
           </div>
-          <PhaseBar state={state} />
+          <PhaseStrip items={stripItems(state)} />
           <ActivityLine state={scoped} />
           <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 empty:hidden">
             {transport === "reconnecting" ? <ReconnectNotice /> : null}
