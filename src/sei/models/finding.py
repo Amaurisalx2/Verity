@@ -57,6 +57,7 @@ class Finding(BaseModel):
     ref: str = ""  # stable across the whole review: ties `finding.detected` to the final record (verify/refs.py)
     contributors: list[str] = []  # agents whose work produced or checked the finding
     guardian: Guardian | None = None
+    review_flag: str | None = None  # set when a source this finding depends on was marked unreliable (verify/impact.py)
     demoted_reason: str | None = None  # set when the parser-agreement guard turned a discrepancy into a question
 
 
@@ -66,3 +67,4 @@ class ClaimVerdict(BaseModel):
     finding_ids: list[str] = []  # every verdict cites findings, never free text
     confidence: Level
     rationale: str  # rendered from findings, <= 80 words
+    needs_review: bool = False  # a source this verdict depends on was marked unreliable after the review ran

@@ -27,6 +27,8 @@ from sei.api.db import PaperRow as PaperDb, STAGE_ORDER, index_run, make_engine,
 from sei.api.investigations import InvestigationService, build_router as build_investigations_router
 from sei.pipeline.events import EventSink
 from sei.agents.ask import AskAnswer, ask
+from sei.dossier.flags import clear_flag, read_flags, set_flag
+from sei.verify.impact import impact_of
 from sei.api.security import make_auth_middleware, new_share_token, share_token_of
 from sei.api.voice import MAX_AUDIO_BYTES, SttError, SttSettings, transcribe
 from sei.api.manager import STAGES, RunManager, read_status, safe_upload_name, write_status
@@ -37,6 +39,7 @@ from sei.ingest.archives import ArchiveError, extract_archive
 from sei.ingest.index import LocatorNotFound, resolve
 from sei.ingest.render import render_region
 from sei.models import (
+    ReviewFlag,
     CheckResult, CollectionSummary, Coverage, Dossier, EvidenceGraph, Finding, Relation, parse_locator,
 )
 from sei.verify.graph import impacted_claims
@@ -143,6 +146,44 @@ def create_app(runs_dir: Path, cfg: Config | None = None, input_roots: list[Path
             if (d / "status.json").is_file():
                 EventSink(d / "events.jsonl", d.name).emit("voice.transcribed", investigation=d.name, text=text)
         return S.Transcript(text=text, provider=stt.model)
+
+    def _flag_source(paper_id: str, source: str) -> str:
+        source = source.strip()
+        if not source or len(source) > 300 or not source.startswith(paper_id + "/"):
+            raise HTTPException(400, f"source must be a locator or file of paper {paper_id} (it starts with '{paper_id}/')")
+        return source
+
+    @app.get("/api/runs/{run_id}/papers/{paper_id}/impact", response_model=S.ImpactInfo, tags=["impact"])
+    def paper_impact(run_id: str, paper_id: str, source: str):
+        """What depends on a source: the findings and claims that would need review if it were unreliable."""
+        source = _flag_source(paper_id, source)
+        imp = impact_of(source, store.findings(run_id, paper_id), store.claims(run_id, paper_id), store.graph(run_id, paper_id))
+        return S.ImpactInfo(source=imp.source, findings=imp.findings, claims=imp.claims, nodes=imp.nodes)
+
+    @app.get("/api/runs/{run_id}/papers/{paper_id}/flags", response_model=list[ReviewFlag], tags=["impact"])
+    def list_flags(run_id: str, paper_id: str):
+        return read_flags(store.paper_dir(run_id, paper_id))
+
+    @app.post("/api/runs/{run_id}/papers/{paper_id}/flags", response_model=ReviewFlag, tags=["impact"])
+    def add_flag(run_id: str, paper_id: str, req: S.FlagRequest):
+        """Mark a source unreliable: dependent findings and verdicts show as needing review and the dossier is rendered again."""
+        source = _flag_source(paper_id, req.source)
+        if not req.reason.strip():
+            raise HTTPException(400, "give a reason")
+        d = store.paper_dir(run_id, paper_id)
+        with manager._lock:
+            flag = set_flag(d, source, req.reason)
+        EventSink(d.parent.parent / "events.jsonl", run_id).emit(
+            "source.flagged", paper_id=paper_id, source=source, reason=flag.reason, findings=flag.findings, claims=flag.claims)
+        return flag
+
+    @app.delete("/api/runs/{run_id}/papers/{paper_id}/flags", status_code=204, tags=["impact"])
+    def remove_flag(run_id: str, paper_id: str, source: str):
+        d = store.paper_dir(run_id, paper_id)
+        with manager._lock:
+            if not clear_flag(d, source.strip()):
+                raise HTTPException(404, "no such flag")
+        EventSink(d.parent.parent / "events.jsonl", run_id).emit("source.unflagged", paper_id=paper_id, source=source)
 
     @app.post("/api/runs/{run_id}/ask", response_model=AskAnswer, tags=["ask"])
     def ask_the_auditor(run_id: str, req: S.AskRequest):

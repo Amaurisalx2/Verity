@@ -43,6 +43,16 @@ class DataCodeCheck(BaseModel):
     files_reviewed: list[str] = []  # supplied code files that were inspected
 
 
+class ReviewFlag(BaseModel):
+    """A source (locator or file) that was marked unreliable after the review ran, and what depends on it."""
+
+    source: str
+    reason: str
+    marked_at: str
+    findings: list[str] = []  # finding ids
+    claims: list[str] = []  # claim ids
+
+
 class Material(BaseModel):
     path: str
     cls: str
@@ -98,6 +108,7 @@ class Coverage(BaseModel):
 class Dossier(BaseModel):
     paper_id: str
     paper_info: PaperInfo | None = None  # None only for dossiers written before X3
+    review_flags: list[ReviewFlag] = []  # sources marked unreliable; their dependents show as needing review
     summary: str  # <= 150 words, validated by code
     claims: list[Claim] = []
     claim_verdicts: list[ClaimVerdict] = []

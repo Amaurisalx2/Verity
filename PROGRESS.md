@@ -2,11 +2,12 @@
 
 ## Current milestone
 
-**X5 (Ask the Auditor): done.** X1 to X4 and M0 to M9 are done and pushed. Next: X6 (front-end foundation: Tailwind, shadcn/ui, Motion, app
-shell, event reducer), then X7 to X9 (sphere, landing and voice, workspace). Every model-backed step is still tested only with scripted
-responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`.
+**X5 (Ask the Auditor) and X10 (graph impact analysis): done** (X10 was done early because the viewer milestones use it). X1 to X5, X10 and
+M0 to M9 are done and pushed. Next: X6 (front-end foundation: Tailwind, shadcn/ui, Motion, app shell, event reducer), then X7 to X9
+(sphere, landing and voice, workspace), then X11 (deployment, demo replay, QA). Every model-backed step is still tested only with
+scripted responses (no API keys); no real papers were supplied. The user approved `docs/PRODUCT_SPEC_PLAN.md`.
 
-Verified after the last edit: the 13 tests of `tests/integration/test_x5_ask.py` pass; the full-suite result is in the commit message.
+Verified after the last edit: the tests of `test_x5_ask.py` and `test_x10_impact.py`; the full-suite result is in the commit message.
 
 Run the viewer: `npm install && npm run build` in `web/`, then `sei serve --runs runs` and open http://127.0.0.1:8000.
 For development run `npm run dev` (port 5173, proxies `/api`). `python scripts/make_demo_run.py` builds `runs/demo`
@@ -395,6 +396,14 @@ M8:
     the review, it is short and it cites a record when it claims to answer. Otherwise, or with no model, the answer is assembled
     from the records (`mode: records`) with a note. An unanswerable question gets "does not contain" and a `missing` statement.
     Answers are logged to `ask.jsonl`. Found by test: a keyword pattern matched "scope" inside "telescope"; all patterns are word-bound.
+
+93. X10 impact analysis (`verify/impact.py`, `dossier/flags.py`): a source is a locator (a table, a cell, a code range) or a file. A
+    finding depends on it when one of its citations is the source, lies inside it, or contains it (path-prefix containment, so
+    Table2 does not match Table20); a claim depends on it through those findings, through its own locators, or through the
+    evidence graph. `POST .../flags` stores `review_flags.json`, sets `Finding.review_flag` and `ClaimVerdict.needs_review`, and renders
+    the dossier again with a visible "NEEDS REVIEW" marker and the note that the recommendation was not recomputed. It never changes
+    a verdict. A re-run keeps the flags and recomputes their dependents. `source.flagged` and `source.unflagged` events are emitted.
+    "Re-run relevant checks" is the existing paper re-run; re-running only the affected checks is not implemented.
 
 ## Still open after M9
 

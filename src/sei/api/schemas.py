@@ -17,6 +17,18 @@ class StartRunRequest(BaseModel):
     papers: list[str] | None = None
 
 
+class ImpactInfo(BaseModel):
+    source: str
+    findings: list[str]
+    claims: list[str]
+    nodes: list[str]
+
+
+class FlagRequest(BaseModel):
+    source: str  # a locator of this paper (a table, a cell, a code range) or a file path
+    reason: str
+
+
 class AskRequest(BaseModel):
     question: str
     paper_id: str | None = None

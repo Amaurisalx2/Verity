@@ -16,6 +16,7 @@ from sei.collection.analyze import analyze_collection
 from sei.collection.summary import render_collection_markdown
 from sei.config import Config, load_config
 from sei.dossier.build import PaperAnalysis, build_dossier
+from sei.dossier.flags import apply_flags
 from sei.dossier.render import render_html, render_markdown
 from sei.dossier.validate import validate_dossier
 from sei.ingest.intake import intake
@@ -98,6 +99,8 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
     (paper_dir / "dossier.md").write_text(render_markdown(dossier, shown), encoding="utf-8")
     (paper_dir / "dossier.html").write_text(render_html(dossier, shown), encoding="utf-8")
     (logs / "stages.json").write_text(json.dumps(stage_log, indent=2, ensure_ascii=False), encoding="utf-8")
+    if (paper_dir / "review_flags.json").is_file():  # a rerun keeps what the user flagged
+        apply_flags(paper_dir)
     sink.emit("dossier.generated", paper_id=pm.paper_id, recommendation=dossier.recommendation.label,
               confidence=dossier.recommendation.confidence,
               verified_findings=sum(f.status == "verified" for f in analysis.findings),

@@ -140,6 +140,14 @@ one is available; the answer is rejected and replaced by one assembled from the 
 record or location that the review does not contain. A question the review cannot answer gets "the review does not contain
 this" and what would be needed. Every question and answer is appended to `runs/<id>/ask.jsonl`.
 
+## Marking a source unreliable
+
+If a table was misparsed or a data file is not the one the authors used, `POST /api/runs/{id}/papers/{paper}/flags` with
+`{"source": "<locator or file>", "reason": "..."}` marks it. Every finding that cites it, and every claim that depends on it
+through the evidence graph, shows as "needs review" in the findings, verdicts and dossier, and a re-run keeps the flag.
+`GET .../impact?source=...` previews the dependents; `DELETE .../flags?source=...` clears it. Flagging never changes a verdict
+or recomputes the recommendation: it marks what must be looked at again.
+
 ## Server settings
 
 Environment variables read by `sei serve`: `DATABASE_URL` (default: SQLite at `runs/sei.db`; for PostgreSQL install

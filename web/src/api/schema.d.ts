@@ -123,6 +123,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/runs/{run_id}/papers/{paper_id}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Paper Impact
+         * @description What depends on a source: the findings and claims that would need review if it were unreliable.
+         */
+        get: operations["paper_impact_api_runs__run_id__papers__paper_id__impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/runs/{run_id}/papers/{paper_id}/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Flags */
+        get: operations["list_flags_api_runs__run_id__papers__paper_id__flags_get"];
+        put?: never;
+        /**
+         * Add Flag
+         * @description Mark a source unreliable: dependent findings and verdicts show as needing review and the dossier is rendered again.
+         */
+        post: operations["add_flag_api_runs__run_id__papers__paper_id__flags_post"];
+        /** Remove Flag */
+        delete: operations["remove_flag_api_runs__run_id__papers__paper_id__flags_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/runs/{run_id}/ask": {
         parameters: {
             query?: never;
@@ -777,6 +819,11 @@ export interface components {
             confidence: "high" | "medium" | "low";
             /** Rationale */
             rationale: string;
+            /**
+             * Needs Review
+             * @default false
+             */
+            needs_review: boolean;
         };
         /** ClaimWithVerdict */
         ClaimWithVerdict: {
@@ -955,6 +1002,11 @@ export interface components {
             /** Paper Id */
             paper_id: string;
             paper_info?: components["schemas"]["PaperInfo"] | null;
+            /**
+             * Review Flags
+             * @default []
+             */
+            review_flags: components["schemas"]["ReviewFlag"][];
             /** Summary */
             summary: string;
             /**
@@ -1107,6 +1159,8 @@ export interface components {
              */
             contributors: string[];
             guardian?: components["schemas"]["Guardian"] | null;
+            /** Review Flag */
+            review_flag?: string | null;
             /** Demoted Reason */
             demoted_reason?: string | null;
         };
@@ -1119,6 +1173,13 @@ export interface components {
             impacted_claims: string[];
             /** Claims */
             claims: components["schemas"]["Claim"][];
+        };
+        /** FlagRequest */
+        FlagRequest: {
+            /** Source */
+            source: string;
+            /** Reason */
+            reason: string;
         };
         /** GraphNode */
         GraphNode: {
@@ -1189,6 +1250,17 @@ export interface components {
              * @default false
              */
             auth_required: boolean;
+        };
+        /** ImpactInfo */
+        ImpactInfo: {
+            /** Source */
+            source: string;
+            /** Findings */
+            findings: string[];
+            /** Claims */
+            claims: string[];
+            /** Nodes */
+            nodes: string[];
         };
         /** InvestigationFile */
         InvestigationFile: {
@@ -1565,6 +1637,28 @@ export interface components {
             data_row?: number | null;
             /** Data Col */
             data_col?: string | null;
+        };
+        /**
+         * ReviewFlag
+         * @description A source (locator or file) that was marked unreliable after the review ran, and what depends on it.
+         */
+        ReviewFlag: {
+            /** Source */
+            source: string;
+            /** Reason */
+            reason: string;
+            /** Marked At */
+            marked_at: string;
+            /**
+             * Findings
+             * @default []
+             */
+            findings: string[];
+            /**
+             * Claims
+             * @default []
+             */
+            claims: string[];
         };
         /** RunInfo */
         RunInfo: {
@@ -1992,6 +2086,140 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Transcript"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    paper_impact_api_runs__run_id__papers__paper_id__impact_get: {
+        parameters: {
+            query: {
+                source: string;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactInfo"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_flags_api_runs__run_id__papers__paper_id__flags_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewFlag"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_flag_api_runs__run_id__papers__paper_id__flags_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewFlag"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_flag_api_runs__run_id__papers__paper_id__flags_delete: {
+        parameters: {
+            query: {
+                source: string;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+                paper_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

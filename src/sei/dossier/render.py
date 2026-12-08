@@ -59,8 +59,9 @@ def _empty(what: str, d: Dossier) -> str:
 
 def _finding_line(f: Finding) -> str:
     cites = ", ".join(c.locator.canonical for c in f.citations) or "no citation (not run)"
+    flag = f" [NEEDS REVIEW: a source this depends on was marked unreliable ({f.review_flag})]" if f.review_flag else ""
     return (f"{f.finding_id} [{f.severity}; {f.verification_method}; confidence {f.confidence}] "
-            f"{f.statement} ({cites})")
+            f"{f.statement} ({cites}){flag}")
 
 
 def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[Block]]]:
@@ -104,7 +105,8 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
     if d.claim_verdicts:
         items = []
         for v in d.claim_verdicts:
-            items.append(f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale}")
+            items.append(f"{v.claim_id}: {v.verdict} (confidence {v.confidence}). {v.rationale}"
+                         + (" [NEEDS REVIEW: it depends on a source marked unreliable]" if v.needs_review else ""))
             items.append(f"\u21b3 {_profile(v, by_id)}")
             items += [f"\u21b3 {line}" for line in lines(v.finding_ids)]
         sections.append(("Evidence check", [("ul", items)]))
@@ -152,6 +154,11 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
 
     r = d.recommendation
     rec = [("p", f"{r.label} (confidence: {r.confidence}).")]
+    if d.review_flags:
+        rec.append(("p", "Needs review: " + "; ".join(
+            f"{fl.source} was marked unreliable ({fl.reason}), affecting {', '.join(fl.findings) or 'no finding'}"
+            f" and {', '.join(fl.claims) or 'no claim'}" for fl in d.review_flags)
+            + ". This recommendation was not recomputed after the flag."))
     rec.append(("p", "Driving findings: " + (", ".join(r.drivers) if r.drivers else "none.")))
     if r.reason:
         rec.append(("p", r.reason))
