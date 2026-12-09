@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
-from sei.agents.context import section_categories
+from sei.agents.context import cap_units, section_categories
 from sei.agents.runtime import Reporter, Workspace, run_agent
 from sei.config import Config
 from sei.ingest.index import BM25Index
@@ -97,7 +97,7 @@ def map_evidence(index: SourceIndex, claim: Claim, llm: LLMClient, cfg: Config, 
     """One claim investigator. It starts from the candidate units, may search, read units and consult the deterministic checks,
     and finishes with edges. Every edge must cite a unit the agent was shown. Raises LLMError subclasses; the caller marks this
     claim `Cannot be assessed`."""
-    cands = candidate_units(index, claim, bm25)
+    cands = cap_units(candidate_units(index, claim, bm25))
     res = EvidenceResult()
     if not cands and second_opinion is False and not bm25.search(claim.text, k=1):
         res.dropped.append(f"no candidate units for claim {claim.claim_id}")

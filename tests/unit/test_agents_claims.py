@@ -124,3 +124,15 @@ def test_the_methodology_audit_reads_the_whole_text_when_there_are_no_standard_h
 
     paras = [f"Paragraph {i} explains how the enclave keeps data protected while it is processed in memory." for i in range(40)]
     assert len(audit_units(index_of(sections=[("s1", "slides", paras)]))) > 20
+
+
+def test_claim_input_reads_up_to_eight_results_paragraphs_per_section():
+    from sei.agents.context import claim_input_units
+    from tests.helpers_checks import index_of
+
+    results = [f"Result {i}: the treatment improved the outcome in this sample." for i in range(6)]
+    idx = index_of(sections=[("abstract", "abstract", ["We randomized 40 adults."]),
+                             ("s3", "results", results),
+                             ("s4", "discussion", ["The findings are discussed."])])
+    chosen = claim_input_units(idx)
+    assert len([u for u in chosen if u.locator.section == "s3"]) == 6

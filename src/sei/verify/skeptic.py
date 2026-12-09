@@ -13,6 +13,7 @@ from sei.config import Config
 from sei.ingest.index import LocatorNotFound, resolve
 from sei.ingest.render import render_region
 from sei.ingest.units import make_unit
+from sei.agents.context import cap_units
 from sei.agents.runtime import Reporter, Workspace, run_agent
 from sei.ingest.index import BM25Index
 from sei.llm.client import BudgetExceeded, LLMClient, LLMError, LLMImage
@@ -101,7 +102,7 @@ def run_skeptic(findings: list[Finding], index: SourceIndex, paper_root: Path, l
     bm25 = BM25Index(index.units)
     by_check = {c.check_id: c for c in checks or []}
     # page images are taken in this thread, in finding order, because the page budget is shared
-    prepared = [(f, _units(f, index, paper_root), _images(f, paper_root, budget, logs_dir, cfg)) for f in due]
+    prepared = [(f, cap_units(_units(f, index, paper_root)), _images(f, paper_root, budget, logs_dir, cfg)) for f in due]
 
     def challenge(item):
         f, units, images = item

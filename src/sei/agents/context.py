@@ -19,6 +19,29 @@ _CATEGORY_WORDS = [
 MAX_CLAIM_INPUT_CHARS = 24_000
 MIN_CLAIM_CHARS = 1_500  # ... or fewer characters than this (slides give many very short paragraphs)
 MIN_CLAIM_PARAGRAPHS = 5  # with no abstract and fewer paragraphs than this, the heading-based selection found too little to read
+MAX_UNIT_CHARS = 4_000
+MAX_CONTEXT_CHARS = 30_000
+
+
+def cap_units(units: list[SourceUnit], max_unit_chars: int = MAX_UNIT_CHARS,
+              max_total_chars: int = MAX_CONTEXT_CHARS) -> list[SourceUnit]:
+    """Copies with bounded text for an agent prompt. The index keeps the full unit, so a citation still resolves."""
+    out: list[SourceUnit] = []
+    total = 0
+    for u in units:
+        text = u.text
+        if len(text) > max_unit_chars:
+            text = text[:max_unit_chars] + "\n[truncated]"
+        remaining = max_total_chars - total
+        if remaining <= 0:
+            break
+        if len(text) > remaining:
+            text = text[:max(0, remaining - len("\n[truncated]"))] + "\n[truncated]"
+        out.append(u if text == u.text else u.model_copy(update={"text": text}))
+        total += len(text)
+        if total >= max_total_chars:
+            break
+    return out
 
 
 def _category_of(slug: str) -> str | None:
@@ -59,22 +82,31 @@ def paragraphs_in(index: SourceIndex, categories: set[str]) -> list[SourceUnit]:
             and cats.get(u.locator.section or "") in categories]
 
 
+MAX_RESULTS_PER_SECTION = 100
+MAX_RESULTS_CHARS = 12_000
+
+
 def claim_input_units(index: SourceIndex) -> list[SourceUnit]:
-    """Abstract, the last two introduction paragraphs, the first paragraph of each results section, and the
-    discussion and conclusion (plan S2)."""
+    """Abstract, the last two introduction paragraphs, the first results paragraphs of each section (up to a
+    per-section and total quota), and the discussion and conclusion (plan S2)."""
     cats = section_categories(index)
     chosen: list[SourceUnit] = []
     intro = [u for u in paragraphs_in(index, {"introduction"})]
-    seen_sections: set[str] = set()
+    results_count: dict[str, int] = {}
+    results_chars = 0
     for u in index.units:
         if u.kind != "paragraph" or u.locator.kind != "text":
             continue
         cat = cats.get(u.locator.section or "")
         if cat == "abstract" or cat in ("discussion", "conclusion"):
             chosen.append(u)
-        elif cat == "results" and u.locator.section not in seen_sections:
-            seen_sections.add(u.locator.section or "")
-            chosen.append(u)
+        elif cat == "results":
+            section = u.locator.section or ""
+            count = results_count.get(section, 0)
+            if count < MAX_RESULTS_PER_SECTION and (count == 0 or results_chars + len(u.text) <= MAX_RESULTS_CHARS):
+                results_count[section] = count + 1
+                results_chars += len(u.text)
+                chosen.append(u)
         elif cat == "introduction" and u in intro[-2:]:
             chosen.append(u)
     if not any(cats.get(u.locator.section or "") == "abstract" for u in chosen) and (
