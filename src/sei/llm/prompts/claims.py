@@ -25,7 +25,7 @@ Return 3 to 8 claims, primary claims first.
 {RULES}"""
 
 
-def build(units: list[SourceUnit], paper_id: str) -> LLMRequest:
-    user = "Source units:\n" + render_units(units)
-    return LLMRequest(tier="cheap", prompt_name=NAME, template_version=VERSION, system=SYSTEM, user=user,
+def build(units: list[SourceUnit], paper_id: str, *, tier: str = "cheap", note: str = "") -> LLMRequest:
+    user = "Source units:\n" + render_units(units) + (f"\n\n{note}" if note else "")
+    return LLMRequest(tier=tier, prompt_name=NAME, template_version=VERSION, system=SYSTEM, user=user,  # type: ignore[arg-type]
                       paper_id=paper_id)

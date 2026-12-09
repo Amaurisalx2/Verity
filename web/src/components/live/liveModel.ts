@@ -3,7 +3,7 @@
  * (the persisted events) or, on the landing screen, from the user's own actions: nothing here invents progress.
  */
 import {
-  AGENT_ORDER, AGENTS, currentPhase, type AgentKey, type InvestigationViewState, type TaskState,
+  AGENT_ORDER, AGENTS, currentPhase, fleetKindName, type AgentKey, type FleetInstance, type InvestigationViewState, type PlanRevision, type TaskState,
 } from "@/state/investigation";
 
 // ---- the team ---------------------------------------------------------------------------------------------------
@@ -71,6 +71,62 @@ export function unusedAgents(s: InvestigationViewState): { agent: AgentKey; name
   return out;
 }
 
+// ---- the fleet --------------------------------------------------------------------------------------------------
+
+export interface FleetRow { key: string; label: string; status: FleetInstance["status"]; action: string; outcome: string | null; summary: string | null }
+export interface FleetGroup {
+  agent: string; title: string; header: string; rows: FleetRow[];
+  /** Finished instances left out of `rows` so a long list stays readable; shown as "N finished". */
+  collapsed: number;
+}
+export const COLLAPSE_AFTER = 8;
+const GROUP_TITLE: Record<string, string> = { investigator: "Claim investigators", skeptic: "Skeptics" };
+const GROUP_NOUN: Record<string, [string, string]> = { investigator: ["investigator", "investigators"], skeptic: ["skeptic", "skeptics"] };
+const GROUP_ORDER = ["investigator", "skeptic"];
+const FLEET_STEPS = 12;
+
+/** What an instance is doing, from its latest step. */
+export function fleetAction(i: FleetInstance): string {
+  const last = i.steps[i.steps.length - 1];
+  if (!last) return i.status === "working" ? "starting" : "no steps";
+  switch (last.action) {
+    case "search": return `searching "${last.detail}"`;
+    case "read": return `reading ${last.detail}`;
+    case "checks": return "checking the recomputations";
+    case "finish": return "finishing";
+    default: return last.detail || last.action;
+  }
+}
+
+/** The fleets of the papers in `s`, grouped by kind (investigators, then skeptics, then any other kind). */
+export function fleetGroups(s: InvestigationViewState): FleetGroup[] {
+  const all = s.paperOrder.flatMap((id) => s.papers[id]?.fleet ?? []);
+  const kinds = [...new Set(all.map((i) => i.agent))].sort((a, b) => {
+    const x = GROUP_ORDER.indexOf(a), y = GROUP_ORDER.indexOf(b);
+    return (x < 0 ? GROUP_ORDER.length : x) - (y < 0 ? GROUP_ORDER.length : y);
+  });
+  return kinds.map((agent) => {
+    const members = all.filter((i) => i.agent === agent);
+    const working = members.filter((i) => i.status === "working").length;
+    const failed = members.filter((i) => i.status === "failed").length;
+    const done = members.length - working - failed;
+    const [one, many] = GROUP_NOUN[agent] ?? [agent, `${agent}s`];
+    const parts = [`${working} ${working === 1 ? one : many} working`, `${done} done`, ...(failed ? [`${failed} failed`] : [])];
+    const collapse = agent === "skeptic" && members.length > COLLAPSE_AFTER;
+    const shown = collapse ? members.filter((i) => i.status === "working") : members;
+    return {
+      agent, title: GROUP_TITLE[agent] ?? `${fleetKindName(agent)}s`, header: parts.join(", "), collapsed: members.length - shown.length,
+      rows: shown.map((i) => ({
+        key: `${agent}:${i.instance}`, label: i.instance, status: i.status, action: fleetAction(i),
+        outcome: i.status === "working" ? null : i.outcome || null, summary: i.summary || null,
+      })),
+    };
+  });
+}
+
+/** Re-plans of the Lead Investigator across the papers in `s`, oldest first. */
+export const planRevisions = (s: InvestigationViewState): PlanRevision[] => s.paperOrder.flatMap((id) => s.papers[id]?.revisions ?? []);
+
 // ---- the live path ----------------------------------------------------------------------------------------------
 
 export type StepState = "done" | "active" | "error" | "skipped";
@@ -134,6 +190,15 @@ export function liveSteps(s: InvestigationViewState): LiveStep[] {
       id: "findings", state: open ? "active" : "done", agent: "evidence_guardian",
       text: open ? `Verifying ${count(open, "finding")}` : `${count(fs.length, "finding")} settled`,
       detail: `${fs.filter((f) => f.stage === "verified").length} verified, ${fs.filter((f) => f.stage === "rejected").length} rejected`,
+    });
+  }
+  const working = new Set(Object.values(s.papers).flatMap((p) => p.fleet.filter((i) => i.status === "working").map((i) => `${i.agent}:${i.instance}`)));
+  for (const f of s.feed.filter((x) => x.fleet).slice(-FLEET_STEPS)) {
+    const m = f.fleet!;
+    const live = m.kind === "spawned" && working.has(`${m.agent}:${m.instance}`) && !stopped(s);
+    steps.push({
+      id: `fleet-${f.seq}`, text: f.text, agent: m.kind === "revised" ? "lead_investigator" : undefined,
+      state: m.outcome === "failed" ? "error" : live ? "active" : "done",
     });
   }
   if (s.collection === "running") steps.push({ id: "collection", state: "active", text: "Comparing the papers" });

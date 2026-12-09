@@ -9,7 +9,10 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
+from concurrent.futures import ThreadPoolExecutor
+
 from sei.agents.claims import extract_claims
+from sei.agents.runtime import Reporter
 from sei.agents.evidence import CandidateFinding, map_evidence
 from sei.agents.writers import write_questions, write_summary
 from sei.agents.methodology import audit_methodology
@@ -104,7 +107,7 @@ def run_code_checks(pm: PaperManifest, index: SourceIndex, cfg: Config, llm: LLM
 
 def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis: PaperAnalysis,
                      claims: list[Claim], llm_findings: list[Finding], llm: LLMClient | None = None,
-                     logs_dir: Path | None = None) -> None:
+                     logs_dir: Path | None = None, report: Reporter | None = None) -> None:
     """Merge check-derived findings (S5 step 1) with the model-derived ones, apply the parser-agreement guard and
     the skeptic pass (S5 steps 4 and 5), number them once, and record the code-derived evidence edges. Check
     findings come first: they are the independently verified ones."""
@@ -115,7 +118,7 @@ def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis
     before = sum(f.class_ == "verified_discrepancy" and f.status == "verified" for f in merged)
     parser_guard(merged, index, paper_root, llm, budget, logs_dir, analysis.notes)
     after_guard = sum(f.class_ == "verified_discrepancy" and f.status == "verified" for f in merged)
-    run_skeptic(merged, index, paper_root, llm, cfg, budget, logs_dir, analysis.notes)
+    run_skeptic(merged, index, paper_root, llm, cfg, budget, logs_dir, analysis.notes, checks=analysis.checks, report=report)
     outcomes = [f.validation.skeptic for f in merged]
     _timed(analysis.stage_log, "S5-guard-skeptic", t, status="done", demoted_by_guard=before - after_guard,
            skeptic={o: outcomes.count(o) for o in ("upheld", "weakened", "overturned")})
@@ -134,8 +137,10 @@ def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis
                     locators=[cite.locator], origin="code"))
 
 
-def stage_claims(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient, analysis: PaperAnalysis):
-    """S2: claim extraction. Returns the extraction result, or None after recording why no claim exists."""
+def stage_claims(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient, analysis: PaperAnalysis,
+                 report: Reporter | None = None):
+    """S2: claim extraction. Returns the extraction result, or None after recording why no claim exists. When the first reading
+    fails or finds nothing, the Lead re-plans once: the strong model reads the whole document."""
     notes, log = analysis.notes, analysis.stage_log
     if analysis.expired():
         notes.append("The time budget for this paper was used up before the model stages started, so no claim was "
@@ -143,17 +148,34 @@ def stage_claims(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient,
         _timed(log, "S2", time.monotonic(), status="time_budget_exceeded")
         return None
     t = time.monotonic()
+    why: str | None = None
+    cr = None
     try:
         cr = extract_claims(index, llm, cfg, paper_id)
+        if not cr.claims:
+            why = "the first reading found no claim"
     except BudgetExceeded as exc:
         notes.append(f"Claim extraction stopped: {exc}.")
         _timed(log, "S2", t, status="budget_exceeded")
         return None
     except LLMError as exc:
-        notes.append(f"Claim extraction failed, so no claim could be assessed: {exc}")
-        _timed(log, "S2", t, status="error", error=str(exc)[:300])
-        return None
-    _timed(log, "S2", t, status="done", claims=len(cr.claims), dropped=cr.dropped)
+        why = f"the first reading failed ({str(exc)[:120]})"
+    if why:
+        action = "the strong model reads the whole document in windows"
+        analysis.replans.append(f"Claim extraction: {why}; re-planned: {action}.")
+        if report:
+            report.revised(why, action)
+        try:
+            cr = extract_claims(index, llm, cfg, paper_id, sweep=True)
+        except BudgetExceeded as exc:
+            notes.append(f"Claim extraction stopped: {exc}.")
+            _timed(log, "S2", t, status="budget_exceeded")
+            return None
+        except LLMError as exc:
+            notes.append(f"Claim extraction failed, so no claim could be assessed: {exc}")
+            _timed(log, "S2", t, status="error", error=str(exc)[:300])
+            return None
+    _timed(log, "S2", t, status="done", claims=len(cr.claims), dropped=cr.dropped, replanned=bool(why))
     if not cr.claims:
         notes.append("No claims could be extracted from the paper text.")
         return None
@@ -161,15 +183,25 @@ def stage_claims(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient,
 
 
 def stage_methodology(index: SourceIndex, claims: list[Claim], paper_id: str, paper_root: Path, cfg: Config,
-                      llm: LLMClient, analysis: PaperAnalysis) -> list[Finding]:
-    """S4d: methodology audit; every proposed concern is verified before it becomes a finding."""
+                      llm: LLMClient, analysis: PaperAnalysis, report: Reporter | None = None) -> list[Finding]:
+    """S4d: methodology audit; every proposed concern is verified before it becomes a finding. If the audit fails (for example
+    its answer was cut off), it is re-planned once with less reasoning effort."""
     notes, log = analysis.notes, analysis.stage_log
     t = time.monotonic()
     concern_list: list[Finding] = []
     try:
         if analysis.expired():
             raise BudgetExceeded("the time budget for this paper is used up")
-        shown, concerns = audit_methodology(index, claims, llm, paper_id)
+        try:
+            shown, concerns = audit_methodology(index, claims, llm, paper_id)
+        except BudgetExceeded:
+            raise
+        except LLMError as exc:
+            action = "the audit is repeated with low reasoning effort"
+            analysis.replans.append(f"Methodology audit: it failed ({str(exc)[:120]}); re-planned: {action}.")
+            if report:
+                report.revised(f"the audit failed ({str(exc)[:120]})", action)
+            shown, concerns = audit_methodology(index, claims, llm, paper_id, effort="low")
         concern_list, concern_notes = concern_findings(concerns, shown, claims, index, paper_root, llm, cfg, paper_id)
         notes += concern_notes
         _timed(log, "S4d", t, status="done", proposed=len(concerns),
@@ -185,29 +217,49 @@ def stage_methodology(index: SourceIndex, claims: list[Claim], paper_id: str, pa
 
 
 def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LLMClient, analysis: PaperAnalysis,
-                   on_claim=None) -> tuple[list[CandidateFinding], list[EvidenceEdge]]:
-    """S3: map each claim to evidence. `on_claim(claim, evidence_result)` is called after each claim that was mapped."""
+                   on_claim=None, *, checks=None, report: Reporter | None = None
+                   ) -> tuple[list[CandidateFinding], list[EvidenceEdge]]:
+    """S3: one claim investigator per claim, all working in parallel. An investigator that finds nothing is re-planned: a
+    second investigator, with more reasoning effort, takes the claim. `on_claim(claim, evidence_result)` is called after each
+    claim that was mapped."""
     notes, log = analysis.notes, analysis.stage_log
     t = time.monotonic()
     bm25 = BM25Index(index.units)
     candidates: list[CandidateFinding] = []
     edges: list[EvidenceEdge] = []
     evidence_dropped: list[str] = []
-    for claim in claims:
+
+    def investigate(claim: Claim):
         if analysis.expired():
-            notes.append(f"Evidence mapping stopped before claim {claim.claim_id}: the time budget for this paper is used up.")
-            break
+            return claim, None, "time"
         try:
-            er = map_evidence(index, claim, llm, cfg, bm25)
+            er = map_evidence(index, claim, llm, cfg, bm25, checks=checks, report=report)
+            if not er.candidates:
+                action = "a second investigator takes the claim with more reasoning effort"
+                analysis.replans.append(f"Claim {claim.claim_id}: the first investigator found no evidence; re-planned: {action}.")
+                if report:
+                    report.revised(f"the first investigator found no evidence for {claim.claim_id}", action)
+                second = map_evidence(index, claim, llm, cfg, bm25, checks=checks, report=report, second_opinion=True)
+                second.dropped = er.dropped + second.dropped
+                second.trace = er.trace + second.trace
+                er = second
+            return claim, er, None
         except BudgetExceeded as exc:
-            notes.append(f"Evidence mapping stopped before claim {claim.claim_id}: {exc}.")
-            break
+            return claim, None, f"stopped: {exc}"
         except LLMError as exc:
-            notes.append(f"Evidence mapping failed for claim {claim.claim_id}: {exc}")
+            return claim, None, f"failed: {exc}"
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(claims), cfg.agents.workers))) as pool:
+        results = list(pool.map(investigate, claims))
+    for claim, er, problem in results:  # in claim order, so the files do not depend on which agent finished first
+        if er is None:
+            notes.append(f"Evidence mapping for claim {claim.claim_id} " + (
+                "was skipped: the time budget for this paper is used up." if problem == "time" else f"{problem}"))
             continue
         edges += er.edges
         candidates += er.candidates
         evidence_dropped += er.dropped
+        analysis.agent_traces[f"investigator:{claim.claim_id}"] = er.trace
         if on_claim is not None:
             on_claim(claim, er)
     _timed(log, "S3", t, status="done", candidates=len(candidates), dropped=evidence_dropped)
@@ -216,16 +268,16 @@ def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LL
 
 def stage_guardian(index: SourceIndex, paper_id: str, paper_root: Path, cfg: Config, llm: LLMClient | None,
                    logs_dir: Path | None, analysis: PaperAnalysis, claims: list[Claim],
-                   candidates: list[CandidateFinding], concern_list: list[Finding]) -> None:
+                   candidates: list[CandidateFinding], concern_list: list[Finding], report: Reporter | None = None) -> None:
     """S5: validate the candidates, merge with the check findings, run the guard and skeptic, then the claim verdicts
     and the evidence graph. With no claims only the check findings exist."""
     if not claims:
-        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir)
+        combine_findings(index, paper_root, cfg, analysis, [], [], llm, logs_dir, report)
         apply_dispositions(analysis.findings)
         return
     t = time.monotonic()
     vr = verify_candidates(candidates, claims, index, paper_root, llm, cfg)
-    combine_findings(index, paper_root, cfg, analysis, claims, vr.findings + concern_list, llm, logs_dir)
+    combine_findings(index, paper_root, cfg, analysis, claims, vr.findings + concern_list, llm, logs_dir, report)
     analysis.notes += vr.notes
     apply_dispositions(analysis.findings)
     _timed(analysis.stage_log, "S5", t, status="done", verified=sum(f.status == "verified" for f in analysis.findings),

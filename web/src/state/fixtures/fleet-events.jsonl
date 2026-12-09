@@ -1,0 +1,26 @@
+{"seq":1,"type":"agent.spawned","ts":1796730000.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","task":"Find support for the 62% response rate"}
+{"seq":2,"type":"agent.spawned","ts":1796730000.8,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C02","task":"Find the sample size basis"}
+{"seq":3,"type":"agent.spawned","ts":1796730001.2,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","task":"Find the p-value source"}
+{"seq":4,"type":"agent.step","ts":1796730001.6,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","step":1,"action":"search","detail":"response rate"}
+{"seq":5,"type":"agent.step","ts":1796730002,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C02","step":1,"action":"search","detail":"sample size"}
+{"seq":6,"type":"agent.step","ts":1796730002.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","step":1,"action":"read","detail":"p1/s3/para1"}
+{"seq":7,"type":"agent.step","ts":1796730002.8,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","step":2,"action":"read","detail":"p1/s3/para1"}
+{"seq":8,"type":"agent.step","ts":1796730003.2,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C02","step":2,"action":"search","detail":"enrolled participants"}
+{"seq":9,"type":"agent.finished","ts":1796730003.6,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","outcome":"failed","summary":"the unit could not be read","steps":1}
+{"seq":10,"type":"plan.revised","ts":1796730004,"investigation_id":"fixture","paper_id":"I02-1","reason":"C03 failed","action":"retry C03 with a broader search"}
+{"seq":11,"type":"agent.spawned","ts":1796730004.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","task":"Retry: find the p-value source"}
+{"seq":12,"type":"agent.step","ts":1796730004.8,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","step":3,"action":"checks","detail":"recompute"}
+{"seq":13,"type":"agent.step","ts":1796730005.2,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","step":1,"action":"search","detail":"p value"}
+{"seq":14,"type":"agent.step","ts":1796730005.6,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","step":4,"action":"finish","detail":"enough evidence"}
+{"seq":15,"type":"agent.finished","ts":1796730006,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C01","outcome":"evidence","summary":"two supporting passages","steps":4}
+{"seq":16,"type":"agent.step","ts":1796730006.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C02","step":3,"action":"finish","detail":"nothing relevant"}
+{"seq":17,"type":"agent.finished","ts":1796730006.8,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C02","outcome":"nothing found","summary":"no passage states the sample size","steps":3}
+{"seq":18,"type":"agent.step","ts":1796730007.2,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","step":2,"action":"finish","detail":"found"}
+{"seq":19,"type":"agent.finished","ts":1796730007.6,"investigation_id":"fixture","paper_id":"I02-1","agent":"investigator","instance":"C03","outcome":"evidence","summary":"p-value reported in table 2","steps":2}
+{"seq":20,"type":"agent.spawned","ts":1796730008,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-001","task":"Challenge: response rate mismatch"}
+{"seq":21,"type":"agent.spawned","ts":1796730008.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-002","task":"Challenge: p-value rounding"}
+{"seq":22,"type":"agent.step","ts":1796730008.8,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-002","step":1,"action":"checks","detail":"recompute"}
+{"seq":23,"type":"agent.step","ts":1796730009.2,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-001","step":1,"action":"read","detail":"p1/s3/para1"}
+{"seq":24,"type":"agent.finished","ts":1796730009.6,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-002","outcome":"overturned","summary":"recomputed value matches","steps":1}
+{"seq":25,"type":"agent.step","ts":1796730010,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-001","step":2,"action":"finish","detail":"holds"}
+{"seq":26,"type":"agent.finished","ts":1796730010.4,"investigation_id":"fixture","paper_id":"I02-1","agent":"skeptic","instance":"F-001","outcome":"upheld","summary":"the discrepancy stands","steps":2}

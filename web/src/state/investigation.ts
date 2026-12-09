@@ -96,6 +96,18 @@ export interface ClaimItem { claim_id: string; text: string; kind: string; quant
 
 export interface PlannedTaskState { key: string; agent: AgentKey; action: "run" | "skip" | "blocked" | "not_applicable"; reason: string | null }
 
+export type FleetAction = "search" | "read" | "checks" | "finish";
+export interface FleetStep { n: number; action: string; detail: string }
+/** One sub-agent of the fleet: an investigator per claim, a skeptic per finding. */
+export interface FleetInstance {
+  agent: string; instance: string; task: string; status: "working" | "done" | "failed"; steps: FleetStep[];
+  outcome?: string; summary?: string;
+}
+export interface PlanRevision { reason: string; action: string }
+
+/** Display name of a fleet agent kind, e.g. "Investigator". */
+export const fleetKindName = (agent: string): string => (agent ? agent.charAt(0).toUpperCase() + agent.slice(1) : "Agent");
+
 export interface PaperProgressState {
   paper_id: string;
   phases: Record<PhaseKey, "pending" | "running" | "done">;
@@ -104,6 +116,8 @@ export interface PaperProgressState {
   parsed: { units: number; pages: number; warnings: number; quality: string; limitations: string[] } | null;
   outcome: { recommendation: string; confidence: string; verified_findings: number; discrepancies: number } | null;
   finished: boolean;
+  fleet: FleetInstance[];
+  revisions: PlanRevision[];
 }
 
 export interface FeedItem {
@@ -114,6 +128,8 @@ export interface FeedItem {
   agent?: AgentKey;
   paper_id?: string;
   ref?: string;
+  /** Set on fleet lines so the Live Activity path can draw them; agent.step never produces a feed item. */
+  fleet?: { kind: "spawned" | "finished" | "revised"; agent?: string; instance?: string; outcome?: string };
 }
 
 export interface UploadedFile { file_id: string; name: string; paper_id: string | null; role: string; size: number; kind: string; status: string; detail: string }
@@ -153,7 +169,7 @@ const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is st
 
 const emptyPaper = (paper_id: string): PaperProgressState => ({
   paper_id, phases: { investigation: "pending", verification: "pending", dossier: "pending" }, claims: [], plan: null, parsed: null,
-  outcome: null, finished: false,
+  outcome: null, finished: false, fleet: [], revisions: [],
 });
 
 function withPaper(s: InvestigationViewState, id: string, f: (p: PaperProgressState) => PaperProgressState): InvestigationViewState {
@@ -210,6 +226,16 @@ function settleFinding(s: InvestigationViewState, ev: InvestigationEvent, stage:
     confidence: str(ev.confidence) || old?.confidence || null, detected_seq: old?.detected_seq ?? ev.seq ?? 0, settled_seq: ev.seq ?? null,
   };
   return { ...s, findings: { ...s.findings, [id]: f }, findingOrder: old ? s.findingOrder : [...s.findingOrder, id] };
+}
+
+/** Insert or update one fleet instance; events can interleave or arrive without their `agent.spawned`, so every case upserts. */
+function withFleet(s: InvestigationViewState, pid: string, agent: string, instance: string, f: (i: FleetInstance) => FleetInstance): InvestigationViewState {
+  return withPaper(s, pid, (p) => {
+    const at = p.fleet.findIndex((i) => i.agent === agent && i.instance === instance);
+    const base: FleetInstance = at >= 0 ? p.fleet[at] : { agent, instance, task: "", status: "working", steps: [] };
+    const next = f(base);
+    return { ...p, fleet: at >= 0 ? p.fleet.map((i, k) => (k === at ? next : i)) : [...p.fleet, next] };
+  });
 }
 
 /** Pure reduction of one event. Replaying the whole stream over `initialState()` reproduces the live state. */
@@ -343,6 +369,35 @@ export function reduceEvent(state: InvestigationViewState, ev: InvestigationEven
       return pushFeed({ ...s, status: "failed", error: str(ev.error, "The investigation failed.") }, { ...at, kind: "error", text: "The investigation failed." });
     case "investigation.interrupted":
       return pushFeed({ ...s, status: "interrupted", error: str(ev.reason) || null }, { ...at, kind: "error", text: `The investigation was interrupted: ${str(ev.reason, "the server restarted")}.` });
+    case "agent.spawned": {
+      const agent = str(ev.agent), instance = str(ev.instance);
+      if (!pid || !agent || !instance) return s;
+      s = withFleet(s, pid, agent, instance, (i) => ({ task: str(ev.task, i.task), agent, instance, status: "working", steps: [] }));
+      return pushFeed(s, { ...at, kind: "agent", paper_id: pid, text: `${fleetKindName(agent)} ${instance} started${str(ev.task) ? `: ${str(ev.task)}` : ""}`,
+        fleet: { kind: "spawned", agent, instance } });
+    }
+    case "agent.step": {
+      const agent = str(ev.agent), instance = str(ev.instance), n = num(ev.step);
+      if (!pid || !agent || !instance || n === null) return s;
+      return withFleet(s, pid, agent, instance, (i) => (i.steps.some((x) => x.n === n) ? i
+        : { ...i, steps: [...i.steps, { n, action: str(ev.action), detail: str(ev.detail) }].sort((a, b) => a.n - b.n) }));
+    }
+    case "agent.finished": {
+      const agent = str(ev.agent), instance = str(ev.instance);
+      if (!pid || !agent || !instance) return s;
+      const outcome = str(ev.outcome), summary = str(ev.summary);
+      s = withFleet(s, pid, agent, instance, (i) => ({ ...i, status: outcome === "failed" ? "failed" : "done", outcome, summary }));
+      return pushFeed(s, { ...at, kind: outcome === "failed" ? "error" : "agent", paper_id: pid,
+        text: `${fleetKindName(agent)} ${instance} finished: ${outcome || "done"}${summary ? ` (${summary})` : ""}`,
+        fleet: { kind: "finished", agent, instance, outcome } });
+    }
+    case "plan.revised": {
+      if (!pid) return s;
+      const reason = str(ev.reason), action = str(ev.action);
+      s = withPaper(s, pid, (p) => ({ ...p, revisions: [...p.revisions, { reason, action }] }));
+      return pushFeed(s, { ...at, kind: "agent", agent: "lead_investigator", paper_id: pid, text: `Re-planned: ${reason} → ${action}`,
+        fleet: { kind: "revised" } });
+    }
     default:
       return s;
   }

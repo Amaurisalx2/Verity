@@ -181,16 +181,17 @@ class OpenAICompatClient:
                 "name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}
         else:
             body["response_format"] = {"type": "json_object"}
+        effort = request.effort or spec.reasoning_effort
         if spec.reasoning_style == "openrouter":
             if spec.thinking == "disabled":
                 body["reasoning"] = {"enabled": False}
-            elif spec.reasoning_effort:
-                body["reasoning"] = {"effort": spec.reasoning_effort}
+            elif effort:
+                body["reasoning"] = {"effort": effort}
         else:
             if spec.thinking == "disabled":
                 body["thinking"] = {"type": "disabled"}
-            if spec.reasoning_effort:
-                body["reasoning_effort"] = spec.reasoning_effort
+            if effort:
+                body["reasoning_effort"] = effort
         if spec.send_temperature:
             body["temperature"] = request.temperature
         for k, v in spec.extra_body.items():

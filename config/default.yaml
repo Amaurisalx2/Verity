@@ -39,7 +39,7 @@ budgets:
   # assumption: no budget is known yet
   tokens_per_paper: 2000000
   tokens_per_run: 20000000
-  max_concurrent_llm_calls: 4
+  max_concurrent_llm_calls: 8
   max_pdf_pages: 150
   max_vision_pages_per_paper: 20
   paper_wall_seconds: 3600
@@ -73,6 +73,11 @@ fetch:                              # cited data and code (hackathon rule 5(a)(i
   max_total_bytes: 314572800        # assumption: 300 MB per paper
   max_file_bytes: 157286400         # assumption: 150 MB per file
   max_files_per_record: 25          # assumption
+
+agents:                             # the agent fleet: one claim investigator per claim, one skeptic per finding
+  investigator_steps: 4             # assumption
+  skeptic_steps: 3                  # assumption
+  workers: 8                        # assumption; model calls are also capped by budgets.max_concurrent_llm_calls
 
 checks:
   mapping_confidence_threshold: 0.7 # assumption; below it S4b yields not_applicable

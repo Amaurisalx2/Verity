@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { foldEvents, type InvestigationEvent } from "@/state/investigation";
-import { liveSteps, progressOf, setupProgress, stripItems, teamMembers, unusedAgents } from "./liveModel";
+import { fleetGroups, fleetAction, liveSteps, progressOf, setupProgress, stripItems, teamMembers, unusedAgents } from "./liveModel";
 
 let n = 0;
 const ev = (type: string, extra: Record<string, unknown> = {}): InvestigationEvent => ({ seq: ++n, type, ts: 1000 + n, ...extra });
@@ -89,5 +89,39 @@ describe("the phase strip and setup progress", () => {
     expect(setupProgress({ papers: 0, instructionStarted: false, starting: false }).value).toBe(0);
     expect(setupProgress({ papers: 1, instructionStarted: false, starting: false }).value).toBe(40);
     expect(setupProgress({ papers: 1, instructionStarted: true, starting: true })).toEqual({ value: 100, label: "Starting" });
+  });
+});
+
+describe("the fleet rows", () => {
+  const f = (type: string, extra: Record<string, unknown>) => ev(type, { paper_id: "P1", ...extra });
+  const spawn = (agent: string, instance: string) => f("agent.spawned", { agent, instance, task: "t" });
+
+  it("describes the latest action in words", () => {
+    const act = (action: string, detail: string) => fleetAction({ agent: "investigator", instance: "C01", task: "", status: "working", steps: [{ n: 1, action, detail }] });
+    expect(act("search", "response rate")).toBe('searching "response rate"');
+    expect(act("read", "p1/s3/para1")).toBe("reading p1/s3/para1");
+    expect(act("checks", "x")).toBe("checking the recomputations");
+    expect(act("finish", "x")).toBe("finishing");
+  });
+
+  it("counts working and done per kind and collapses many finished skeptics", () => {
+    const events = [spawn("investigator", "C01"), spawn("investigator", "C02"),
+      f("agent.finished", { agent: "investigator", instance: "C02", outcome: "evidence", summary: "s", steps: 1 })];
+    for (let i = 1; i <= 10; i++) events.push(spawn("skeptic", `F${i}`));
+    for (let i = 1; i <= 9; i++) events.push(f("agent.finished", { agent: "skeptic", instance: `F${i}`, outcome: "upheld", summary: "", steps: 1 }));
+    const [inv, sk] = fleetGroups(foldEvents(events));
+    expect(inv.header).toBe("1 investigator working, 1 done");
+    expect(inv.rows.map((r) => r.outcome)).toEqual([null, "evidence"]);
+    expect(sk.header).toBe("1 skeptic working, 9 done");
+    expect(sk.rows.map((r) => r.label)).toEqual(["F10"]);
+    expect(sk.collapsed).toBe(9);
+  });
+
+  it("puts spawn, finish and re-plan in the path but nothing for steps", () => {
+    const s = foldEvents([spawn("investigator", "C03"), f("agent.step", { agent: "investigator", instance: "C03", step: 1, action: "search", detail: "q" }),
+      f("plan.revised", { reason: "empty", action: "widen" })]);
+    const steps = liveSteps(s);
+    expect(steps.map((x) => x.text)).toEqual(["Investigator C03 started: t", "Re-planned: empty → widen"]);
+    expect(steps[0].state).toBe("active");
   });
 });

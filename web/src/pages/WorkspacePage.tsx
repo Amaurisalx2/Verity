@@ -7,7 +7,7 @@ import type { Health } from "@/api/types";
 import { LiveActivity } from "@/components/live/LiveActivity";
 import { PhaseStrip } from "@/components/live/PhaseStrip";
 import { ResearchTeam } from "@/components/live/ResearchTeam";
-import { liveSteps, progressOf, stripItems, teamMembers, unusedAgents } from "@/components/live/liveModel";
+import { fleetGroups, liveSteps, planRevisions, progressOf, stripItems, teamMembers, unusedAgents } from "@/components/live/liveModel";
 import { AgentSheet } from "@/components/workspace/AgentSheet";
 import { AskBar } from "@/components/workspace/AskBar";
 import { ClaimsPanel } from "@/components/workspace/ClaimsPanel";
@@ -63,7 +63,7 @@ function SidePanels({ state, scoped, runId, paper, desktop, onSelectAgent, agent
   const inactive = "data-[state=inactive]:hidden";
   const trig = "border-0 bg-transparent data-[state=active]:bg-background";
   const panel = cn("mt-3", desktop ? "min-h-0 flex-1 overflow-y-auto pr-1" : "");
-  const roster = <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} onSelect={onSelectAgent} selected={agent} />;
+  const roster = <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} fleet={fleetGroups(scoped)} revisions={planRevisions(scoped)} onSelect={onSelectAgent} selected={agent} />;
   return (
     <Tabs defaultValue="live" className={cn("flex flex-col", desktop && "min-h-0 flex-1")}>
       <TabsList className="flex w-full flex-wrap">
@@ -159,7 +159,7 @@ export function WorkspacePage() {
         {desktop ? (
           <aside aria-label="Agent roster" className="flex min-h-0 flex-col">
                         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-              <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} onSelect={setAgent} selected={agent} />
+              <ResearchTeam members={teamMembers(scoped)} unused={unusedAgents(scoped)} fleet={fleetGroups(scoped)} revisions={planRevisions(scoped)} onSelect={setAgent} selected={agent} />
             </div>
           </aside>
         ) : null}

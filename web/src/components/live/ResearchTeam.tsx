@@ -1,8 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AlertTriangle, Check, Hourglass, Loader2, OctagonX } from "lucide-react";
-import type { AgentKey } from "@/state/investigation";
+import { AlertTriangle, Check, Hourglass, Loader2, OctagonX, RefreshCw } from "lucide-react";
+import type { AgentKey, FleetInstance, PlanRevision } from "@/state/investigation";
 import { cn } from "@/lib/utils";
-import type { MemberState, TeamMember } from "./liveModel";
+import type { FleetGroup, MemberState, TeamMember } from "./liveModel";
+
+const FLEET_MARK: Record<FleetInstance["status"], { label: string; dot: string; tone: string }> = {
+  working: { label: "working", dot: "bg-primary motion-safe:animate-pulse", tone: "text-primary" },
+  done: { label: "done", dot: "bg-[#4ade80]", tone: "text-[#4ade80]" },
+  failed: { label: "failed", dot: "bg-[#ff7a85]", tone: "text-[#ff7a85]" },
+};
 
 const MARK: Record<MemberState, { icon: typeof Check; label: string; tone: string }> = {
   working: { icon: Loader2, label: "Working", tone: "text-primary" },
@@ -13,8 +19,9 @@ const MARK: Record<MemberState, { icon: typeof Check; label: string; tone: strin
 };
 
 /** The agents that are in use, appearing one by one as they start. Each opens its details. */
-export function ResearchTeam({ members, unused, onSelect, selected }: {
+export function ResearchTeam({ members, unused, onSelect, selected, fleet = [], revisions = [] }: {
   members: TeamMember[]; unused: { agent: AgentKey; name: string; reason: string }[]; onSelect: (a: AgentKey) => void; selected: AgentKey | null;
+  fleet?: FleetGroup[]; revisions?: PlanRevision[];
 }) {
   const reduce = useReducedMotion();
   return (
@@ -46,6 +53,37 @@ export function ResearchTeam({ members, unused, onSelect, selected }: {
           })}
         </AnimatePresence>
       </ul>
+      {revisions.length ? (
+        <ul aria-label="Plan revisions" className="m-0 flex list-none flex-col gap-1.5 p-0">
+          {revisions.map((r, i) => (
+            <li key={i} className="flex items-start gap-2 rounded-md border border-[#f5b84a]/50 bg-[#f5b84a]/10 px-2.5 py-1.5 text-xs text-[#f5b84a]">
+              <RefreshCw aria-hidden size={13} className="mt-0.5 shrink-0" />
+              <span>Re-planned: {r.reason} → {r.action}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {fleet.map((g) => (
+        <div key={g.agent} data-fleet={g.agent}>
+          <h3 className="m-0 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</h3>
+          <p className="m-0 mb-1 text-xs text-muted-foreground">{g.header}</p>
+          <ul aria-label={g.title} className="m-0 flex list-none flex-col gap-1 p-0">
+            {g.rows.map((r) => {
+              const m = FLEET_MARK[r.status];
+              return (
+                <li key={r.key} data-status={r.status} title={r.summary ?? undefined}
+                  className="flex items-baseline gap-2 rounded-md border border-border bg-card/50 px-2 py-1 text-xs">
+                  <span aria-hidden className={cn("h-2 w-2 shrink-0 translate-y-px rounded-full", m.dot)} />
+                  <span className="shrink-0 font-semibold">{r.label}</span>
+                  <span className="min-w-0 flex-1 truncate text-muted-foreground">{r.status === "working" ? r.action : r.summary || r.action}</span>
+                  <span className={cn("shrink-0 font-medium", m.tone)}>{r.outcome ?? m.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+          {g.collapsed ? <p className="m-0 mt-1 text-xs text-muted-foreground">{g.collapsed} finished</p> : null}
+        </div>
+      ))}
       {unused.length ? (
         <div className="text-xs text-muted-foreground">
           <p className="m-0 mb-1 font-medium">Did not run</p>

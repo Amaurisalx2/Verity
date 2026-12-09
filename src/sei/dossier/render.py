@@ -91,6 +91,8 @@ def build_sections(d: Dossier, findings: list[Finding]) -> list[tuple[str, list[
                     for m in pi.materials] or ["No files were supplied."])]
         if pi.tasks_not_run:
             info += [("h3", "Review steps not run"), ("ul", [f"{n.what}: {n.reason}" for n in pi.tasks_not_run])]
+        if pi.replans:
+            info += [("h3", "Plan revisions"), ("ul", pi.replans)]
     sections.append(("Paper information", info))
 
     sections.append(("Summary", [("p", d.summary)]))

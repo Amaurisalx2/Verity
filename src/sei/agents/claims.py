@@ -24,15 +24,45 @@ class ClaimResult:
     dropped: list[str] = field(default_factory=list)  # one neutral reason per dropped proposal
 
 
-def extract_claims(index: SourceIndex, llm: LLMClient, cfg: Config, paper_id: str) -> ClaimResult:
-    """Raises LLMError subclasses; the caller degrades the paper (`Cannot be assessed`)."""
-    units = claim_input_units(index)
+SWEEP_NOTE = ("An earlier, narrower reading of this document found no claim. Read all of it, including slides, headings and "
+              "conclusions, and return what it asserts as its own findings or conclusions.")
+
+
+def sweep_windows(index: SourceIndex) -> list[list]:
+    """The whole text in reading order, in windows the model can take (re-planning after a first reading found nothing)."""
+    from sei.agents.context import MAX_CLAIM_INPUT_CHARS
+
+    body = [u for u in index.units if u.kind in ("paragraph", "heading") and u.locator.kind == "text" and len(u.text) >= 12]
+    windows: list[list] = [[]]
+    size = 0
+    for u in body:
+        if size + len(u.text) > MAX_CLAIM_INPUT_CHARS and windows[-1]:
+            windows.append([])
+            size = 0
+        windows[-1].append(u)
+        size += len(u.text)
+    return windows[:3]
+
+
+def extract_claims(index: SourceIndex, llm: LLMClient, cfg: Config, paper_id: str, *, sweep: bool = False) -> ClaimResult:
+    """Raises LLMError subclasses; the caller degrades the paper (`Cannot be assessed`). `sweep` is the second attempt: the
+    strong model reads the whole document in windows."""
     res = ClaimResult()
+    if sweep:
+        windows = sweep_windows(index)
+        units = [u for w in windows for u in w]
+        proposals = []
+        for w in windows:
+            proposals += llm.complete(prompt.build(w, paper_id, tier="strong", note=SWEEP_NOTE), ClaimsOutput).claims
+        out = ClaimsOutput(claims=proposals)
+    else:
+        units = claim_input_units(index)
+        if units:
+            out = llm.complete(prompt.build(units, paper_id), ClaimsOutput)
     if not units:
         res.dropped.append("no abstract, results or discussion paragraphs were found to extract claims from")
         return res
     by_id = {u.unit_id: u for u in units}
-    out = llm.complete(prompt.build(units, paper_id), ClaimsOutput)
 
     kept: list[tuple[str, Claim]] = []
     for proposal in out.claims:

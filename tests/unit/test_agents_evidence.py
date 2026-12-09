@@ -87,3 +87,81 @@ def test_request_goes_to_the_strong_tier_with_only_candidate_units(index, bm25):
     sent = set(re.findall(r'<unit id="([^"]+)"', req.user))
     assert sent and all(index.get_unit(i) is not None for i in sent)
     assert len(sent) <= 15
+
+
+# --- the investigator is an agent: it takes steps, sees results, and may only cite what it was shown --------------------
+
+
+def test_an_investigator_searches_and_reads_before_it_cites_and_may_cite_what_it_found(index, bm25):
+    from sei.agents.runtime import Reporter
+
+    claim = _claim(index, "abstract")
+    shown = {c.unit_id for c in candidate_units(index, claim, bm25)} | {claim.locators[0].canonical}
+    target = next(u for u in index.units if u.kind == "paragraph" and u.unit_id not in shown)
+    steps = iter([
+        {"thought": "look it up", "action": "search", "query": " ".join(target.text.split()[:4]), "edges": []},
+        {"thought": "read the results", "action": "read", "unit_id": target.unit_id, "edges": []},
+        {"thought": "enough", "action": "finish", "edges": [_edge(target.unit_id, quote=target.text[:40])]}])
+    users = []
+
+    def respond(req):
+        users.append(req.user)
+        return next(steps)
+
+    class Sink:
+        def __init__(self): self.events = []
+        def emit(self, type_, **data): self.events.append((type_, data))
+
+    sink = Sink()
+    llm = MockLLMClient()
+    llm.on("evidence", respond)
+    res = map_evidence(index, claim, llm, CFG, bm25, report=Reporter(sink, "P01"))
+    assert [e.dst for e in res.edges] == [target.unit_id] and len(users) == 3 and len(res.trace) == 3
+    assert "Result:" in users[1] and "Result:" in users[2] and target.unit_id in users[2]
+    kinds = [t for t, _ in sink.events]
+    assert kinds[0] == "agent.spawned" and kinds[-1] == "agent.finished" and kinds.count("agent.step") == 3
+    assert sink.events[0][1]["instance"] == claim.claim_id and sink.events[-1][1]["outcome"] == "evidence"
+
+
+def test_an_edge_to_a_unit_the_investigator_was_never_shown_is_dropped(index, bm25):
+    claim = _claim(index, "abstract")
+    shown = {u.unit_id for u in candidate_units(index, claim, bm25)}
+    never = next(u for u in index.units if u.kind == "paragraph" and u.unit_id not in shown and u.unit_id != claim.locators[0].canonical)
+    llm = MockLLMClient()
+    llm.on("evidence", lambda req: {"thought": "", "action": "finish", "edges": [_edge(never.unit_id)]})
+    res = map_evidence(index, claim, llm, CFG, bm25)
+    assert res.edges == [] and any("was not shown" in d for d in res.dropped)
+
+
+def test_an_investigator_that_runs_out_of_steps_is_told_to_finish_and_the_loop_ends(index, bm25):
+    claim = _claim(index, "abstract")
+    users = []
+
+    def respond(req):
+        users.append(req.user)
+        return {"thought": "more", "action": "search", "query": "coaching", "edges": []}
+
+    llm = MockLLMClient()
+    llm.on("evidence", respond)
+    res = map_evidence(index, claim, llm, CFG, bm25)
+    assert len(users) == CFG.agents.investigator_steps and "last step" in users[-1] and res.edges == []
+
+
+def test_the_checks_tool_returns_only_checks_that_bear_on_the_claim(index, bm25):
+    from sei.models import CheckResult
+
+    claim = _claim(index, "abstract").model_copy(update={"quantitative": False})  # linked through the unit it is stated in
+    related = CheckResult(check_id="K-S01", paper_id="P01", check_type="pvalue_recompute", targets=[claim.locators[0]],
+                          reported={}, outcome="fail", reason="The two-tailed p for t(58) = 2.25 is .028.")
+    unrelated = CheckResult(check_id="K-S09", paper_id="P01", check_type="grim", targets=[], reported={}, outcome="pass", reason="x")
+    seen = []
+    steps = iter([{"action": "checks", "edges": []}, {"action": "finish", "edges": []}])
+
+    def respond(req):
+        seen.append(req.user)
+        return next(steps)
+
+    llm = MockLLMClient()
+    llm.on("evidence", respond)
+    map_evidence(index, claim, llm, CFG, bm25, checks=lambda: [related, unrelated])
+    assert "K-S01" in seen[1] and "K-S09" not in seen[1]

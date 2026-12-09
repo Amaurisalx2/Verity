@@ -71,6 +71,7 @@ class PaperInfo(BaseModel):
     depth: Literal["quick", "standard", "thorough"] = "standard"
     focus: list[str] = []
     tasks_not_run: list[NotRunItem] = []  # agents the plan did not run, with the reason
+    replans: list[str] = []  # plan revisions: what failed or came back empty, and what was done instead
 
 
 class AuthorQuestion(BaseModel):

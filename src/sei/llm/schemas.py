@@ -48,6 +48,17 @@ class EvidenceOutput(BaseModel):
     reasoning: str  # brief; logged only, never used as a verdict
 
 
+class InvestigatorStep(BaseModel):
+    """One step of a claim investigator: look something up, or finish with the edges found. Defaults let a model that answers
+    straight away (an empty or finished answer) pass; strict decoding still requires every field."""
+
+    thought: str = ""  # why this step; logged only
+    action: Literal["search", "read", "checks", "finish"] = "finish"
+    query: str | None = None  # for search
+    unit_id: str | None = None  # for read
+    edges: list[LLMEdge] = []  # only on finish
+
+
 class EntailmentOutput(BaseModel):
     verdict: Literal["entailed", "partial", "not_entailed"]
     reason: str  # one sentence
@@ -119,6 +130,17 @@ class CodeReviewOutput(BaseModel):
 class SkepticOutput(BaseModel):
     outcome: Literal["upheld", "weakened", "overturned"]
     reason: str  # one or two sentences; logged, never shown as a verdict
+
+
+class SkepticStep(BaseModel):
+    """One step of the skeptic that challenges a finding: look something up, or finish with an outcome."""
+
+    thought: str = ""
+    action: Literal["search", "read", "checks", "finish"] = "finish"
+    query: str | None = None
+    unit_id: str | None = None
+    outcome: Literal["upheld", "weakened", "overturned"] | None = None  # only on finish
+    reason: str = ""
 
 
 class VisionCellOutput(BaseModel):

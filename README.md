@@ -61,6 +61,25 @@ citation: the source is highlighted on the PDF page, on the code lines or on the
 Run the tests: `pytest` (offline, a few minutes; the tests marked `docker` skip when Docker is missing) and, in `web/`,
 `npm test`.
 
+## The agent fleet
+
+Per paper, Verity runs a fleet of agents rather than one pass. The agents that use a model take real steps: they choose an action
+(search the paper, read a unit, consult the deterministic checks), see the result, and go on until they can answer.
+
+| Agent | How many | What it does |
+|---|---|---|
+| Lead Investigator | 1 | reads your instruction, plans the review, and re-plans when a step fails or comes back empty |
+| Research (claims) | 1 | extracts the claims; if the first reading finds none, the strong model re-reads the whole document |
+| Claim investigator | one per claim, in parallel | searches and reads the paper, consults the recomputed checks, and proposes evidence for or against its claim; a second investigator takes any claim the first could not find evidence for |
+| Statistical, Data, Reproducibility | 1 each, in parallel | code: recompute statistics and data values, run the supplied scripts in the sandbox |
+| Methodology Auditor | 1 | audits the design; repeated at low effort if it fails |
+| Skeptic | one per finding, in parallel | tries to prove its finding wrong; code-recomputed confirmations are not challenged |
+| Evidence Guardian | 1 | validates every citation and merges the agents' results |
+| Dossier Writer | 1 | summary and author questions |
+
+`agents.json` in each paper's run folder records every agent's steps and the plan revisions; the workspace shows the fleet live.
+Settings are under `agents:` in `config/default.yaml`.
+
 ## Using real models
 
 ```bash

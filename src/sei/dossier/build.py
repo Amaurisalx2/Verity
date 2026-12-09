@@ -36,6 +36,8 @@ class PaperAnalysis:
     notes: list[str] = field(default_factory=list)  # why the analysis is partial or absent
     stage_log: list[dict] = field(default_factory=list)  # per-step detail for logs/stages.json
     plan: ReviewPlan | None = None  # the Lead Investigator's plan, when one was made
+    replans: list[str] = field(default_factory=list)  # plan revisions: what failed or came back empty, and what was done instead
+    agent_traces: dict[str, list[dict]] = field(default_factory=dict)  # per agent instance: the steps it took
     deadline: float | None = None  # time.monotonic() value after which no new model stage starts (budgets.paper_wall_seconds)
 
     def expired(self) -> bool:
@@ -61,7 +63,8 @@ def _paper_info(pm: PaperManifest, analysis: PaperAnalysis, intent: ReviewIntent
     return PaperInfo(
         title=title, materials=[Material(path=f.path, cls=f.cls, size=f.size, status=f.status) for f in pm.files],
         review_date=generated_at[:10], instruction=intent.instruction, instruction_source=intent.source,
-        depth=intent.depth, focus=list(intent.focus), tasks_not_run=skipped)
+        depth=intent.depth, focus=list(intent.focus), tasks_not_run=skipped,
+        replans=list(analysis.replans))
 
 
 def build_dossier(pm: PaperManifest, analysis: PaperAnalysis, cfg: Config, generated_at: str,

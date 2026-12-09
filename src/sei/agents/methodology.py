@@ -24,11 +24,11 @@ def audit_units(index: SourceIndex) -> list[SourceUnit]:
     return out
 
 
-def audit_methodology(index: SourceIndex, claims: list[Claim], llm: LLMClient, paper_id: str
+def audit_methodology(index: SourceIndex, claims: list[Claim], llm: LLMClient, paper_id: str, *, effort: str | None = None
                       ) -> tuple[list[SourceUnit], list[MethodConcern]]:
     """The units the model saw and its concerns (unverified). Raises LLMError subclasses."""
     units = audit_units(index)
     if not units:
         return [], []
-    out = llm.complete(prompt.build(units, claims, paper_id), MethodologyOutput)
+    out = llm.complete(prompt.build(units, claims, paper_id, effort=effort), MethodologyOutput)
     return units, out.concerns[:MAX_CONCERNS]

@@ -78,7 +78,7 @@ def test_skeptic_weakens_and_overturns_critical_check_findings(fx):
     a03 = next(f for f in findings if f.check_ids == ["K-A03"])
     assert (a03.severity, a03.validation.skeptic, a03.confidence) == ("high", "weakened", "medium")
     s01 = next(f for f in findings if f.check_ids == ["K-S01"])
-    assert s01.severity == "medium" and s01.validation.skeptic == "not_run"  # medium: never sent to the skeptic
+    assert s01.severity == "low" and s01.validation.skeptic == "weakened"  # every finding is challenged now, medium ones too
     assert next(e for e in log if e["stage"] == "S5-guard-skeptic")["skeptic"]["weakened"] >= 1
 
     llm, _ = _llm(root, "I02-1", skeptic=lambda req: {"outcome": "overturned", "reason": "different definition"})

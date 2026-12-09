@@ -32,8 +32,8 @@ If the paper addresses an item adequately, do not report it. An empty list is a 
 {RULES}"""
 
 
-def build(units: list[SourceUnit], claims: list[Claim], paper_id: str) -> LLMRequest:
+def build(units: list[SourceUnit], claims: list[Claim], paper_id: str, *, effort: str | None = None) -> LLMRequest:
     claim_text = "\n".join(f"{c.claim_id} ({c.kind}): {c.text}" for c in claims) or "none"
     user = f"Claims:\n{claim_text}\n\nPaper units:\n{render_units(units)}"
     return LLMRequest(tier="strong", prompt_name=NAME, template_version=VERSION, system=SYSTEM, user=user,
-                      paper_id=paper_id)
+                      paper_id=paper_id, effort=effort)  # type: ignore[arg-type]

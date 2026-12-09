@@ -85,6 +85,12 @@ class FetchConfig(_Section):
     max_files_per_record: int
 
 
+class AgentsConfig(_Section):
+    investigator_steps: int  # tool-use steps one claim investigator may take before it must answer
+    skeptic_steps: int  # the same for the skeptic that challenges one finding
+    workers: int  # agents of one kind working in parallel on one paper
+
+
 class ChecksConfig(_Section):
     mapping_confidence_threshold: float
     default_alpha: float  # significance level assumed when the paper states none (plan 7.2 K-S01)
@@ -131,6 +137,7 @@ class Config(_Section):
     dossier: DossierConfig
     ingest: IngestConfig
     fetch: FetchConfig
+    agents: AgentsConfig
     checks: ChecksConfig
     confidence: ConfidenceConfig
     sandbox: SandboxConfig

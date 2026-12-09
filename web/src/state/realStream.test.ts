@@ -1,4 +1,6 @@
 import raw from "./fixtures/run-events.jsonl?raw";
+import fleetRaw from "./fixtures/fleet-events.jsonl?raw";
+import { fleetGroups, liveSteps, planRevisions } from "@/components/live/liveModel";
 import { describe, expect, it } from "vitest";
 import { agentStatus, currentPhase, findingsList, foldEvents, sphereState, type InvestigationEvent } from "./investigation";
 
@@ -47,5 +49,42 @@ describe("a real pipeline event stream", () => {
     expect(s.feed.length).toBeGreaterThan(5);
     expect(s.feed.some((f) => f.kind === "agent" && f.text.includes("did not run"))).toBe(true);
     expect(foldEvents([...events, { type: "something.new", seq: 999 }]).feed).toHaveLength(s.feed.length);
+  });
+});
+
+// Events of the agent fleet for one paper, interleaved as the backend emits them.
+describe("an interleaved fleet event stream", () => {
+  const fleetEvents: InvestigationEvent[] = fleetRaw.split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const s = foldEvents(fleetEvents);
+  const paper = s.papers["I02-1"];
+
+  it("keeps one instance per agent and claim or finding, each with its own ordered steps", () => {
+    expect(paper.fleet.map((i) => `${i.agent}:${i.instance}`)).toEqual([
+      "investigator:C01", "investigator:C02", "investigator:C03", "skeptic:F-001", "skeptic:F-002"]);
+    expect(paper.fleet[0].steps.map((x) => x.n)).toEqual([1, 2, 3, 4]);
+    expect(paper.fleet[0]).toMatchObject({ status: "done", outcome: "evidence" });
+    expect(paper.fleet[1]).toMatchObject({ status: "done", outcome: "nothing found" });
+    expect(paper.fleet.every((i) => i.status !== "working")).toBe(true);
+  });
+
+  it("lets a retry after a failure reopen the instance and records the re-plan", () => {
+    expect(paper.fleet[2]).toMatchObject({ status: "done", outcome: "evidence" });
+    expect(paper.revisions).toEqual([{ reason: "C03 failed", action: "retry C03 with a broader search" }]);
+  });
+
+  it("replays to the same state and adds no feed line per step", () => {
+    expect(foldEvents(fleetEvents)).toEqual(s);
+    expect(s.feed.filter((f) => f.fleet).length).toBe(
+      fleetEvents.filter((e) => ["agent.spawned", "agent.finished", "plan.revised"].includes(e.type)).length);
+  });
+
+  it("shows the team and the path from the same state", () => {
+    const groups = fleetGroups(s);
+    expect(groups.map((g) => [g.title, g.header])).toEqual([
+      ["Claim investigators", "0 investigators working, 3 done"], ["Skeptics", "0 skeptics working, 2 done"]]);
+    expect(planRevisions(s)).toHaveLength(1);
+    const texts = liveSteps(s).map((x) => x.text);
+    expect(texts).toContain("Investigator C03 started: Find the p-value source");
+    expect(texts).toContain("Re-planned: C03 failed → retry C03 with a broader search");
   });
 });

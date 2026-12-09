@@ -53,15 +53,16 @@ class LLMRequest(BaseModel):
     images: list[LLMImage] = []
     temperature: float = 0.0  # sent only to models that accept it (see config models.*.send_temperature)
     paper_id: str | None = None  # for per-paper token budgets and logs; not part of the cache key
+    effort: Literal["low", "high", "max"] | None = None  # reasoning effort for this call; None uses the model's configured effort
 
 
 def cache_key(model: str, request: LLMRequest) -> str:
     """Hash of (model, prompt template version, rendered inputs); plan 9.1 'Caching'."""
-    payload = json.dumps(
-        [model, request.prompt_name, request.template_version, request.system, request.user,
-         [i.sha256 for i in request.images], request.temperature],
-        ensure_ascii=False, separators=(",", ":"),
-    )
+    parts = [model, request.prompt_name, request.template_version, request.system, request.user,
+             [i.sha256 for i in request.images], request.temperature]
+    if request.effort:  # absent for ordinary calls, so older cached answers keep their keys
+        parts.append(request.effort)
+    payload = json.dumps(parts, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 

@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 from sei.checks.ingest_checks import ingest_not_run
+from sei.agents.runtime import Reporter
 from sei.config import Config
 from sei.dossier.build import PaperAnalysis
 from sei.ingest.index import build_index
@@ -57,6 +58,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         llm = BudgetGuard(llm, lambda: time.monotonic() > deadline)
     logs_dir = logs_dir or Path(tempfile.mkdtemp(prefix="sei-logs-"))
     root = Path(pm.root)
+    report = Reporter(sink, pm.paper_id)
     st: dict = {"scratch": {}, "claims": [], "candidates": [], "edges": [], "concerns": [], "plan": None}
 
     def scratch(key: str) -> PaperAnalysis:
@@ -144,7 +146,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
 
     def t_claims(task: AgentTask) -> TaskResult:
         s = scratch("claims")
-        cr = stage_claims(st["index"], pm.paper_id, cfg, llm, s)
+        cr = stage_claims(st["index"], pm.paper_id, cfg, llm, s, report)
         entry = _entry(s, "S2")
         if cr is None:
             bad = entry.get("status") in _BAD
@@ -207,7 +209,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
 
     def t_method(task: AgentTask) -> TaskResult:
         s = scratch("method")
-        st["concerns"] = stage_methodology(st["index"], st["claims"], pm.paper_id, root, cfg, llm, s)
+        st["concerns"] = stage_methodology(st["index"], st["claims"], pm.paper_id, root, cfg, llm, s, report)
         for f in st["concerns"]:
             detect(f.ref, "methodology", class_=f.class_, title=f.title, statement=f.statement, severity=f.severity,
                    claim_ids=f.claim_ids, locators=[c.locator.canonical for c in f.citations])
@@ -228,7 +230,11 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
                            title=cand.title or "Evidence relates to the claim", statement=cand.statement, severity=_initial_severity(cand.relation, claim),
                            claim_ids=[cand.claim_id], locators=[cand.unit.locator.canonical])
 
-        st["candidates"], st["edges"] = stage_evidence(st["index"], st["claims"], cfg, llm, s, on_claim=mapped)
+        def known_checks():
+            return [c for k in ("stat", "data") if k in st["scratch"] for c in st["scratch"][k].checks]
+
+        st["candidates"], st["edges"] = stage_evidence(st["index"], st["claims"], cfg, llm, s, on_claim=mapped,
+                                                       checks=known_checks, report=report)
         return TaskResult("partial" if s.notes else "completed", outputs=_counts(_entry(s, "S3")),
                           checks_run=["claim to evidence mapping"], limitations=list(s.notes))
 
@@ -246,6 +252,8 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
             analysis.notes += sc[k].notes
         for k in order:
             analysis.stage_log += sc[k].stage_log
+            analysis.replans += sc[k].replans
+            analysis.agent_traces.update(sc[k].agent_traces)
         analysis.plan = st["plan"]
         analysis.claims = list(st["claims"])
         analysis.edges = list(st["edges"])
@@ -254,7 +262,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         sink.emit("verification.started", paper_id=pm.paper_id, agent="evidence_guardian",
                   check="citation validation, challenge and merge of findings")
         stage_guardian(st["index"], pm.paper_id, root, cfg, llm, logs_dir, analysis, st["claims"],
-                       st["candidates"], st["concerns"])
+                       st["candidates"], st["concerns"], report)
         settle_findings(analysis.findings)
         verified = sum(f.status == "verified" for f in analysis.findings)
         out = {"findings": len(analysis.findings), "verified": verified,
@@ -305,7 +313,8 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         TaskSpec("data", "data", "S4b", "verification", "Inspect data and recompute reported values", t_data, requires=("ingest",), after=("plan",), gate=gate_for("data")),
         TaskSpec("code", "reproducibility", "S4c", "verification", "Review and run the supplied code", t_code, requires=("ingest",), after=("plan",), gate=gate_for("code")),
         TaskSpec("method", "methodology", "S4d", "verification", "Audit methodology", t_method, requires=("ingest", "claims"), after=("plan",), gate=gate_for("method", True)),
-        TaskSpec("evidence", "research", "S3", "verification", "Map claims to evidence", t_evidence, requires=("ingest", "claims"), after=("plan",), gate=gate_for("evidence", True)),
+        TaskSpec("evidence", "research", "S3", "verification", "Investigate each claim (one agent per claim)", t_evidence, requires=("ingest", "claims"),
+                 after=("plan", "stat", "data"), gate=gate_for("evidence", True)),
         TaskSpec("guardian", "evidence_guardian", "S5", "verification", "Validate, challenge and merge findings", t_guardian,
                  requires=("ingest",), after=("stat", "data", "code", "method", "evidence")),
         TaskSpec("writers", "dossier_writer", "S6", "dossier", "Write the summary and author questions", t_writers, requires=("guardian",), gate=gate_for("writers")),

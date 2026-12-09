@@ -465,6 +465,21 @@ M8:
     description rendered twice) and the collection summary likewise; the web screen labels "PDF report", "Word document", "Markdown",
     "HTML" and "Export everything (.zip)". Live cost for the report: about $0.02 and 2.4 minutes.
 
+103. The agent fleet. The pipeline was a fixed graph of single-shot model calls; it is now agentic where it matters
+    (`agents/runtime.py`: a tool-using loop; tools are plain code over the source index). (a) **One claim investigator per claim, all
+    in parallel**: each starts from candidate units and may `search`, `read` a unit, or consult the deterministic `checks` (recomputed
+    statistics, data recomputation, code runs) before it finishes with evidence edges; an edge may only cite a unit the agent was
+    shown, and every edge still goes through the entailment and citation validation steps. (b) **One skeptic per finding, in
+    parallel**: it may read, search and consult checks, then upholds, weakens or overturns. Not challenged: the record of a script
+    not run, and confirmations that code recomputed or reproduced (a first live run showed models overturning correct
+    recomputations; arithmetic is not an opinion). (c) **Re-planning**: an investigator that finds nothing is replaced by a second
+    one with more reasoning effort; a claim reading that finds nothing is retried by the strong model over the whole document; a
+    methodology audit that fails is repeated at low effort. Each revision is an event, is listed under "Plan revisions" in the
+    dossier, and is written to `agents.json` with every agent's steps. New events: `agent.spawned`, `agent.step`, `agent.finished`,
+    `plan.revised`; the Research Team column shows the fleet live. Live result on the synthetic paper: about 185 model calls,
+    $0.20, 5 minutes (the single-pass pipeline: 31 calls, $0.10, 6 minutes). New settings: `agents.*` and
+    `budgets.max_concurrent_llm_calls: 8`.
+
 ## Still open after M9
 
 - Vision transcription of whole tables and figures (the S1 fallback for image-only tables): on the plan's cut line, not

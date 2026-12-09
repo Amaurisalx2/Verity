@@ -142,3 +142,29 @@ describe("replay and snapshots", () => {
     expect(reduceEvent(s, ev("something.new")).feed).toHaveLength(300);
   });
 });
+
+describe("the agent fleet", () => {
+  const fleet = (type: string, extra: Record<string, unknown>) => ev(type, { paper_id: "P1", ...extra });
+
+  it("tracks interleaved instances separately and ignores repeated steps", () => {
+    const s = foldEvents([
+      fleet("agent.spawned", { agent: "investigator", instance: "C01", task: "t1" }),
+      fleet("agent.spawned", { agent: "investigator", instance: "C02", task: "t2" }),
+      fleet("agent.step", { agent: "investigator", instance: "C02", step: 1, action: "search", detail: "q" }),
+      fleet("agent.step", { agent: "investigator", instance: "C01", step: 1, action: "read", detail: "p1/s1" }),
+      fleet("agent.step", { agent: "investigator", instance: "C01", step: 1, action: "read", detail: "p1/s1" }),
+      fleet("agent.finished", { agent: "investigator", instance: "C02", outcome: "failed", summary: "x", steps: 1 }),
+    ]);
+    const [c1, c2] = s.papers.P1.fleet;
+    expect(c1).toMatchObject({ instance: "C01", task: "t1", status: "working", steps: [{ n: 1, action: "read", detail: "p1/s1" }] });
+    expect(c2).toMatchObject({ instance: "C02", status: "failed", outcome: "failed", summary: "x" });
+  });
+
+  it("tolerates a step before its spawn and unknown or malformed events", () => {
+    const s = foldEvents([fleet("agent.step", { agent: "skeptic", instance: "F1", step: 1, action: "checks", detail: "" }),
+      fleet("agent.step", { agent: "skeptic" }), ev("agent.future", { paper_id: "P1" }), fleet("agent.finished", { agent: "skeptic", instance: "F1", outcome: "upheld", summary: "", steps: 1 })]);
+    expect(s.papers.P1.fleet).toHaveLength(1);
+    expect(s.papers.P1.fleet[0]).toMatchObject({ status: "done", outcome: "upheld" });
+    expect(s.feed.some((f) => f.text.includes("Skeptic F1 finished: upheld"))).toBe(true);
+  });
+});

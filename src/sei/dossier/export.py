@@ -140,6 +140,9 @@ def build_document(d: Dossier, findings: list[Finding]) -> list[Block]:
         if pi.tasks_not_run:
             doc.append(Heading("Review steps not run", 3))
             doc.append(Bullets([f"{n.what}: {n.reason}" for n in pi.tasks_not_run]))
+        if pi.replans:
+            doc.append(Heading("Plan revisions", 3))
+            doc.append(Bullets(pi.replans))
     else:
         doc.append(Para(f"Paper {d.paper_id}. Generated {d.generated_at}."))
 

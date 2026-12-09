@@ -38,14 +38,16 @@ def finding(index, locator=CELL, severity="high", method="code_recompute", confi
 # --- skeptic ---------------------------------------------------------------------------------------------
 
 
-def test_only_high_critical_or_vision_based_discrepancies_go_to_the_skeptic(index):
+def test_every_verified_finding_goes_to_a_skeptic_except_what_a_model_cannot_refute(index):
     assert needs_skeptic(finding(index, severity="high"), index)
-    assert needs_skeptic(finding(index, severity="critical"), index)
-    assert not needs_skeptic(finding(index, severity="medium"), index)
-    assert not needs_skeptic(finding(index, cls="confirmation", severity="high"), index)
-    vision = copy.deepcopy(index)
-    vision.get_unit(CELL).structured["vision_transcribed"] = True
-    assert needs_skeptic(finding(vision, severity="medium"), vision)
+    assert needs_skeptic(finding(index, severity="medium"), index)  # a code-found discrepancy may rest on a misread table
+    assert needs_skeptic(finding(index, cls="confirmation", severity="info", method="llm_entailed"), index)
+    assert not needs_skeptic(finding(index, cls="confirmation", severity="info", method="code_recompute"), index)
+    assert not needs_skeptic(finding(index, cls="confirmation", severity="info", method="code_run"), index)
+    assert not needs_skeptic(finding(index, cls="not_run", severity="info"), index)
+    dropped = finding(index)
+    dropped.status = "dropped"
+    assert not needs_skeptic(dropped, index)
 
 
 @pytest.mark.parametrize("outcome,severity,confidence,status", [
@@ -70,13 +72,35 @@ def test_model_judged_findings_get_their_confidence_rederived_from_the_skeptic_o
     assert weak.confidence == "low" and weak.severity == "medium"
 
 
-def test_run_skeptic_applies_each_outcome_and_skips_findings_that_do_not_qualify(index):
+def test_run_skeptic_challenges_every_finding_and_applies_each_outcome(index):
     llm = MockLLMClient()
     llm.on("skeptic", lambda req: {"outcome": "weakened" if "treatment mean" in req.user else "upheld", "reason": "r"})
     a, b = finding(index), finding(index, severity="medium", statement="Other statement.")
+    skipped = finding(index, cls="not_run", severity="info", statement="Not run.")
     notes: list[str] = []
-    run_skeptic([a, b], index, FIXTURE, llm, CFG, PageBudget(5), None, notes)
-    assert a.validation.skeptic == "weakened" and b.validation.skeptic == "not_run" and len(llm.calls) == 1
+    run_skeptic([a, b, skipped], index, FIXTURE, llm, CFG, PageBudget(5), None, notes)
+    assert a.validation.skeptic == "weakened" and b.validation.skeptic == "upheld" and skipped.validation.skeptic == "not_run"
+    assert len(llm.calls) == 2
+
+
+def test_a_skeptic_can_search_read_and_consult_checks_before_it_answers(index):
+    """The skeptic is an agent: it takes tool steps, sees what they return, and then finishes."""
+    llm = MockLLMClient()
+    steps = iter([
+        {"thought": "look it up", "action": "search", "query": "treatment mean", "outcome": None, "reason": ""},
+        {"thought": "read it", "action": "read", "unit_id": CELL, "outcome": None, "reason": ""},
+        {"thought": "done", "action": "finish", "outcome": "overturned", "reason": "the cell is a different group"}])
+    seen_users = []
+
+    def respond(req):
+        seen_users.append(req.user)
+        return next(steps)
+
+    llm.on("skeptic", respond)
+    f = finding(index)
+    run_skeptic([f], index, FIXTURE, llm, CFG, PageBudget(5), None, [])
+    assert f.status == "dropped" and f.validation.skeptic == "overturned" and len(seen_users) == 3
+    assert "Result:" in seen_users[1] and CELL in seen_users[1] and "[Step 2]" in seen_users[2]
 
 
 def test_skeptic_sees_the_cited_units_and_the_page_image(index, tmp_path):
@@ -230,3 +254,15 @@ def test_unknown_claim_ids_are_removed_and_model_failure_leaves_concerns_unverif
     out, notes = concern_findings([MethodConcern(**concern()), MethodConcern(**concern())], [index.get_unit(PARAGRAPH)],
                                   claims(), index, FIXTURE, llm, CFG, "P01")
     assert [x.status for x in out] == ["unverified", "unverified"] and "could not be verified" in notes[0]
+
+
+def test_a_skeptic_that_would_overturn_a_recomputed_confirmation_is_never_asked(index):
+    """Arithmetic and code runs are facts: no model call is made for them, and the finding keeps its status and confidence."""
+    llm = MockLLMClient()
+    llm.on("skeptic", lambda req: {"outcome": "overturned", "reason": "it does not look right"})
+    recomputed = finding(index, cls="confirmation", severity="info", method="code_recompute", confidence="high")
+    reproduced = finding(index, cls="confirmation", severity="info", method="code_run", confidence="high")
+    run_skeptic([recomputed, reproduced], index, FIXTURE, llm, CFG, PageBudget(5), None, [])
+    assert llm.calls == []
+    for f in (recomputed, reproduced):
+        assert (f.status, f.confidence, f.severity, f.validation.skeptic) == ("verified", "high", "info", "not_run")

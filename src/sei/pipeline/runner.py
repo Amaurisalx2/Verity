@@ -91,6 +91,8 @@ def process_paper(pm: PaperManifest, run_dir: Path, cfg: Config, options: dict, 
         stage_log.append({"stage": "dossier_validation", "status": "problems", "problems": problems})
 
     _dump(paper_dir / "source_index.json", analysis.index or SourceIndex(paper_id=pm.paper_id))
+    (paper_dir / "agents.json").write_text(json.dumps(
+        {"replans": analysis.replans, "agents": analysis.agent_traces}, indent=2, ensure_ascii=False), encoding="utf-8")
     _dump(paper_dir / "claims.json", analysis.claims)
     _dump(paper_dir / "evidence_graph.json", analysis.graph or EvidenceGraph(paper_id=pm.paper_id))
     _dump(paper_dir / "checks.json", analysis.checks)
