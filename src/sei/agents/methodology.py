@@ -10,12 +10,15 @@ from sei.llm.schemas import MethodConcern, MethodologyOutput
 from sei.models import Claim, SourceIndex, SourceUnit
 
 MAX_CHARS = 28_000
+MIN_CHARS = 1_500  # below this the heading-based selection found too little to audit
 MAX_CONCERNS = 8
 
 
 def audit_units(index: SourceIndex) -> list[SourceUnit]:
     """Methods, discussion and conclusion text, plus the abstract (where design and causal wording show)."""
     wanted = paragraphs_in(index, {"abstract", "methods", "discussion", "conclusion"})
+    if sum(len(u.text) for u in wanted) < MIN_CHARS:  # an essay, a report or slides: no such headings, so read the whole text
+        wanted = [u for u in index.units if u.kind == "paragraph" and u.locator.kind == "text" and len(u.text) >= 12]
     out, size = [], 0
     for u in wanted:
         if size + len(u.text) <= MAX_CHARS:

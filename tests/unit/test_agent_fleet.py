@@ -121,3 +121,24 @@ def test_a_failed_methodology_audit_is_repeated_with_low_effort(index):
     stage_methodology(index, claims, "P01", PAPER, CFG, llm, analysis, Reporter(Sink(), "P01"))
     assert efforts == [None, "low"] and any("Methodology audit" in r for r in analysis.replans)
     assert not any("failed" in n for n in analysis.notes)
+
+
+def test_an_investigator_whose_loop_breaks_is_replaced_by_a_fresh_one(index):
+    from sei.llm.client import LLMResponseError
+
+    claims, _ = _claims(index, 1)
+    results = next(u for u in index.units if u.kind == "paragraph" and u.locator.section == "s3")
+    calls = []
+
+    def respond(req):
+        calls.append(req.effort)
+        if len(calls) == 1:
+            raise LLMResponseError("malformed answer")
+        return {"action": "finish", "edges": [_edge(results)]}
+
+    llm = MockLLMClient()
+    llm.on("evidence", respond)
+    analysis = PaperAnalysis(index=index)
+    cands, _ = stage_evidence(index, claims, CFG, llm, analysis, report=Reporter(Sink(), "P01"))
+    assert len(cands) == 1 and calls == ["low", "high"] and any("failed" in r and "fresh investigator" in r for r in analysis.replans)
+    assert not analysis.notes

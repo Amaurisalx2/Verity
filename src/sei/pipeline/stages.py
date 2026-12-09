@@ -247,7 +247,17 @@ def stage_evidence(index: SourceIndex, claims: list[Claim], cfg: Config, llm: LL
         except BudgetExceeded as exc:
             return claim, None, f"stopped: {exc}"
         except LLMError as exc:
-            return claim, None, f"failed: {exc}"
+            # the loop broke (a malformed answer, a provider error): re-plan once with a fresh investigator at higher effort
+            action = "a fresh investigator takes the claim after the first one failed"
+            analysis.replans.append(f"Claim {claim.claim_id}: the first investigator failed ({str(exc)[:100]}); re-planned: {action}.")
+            if report:
+                report.revised(f"the first investigator for {claim.claim_id} failed", action)
+            try:
+                return claim, map_evidence(index, claim, llm, cfg, bm25, checks=checks, report=report, second_opinion=True), None
+            except BudgetExceeded as exc2:
+                return claim, None, f"stopped: {exc2}"
+            except LLMError as exc2:
+                return claim, None, f"failed: {exc2}"
 
     with ThreadPoolExecutor(max_workers=max(1, min(len(claims), cfg.agents.workers))) as pool:
         results = list(pool.map(investigate, claims))

@@ -116,3 +116,11 @@ def test_a_document_without_standard_headings_is_read_whole_for_claims():
     paras = [f"Paragraph {i} states that the encrypted enclave keeps data protected while it is processed in memory." for i in range(12)]
     idx = index_of(sections=[("s1", "slides", paras)])
     assert len(claim_input_units(idx)) == 12
+
+
+def test_the_methodology_audit_reads_the_whole_text_when_there_are_no_standard_headings():
+    from sei.agents.methodology import audit_units
+    from tests.helpers_checks import index_of
+
+    paras = [f"Paragraph {i} explains how the enclave keeps data protected while it is processed in memory." for i in range(40)]
+    assert len(audit_units(index_of(sections=[("s1", "slides", paras)]))) > 20
