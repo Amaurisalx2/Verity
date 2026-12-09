@@ -32,3 +32,11 @@ def test_verify_entry_accepts_the_manifest_hash_and_rejects_a_mismatch(tmp_path)
 def test_verify_entry_reports_a_missing_file(tmp_path):
     entry = {"paper_id": "missing", "sha256": "0" * 64}
     assert "missing" in verify_entry(entry, tmp_path)
+
+
+def test_score_counts_reports_recall_and_a_pending_label(tmp_path):
+    from eval.real.headings import score_counts
+
+    assert score_counts(9, 10) == 0.9
+    assert score_counts(0, 0) == 0.0
+    assert score_counts(5, None) is None
