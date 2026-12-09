@@ -258,13 +258,35 @@ def test_code_injection_is_scored_when_the_run_executed_code_with_line_range_ove
     assert r["sandbox"] == {"no_code": False, "papers_requiring_docker": 1, "unavailable": []}
 
 
-def test_code_injection_is_skipped_with_no_code_or_an_unavailable_sandbox(tmp_path):
-    for kw in ({"no_code": True}, {"unavailable": True}):
-        r = score_run(*_docker_run(tmp_path / next(iter(kw)), **kw))
-        assert "10" not in r["recall"]["by_type"]
-        assert [(s["paper_id"], s["reason"]) for s in r["skipped"] if s["paper_id"] == "I10-1"] == [
-            ("I10-1", "code execution disabled or sandbox unavailable")]
+def test_code_injection_is_skipped_only_when_its_check_needs_the_sandbox(tmp_path):
+    # Explicitly asked not to run code: skipped.
+    r = score_run(*_docker_run(tmp_path / "no_code", no_code=True))
+    assert "10" not in r["recall"]["by_type"]
+    assert [(s["paper_id"], s["reason"]) for s in r["skipped"] if s["paper_id"] == "I10-1"] == [
+        ("I10-1", "code execution disabled or sandbox unavailable")]
+    # Docker absent, but K-C05 is a static check: injection 10 is still scored.
+    r = score_run(*_docker_run(tmp_path / "unavailable", unavailable=True))
+    assert r["recall"]["by_type"]["10"]["detected"] == 1
+    assert all(s["paper_id"] != "I10-1" for s in r["skipped"])
     assert r["sandbox"]["unavailable"] == ["I10-1"]
+
+
+def test_an_execution_injection_is_skipped_when_the_sandbox_is_unavailable(tmp_path):
+    """K-R01 stores the category in `reported`; the neutral reason does not repeat the code."""
+    run, fx = _build(tmp_path)
+    pid = "I09-1"
+    gt = _gt(pid, itype=9, check="K-R02", locators=[f"{pid}/code/analysis.py#L1-3"], requires_docker=True)
+    (fx / "ground_truth" / f"{pid}.json").write_text(json.dumps(gt), encoding="utf-8")
+    _write_paper(run, pid)
+    (run / "papers" / pid / "checks.json").write_text(json.dumps([
+        {"check_id": "K-R01", "reported": {"category": "sandbox_unavailable"},
+         "reason": "The supplied code could not be executed: the docker daemon is not running.",
+         "outcome": "not_run"}]), encoding="utf-8")
+    r = score_run(run, fx)
+    assert "9" not in r["recall"]["by_type"]
+    assert [(s["paper_id"], s["reason"]) for s in r["skipped"] if s["paper_id"] == pid] == [
+        (pid, "code execution disabled or sandbox unavailable")]
+    assert r["sandbox"]["unavailable"] == [pid]
 
 
 def test_deterministic_recall_includes_types_9_and_10(tmp_path):

@@ -64,13 +64,9 @@
         "missed": [],
         "recall": 1.0
       },
-      "9": {
-        "name": "code bug (off-by-one filter)",
-        "expected": 2,
         "detected": 2,
         "missed": [],
         "recall": 1.0
-      },
       "10": {
         "name": "code constant differs from paper",
         "expected": 2,
@@ -99,6 +95,16 @@
       "paper_id": "I03-2",
       "injection_type": 3,
       "reason": "requires the language model; the run used no_llm"
+    },
+    {
+      "paper_id": "I09-1",
+      "injection_type": 9,
+      "reason": "code execution disabled or sandbox unavailable"
+    },
+    {
+      "paper_id": "I09-2",
+      "injection_type": 9,
+      "reason": "code execution disabled or sandbox unavailable"
     },
     {
       "paper_id": "I11-1",
@@ -140,7 +146,14 @@
   "sandbox": {
     "no_code": false,
     "papers_requiring_docker": 6,
-    "unavailable": []
+    "unavailable": [
+      "I09-1",
+      "I09-2",
+      "I10-1",
+      "I10-2",
+      "I14-1",
+      "I14-2"
+    ]
   },
   "concern_papers": {
     "cases": 2,
@@ -170,150 +183,188 @@
     "tokens_per_paper": null,
     "seconds_total": 255.57,
     "seconds_per_paper": 7.099,
+    "seconds_total": 147.342,
+    "seconds_per_paper": 4.093,
     "per_paper": {
       "C01": {
         "tokens": null,
         "seconds": 7.007
+        "seconds": 2.944
       },
       "C02": {
         "tokens": null,
         "seconds": 7.023
+        "seconds": 2.899
       },
       "D16a-1": {
         "tokens": null,
         "seconds": 7.193
+        "seconds": 3.053
       },
       "D16a-2": {
         "tokens": null,
         "seconds": 7.214
+        "seconds": 2.985
       },
       "D16b-1": {
         "tokens": null,
         "seconds": 7.512
+        "seconds": 3.099
       },
       "D16b-2": {
         "tokens": null,
         "seconds": 7.686
+        "seconds": 3.183
       },
       "D16c-1": {
         "tokens": null,
         "seconds": 7.688
+        "seconds": 3.135
       },
       "D16c-2": {
         "tokens": null,
         "seconds": 7.448
+        "seconds": 2.971
       },
       "D16d-1": {
         "tokens": null,
         "seconds": 8.339
+        "seconds": 3.623
       },
       "D16d-2": {
         "tokens": null,
         "seconds": 8.221
+        "seconds": 3.549
       },
       "I01-1": {
         "tokens": null,
         "seconds": 8.513
+        "seconds": 3.425
       },
       "I01-2": {
         "tokens": null,
         "seconds": 8.182
+        "seconds": 3.446
       },
       "I02-1": {
         "tokens": null,
         "seconds": 6.871
+        "seconds": 3.743
       },
       "I02-2": {
         "tokens": null,
         "seconds": 7.188
+        "seconds": 3.701
       },
       "I03-1": {
         "tokens": null,
         "seconds": 7.009
+        "seconds": 3.605
       },
       "I03-2": {
         "tokens": null,
         "seconds": 6.806
+        "seconds": 3.689
       },
       "I04-1": {
         "tokens": null,
         "seconds": 7.183
+        "seconds": 4.224
       },
       "I04-2": {
         "tokens": null,
         "seconds": 7.528
+        "seconds": 4.191
       },
       "I05-1": {
         "tokens": null,
         "seconds": 7.047
+        "seconds": 3.98
       },
       "I05-2": {
         "tokens": null,
         "seconds": 6.728
+        "seconds": 4.12
       },
       "I06-1": {
         "tokens": null,
         "seconds": 7.159
+        "seconds": 4.568
       },
       "I06-2": {
         "tokens": null,
         "seconds": 7.262
+        "seconds": 4.493
       },
       "I07-1": {
         "tokens": null,
         "seconds": 6.882
+        "seconds": 4.339
       },
       "I07-2": {
         "tokens": null,
         "seconds": 7.007
+        "seconds": 4.369
       },
       "I08-1": {
         "tokens": null,
         "seconds": 6.921
+        "seconds": 4.708
       },
       "I08-2": {
         "tokens": null,
         "seconds": 6.893
+        "seconds": 4.822
       },
       "I09-1": {
         "tokens": null,
         "seconds": 6.699
+        "seconds": 4.785
       },
       "I09-2": {
         "tokens": null,
         "seconds": 6.825
+        "seconds": 4.845
       },
       "I10-1": {
         "tokens": null,
         "seconds": 7.139
+        "seconds": 5.347
       },
       "I10-2": {
         "tokens": null,
         "seconds": 6.934
+        "seconds": 5.277
       },
       "I11-1": {
         "tokens": null,
         "seconds": 7.059
+        "seconds": 5.062
       },
       "I11-2": {
         "tokens": null,
         "seconds": 7.173
+        "seconds": 5.222
       },
       "I14-1": {
         "tokens": null,
         "seconds": 5.103
+        "seconds": 5.01
       },
       "I14-2": {
         "tokens": null,
         "seconds": 5.06
+        "seconds": 5.024
       },
       "I15-1": {
         "tokens": null,
         "seconds": 6.562
+        "seconds": 5.012
       },
       "I15-2": {
         "tokens": null,
         "seconds": 6.506
+        "seconds": 4.894
       }
     }
   },

@@ -153,15 +153,27 @@ def _citation_validity(papers: list[_Paper], cfg: Config) -> dict:
 
 
 def _sandbox_unavailable(p: _Paper) -> bool:
-    """The run recorded that the code runner could not execute this paper's script (no Docker or image)."""
-    return any(c.get("check_id") == "K-R01" and "sandbox_unavailable" in str(c.get("reason") or "")
-               for c in p.checks)
+    """The run recorded that the code runner could not execute this paper's script (no Docker or image).
+
+    The category is stored in `reported`, not always in the neutral reason text (see checks/code_runner.py).
+    """
+    for c in p.checks:
+        if c.get("check_id") != "K-R01":
+            continue
+        if str((c.get("reported") or {}).get("category") or "") == "sandbox_unavailable":
+            return True
+        if "sandbox_unavailable" in str(c.get("reason") or ""):
+            return True
+    return False
 
 
 def _sandbox(papers: list[_Paper], no_code: bool) -> dict:
     needing = [p for p in papers if p.gt.get("requires_docker")]
     return {"no_code": no_code, "papers_requiring_docker": len(needing),
             "unavailable": [p.pid for p in needing if _sandbox_unavailable(p)]}
+
+
+_EXECUTION_CHECKS = {"K-R01", "K-R02"}  # checks that cannot run without the sandbox; K-C05 is static
 
 
 def _recall(papers: list[_Paper], no_llm: bool, no_code: bool = False) -> tuple[dict, dict, list[dict]]:
@@ -176,7 +188,8 @@ def _recall(papers: list[_Paper], no_llm: bool, no_code: bool = False) -> tuple[
             skipped.append({"paper_id": p.pid, "injection_type": gt.get("injection_type"),
                             "reason": "requires the language model; the run used no_llm"})
             continue
-        if gt.get("requires_docker") and (no_code or _sandbox_unavailable(p)):
+        if gt.get("requires_docker") and (no_code or (
+                _sandbox_unavailable(p) and gt.get("expected_check_id") in _EXECUTION_CHECKS)):
             skipped.append({"paper_id": p.pid, "injection_type": gt.get("injection_type"),
                             "reason": "code execution disabled or sandbox unavailable"})
             continue
