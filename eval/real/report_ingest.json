@@ -1,6 +1,6 @@
 {
   "mode": "ingest",
-  "date": "2026-12-09T21:03:02+00:00",
+  "date": "2026-12-09T22:24:49+00:00",
   "labels": "pending human confirmation (the manifest expected_* fields are null in this revision)",
   "papers": [
     {
@@ -41,9 +41,9 @@
     },
     {
       "headings": 24,
-      "references": 51,
+      "references": 47,
       "pages": 37,
-      "units": 541,
+      "units": 547,
       "warnings": 9,
       "heading_texts": [
         "Measurement of the neutrino velocity with the OPERA detector in the CNGS beam",
@@ -78,19 +78,17 @@
       "reference_recall": null
     },
     {
-      "headings": 8,
-      "references": 19,
+      "headings": 6,
+      "references": 184,
       "pages": 32,
-      "units": 445,
+      "units": 400,
       "warnings": 7,
       "heading_texts": [
-        "TIMOTHY M ERRINGTON*, ALEXANDRIA DENIS†, NICOLE PERFITO‡, ELIZABETH IORNS, BRIAN A NOSEK",
         "The challenges encountered when designing experiments",
         "Challenges during experiments and peer review",
         "Materials and methods",
         "Funding",
         "Additional files",
-        "Supplementary files •  Transparent reporting form",
         "Appendix 1"
       ],
       "paper_id": "elife_rpcb",
@@ -103,7 +101,7 @@
       "headings": 19,
       "references": 34,
       "pages": 18,
-      "units": 932,
+      "units": 914,
       "warnings": 1,
       "heading_texts": [
         "Abstract",
@@ -134,9 +132,9 @@
     },
     {
       "headings": 9,
-      "references": 108,
+      "references": 70,
       "pages": 12,
-      "units": 148,
+      "units": 140,
       "warnings": 0,
       "heading_texts": [
         "Left Amygdala Regulates the Cerebral Reading Network During Fast Emotion Word Processing",
@@ -159,7 +157,7 @@
       "headings": 10,
       "references": 38,
       "pages": 12,
-      "units": 120,
+      "units": 119,
       "warnings": 5,
       "heading_texts": [
         "cancers",

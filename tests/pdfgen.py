@@ -209,3 +209,124 @@ def two_column_headings_refs_pdf(path: Path) -> None:
         if n == 30:
             x, y = 320, 740
     c.save()
+
+
+def author_year_refs_pdf(path: Path) -> None:
+    """Author-year references split across blocks, plus a running journal header on page 2."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 18)
+    c.drawString(50, 750, "Author Year Reference Study")
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(50, 710, "REFERENCES")
+    c.setFont("Helvetica", 9)
+    y = 680
+    for lines in (
+        ["Abbassi, E., Kahlaoui, K., Wilson, M. A., and Joanette, Y. (2011). Processing",
+         "the emotions in words: the complementary contributions of the left and right hemispheres."],
+        ["Amano, S., and Kondo, T. (2000). Nihongo-no goitokusei [lexical properties]. Tokyo: Sanseido."],
+        ["Barron, H. C., Garvert, M. M., and Behrens, T. E. (2016). Repetition suppression: a means to index neural representations."],
+    ):
+        for line in lines:
+            c.drawString(50, y, line)
+            y -= 12
+        y -= 18
+    c.showPage()
+    c.setFont("Helvetica", 7)
+    c.drawString(50, 750, "Frontiers in Psychology | www.frontiersin.org 10 January 2020 | Volume 11 | Article 1")
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 700, "Lindsay, M. B. (1994). Summation priming and coarse semantic coding.")
+    c.drawString(50, 680, "and emotional expression within the IFG pars orbitalis. NeuroImage 156, 240-248.")
+    c.setFont("Helvetica", 7)
+    c.drawString(50, 660, "Copyright © 2020 Example Authors. This is an open-access article distributed under the terms.")
+    c.save()
+
+
+def author_year_merged_block_pdf(path: Path) -> None:
+    """Several author-year entries and a continuation line inside one PyMuPDF block."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 750, "References")
+    y = 735
+    for line in (
+        "Abbassi, E., Kahlaoui, K. (2011). Processing the emotions in words.",
+        "Amano, S., and Kondo, T. (2000). Nihongo-no goitokusei [lexical properties of",
+        "Japanese]. Tokyo: Sanseido. Bannerman, R. L., Milders, M. (2009). Orienting",
+        "to emotional faces. Frontiers in Psychology 1:1.",
+    ):
+        c.drawString(50, y, line)
+        y -= 11
+    c.showPage()
+    c.setFont("Helvetica", 7)
+    c.drawString(50, 750, "Frontiers in Psychology | www.frontiersin.org 2 January 2020 | Volume 11 | Article 1")
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 720, "Yeh, S. L., He, S., and Cavanagh, P. (2012). Semantic priming from crowded scenes.")
+    c.save()
+
+
+def author_year_inline_heading_pdf(path: Path) -> None:
+    """The References heading shares one block with every entry (eLife-style)."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(50, 750, "References")
+    c.setFont("Helvetica", 9)
+    y = 738
+    for line in (
+        "Aird F, Kandela I. 2017. First entry title. eLife 6:e1.",
+        "Allen C, Mehler DMA. 2019. Second entry title. PLOS Biology 17:e2.",
+        "Anderson MS, Martinson BC. 2007. Third entry title. Nature 450:1.",
+    ):
+        c.drawString(50, y, line)
+        y -= 11
+    c.save()
+
+
+def numbered_refs_pdf(path: Path) -> None:
+    """A References heading followed by a numbered list that must not take the author-year path."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(50, 750, "References")
+    c.setFont("Helvetica", 9)
+    y = 738
+    for line in (
+        "1. Moraes PB, Bertazzoli R. Electrodegradation of landfill leachate. Chemosphere. 2005;58:41-6.",
+        "2. Doe J, Roe R. A second numbered entry. Journal. 2006;1:2-3.",
+    ):
+        c.drawString(50, y, line)
+        y -= 11
+    c.save()
+
+
+def author_year_edge_cases_pdf(path: Path) -> None:
+    """Year suffixes, hyphenated initials, a DOI boundary, and corporate authors."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(50, 760, "References")
+    c.setFont("Helvetica", 9)
+    y = 745
+    for line in (
+        "Chen J, Li Y. 2012a. Suffix entry. eLife 1:e1.",
+        "Qian B-Z, Li J. 2011. URL entry. DOI: https://doi.org/10.1/xyz R Development Core Team. 2021. Software entry.",
+        "Raj L, Ide T. 2011. Following entry. Nature 2:3.",
+        "Aird F, Kandela I, Reproducibility Project: Cancer Biology. 2017. Consortium entry. eLife 6:e2.",
+    ):
+        c.drawString(50, y, line)
+        y -= 11
+    c.save()
+
+
+def body_citations_before_references_pdf(path: Path) -> None:
+    """Body citations [22]/[23] must not be mistaken for the start of the reference list."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 14)
+    c.drawString(50, 750, "Body Citation Study")
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 720, "The introduction summarizes earlier results without listing the bibliography.")
+    c.showPage()
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 750, "Prior work [22] and [23] described the method in 2011 and 2012.")
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(50, 710, "References")
+    c.setFont("Helvetica", 9)
+    c.drawString(50, 695, "[1] Alpha A. First reference. 2001.")
+    c.drawString(50, 684, "[2] Beta B. Second reference. 2002.")
+    c.save()
