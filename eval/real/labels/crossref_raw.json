@@ -1,0 +1,4795 @@
+{
+  "bicep2": {
+    "doi": "10.1103/PhysRevLett.112.241101",
+    "title": "Detection of<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>B</mml:mi></mml:math>-Mode Polarization at Degree Angular Scales by BICEP2",
+    "reference_count": 84,
+    "reference_list_len": 84,
+    "references": [
+      {
+        "key": "PhysRevLett.112.241101Cc1R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/148307"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc2R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0067-0049/208/2/20"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc3R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0067-0049/208/2/19"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc4R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/779/1/86"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc5R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/782/2/74"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc6R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/1475-7516/2013/10/060"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc7R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/1475-7516/2014/04/014"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc10R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0003-4916(78)90176-8"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc11R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(80)90670-X"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc12R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/183361"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc13R1",
+        "doi-asserted-by": "crossref",
+        "first-page": "467",
+        "DOI": "10.1093/mnras/195.3.467",
+        "volume": "195",
+        "author": "K. Sato",
+        "year": "1981",
+        "journal-title": "Mon. Not. R. Astron. Soc.",
+        "ISSN": "https://id.crossref.org/issn/0035-8711",
+        "issn-type": "print"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc14R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.23.347"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc15R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(82)91219-9"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc16R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(83)90837-7"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc17R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.48.1220"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc19R1",
+        "first-page": "532",
+        "volume": "33",
+        "author": "V. F. Mukhanov",
+        "year": "1981",
+        "journal-title": "Sov. J. Exp. Theor. Phys. Lett.",
+        "ISSN": "https://id.crossref.org/issn/1063-7761",
+        "issn-type": "print"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc20R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(82)90373-2"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc21R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.49.1110"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc22R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(82)90541-X"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc23R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.28.679"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc24R1",
+        "first-page": "402",
+        "volume": "41",
+        "author": "V. F. Mukhanov",
+        "year": "1985",
+        "journal-title": "Zh. Eksp. Teor. Fiz. Pisma Red.",
+        "ISSN": "https://id.crossref.org/issn/0044-4510",
+        "issn-type": "print"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc25R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.79.2180"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc26R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/377228"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc27R1",
+        "first-page": "409",
+        "volume": "40",
+        "author": "L. P. Grishchuk",
+        "year": "1975",
+        "journal-title": "Sov. J. Exp. Theor. Phys.",
+        "ISSN": "https://id.crossref.org/issn/0044-4510",
+        "issn-type": "print"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc28R1",
+        "first-page": "719",
+        "volume": "30",
+        "author": "A. A. Starobinsky",
+        "year": "1979",
+        "journal-title": "Zh. Eksp. Teor. Fiz. Pisma Red."
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc29R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(82)90641-4"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc30R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0370-2693(83)91322-9"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc31R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0550-3213(84)90329-8"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc33R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.89.047501"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc34R1",
+        "first-page": "607",
+        "volume": "29",
+        "author": "A. G. Polnarev",
+        "year": "1985",
+        "journal-title": "Sov. Astron.",
+        "ISSN": "https://id.crossref.org/issn/0038-5301",
+        "issn-type": "print"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc35R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/304123"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc36R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.78.2058"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc37R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.78.2054"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc38R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nature01269"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc39R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/428285"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc40R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/590487"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc41R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1105598"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc42R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/510504"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc43R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/505560"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc44R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/513699"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc45R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/518112"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc46R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/692/2/1247"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc47R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/705/1/978"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc49R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/783/2/67"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc50R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/741/2/111"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc51R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/760/2/145"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc52R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.111.141301"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc53R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevLett.112.131302"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc56R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1063/1.3292387"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc57R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.857464"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc58R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.925464"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc59R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.857138"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc60R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/1475-7516/2013/04/047"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc61R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.925204"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc62R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.459274"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc63R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/711/2/1141"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc66R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.459484"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc67R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1063/1.113674"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc68R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.925808"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc69R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.77.083003"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc72R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/338126"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc75R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/427976"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc78R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.71.083008"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc79R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/0004-637X/756/2/142"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc80R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.74.083002"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc81R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.64.063001"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc82R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.67.023501"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc83R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.60.103516"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc85R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/2041-8205/762/2/L23"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc86R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.89.062006"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc87R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1063/1.3160888"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc88R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/307852"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc89R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2966.2011.19851.x"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc91R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/519754"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc92R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1051/0004-6361/201220019"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc98R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2966.2010.17917.x"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc99R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1365-2966.2010.18115.x"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc100R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.77.103013"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc101R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1214/aoms/1177732360"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc102R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1117/12.857871"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc103R1",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1201/9781482296426",
+        "volume-title": "Markov Chain Monte Carlo: Stochastic Simulation for Bayesian Inference",
+        "author": "D. Gamerman",
+        "year": "2006"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc104R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevD.66.103511"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc106R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/biomet/57.1.97"
+      },
+      {
+        "key": "PhysRevLett.112.241101Cc107R1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/428825"
+      }
+    ]
+  },
+  "opera": {
+    "doi": "10.1007/JHEP10(2012)093",
+    "title": "Measurement of the neutrino velocity with the OPERA detector in the CNGS beam",
+    "reference_count": 68,
+    "reference_list_len": 68,
+    "references": [
+      {
+        "key": "4917_CR1",
+        "doi-asserted-by": "publisher",
+        "first-page": "04018",
+        "DOI": "10.1088/1748-0221/4/04/P04018",
+        "volume": "4",
+        "author": "R Acquafredda",
+        "year": "2009",
+        "unstructured": "OPERA collaboration, R. Acquafredda et al., The OPERA experiment in the CERN to Gran Sasso neutrino beam, 2009 JINST\n                  4 P04018 [INSPIRE].",
+        "journal-title": "JINST"
+      },
+      {
+        "key": "4917_CR2",
+        "volume-title": "The emulsion technique for short, medium and long baseline νμ − ντ oscillation experiments, INFN-AE-97-06",
+        "author": "A Ereditato",
+        "year": "1997",
+        "unstructured": "A. Ereditato, K. Niwa and P. Strolin, The emulsion technique for short, medium and long baseline ν\n                  \n                    μ\n                   − ν\n                  \n                    τ\n                  \n                  oscillation experiments, INFN-AE-97-06, CERN, Geneva Switzerland (1997) [DAPNU-97-07] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR3",
+        "volume-title": "Letter of intent: the OPERA emulsion detector for a long-baseline neutrino-oscillation experiment, CERN-SPSC-97-24",
+        "author": "H Shibuya",
+        "year": "2007",
+        "unstructured": "OPERA collaboration, H. Shibuya et al., Letter of intent: the OPERA emulsion detector for a long-baseline neutrino-oscillation experiment, CERN-SPSC-97-24, CERN, Geneva Switzerland (2007) [LNGS-LOI-8-97] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR4",
+        "volume-title": "An appearance experiment to search for νμ → ντ oscillations in the CNGS beam: experimental proposal, CERN-SPSC-2000-028",
+        "author": "M Guler",
+        "year": "2000",
+        "unstructured": "OPERA collaboration, M. Guler et al., An appearance experiment to search for ν\n                  \n                    μ\n                   → ν\n                  \n                    τ\n                  \n                  oscillations in the CNGS beam: experimental proposal, CERN-SPSC-2000-028, CERN, Geneva Switzerland (2000) [LNGS-P25-00] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR5",
+        "volume-title": "Status report on the OPERA experiment, CERN-SPSC-2001-025",
+        "author": "M Guler",
+        "year": "2001",
+        "unstructured": "OPERA collaboration, M. Guler et al., Status report on the OPERA experiment, CERN-SPSC-2001-025, CERN, Geneva Switzerland (2001) [LNGS-EXP-30-2001-ADD-1] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR6",
+        "doi-asserted-by": "crossref",
+        "first-page": "138",
+        "DOI": "10.1016/j.physletb.2010.06.022",
+        "volume": "B 691",
+        "author": "N Agafonova",
+        "year": "2010",
+        "unstructured": "OPERA collaboration, N. Agafonova et al., Observation of a first ν\n                  \n                    τ\n                  \n                  candidate in the OPERA experiment in the CNGS beam, Phys. Lett.\n                  B 691 (2010) 138 [arXiv:1006.1623] [INSPIRE].",
+        "journal-title": "Phys. Lett."
+      },
+      {
+        "key": "4917_CR7",
+        "doi-asserted-by": "publisher",
+        "first-page": "033017",
+        "DOI": "10.1088/1367-2630/14/3/033017",
+        "volume": "14",
+        "author": "N Agafonova",
+        "year": "2012",
+        "unstructured": "OPERA collaboration, N. Agafonova et al., Search for ν\n                  \n                    μ\n                   → ν\n                  \n                    τ\n                  \n                  oscillation with the OPERA experiment in the CNGS beam, New J. Phys.\n                  14 (2012) 033017 [INSPIRE].",
+        "journal-title": "New J. Phys."
+      },
+      {
+        "key": "4917_CR8",
+        "volume-title": "The CERN neutrino beam to Gran Sasso (conceptual technical design), CERN-98-02",
+        "year": "1998",
+        "unstructured": "K. Elsener ed., The CERN neutrino beam to Gran Sasso (conceptual technical design), CERN-98-02, CERN, Geneva Switzerland (1998) [INFN-AE-98-05] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR9",
+        "volume-title": "The CERN neutrino beam to Gran Sasso (CNGS) — addendum to CERN-98-02, INFN-AE-98-05, CERN-SL-99-34-DI",
+        "author": "R Bailey",
+        "year": "1999",
+        "unstructured": "R. Bailey et al., The CERN neutrino beam to Gran Sasso (CNGS) — addendum to CERN-98-02, INFN-AE-98-05, CERN-SL-99-34-DI, CERN, Geneva Switzerland (1999) [INFN-AE-99-05] [INSPIRE]."
+      },
+      {
+        "key": "4917_CR10",
+        "doi-asserted-by": "crossref",
+        "first-page": "219",
+        "DOI": "10.1016/S0370-2693(99)00780-7",
+        "volume": "B 460",
+        "author": "C Weinheimer",
+        "year": "1999",
+        "unstructured": "C. Weinheimer et al., High precision measurement of the tritium beta spectrum near its endpoint and upper limit on the neutrino mass, Phys. Lett.\n                  B 460 (1999) 219 [Erratum ibid.\n                  B 464 (1999) 352] [INSPIRE].",
+        "journal-title": "Phys. Lett."
+      },
+      {
+        "key": "4917_CR11",
+        "doi-asserted-by": "crossref",
+        "first-page": "227",
+        "DOI": "10.1016/S0370-2693(99)00781-9",
+        "volume": "B 460",
+        "author": "V Lobashev",
+        "year": "1999",
+        "unstructured": "V. Lobashev et al., Direct search for mass of neutrino and anomaly in the tritium beta spectrum, Phys. Lett.\n                  B 460 (1999) 227 [INSPIRE].",
+        "journal-title": "Phys. Lett."
+      },
+      {
+        "key": "4917_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "1361",
+        "DOI": "10.1103/PhysRevLett.43.1361",
+        "volume": "43",
+        "author": "GR Kalbfleisch",
+        "year": "1979",
+        "unstructured": "G.R. Kalbfleisch, N. Baggett, E.C. Fowler and J. Alspector, Experimental comparison of neutrino, anti-neutrino, and muon velocities, Phys. Rev. Lett.\n                  43 (1979) 1361 [INSPIRE].",
+        "journal-title": "Phys. Rev. Lett."
+      },
+      {
+        "key": "4917_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "837",
+        "DOI": "10.1103/PhysRevLett.36.837",
+        "volume": "36",
+        "author": "J Alspector",
+        "year": "1976",
+        "unstructured": "J. Alspector et al., Experimental comparison of neutrino and muon velocities at Fermilab, Phys. Rev. Lett.\n                  36 (1976) 837 [INSPIRE].",
+        "journal-title": "Phys. Rev. Lett."
+      },
+      {
+        "key": "4917_CR14",
+        "first-page": "072005",
+        "volume": "D 76",
+        "author": "P Adamson",
+        "year": "2007",
+        "unstructured": "MINOS collaboration, P. Adamson et al., Measurement of neutrino velocity with the MINOS detectors and NuMI neutrino beam, Phys. Rev.\n                  D 76 (2007) 072005 [arXiv:0706.0437] [INSPIRE].",
+        "journal-title": "Phys. Rev."
+      },
+      {
+        "key": "4917_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "1490",
+        "DOI": "10.1103/PhysRevLett.58.1490",
+        "volume": "58",
+        "author": "K Hirata",
+        "year": "1987",
+        "unstructured": "KAMIOKANDE-II collaboration, K. Hirata et al., Observation of a neutrino burst from the supernova SN 1987a, Phys. Rev. Lett.\n                  58 (1987) 1490 [INSPIRE].",
+        "journal-title": "Phys. Rev. Lett."
+      },
+      {
+        "key": "4917_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "1494",
+        "DOI": "10.1103/PhysRevLett.58.1494",
+        "volume": "58",
+        "author": "R Bionta",
+        "year": "1987",
+        "unstructured": "R. Bionta et al., Observation of a neutrino burst in coincidence with supernova SN 1987a in the large magellanic cloud, Phys. Rev. Lett.\n                  58 (1987) 1494 [INSPIRE].",
+        "journal-title": "Phys. Rev. Lett."
+      },
+      {
+        "key": "4917_CR17",
+        "first-page": "3276",
+        "volume": "D 36",
+        "author": "MJ Longo",
+        "year": "1987",
+        "unstructured": "M.J. Longo, Tests of relativity from SN 1987a, Phys. Rev.\n                  D 36 (1987) 3276 [INSPIRE].",
+        "journal-title": "Phys. Rev."
+      },
+      {
+        "key": "4917_CR18",
+        "unstructured": "OPERA collaboration, T. Adam et al., Measurement of the neutrino velocity with the OPERA detector in the CNGS beam, arXiv:1109.4897v2."
+      },
+      {
+        "key": "4917_CR19",
+        "doi-asserted-by": "crossref",
+        "first-page": "523",
+        "DOI": "10.1016/j.nima.2007.04.147",
+        "volume": "A 577",
+        "author": "T Adam",
+        "year": "2007",
+        "unstructured": "T. Adam et al., The OPERA experiment target tracker, Nucl. Instrum. Meth.\n                  A 577 (2007) 523 [physics/0701153] [INSPIRE].",
+        "journal-title": "Nucl. Instrum. Meth."
+      },
+      {
+        "key": "4917_CR20",
+        "unstructured": "XLi: precise, versatile and flexible time and frequency system webpage, http://www.symmetricom.com/products/gps-solutions/gps-time-frequency-receivers/XLi/."
+      },
+      {
+        "key": "4917_CR21",
+        "volume-title": "A 40 MHz bunch by bunch intensity measurement for the CERN SPS and LHC, CERN-AB-2003-056-BDI",
+        "author": "H Jacob",
+        "year": "2003",
+        "unstructured": "H. Jacob et al., A 40 MHz bunch by bunch intensity measurement for the CERN SPS and LHC, CERN-AB-2003-056-BDI, CERN, Geneva Switzerland (2003) [INSPIRE]."
+      },
+      {
+        "key": "4917_CR22",
+        "unstructured": "Agilent Technologies, Agilent Acqiris digitiser model DP110: technical support — manuals — part number U 1067A, http://www.agilent.com/."
+      },
+      {
+        "key": "4917_CR23",
+        "doi-asserted-by": "crossref",
+        "first-page": "075021",
+        "DOI": "10.1088/0954-3899/37/7A/075021",
+        "volume": "G 37",
+        "author": "K Nakamura",
+        "year": "2010",
+        "unstructured": "Particle Data Group collaboration, K. Nakamura et al., Review of particle physics, J. Phys.\n                  G 37 (2010) 075021 [INSPIRE].",
+        "journal-title": "J. Phys."
+      },
+      {
+        "key": "4917_CR24",
+        "unstructured": "FLUKA software package webpage, http://www.fluka.org/."
+      },
+      {
+        "key": "4917_CR25",
+        "unstructured": "CNGS neutrino flux calculations webpage, http://www.mi.infn.it/∼psala/Icarus/cngs.html."
+      },
+      {
+        "key": "4917_CR26",
+        "doi-asserted-by": "publisher",
+        "first-page": "31",
+        "DOI": "10.1063/1.2720455",
+        "volume": "896",
+        "author": "G Battistoni",
+        "year": "2007",
+        "unstructured": "G. Battistoni et al., The FLUKA code: description and benchmarking, AIP Conf. Proc.\n                  896 (2007) 31 [INSPIRE].",
+        "journal-title": "AIP Conf. Proc."
+      },
+      {
+        "key": "4917_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "053051",
+        "DOI": "10.1088/1367-2630/13/5/053051",
+        "volume": "13",
+        "author": "N Agafonova",
+        "year": "2011",
+        "unstructured": "OPERA collaboration, N. Agafonova et al., Study of neutrino interactions with the electronic detectors of the OPERA experiment, New J. Phys.\n                  13 (2011) 053051 [arXiv:1102.1882] [INSPIRE].",
+        "journal-title": "New J. Phys."
+      },
+      {
+        "key": "4917_CR28",
+        "unstructured": "P. Defraigne et al., Initial testing of a new GPS receiver, the PolaRx 2e, for time and frequency transfer using dual frequency codes and carrier phases, in 35th\n                  Annual Precise Time and Time Interval (PTTI) Meeting, San Diego U.S.A. (2003)."
+      },
+      {
+        "key": "4917_CR29",
+        "doi-asserted-by": "crossref",
+        "unstructured": "D.W. Allan and M.A. Weiss, Accurate time and frequency transfer during common-view of a GPS satellite, in Proc. 34th\n                  Ann. Freq. Control Symposium, USAERADCOM, Ft. Monmouth WJ U.S.A. May 1980.",
+        "DOI": "10.1109/FREQ.1980.200424"
+      },
+      {
+        "key": "4917_CR30",
+        "unstructured": "Symmetricon Cs4000 frequency standards, symmetricom, time and frequency system webpage, http://www.symmetricom.com/products/frequency-references/cesium-frequency-standard/Cs4000/."
+      },
+      {
+        "key": "4917_CR31",
+        "doi-asserted-by": "publisher",
+        "first-page": "69",
+        "DOI": "10.1088/0026-1394/31/1/014",
+        "volume": "31",
+        "author": "D Allan",
+        "year": "1994",
+        "unstructured": "D. Allan and C. Thomas, Technical directives for standardization of GPS time receiver software to be implemented for improving the accuracy of GPS common-view time transfer, Metrologia\n                  31 (1994) 69.",
+        "journal-title": "Metrologia"
+      },
+      {
+        "key": "4917_CR32",
+        "unstructured": "J. Asoubin and W. Lewandowksi, CGGTTS GPS/GLONASS data format V02, BIPM: Bureau International des Poids et Measures, Sévres France November 1998."
+      },
+      {
+        "key": "4917_CR33",
+        "doi-asserted-by": "publisher",
+        "first-page": "184",
+        "DOI": "10.1088/0026-1394/40/4/307",
+        "volume": "40",
+        "author": "P Defraigne",
+        "year": "2003",
+        "unstructured": "P. Defraigne and G. Petit, Time transfer to TAI using geodetic receivers, Metrologia\n                  40 (2003) 184.",
+        "journal-title": "Metrologia"
+      },
+      {
+        "key": "4917_CR34",
+        "doi-asserted-by": "publisher",
+        "first-page": "162",
+        "DOI": "10.1088/0026-1394/45/6/S22",
+        "volume": "45",
+        "author": "J Levine",
+        "year": "2008",
+        "unstructured": "J. Levine, A review of time and frequency transfer methods, Metrologia\n                  45 (2008) S162.",
+        "journal-title": "Metrologia"
+      },
+      {
+        "key": "4917_CR35",
+        "unstructured": "METAS Measurement Reports No 119-00210, No 119-00209, Differential calibration of matched GPS receiver, antenna and cable against reference GPS link METAS WAB2 CH01 for P3 common-view time transfer, Physikalisch-Technische Bundesanstalt (PTB), http://www.ptb.de/, Germany."
+      },
+      {
+        "key": "4917_CR36",
+        "unstructured": "T. Feldmann, Relative calibration of the GPS time link between CERN and LNGS, report calibration CERN-LNGS 2011, OPERA public note 134, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note134.pdf, (2011)."
+      },
+      {
+        "key": "4917_CR37",
+        "unstructured": "T. Feldmann et al., Advanced GPS-based time link calibration with PTB’s new GPS calibration setup, in 42nd\n                  Annual Precise Time and Time Interval (PTTI) Meeting, Reston U.S.A. (2010)."
+      },
+      {
+        "key": "4917_CR38",
+        "unstructured": "IERS: International Earth Rotation Service webpage, http://www.iers.org/nn_11216/IERS/EN/IERSHome/home.html."
+      },
+      {
+        "key": "4917_CR39",
+        "unstructured": "C. Boucher and Z. Altamimi, Memo: specifications for reference frame fixing in the analysis of a EUREF GPS campaign, http://etrs89.ensg.ign.fr/memo-V7.pdf."
+      },
+      {
+        "key": "4917_CR40",
+        "unstructured": "G. Colosimo et al., Determination of the CNGS global geodesy, OPERA public note 132, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note132.pdf, (2011)."
+      },
+      {
+        "key": "4917_CR41",
+        "unstructured": "EUREF permanent network webpage, http://www.epncb.oma.be/."
+      },
+      {
+        "key": "4917_CR42",
+        "unstructured": "IERS conventions, http://www.iers.org/IERS/EN/Publications/TechnicalNotes/tn32.html, (2003)."
+      },
+      {
+        "key": "4917_CR43",
+        "doi-asserted-by": "publisher",
+        "first-page": "457",
+        "DOI": "10.1007/s00190-011-0444-4",
+        "volume": "85",
+        "author": "Z Altamimi",
+        "year": "2011",
+        "unstructured": "Z. Altamimi et al., ITRF2008: an improved solution of the international terrestrial reference frame, J. Geodesy\n                  85 (2011) 457.",
+        "journal-title": "J. Geodesy"
+      },
+      {
+        "key": "4917_CR44",
+        "doi-asserted-by": "publisher",
+        "first-page": "87",
+        "DOI": "10.1016/j.jog.2005.08.024",
+        "volume": "41",
+        "author": "PJ Mendes Cerveira",
+        "year": "2006",
+        "unstructured": "P.J. Mendes Cerveira et al., Contributions of GPS and VLBI for understanding station motions, J. Geodyn.\n                  41 (2006) 87.",
+        "journal-title": "J. Geodyn."
+      },
+      {
+        "key": "4917_CR45",
+        "doi-asserted-by": "crossref",
+        "first-page": "291",
+        "DOI": "10.1016/j.nima.2009.10.095",
+        "volume": "A 617",
+        "author": "J Marteau",
+        "year": "2010",
+        "unstructured": "OPERA collaboration, J. Marteau, The OPERA global readout and GPS distribution system, Nucl. Instrum. Meth.\n                  A 617 (2010) 291 [arXiv:0906.1494] [INSPIRE].",
+        "journal-title": "Nucl. Instrum. Meth."
+      },
+      {
+        "key": "4917_CR46",
+        "doi-asserted-by": "publisher",
+        "first-page": "303",
+        "DOI": "10.1088/1367-2630/8/12/303",
+        "volume": "8",
+        "author": "R Acquafredda",
+        "year": "2006",
+        "unstructured": "OPERA collaboration, R. Acquafredda et al., First events from the CNGS neutrino beam detected in the OPERA experiment, New J. Phys.\n                  8 (2006) 303 [hep-ex/0611023] [INSPIRE].",
+        "journal-title": "New J. Phys."
+      },
+      {
+        "key": "4917_CR47",
+        "unstructured": "A. Bertolin and N.T. Tran, OpCarac: an algorithm for the classification of the neutrino interactions recorded by OPERA, OPERA public note 100, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note100.pdf, (2009)."
+      },
+      {
+        "key": "4917_CR48",
+        "unstructured": "P. Alvarez, The CTR user guide, CERN EDMS document of the beam timing group, July 17 2007."
+      },
+      {
+        "key": "4917_CR49",
+        "unstructured": "J. Serrano et al., Nanosecond level UTC timing generation and stamping in the CERN’s LHC, in Proceedings of ICALEPCS2003, (2003), pg. 119 [INSPIRE]."
+      },
+      {
+        "key": "4917_CR50",
+        "unstructured": "J. Lewis et al., The evolution of the CERN SPS timing system for the LHC era, in Proceedings of ICALEPCS2003, (2003), pg. 125 [INSPIRE]."
+      },
+      {
+        "key": "4917_CR51",
+        "unstructured": "J. Serrano et al., Inter-laboratory synchronisation for the CNGS project, in Proceedings of EPAC2006, Edinburgh U.K. (2006), pg. 3092."
+      },
+      {
+        "key": "4917_CR52",
+        "volume-title": "Beam instrumentation for the CNGS facility, AB-Note-2006-022",
+        "author": "L Jensen",
+        "year": "2006",
+        "unstructured": "L. Jensen, Beam instrumentation for the CNGS facility, AB-Note-2006-022, CERN, Geneva Switzerland (2006)."
+      },
+      {
+        "key": "4917_CR53",
+        "unstructured": "Master clock GPS 2000 webpage, http://www.esat.it/EN/default.htm."
+      },
+      {
+        "key": "4917_CR54",
+        "first-page": "052003",
+        "volume": "D 62",
+        "author": "M Ambrosio",
+        "year": "2000",
+        "unstructured": "MACRO collaboration, M. Ambrosio et al., A search for lightly ionizing particles with the MACRO detector, Phys. Rev.\n                  D 62 (2000) 052003 [hep-ex/0002029] [INSPIRE].",
+        "journal-title": "Phys. Rev."
+      },
+      {
+        "key": "4917_CR55",
+        "doi-asserted-by": "crossref",
+        "first-page": "663",
+        "DOI": "10.1016/S0168-9002(01)02169-6",
+        "volume": "A 486",
+        "author": "M Ambrosio",
+        "year": "2002",
+        "unstructured": "MACRO collaboration, M. Ambrosio et al., The MACRO detector at Gran Sasso, Nucl. Instrum. Meth.\n                  A 486 (2002) 663 [INSPIRE].",
+        "journal-title": "Nucl. Instrum. Meth."
+      },
+      {
+        "key": "4917_CR56",
+        "doi-asserted-by": "crossref",
+        "first-page": "378",
+        "DOI": "10.1016/j.nima.2003.10.104",
+        "volume": "A 521",
+        "author": "A Lucotte",
+        "year": "2004",
+        "unstructured": "A. Lucotte et al., A front-end read out chip for the OPERA scintillator tracker, Nucl. Instrum. Meth.\n                  A 521 (2004) 378 [INSPIRE].",
+        "journal-title": "Nucl. Instrum. Meth."
+      },
+      {
+        "key": "4917_CR57",
+        "unstructured": "A.L.S. GmbH, The picosecond laser diode systems, http://www.alsgmbh.com/pilas.htm."
+      },
+      {
+        "key": "4917_CR58",
+        "unstructured": "E. Kiritsitis and F. Nitti, Special and general relativity corrections to the OPERA neutrino velocity measurement, OPERA public note 136, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note136.pdf, (2011)."
+      },
+      {
+        "key": "4917_CR59",
+        "unstructured": "G. Brunetti, Neutrino velocity measurement with the OPERA experiment in the CNGS beams, Ph.D. thesis, http://operaweb.lngs.infn.it:2080/Opera/ptb/theses/theses/Brunetti-Giulia_phdthesis.pdf, in joint supervision from Université Claude Bernard Lyon-I and Università di Bologna, Lyon France and Bologna Italy (2011)."
+      },
+      {
+        "key": "4917_CR60",
+        "unstructured": "OPERA collaboration, Report from the OPERA collaboration to the scientific committees on recent achievements concerning the neutrino velocity analysis, memo to the SPS and LNGS scientific committees, http://operaweb.lngs.infn.it:2080/Opera/ptb/pubref/pubref/OPERAReport0312toSC.pdf, March 28 2012."
+      },
+      {
+        "key": "4917_CR61",
+        "unstructured": "LVD-OPERA collaboration, A. Zichichi and A. Ereditato, Determination of a time-shift in the OPERA set-up using high energy horizontal muons in the LVD and OPERA detectors, memo to the SPSC and LNGSSC scientific committees, http://operaweb.lngs.infn.it:2080/Opera/ptb/pubref/pubref/LVD-OPERA_15_V1-Final.pdf, March 28 2012."
+      },
+      {
+        "key": "4917_CR62",
+        "doi-asserted-by": "publisher",
+        "first-page": "71",
+        "DOI": "10.1140/epjp/i2012-12071-5",
+        "volume": "127",
+        "author": "NY Agafonova",
+        "year": "2012",
+        "unstructured": "LVD and OPERA collaborations, N.Y. Agafonova et al., Determination of a time-shift in the OPERA set-up using high energy horizontal muons in the LVD and OPERA detectors, Eur. Phys. J. Plus\n                  127 (2012) 71 [arXiv:1206.2488] [INSPIRE].",
+        "journal-title": "Eur. Phys. J. Plus"
+      },
+      {
+        "key": "4917_CR63",
+        "doi-asserted-by": "crossref",
+        "first-page": "451",
+        "DOI": "10.1016/S0370-2693(98)00885-5",
+        "volume": "B 434",
+        "author": "M Ambrosio",
+        "year": "1998",
+        "unstructured": "MACRO collaboration, M. Ambrosio et al., Measurement of the atmospheric neutrino induced upgoing muon flux using MACRO, Phys. Lett.\n                  B 434 (1998) 451 [hep-ex/9807005] [INSPIRE].",
+        "journal-title": "Phys. Lett."
+      },
+      {
+        "key": "4917_CR64",
+        "doi-asserted-by": "crossref",
+        "unstructured": "C. Bovet et al., The fast shaving ejection for beam transfer from the CPS to the CERN 300 GeV machine, in Proceedings of Particle Accelerator Conference, San Francisco U.S.A. (1973) [IEEE Trans. Nucl. Sci.\n                  20 (1973) 438] [INSPIRE].",
+        "DOI": "10.1109/TNS.1973.4327144"
+      },
+      {
+        "key": "4917_CR65",
+        "volume-title": "The CERN PS multi-turn extraction based on beam splitting in stable islands of transverse phase space: design report, CERN-2006-011",
+        "author": "M Giovannozzi",
+        "year": "2006",
+        "unstructured": "M. Giovannozzi et al., The CERN PS multi-turn extraction based on beam splitting in stable islands of transverse phase space: design report, CERN-2006-011, CERN, Geneva Switzerland (2006) [INSPIRE]."
+      },
+      {
+        "key": "4917_CR66",
+        "unstructured": "J.-M. Cravero, E. Gschwendtner and I. Kozsar, Setting up of the CNGS horns during the yearly CNGS beam start up, EDMS nr. 1166177, OPERA public note 137, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note137.pdf, (2011)."
+      },
+      {
+        "key": "4917_CR67",
+        "unstructured": "L. Bruno and I. Efthymiopoulos, CNGS target — explained, OPERA public note 138, http://operaweb.lngs.infn.it:2080/Opera/publicnotes/note138.pdf, (2011)."
+      },
+      {
+        "key": "4917_CR68",
+        "doi-asserted-by": "crossref",
+        "first-page": "17",
+        "DOI": "10.1016/j.physletb.2012.05.033",
+        "volume": "B 713",
+        "author": "M Antonello",
+        "year": "2012",
+        "unstructured": "ICARUS collaboration, M. Antonello et al., Measurement of the neutrino velocity with the ICARUS detector at the CNGS beam, Phys. Lett.\n                  B 713 (2012) 17 [arXiv:1203.3433] [INSPIRE].",
+        "journal-title": "Phys. Lett."
+      }
+    ]
+  },
+  "elife_rpcb": {
+    "doi": "10.7554/eLife.67995",
+    "title": "Challenges for assessing replicability in preclinical cancer biology",
+    "reference_count": 196,
+    "reference_list_len": 196,
+    "references": [
+      {
+        "key": "bib1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.21253",
+        "article-title": "Replication Study: BET bromodomain inhibition as a therapeutic strategy to target c-Myc",
+        "volume": "6",
+        "author": "Aird",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.3000246",
+        "article-title": "Open science challenges, benefits and tips in early career and beyond",
+        "volume": "17",
+        "author": "Allen",
+        "year": "2019",
+        "journal-title": "PLOS Biology"
+      },
+      {
+        "key": "bib3",
+        "doi-asserted-by": "publisher",
+        "first-page": "3",
+        "DOI": "10.1525/jer.2007.2.4.3",
+        "article-title": "Normative dissonance in science: results from a national survey of U.S. scientists",
+        "volume": "2",
+        "author": "Anderson",
+        "year": "2007",
+        "journal-title": "Journal of Empirical Research on Human Research Ethics"
+      },
+      {
+        "key": "bib4",
+        "doi-asserted-by": "publisher",
+        "first-page": "120",
+        "DOI": "10.1126/science.1224820",
+        "article-title": "Intestinal inflammation targets cancer-inducing activity of the microbiota",
+        "volume": "338",
+        "author": "Arthur",
+        "year": "2012",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.1001756",
+        "article-title": "Two years later: journals are not yet enforcing the ARRIVE guidelines on reporting standards for pre-clinical animal studies",
+        "volume": "12",
+        "author": "Baker",
+        "year": "2014",
+        "journal-title": "PLOS Biology"
+      },
+      {
+        "key": "bib6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nature.2016.20287",
+        "article-title": "Dutch agency launches first grants programme dedicated to replication",
+        "author": "Baker",
+        "year": "2016",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib7",
+        "doi-asserted-by": "publisher",
+        "first-page": "531",
+        "DOI": "10.1038/483531a",
+        "article-title": "Drug development: Raise standards for preclinical cancer research",
+        "volume": "483",
+        "author": "Begley",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib8",
+        "doi-asserted-by": "publisher",
+        "first-page": "116",
+        "DOI": "10.1161/CIRCRESAHA.114.303819",
+        "article-title": "Reproducibility in science: Improving the standard for basic and preclinical research",
+        "volume": "116",
+        "author": "Begley",
+        "year": "2015",
+        "journal-title": "Circulation Research"
+      },
+      {
+        "key": "bib9",
+        "doi-asserted-by": "publisher",
+        "first-page": "502",
+        "DOI": "10.1038/nature11071",
+        "article-title": "Melanoma genome sequencing reveals frequent PREX2 mutations",
+        "volume": "485",
+        "author": "Berger",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.11999",
+        "article-title": "Registered Report: Kinase-dead BRAF and oncogenic RAS cooperate to drive tumor progression through CRAF",
+        "volume": "5",
+        "author": "Bhargava",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.09976",
+        "article-title": "Registered Report: RAF inhibitors prime wild-type RAF to activate the MAPK pathway and enhance growth",
+        "volume": "5",
+        "author": "Bhargava",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04034",
+        "article-title": "Registered Report: Tumour micro-environment elicits innate resistance to RAF inhibitors through HGF secretion",
+        "volume": "3",
+        "author": "Blum",
+        "year": "2014",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04024",
+        "article-title": "Registered Report: Transcriptional amplification in tumor cells with elevated c-Myc",
+        "volume": "4",
+        "author": "Blum",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib14",
+        "first-page": "437",
+        "article-title": "Effects of article retraction on citation and practice in medicine",
+        "volume": "87",
+        "author": "Budd",
+        "year": "1999",
+        "journal-title": "Bulletin of the Medical Library Association"
+      },
+      {
+        "key": "bib15",
+        "doi-asserted-by": "publisher",
+        "first-page": "1433",
+        "DOI": "10.1126/science.aaf0918",
+        "article-title": "Evaluating replicability of laboratory experiments in economics",
+        "volume": "351",
+        "author": "Camerer",
+        "year": "2016",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib16",
+        "doi-asserted-by": "publisher",
+        "first-page": "637",
+        "DOI": "10.1038/s41562-018-0399-z",
+        "article-title": "Evaluating the replicability of social science experiments in nature and science between 2010 and 2015",
+        "volume": "2",
+        "author": "Camerer",
+        "year": "2018",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "bib17",
+        "doi-asserted-by": "publisher",
+        "first-page": "318",
+        "DOI": "10.1038/nature08712",
+        "article-title": "The transcriptional network for mesenchymal transformation of brain tumours",
+        "volume": "463",
+        "author": "Carro",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib18",
+        "doi-asserted-by": "publisher",
+        "first-page": "891",
+        "DOI": "10.1128/IAI.06183-11",
+        "article-title": "Reforming science: methodological and cultural reforms",
+        "volume": "80",
+        "author": "Casadevall",
+        "year": "2012",
+        "journal-title": "Infection and Immunity"
+      },
+      {
+        "key": "bib19",
+        "doi-asserted-by": "publisher",
+        "first-page": "299",
+        "DOI": "10.1101/gr.126516.111",
+        "article-title": "Fusobacterium nucleatum infection is prevalent in human colorectal carcinoma",
+        "volume": "22",
+        "author": "Castellarin",
+        "year": "2012",
+        "journal-title": "Genome Research"
+      },
+      {
+        "key": "bib20",
+        "doi-asserted-by": "publisher",
+        "first-page": "7950",
+        "DOI": "10.1073/pnas.1102454108",
+        "article-title": "Normal and neoplastic nonstem cells can spontaneously convert to a stem-like state",
+        "volume": "108",
+        "author": "Chaffer",
+        "year": "2011",
+        "journal-title": "PNAS"
+      },
+      {
+        "key": "bib21",
+        "doi-asserted-by": "publisher",
+        "first-page": "156",
+        "DOI": "10.1016/S0140-6736(13)62229-1",
+        "article-title": "How to increase value and reduce waste when research priorities are set",
+        "volume": "383",
+        "author": "Chalmers",
+        "year": "2014",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "bib22",
+        "doi-asserted-by": "publisher",
+        "first-page": "187",
+        "DOI": "10.1038/d41586-019-02674-6",
+        "article-title": "What’s next for registered reports",
+        "volume": "573",
+        "author": "Chambers",
+        "year": "2019",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib23",
+        "doi-asserted-by": "publisher",
+        "first-page": "522",
+        "DOI": "10.1038/nature11287",
+        "article-title": "A restricted cell population propagates glioblastoma growth after chemotherapy",
+        "volume": "488",
+        "author": "Chen",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31222/osf.io/5rksu",
+        "article-title": "Open science practices are on the rise: The State of Social Science (3S) Survey",
+        "volume-title": "OSF Preprints",
+        "author": "Christensen",
+        "year": "2019"
+      },
+      {
+        "key": "bib25",
+        "doi-asserted-by": "publisher",
+        "first-page": "147",
+        "DOI": "10.1016/0749-5978(91)90010-Q",
+        "article-title": "The hindsight bias: A meta-analysis",
+        "volume": "48",
+        "author": "Christensen-Szalanski",
+        "year": "1991",
+        "journal-title": "Organizational Behavior and Human Decision Processes"
+      },
+      {
+        "key": "bib26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04180",
+        "article-title": "Registered Report: Melanoma genome sequencing reveals frequent PREX2 mutations",
+        "volume": "3",
+        "author": "Chroscinski",
+        "year": "2014",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04586",
+        "article-title": "Registered Report: The CD47-signal regulated protein alpha (SIRPa) interaction is a therapeutic target for human solid tumors",
+        "volume": "4",
+        "author": "Chroscinski",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib28",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04363",
+        "article-title": "Registered Report: Tumour vascularization via endothelial differentiation of glioblastoma stem-like cells",
+        "volume": "4",
+        "author": "Chroscinski",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib29",
+        "article-title": "Dear colleague letter: Robust and reliable research in the social, behavioral, and economic sciences",
+        "volume-title": "National Science Foundation",
+        "author": "Cook",
+        "year": "2016",
+        "unstructured": "Cook FL. 2016. Dear colleague letter: Robust and reliable research in the social, behavioral, and economic sciences. National Science Foundation. https://www.nsf.gov/pubs/2016/nsf16137/nsf16137.jsp [Accessed August 5, 2021]."
+      },
+      {
+        "key": "bib30",
+        "doi-asserted-by": "publisher",
+        "first-page": "9",
+        "DOI": "10.1007/s13164-018-0400-9",
+        "article-title": "Estimating the reproducibility of experimental philosophy",
+        "volume": "12",
+        "author": "Cova",
+        "year": "2018",
+        "journal-title": "Review of Philosophy and Psychology"
+      },
+      {
+        "key": "bib31",
+        "doi-asserted-by": "publisher",
+        "first-page": "53",
+        "DOI": "10.1038/nature10802",
+        "article-title": "DNA breaks and chromosome pulverization from errors in mitosis",
+        "volume": "482",
+        "author": "Crasta",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib32",
+        "doi-asserted-by": "publisher",
+        "first-page": "529",
+        "DOI": "10.1038/nature10509",
+        "article-title": "Inhibition of BET recruitment to chromatin as an effective treatment for MLL-fusion leukaemia",
+        "volume": "478",
+        "author": "Dawson",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib33",
+        "doi-asserted-by": "publisher",
+        "first-page": "904",
+        "DOI": "10.1016/j.cell.2011.08.017",
+        "article-title": "BET bromodomain inhibition as a therapeutic strategy to target c-Myc",
+        "volume": "146",
+        "author": "Delmore",
+        "year": "2011",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib34",
+        "doi-asserted-by": "publisher",
+        "first-page": "106",
+        "DOI": "10.1038/nature10189",
+        "article-title": "Oncogene-induced Nrf2 transcription promotes ROS detoxification and tumorigenesis",
+        "volume": "475",
+        "author": "DeNicola",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib35",
+        "doi-asserted-by": "publisher",
+        "first-page": "527",
+        "DOI": "10.1038/nature11344",
+        "article-title": "Defining the mode of tumour growth by clonal analysis",
+        "volume": "488",
+        "author": "Driessens",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib36",
+        "doi-asserted-by": "publisher",
+        "first-page": "348",
+        "DOI": "10.1016/j.cmet.2016.08.006",
+        "article-title": "Never waste a good crisis: Confronting reproducibility in translational research",
+        "volume": "24",
+        "author": "Drucker",
+        "year": "2016",
+        "journal-title": "Cell Metabolism"
+      },
+      {
+        "key": "bib37",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04186",
+        "article-title": "Registered Report: Intestinal inflammation targets cancer-inducing activity of the microbiota",
+        "volume": "4",
+        "author": "Eaton",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.34364",
+        "article-title": "Replication Study: Intestinal inflammation targets cancer-inducing activity of the microbiota",
+        "volume": "7",
+        "author": "Eaton",
+        "year": "2018",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib39",
+        "doi-asserted-by": "publisher",
+        "first-page": "68",
+        "DOI": "10.1016/j.jesp.2015.10.012",
+        "article-title": "Many Labs 3: Evaluating participant pool quality across the academic semester via replication",
+        "volume": "67",
+        "author": "Ebersole",
+        "year": "2016",
+        "journal-title": "Journal of Experimental Social Psychology"
+      },
+      {
+        "key": "bib40",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31234/osf.io/sxfm2",
+        "article-title": "Many Labs 5: Testing pre-data collection peer review as an intervention to increase replicability",
+        "volume-title": "PsyArXiv",
+        "author": "Ebersole",
+        "year": "2019"
+      },
+      {
+        "key": "bib41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04333",
+        "article-title": "An open investigation of the reproducibility of cancer biology research",
+        "volume": "3",
+        "author": "Errington",
+        "year": "2014",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.73430",
+        "article-title": "Experiments from unfinished Registered Reports in the Reproducibility Project: Cancer Biology",
+        "volume": "10",
+        "author": "Errington",
+        "year": "2021",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.71601",
+        "article-title": "Investigating the replicability of preclinical cancer biology",
+        "volume": "10",
+        "author": "Errington",
+        "year": "2021",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib44",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.45426",
+        "article-title": "Replication Study: Wnt activity defines colon cancer stem cells and is regulated by the microenvironment",
+        "volume": "8",
+        "author": "Essex",
+        "year": "2019",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.07301",
+        "article-title": "Registered report: Wnt activity defines colon cancer stem cells and is regulated by the microenvironment",
+        "volume": "4",
+        "author": "Evans",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.07420",
+        "article-title": "Registered Report: Oncometabolite 2-hydroxyglutarate is a competitive inhibitor of α-ketoglutarate-dependent dioxygenases",
+        "volume": "4",
+        "author": "Evans",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0010068",
+        "article-title": "“Positive” results increase down the hierarchy of the sciences",
+        "volume": "5",
+        "author": "Fanelli",
+        "year": "2010",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "bib48",
+        "doi-asserted-by": "publisher",
+        "first-page": "891",
+        "DOI": "10.1007/s11192-011-0494-7",
+        "article-title": "Negative results are disappearing from most disciplines and countries",
+        "volume": "90",
+        "author": "Fanelli",
+        "year": "2011",
+        "journal-title": "Scientometrics"
+      },
+      {
+        "key": "bib49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.12626",
+        "article-title": "Registered Report: The common feature of leukemia-associated IDH1 and IDH2 mutations is a neomorphic enzyme activity converting alpha-ketoglutarate to 2-hydroxyglutarate",
+        "volume": "5",
+        "author": "Fiehn",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib50",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04796",
+        "article-title": "Registered Report: Biomechanical remodeling of the microenvironment by stromal caveolin-1 favors tumor invasion and metastasis",
+        "volume": "4",
+        "author": "Fiering",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib51",
+        "doi-asserted-by": "publisher",
+        "first-page": "553",
+        "DOI": "10.1016/j.ccr.2010.11.015",
+        "article-title": "Leukemic IDH1 and IDH2 mutations result in a hypermethylation phenotype, disrupt TET2 function, and impair hematopoietic differentiation",
+        "volume": "18",
+        "author": "Figueroa",
+        "year": "2010",
+        "journal-title": "Cancer Cell"
+      },
+      {
+        "key": "bib52",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1016/0030-5073(75)90002-1",
+        "article-title": "I knew it would happen: Remembered probabilities of once—future things",
+        "volume": "13",
+        "author": "Fischhoff",
+        "year": "1975",
+        "journal-title": "Organizational Behavior and Human Performance"
+      },
+      {
+        "key": "bib53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.08997",
+        "article-title": "Registered Report: Inhibition of BET recruitment to chromatin as an effective treatment for MLL-fusion leukemia",
+        "volume": "4",
+        "author": "Fung",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib54",
+        "doi-asserted-by": "publisher",
+        "first-page": "570",
+        "DOI": "10.1038/nature11005",
+        "article-title": "Systematic identification of genomic markers of drug sensitivity in cancer cells",
+        "volume": "483",
+        "author": "Garnett",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib55",
+        "article-title": "The Garden of Forking Paths: Why Multiple Comparisons Can Be a Problem, Even When There Is No “Fishing Expedition” or “p-Hacking” and the Research Hypothesis Was Posited Ahead of Time",
+        "volume-title": "Department of Statistics, Columbia University",
+        "author": "Gelman",
+        "year": "2013",
+        "unstructured": "Gelman A, Loken E. 2013. The Garden of Forking Paths: Why Multiple Comparisons Can Be a Problem, Even When There Is No “Fishing Expedition” or “p-Hacking” and the Research Hypothesis Was Posited Ahead of Time. Department of Statistics, Columbia University. http://www.stat.columbia.edu/~gelman/research/unpublished/forking.pdf [Accessed August 5, 2021]."
+      },
+      {
+        "key": "bib56",
+        "doi-asserted-by": "publisher",
+        "first-page": "562",
+        "DOI": "10.1177/1745691612457576",
+        "article-title": "Science or art? How aesthetic standards grease the way through the publication bottleneck but undermine science",
+        "volume": "7",
+        "author": "Giner-Sorolla",
+        "year": "2012",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "bib57",
+        "doi-asserted-by": "publisher",
+        "first-page": "267",
+        "DOI": "10.1016/S0140-6736(13)62228-X",
+        "article-title": "Reducing waste from incomplete or unusable reports of biomedical research",
+        "volume": "383",
+        "author": "Glasziou",
+        "year": "2014",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "bib58",
+        "doi-asserted-by": "publisher",
+        "first-page": "148",
+        "DOI": "10.1016/j.cell.2011.05.040",
+        "article-title": "Biomechanical remodeling of the microenvironment by stromal caveolin-1 favors tumor invasion and metastasis",
+        "volume": "146",
+        "author": "Goetz",
+        "year": "2011",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib59",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04037",
+        "article-title": "Registered Report: Widespread potential for growth factor-driven resistance to anticancer kinase inhibitors",
+        "volume": "3",
+        "author": "Greenfield",
+        "year": "2014",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib60",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1037/h0076157",
+        "article-title": "Consequences of prejudice against the null hypothesis",
+        "volume": "82",
+        "author": "Greenwald",
+        "year": "1975",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "bib61",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pntd.0004194",
+        "article-title": "Quality of reporting and adherence to arrive guidelines in animal studies for chagas disease preclinical drug research: A systematic review",
+        "volume": "9",
+        "author": "Gulin",
+        "year": "2015",
+        "journal-title": "PLOS Neglected Tropical Diseases"
+      },
+      {
+        "key": "bib62",
+        "doi-asserted-by": "publisher",
+        "first-page": "1071",
+        "DOI": "10.1038/nature08975",
+        "article-title": "Long non-coding RNA HOTAIR reprograms chromatin state to promote cancer metastasis",
+        "volume": "464",
+        "author": "Gupta",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib63",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0183591",
+        "article-title": "A checklist is associated with increased quality of reporting preclinical biomedical research: A systematic review",
+        "volume": "12",
+        "author": "Han",
+        "year": "2017",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "bib64",
+        "doi-asserted-by": "publisher",
+        "first-page": "555",
+        "DOI": "10.1037/a0015701",
+        "article-title": "Feeling validated versus being correct: A meta-analysis of selective exposure to information",
+        "volume": "135",
+        "author": "Hart",
+        "year": "2009",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "bib65",
+        "doi-asserted-by": "publisher",
+        "first-page": "431",
+        "DOI": "10.1038/nature08833",
+        "article-title": "RAF inhibitors prime wild-type RAF to activate the MAPK pathway and enhance growth",
+        "volume": "464",
+        "author": "Hatzivassiliou",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib66",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.09462",
+        "article-title": "Registered Report: A chromatin-mediated reversible drug-tolerant state in cancer cell subpopulations",
+        "volume": "5",
+        "author": "Haven",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib67",
+        "doi-asserted-by": "publisher",
+        "first-page": "209",
+        "DOI": "10.1016/j.cell.2009.12.040",
+        "article-title": "Kinase-dead BRAF and oncogenic RAS cooperate to drive tumor progression through CRAF",
+        "volume": "140",
+        "author": "Heidorn",
+        "year": "2010",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib68",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.18173",
+        "article-title": "Replication Study: The CD47-signal regulatory protein alpha (SIRPa) interaction is a therapeutic target for human solid tumors",
+        "volume": "6",
+        "author": "Horrigan",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib69",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.21634",
+        "article-title": "Replication Study: Melanoma genome sequencing reveals frequent PREX2 mutations",
+        "volume": "6",
+        "author": "Horrigan",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib70",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31219/osf.io/5y8w7",
+        "article-title": "Evaluating Registered Reports: A Naturalistic Comparative Study of Article Impact",
+        "volume-title": "OSF",
+        "author": "Hummer",
+        "year": "2017"
+      },
+      {
+        "key": "bib71",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.06938",
+        "article-title": "Registered Report: Interactions between cancer stem cells and their niche govern metastatic colonization",
+        "volume": "4",
+        "author": "Incardona",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib72",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pmed.0020124",
+        "article-title": "Why most published research findings are false",
+        "volume": "2",
+        "author": "Ioannidis",
+        "year": "2005",
+        "journal-title": "PLOS Medicine"
+      },
+      {
+        "key": "bib73",
+        "doi-asserted-by": "publisher",
+        "first-page": "166",
+        "DOI": "10.1016/S0140-6736(13)62227-8",
+        "article-title": "Increasing value and reducing waste in research design, conduct, and analysis",
+        "volume": "383",
+        "author": "Ioannidis",
+        "year": "2014",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "bib74",
+        "doi-asserted-by": "publisher",
+        "first-page": "968",
+        "DOI": "10.1038/nature09627",
+        "article-title": "COT drives resistance to RAF inhibition through MAP kinase pathway reactivation",
+        "volume": "468",
+        "author": "Johannessen",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib75",
+        "doi-asserted-by": "publisher",
+        "first-page": "524",
+        "DOI": "10.1177/0956797611430953",
+        "article-title": "Measuring the prevalence of questionable research practices with incentives for truth telling",
+        "volume": "23",
+        "author": "John",
+        "year": "2012",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "bib76",
+        "doi-asserted-by": "publisher",
+        "first-page": "869",
+        "DOI": "10.1038/nature09208",
+        "article-title": "Diverse somatic mutation patterns and pathway alterations in human cancers",
+        "volume": "466",
+        "author": "Kan",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib77",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.06959",
+        "article-title": "Registered Report: Coadministration of a tumor-penetrating peptide enhances the efficacy of cancer drugs",
+        "volume": "4",
+        "author": "Kandela",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib78",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.07072",
+        "article-title": "Registered Report: BET bromodomain inhibition as a therapeutic strategy to target c-Myc",
+        "volume": "4",
+        "author": "Kandela",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib79",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.06847",
+        "article-title": "Registered Report: Discovery and preclinical validation of drug indications using compendia of public gene expression data",
+        "volume": "4",
+        "author": "Kandela",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib80",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.17044",
+        "article-title": "Replication Study: Discovery and preclinical validation of drug indications using compendia of public gene expression data",
+        "volume": "6",
+        "author": "Kandela",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib81",
+        "doi-asserted-by": "publisher",
+        "first-page": "547",
+        "DOI": "10.1038/nature10599",
+        "article-title": "Senescence surveillance of pre-malignant hepatocytes limits liver cancer development",
+        "volume": "479",
+        "author": "Kang",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib82",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0132382",
+        "article-title": "Likelihood of null effects of large NHLBI clinical trials has Increased over time",
+        "volume": "10",
+        "author": "Kaplan",
+        "year": "2015",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "bib83",
+        "doi-asserted-by": "publisher",
+        "first-page": "196",
+        "DOI": "10.1207/s15327957pspr0203_4",
+        "article-title": "HARKing: hypothesizing after the results are known",
+        "volume": "2",
+        "author": "Kerr",
+        "year": "1998",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "key": "bib84",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.51019",
+        "article-title": "Replication Study: A coding-independent function of gene and pseudogene mRNAs regulates tumour biology",
+        "volume": "9",
+        "author": "Kerwin",
+        "year": "2020",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib85",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.08245",
+        "article-title": "Registered Report: A coding-independent function of gene and pseudogene mRNAs regulates tumour biology",
+        "volume": "4",
+        "author": "Khan",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib86",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0007824",
+        "article-title": "Survey of the quality of experimental design, statistical analysis and reporting of research using animals",
+        "volume": "4",
+        "author": "Kilkenny",
+        "year": "2009",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "bib87",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.39944",
+        "article-title": "Replication study: Melanoma exosomes educate bone marrow progenitor cells toward a pro-metastatic phenotype through MET",
+        "volume": "7",
+        "author": "Kim",
+        "year": "2018",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib88",
+        "doi-asserted-by": "publisher",
+        "first-page": "142",
+        "DOI": "10.1027/1864-9335/a000178",
+        "article-title": "Investigating variation in replicability: A “Many Labs” replication project",
+        "volume": "45",
+        "author": "Klein",
+        "year": "2014",
+        "journal-title": "Social Psychology"
+      },
+      {
+        "key": "bib89",
+        "doi-asserted-by": "publisher",
+        "first-page": "443",
+        "DOI": "10.1177/2515245918810225",
+        "article-title": "Many Labs 2: Investigating variation in replicability across samples and settings",
+        "volume": "1",
+        "author": "Klein",
+        "year": "2018",
+        "journal-title": "Advances in Methods and Practices in Psychological Science"
+      },
+      {
+        "key": "bib90",
+        "doi-asserted-by": "publisher",
+        "first-page": "839",
+        "DOI": "10.1038/nature09586",
+        "article-title": "Impaired hydroxylation of 5-methylcytosine in myeloid cancers with mutant TET2",
+        "volume": "468",
+        "author": "Ko",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib91",
+        "doi-asserted-by": "publisher",
+        "first-page": "480",
+        "DOI": "10.1037/0033-2909.108.3.480",
+        "article-title": "The case for motivated reasoning",
+        "volume": "108",
+        "author": "Kunda",
+        "year": "1990",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "bib92",
+        "doi-asserted-by": "publisher",
+        "first-page": "187",
+        "DOI": "10.1038/nature11556",
+        "article-title": "A call for transparent reporting to optimize the predictive value of preclinical research",
+        "volume": "490",
+        "author": "Landis",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib93",
+        "doi-asserted-by": "publisher",
+        "first-page": "780",
+        "DOI": "10.1016/j.cell.2012.03.031",
+        "article-title": "Sequential application of anticancer drugs enhances cell death by rewiring apoptotic signaling networks",
+        "volume": "149",
+        "author": "Lee",
+        "year": "2012",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib94",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.07383",
+        "article-title": "Registered Report: Melanoma exosomes educate bone marrow progenitor cells toward a pro-metastatic phenotype through MET",
+        "volume": "5",
+        "author": "Lesnik",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib95",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.30274",
+        "article-title": "Replication Study: Transcriptional amplification in tumor cells with elevated c-Myc",
+        "volume": "7",
+        "author": "Lewis",
+        "year": "2018",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib96",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.06434",
+        "article-title": "Registered Report: The microRNA miR-34a inhibits prostate cancer stem cells and metastasis by directly repressing CD44",
+        "volume": "4",
+        "author": "Li",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib97",
+        "doi-asserted-by": "publisher",
+        "first-page": "56",
+        "DOI": "10.1016/j.cell.2012.08.026",
+        "article-title": "Transcriptional amplification in tumor cells with elevated c-Myc",
+        "volume": "151",
+        "author": "Lin",
+        "year": "2012",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib98",
+        "doi-asserted-by": "publisher",
+        "first-page": "211",
+        "DOI": "10.1038/nm.2284",
+        "article-title": "The microRNA miR-34a inhibits prostate cancer stem cells and metastasis by directly repressing CD44",
+        "volume": "17",
+        "author": "Liu",
+        "year": "2011",
+        "journal-title": "Nature Medicine"
+      },
+      {
+        "key": "bib99",
+        "doi-asserted-by": "publisher",
+        "first-page": "151",
+        "DOI": "10.1038/522151a",
+        "article-title": "Reproducibility: Use mouse biobanks or lose them",
+        "volume": "522",
+        "author": "Lloyd",
+        "year": "2015",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib100",
+        "doi-asserted-by": "publisher",
+        "first-page": "474",
+        "DOI": "10.1038/nature10860",
+        "article-title": "IDH mutation impairs histone demethylation and results in a block to cell differentiation",
+        "volume": "483",
+        "author": "Lu",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib101",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep03146",
+        "article-title": "The retraction penalty: Evidence from the Web of Science",
+        "volume": "3",
+        "author": "Lu",
+        "year": "2013",
+        "journal-title": "Scientific Reports"
+      },
+      {
+        "key": "bib102",
+        "doi-asserted-by": "publisher",
+        "first-page": "101",
+        "DOI": "10.1016/S0140-6736(13)62329-6",
+        "article-title": "Biomedical research: Increasing value, reducing waste",
+        "volume": "383",
+        "author": "Macleod",
+        "year": "2014",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "bib103",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1101/187245",
+        "article-title": "Findings of a Retrospective, Controlled Cohort Study of the Impact of a Change in Nature Journals’ Editorial Policy for Life Sciences Research on the Completeness of Reporting Study Design and Execution",
+        "volume-title": "bioRxiv",
+        "author": "Macleod",
+        "year": "2017"
+      },
+      {
+        "key": "bib104",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.2103238118",
+        "article-title": "The MDAR (Materials Design Analysis Reporting) Framework for transparent reporting in the life sciences",
+        "volume": "118",
+        "author": "Macleod",
+        "year": "2021",
+        "journal-title": "PNAS"
+      },
+      {
+        "key": "bib105",
+        "doi-asserted-by": "publisher",
+        "first-page": "127",
+        "DOI": "10.1007/s11948-014-9532-1",
+        "article-title": "The (lack of) impact of retraction on citation networks",
+        "volume": "21",
+        "author": "Madlock-Brown",
+        "year": "2015",
+        "journal-title": "Science and Engineering Ethics"
+      },
+      {
+        "key": "bib106",
+        "doi-asserted-by": "publisher",
+        "first-page": "161",
+        "DOI": "10.1007/BF01173636",
+        "article-title": "Publication prejudices: An experimental study of confirmatory bias in the peer review system",
+        "volume": "1",
+        "author": "Mahoney",
+        "year": "1977",
+        "journal-title": "Cognitive Therapy and Research"
+      },
+      {
+        "key": "bib107",
+        "doi-asserted-by": "publisher",
+        "first-page": "537",
+        "DOI": "10.1177/1745691612460688",
+        "article-title": "Replications in psychology research: How often do they really occur?",
+        "volume": "7",
+        "author": "Makel",
+        "year": "2012",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "bib108",
+        "doi-asserted-by": "publisher",
+        "first-page": "304",
+        "DOI": "10.3102/0013189X14545513",
+        "article-title": "Facts are more important than novelty: Replication in the education sciences",
+        "volume": "43",
+        "author": "Makel",
+        "year": "2014",
+        "journal-title": "Educational Researcher"
+      },
+      {
+        "key": "bib109",
+        "doi-asserted-by": "publisher",
+        "first-page": "85",
+        "DOI": "10.1038/nature10694",
+        "article-title": "Interactions between cancer stem cells and their niche govern metastatic colonization",
+        "volume": "481",
+        "author": "Malanchi",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib110",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.17584",
+        "article-title": "Replication Study: Coadministration of a tumor-penetrating peptide enhances the efficacy of cancer drugs",
+        "volume": "6",
+        "author": "Mantis",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib111",
+        "doi-asserted-by": "publisher",
+        "first-page": "1059",
+        "DOI": "10.1016/j.cell.2016.08.021",
+        "article-title": "A STAR Is born",
+        "volume": "166",
+        "author": "Marcus",
+        "year": "2016",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib112",
+        "doi-asserted-by": "publisher",
+        "first-page": "83",
+        "DOI": "10.1080/08109029208629515",
+        "article-title": "Scientific fraud and the power structure of science",
+        "volume": "10",
+        "author": "Martin",
+        "year": "1992",
+        "journal-title": "Prometheus"
+      },
+      {
+        "key": "bib113",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.16800",
+        "article-title": "How open science helps researchers succeed",
+        "volume": "5",
+        "author": "McKiernan",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib114",
+        "doi-asserted-by": "publisher",
+        "first-page": "1024",
+        "DOI": "10.1126/science.aad7048",
+        "article-title": "Liberating field science samples and data",
+        "volume": "351",
+        "author": "McNutt",
+        "year": "2016",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib115",
+        "doi-asserted-by": "publisher",
+        "first-page": "380",
+        "DOI": "10.1038/nature10602",
+        "article-title": "Reductive glutamine metabolism by IDH1 mediates lipogenesis under hypoxia",
+        "volume": "481",
+        "author": "Metallo",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib116",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/1741-7015-6-13",
+        "article-title": "Helping editors, peer reviewers and authors improve the clarity, completeness and transparency of reporting health research",
+        "volume": "6",
+        "author": "Moher",
+        "year": "2008",
+        "journal-title": "BMC Medicine"
+      },
+      {
+        "key": "bib117",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.1001195",
+        "article-title": "The Open Knowledge Foundation: open data means better science",
+        "volume": "9",
+        "author": "Molloy",
+        "year": "2011",
+        "journal-title": "PLOS Biology"
+      },
+      {
+        "key": "bib118",
+        "doi-asserted-by": "publisher",
+        "first-page": "181",
+        "DOI": "10.1038/ng.518",
+        "article-title": "Somatic mutations altering EZH2 (Tyr641) in follicular and diffuse large B-cell lymphomas of germinal-center origin",
+        "volume": "42",
+        "author": "Morin",
+        "year": "2010",
+        "journal-title": "Nature Genetics"
+      },
+      {
+        "key": "bib119",
+        "article-title": "Panton Principles, Principles for Open Data in Science",
+        "author": "Murray-Rust",
+        "year": "2010",
+        "unstructured": "Murray-Rust P, Neylon C, Pollock R, Wilbanks J. 2010. Panton Principles, Principles for Open Data in Science. http://pantonprinciples.org [Accessed August 5, 2021]."
+      },
+      {
+        "key": "bib120",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17226/25303",
+        "volume-title": "Reproducibility and Replicability in Science",
+        "author": "NAS",
+        "year": "2019"
+      },
+      {
+        "key": "bib121",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/496398a",
+        "article-title": "Announcement: Reducing our irreproducibility",
+        "volume": "496",
+        "author": "Nature",
+        "year": "2013",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib122",
+        "doi-asserted-by": "publisher",
+        "first-page": "973",
+        "DOI": "10.1038/nature09626",
+        "article-title": "Melanomas acquire resistance to B-RAF(V600E) inhibition by RTK or N-RAS upregulation",
+        "volume": "468",
+        "author": "Nazarian",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib123",
+        "doi-asserted-by": "publisher",
+        "first-page": "175",
+        "DOI": "10.1037/1089-2680.2.2.175",
+        "article-title": "Confirmation bias: A ubiquitous phenomenon in many guises",
+        "volume": "2",
+        "author": "Nickerson",
+        "year": "1998",
+        "journal-title": "Review of General Psychology"
+      },
+      {
+        "key": "bib124",
+        "doi-asserted-by": "publisher",
+        "first-page": "615",
+        "DOI": "10.1177/1745691612459058",
+        "article-title": "Scientific Utopia: II. Restructuring incentives and practices to promote truth over publishability",
+        "volume": "7",
+        "author": "Nosek",
+        "year": "2012",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "bib125",
+        "doi-asserted-by": "publisher",
+        "first-page": "137",
+        "DOI": "10.1027/1864-9335/a000192",
+        "article-title": "Registered Reports: A method to increase the credibility of published results",
+        "volume": "45",
+        "author": "Nosek",
+        "year": "2014",
+        "journal-title": "Social Psychology"
+      },
+      {
+        "key": "bib126",
+        "doi-asserted-by": "publisher",
+        "first-page": "1422",
+        "DOI": "10.1126/science.aab2374",
+        "article-title": "Promoting an open research culture",
+        "volume": "348",
+        "author": "Nosek",
+        "year": "2015",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib127",
+        "doi-asserted-by": "publisher",
+        "first-page": "2600",
+        "DOI": "10.1073/pnas.1708274114",
+        "article-title": "The preregistration revolution",
+        "volume": "115",
+        "author": "Nosek",
+        "year": "2018",
+        "journal-title": "PNAS"
+      },
+      {
+        "key": "bib128",
+        "article-title": "Preregistration Becoming the Norm in Psychological Science",
+        "author": "Nosek",
+        "year": "2018",
+        "unstructured": "Nosek BA, Lindsay DS. 2018. Preregistration Becoming the Norm in Psychological Science. https://www.psychologicalscience.org/observer/preregistration-becoming-the-norm-in-psychological-science [Accessed August 5, 2021]."
+      },
+      {
+        "key": "bib129",
+        "doi-asserted-by": "publisher",
+        "first-page": "815",
+        "DOI": "10.1016/j.tics.2019.07.009",
+        "article-title": "Preregistration Is hard, and worthwhile",
+        "volume": "23",
+        "author": "Nosek",
+        "year": "2019",
+        "journal-title": "Trends in Cognitive Sciences"
+      },
+      {
+        "key": "bib130",
+        "doi-asserted-by": "publisher",
+        "first-page": "518",
+        "DOI": "10.1038/d41586-020-02142-6",
+        "article-title": "The best time to argue about what a replication means? Before you do it",
+        "volume": "583",
+        "author": "Nosek",
+        "year": "2020",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib131",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.3000691",
+        "article-title": "What is replication?",
+        "volume": "18",
+        "author": "Nosek",
+        "year": "2020",
+        "journal-title": "PLOS Biology"
+      },
+      {
+        "key": "bib132",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aac4716",
+        "article-title": "Psychology Estimating the reproducibility of psychological science",
+        "volume": "349",
+        "author": "Open Science Collaboration",
+        "year": "2015",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib133",
+        "doi-asserted-by": "publisher",
+        "first-page": "197",
+        "DOI": "10.1038/nature10491",
+        "article-title": "An endogenous tumour-promoting ligand of the human aryl hydrocarbon receptor",
+        "volume": "478",
+        "author": "Opitz",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib134",
+        "doi-asserted-by": "publisher",
+        "first-page": "883",
+        "DOI": "10.1038/nm.2753",
+        "article-title": "Melanoma exosomes educate bone marrow progenitor cells toward a pro-metastatic phenotype through MET",
+        "volume": "18",
+        "author": "Peinado",
+        "year": "2012",
+        "journal-title": "Nature Medicine"
+      },
+      {
+        "key": "bib135",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1101/2021.11.30.470372",
+        "article-title": "Replication Study: RAF Inhibitors Prime Wild-Type RAF to Activate the MAPK Pathway and Enhance Growth",
+        "volume-title": "bioRxiv",
+        "author": "Pelech",
+        "year": "2021"
+      },
+      {
+        "key": "bib136",
+        "doi-asserted-by": "publisher",
+        "first-page": "423",
+        "DOI": "10.1038/507423a",
+        "article-title": "Preclinical research: Make mouse studies work",
+        "volume": "507",
+        "author": "Perrin",
+        "year": "2014",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib137",
+        "doi-asserted-by": "publisher",
+        "first-page": "1420",
+        "DOI": "10.1001/jama.1990.03440100140020",
+        "article-title": "The continued use of retracted, invalid scientific literature",
+        "volume": "263",
+        "author": "Pfeifer",
+        "year": "1990",
+        "journal-title": "JAMA"
+      },
+      {
+        "key": "bib138",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.12470",
+        "article-title": "Registered Report: Coding-independent regulation of the tumor suppressor PTEN by competing endogenous mRNAs",
+        "volume": "5",
+        "author": "Phelps",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib139",
+        "doi-asserted-by": "publisher",
+        "first-page": "190",
+        "DOI": "10.1038/nature10661",
+        "article-title": "A microRNA regulon that mediates endothelial recruitment and metastasis by cancer cells",
+        "volume": "481",
+        "author": "Png",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib140",
+        "doi-asserted-by": "publisher",
+        "first-page": "1033",
+        "DOI": "10.1038/nature09144",
+        "article-title": "A coding-independent function of gene and pseudogene mRNAs regulates tumour biology",
+        "volume": "465",
+        "author": "Poliseno",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib141",
+        "doi-asserted-by": "publisher",
+        "first-page": "346",
+        "DOI": "10.1038/nature10350",
+        "article-title": "Functional genomics reveal that the serine synthesis pathway is essential in breast cancer",
+        "volume": "476",
+        "author": "Possemato",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib142",
+        "doi-asserted-by": "publisher",
+        "first-page": "427",
+        "DOI": "10.1038/nature08902",
+        "article-title": "RAF inhibitors transactivate RAF dimers and ERK signalling in cells with wild-type BRAF",
+        "volume": "464",
+        "author": "Poulikakos",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib143",
+        "doi-asserted-by": "publisher",
+        "first-page": "100",
+        "DOI": "10.1038/nature10868",
+        "article-title": "Unresponsiveness of colon cancer to BRAF(V600E) inhibition through feedback activation of EGFR",
+        "volume": "483",
+        "author": "Prahallad",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib144",
+        "doi-asserted-by": "publisher",
+        "first-page": "19",
+        "DOI": "10.1146/annurev-criminol-032317-091849",
+        "article-title": "Replication in criminology and the social sciences",
+        "volume": "1",
+        "author": "Pridemore",
+        "year": "2018",
+        "journal-title": "Annual Review of Criminology"
+      },
+      {
+        "key": "bib145",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrd3439-c1",
+        "article-title": "Believe it or not: How much can we rely on published data on potential drug targets",
+        "volume": "10",
+        "author": "Prinz",
+        "year": "2011",
+        "journal-title": "Nature Reviews Drug Discovery"
+      },
+      {
+        "key": "bib146",
+        "volume-title": "Philosophical Papers: Mathematics, Matter, and Method",
+        "author": "Putnam",
+        "year": "1975"
+      },
+      {
+        "key": "bib147",
+        "doi-asserted-by": "publisher",
+        "first-page": "222",
+        "DOI": "10.1038/nature10138",
+        "article-title": "CCL2 recruits inflammatory monocytes to facilitate breast-tumour metastasis",
+        "volume": "475",
+        "author": "Qian",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib148",
+        "article-title": "R: A Language and Environment for Statistical Computing",
+        "author": "R Development Core Team",
+        "year": "2021",
+        "unstructured": "R Development Core Team. 2021. R: A Language and Environment for Statistical Computing. Vienna, Austria: R Foundation for Statistical Computing. https://www.R-project.org/."
+      },
+      {
+        "key": "bib149",
+        "doi-asserted-by": "publisher",
+        "first-page": "231",
+        "DOI": "10.1038/nature10167",
+        "article-title": "Selective killing of cancer cells by a small molecule targeting the stress response to ROS",
+        "volume": "475",
+        "author": "Raj",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib150",
+        "doi-asserted-by": "publisher",
+        "first-page": "1916",
+        "DOI": "10.1161/CIRCRESAHA.117.310628",
+        "article-title": "Methodological rigor in preclinical cardiovascular studies",
+        "volume": "120",
+        "author": "Ramirez",
+        "year": "2017",
+        "journal-title": "Circulation Research"
+      },
+      {
+        "key": "bib151",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.04105",
+        "article-title": "Registered Report: Senescence surveillance of pre-malignant hepatocytes limits liver cancer development",
+        "volume": "4",
+        "author": "Raouf",
+        "year": "2015",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib152",
+        "doi-asserted-by": "publisher",
+        "first-page": "190",
+        "DOI": "10.1038/d41586-020-00672-7",
+        "article-title": "A controlled trial for reproducibility",
+        "volume": "579",
+        "author": "Raphael",
+        "year": "2020",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib153",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.10012",
+        "article-title": "Registered Report: Fusobacterium nucleatum infection is prevalent in human colorectal carcinoma",
+        "volume": "5",
+        "author": "Repass",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib154",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.25801",
+        "article-title": "Replication Study: Fusobacterium nucleatum infection is prevalent in human colorectal carcinoma",
+        "volume": "7",
+        "author": "Repass",
+        "year": "2018",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib155",
+        "doi-asserted-by": "publisher",
+        "first-page": "824",
+        "DOI": "10.1038/nature09557",
+        "article-title": "Tumour vascularization via endothelial differentiation of glioblastoma stem-like cells",
+        "volume": "468",
+        "author": "Ricci-Vitiani",
+        "year": "2010",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib156",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.10860",
+        "article-title": "Registered Report: IDH mutation impairs histone demethylation and results in a block to cell differentiation",
+        "volume": "5",
+        "author": "Richarson",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib157",
+        "doi-asserted-by": "publisher",
+        "first-page": "638",
+        "DOI": "10.1037/0033-2909.86.3.638",
+        "article-title": "The file drawer problem and tolerance for null results",
+        "volume": "86",
+        "author": "Rosenthal",
+        "year": "1979",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "bib158",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/25152459211007467",
+        "article-title": "An excess of positive results: Comparing the standard psychology literature with Registered Reports",
+        "volume": "4",
+        "author": "Scheel",
+        "year": "2020",
+        "journal-title": "Advances in Methods and Practices in Psychological Science"
+      },
+      {
+        "key": "bib159",
+        "doi-asserted-by": "publisher",
+        "first-page": "730",
+        "DOI": "10.1126/science.1224676",
+        "article-title": "Lineage tracing reveals Lgr5+ stem cell activity in mouse intestinal adenomas",
+        "volume": "337",
+        "author": "Schepers",
+        "year": "2012",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib160",
+        "doi-asserted-by": "publisher",
+        "first-page": "90",
+        "DOI": "10.1037/a0015108",
+        "article-title": "Shall we really do it again? The powerful concept of replication is neglected in the social sciences",
+        "volume": "13",
+        "author": "Schmidt",
+        "year": "2009",
+        "journal-title": "Review of General Psychology"
+      },
+      {
+        "key": "bib161",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.3001107",
+        "article-title": "Assessment of transparency indicators across the biomedical literature: How open is open",
+        "volume": "19",
+        "author": "Serghiou",
+        "year": "2021",
+        "journal-title": "PLOS Biology"
+      },
+      {
+        "key": "bib162",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.25306",
+        "article-title": "Replication Study: Inhibition of BET recruitment to chromatin as an effective treatment for MLL-fusion leukaemia",
+        "volume": "6",
+        "author": "Shan",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib163",
+        "doi-asserted-by": "publisher",
+        "first-page": "69",
+        "DOI": "10.1016/j.cell.2010.02.027",
+        "article-title": "A chromatin-mediated reversible drug-tolerant state in cancer cell subpopulations",
+        "volume": "141",
+        "author": "Sharma",
+        "year": "2010",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib164",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.11566",
+        "article-title": "Registered Report: Diverse somatic mutation patterns and pathway alterations in human cancers",
+        "volume": "5",
+        "author": "Sharma",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib165",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.11414",
+        "article-title": "Registered Report: COT drives resistance to RAF inhibition through MAP kinase pathway reactivation",
+        "volume": "5",
+        "author": "Sharma",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib166",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.45120",
+        "article-title": "Replication Study: Biomechanical remodeling of the microenvironment by stromal caveolin-1 favors tumor invasion and metastasis",
+        "volume": "8",
+        "author": "Sheen",
+        "year": "2019",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib167",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.26030",
+        "article-title": "Replication Study: The common feature of leukemia-associated IDH1 and IDH2 mutations is a neomorphic enzyme activity converting alpha-ketoglutarate to 2-hydroxyglutarate",
+        "volume": "6",
+        "author": "Showalter",
+        "year": "2017",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib168",
+        "doi-asserted-by": "publisher",
+        "first-page": "1359",
+        "DOI": "10.1177/0956797611417632",
+        "article-title": "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant",
+        "volume": "22",
+        "author": "Simmons",
+        "year": "2011",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "bib169",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/scitranslmed.3001318",
+        "article-title": "Discovery and preclinical validation of drug indications using compendia of public gene expression data",
+        "volume": "3",
+        "author": "Sirota",
+        "year": "2011",
+        "journal-title": "Science Translational Medicine"
+      },
+      {
+        "key": "bib170",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rsos.160384",
+        "article-title": "The natural selection of bad science",
+        "volume": "3",
+        "author": "Smaldino",
+        "year": "2016",
+        "journal-title": "Royal Society Open Science"
+      },
+      {
+        "key": "bib171",
+        "doi-asserted-by": "publisher",
+        "first-page": "990",
+        "DOI": "10.1038/s41562-021-01142-4",
+        "article-title": "Initial evidence of research quality of registered reports compared with the standard publishing model",
+        "volume": "5",
+        "author": "Soderberg",
+        "year": "2021",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "bib172",
+        "doi-asserted-by": "publisher",
+        "first-page": "271",
+        "DOI": "10.1007/s11673-008-9113-6",
+        "article-title": "Exploring scientific misconduct: Isolated individuals, impure institutions, or an inevitable idiom of modern science",
+        "volume": "5",
+        "author": "Sovacool",
+        "year": "2008",
+        "journal-title": "Journal of Bioethical Inquiry"
+      },
+      {
+        "key": "bib173",
+        "doi-asserted-by": "publisher",
+        "first-page": "30",
+        "DOI": "10.1080/01621459.1959.10501497",
+        "article-title": "Publication decisions and their possible effects on inferences drawn from tests of significance—or vice versa",
+        "volume": "54",
+        "author": "Sterling",
+        "year": "1959",
+        "journal-title": "Journal of the American Statistical Association"
+      },
+      {
+        "key": "bib174",
+        "doi-asserted-by": "publisher",
+        "first-page": "108",
+        "DOI": "10.1080/00031305.1995.10476125",
+        "article-title": "Publication Decisions Revisited: The Effect of the Outcome of Statistical Tests on the Decision to Publish and Vice Versa",
+        "volume": "49",
+        "author": "Sterling",
+        "year": "1995",
+        "journal-title": "The American Statistician"
+      },
+      {
+        "key": "bib175",
+        "doi-asserted-by": "publisher",
+        "first-page": "597",
+        "DOI": "10.1016/j.expneurol.2011.06.017",
+        "article-title": "Replication and reproducibility in spinal cord injury research",
+        "volume": "233",
+        "author": "Steward",
+        "year": "2012",
+        "journal-title": "Experimental Neurology"
+      },
+      {
+        "key": "bib176",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0067111",
+        "article-title": "Toward reproducible computational research: An empirical analysis of data and code policy adoption by journals",
+        "volume": "8",
+        "author": "Stodden",
+        "year": "2013",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "bib177",
+        "doi-asserted-by": "publisher",
+        "first-page": "500",
+        "DOI": "10.1038/nature11183",
+        "article-title": "Tumour micro-environment elicits innate resistance to RAF inhibitors through HGF secretion",
+        "volume": "487",
+        "author": "Straussman",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib178",
+        "doi-asserted-by": "publisher",
+        "first-page": "1031",
+        "DOI": "10.1126/science.1183057",
+        "article-title": "Coadministration of a tumor-penetrating peptide enhances the efficacy of cancer drugs",
+        "volume": "328",
+        "author": "Sugahara",
+        "year": "2010",
+        "journal-title": "Science"
+      },
+      {
+        "key": "bib179",
+        "doi-asserted-by": "publisher",
+        "first-page": "370",
+        "DOI": "10.1016/j.cell.2011.09.041",
+        "article-title": "An extensive microRNA-mediated network of RNA-RNA interactions regulates established oncogenic pathways in glioblastoma",
+        "volume": "147",
+        "author": "Sumazin",
+        "year": "2011",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib180",
+        "doi-asserted-by": "publisher",
+        "first-page": "344",
+        "DOI": "10.1016/j.cell.2011.09.029",
+        "article-title": "Coding-independent regulation of the tumor suppressor PTEN by competing endogenous mRNAs",
+        "volume": "147",
+        "author": "Tay",
+        "year": "2011",
+        "journal-title": "Cell"
+      },
+      {
+        "key": "bib181",
+        "doi-asserted-by": "publisher",
+        "first-page": "103",
+        "DOI": "10.1007/s11121-011-0217-6",
+        "article-title": "Replication in prevention science",
+        "volume": "12",
+        "author": "Valentine",
+        "year": "2011",
+        "journal-title": "Prevention Science"
+      },
+      {
+        "key": "bib182",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmjos-2019-100051",
+        "article-title": "Publication rate in preclinical research: a plea for preregistration",
+        "volume": "4",
+        "author": "van der Naald",
+        "year": "2020",
+        "journal-title": "BMJ Open Science"
+      },
+      {
+        "key": "bib183",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.13620",
+        "article-title": "Registered Report: Systematic identification of genomic markers of drug sensitivity in cancer cells",
+        "volume": "5",
+        "author": "Vanden Heuvel",
+        "year": "2016",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib184",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.29747",
+        "article-title": "Replication Study: Systematic identification of genomic markers of drug sensitivity in cancer cells",
+        "volume": "7",
+        "author": "Vanden Heuvel",
+        "year": "2018",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib185",
+        "doi-asserted-by": "publisher",
+        "first-page": "468",
+        "DOI": "10.1038/ncb2048",
+        "article-title": "Wnt activity defines colon cancer stem cells and is regulated by the microenvironment",
+        "volume": "12",
+        "author": "Vermeulen",
+        "year": "2010",
+        "journal-title": "Nature Cell Biology"
+      },
+      {
+        "key": "bib186",
+        "doi-asserted-by": "publisher",
+        "first-page": "632",
+        "DOI": "10.1177/1745691612463078",
+        "article-title": "An agenda for purely confirmatory research",
+        "volume": "7",
+        "author": "Wagenmakers",
+        "year": "2012",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "bib187",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.56651",
+        "article-title": "Replication Study: Coding-independent regulation of the tumor suppressor PTEN by competing endogenous mRNAs",
+        "volume": "9",
+        "author": "Wang",
+        "year": "2020",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib188",
+        "doi-asserted-by": "publisher",
+        "first-page": "225",
+        "DOI": "10.1016/j.ccr.2010.01.020",
+        "article-title": "The common feature of leukemia-associated IDH1 and IDH2 mutations is a neomorphic enzyme activity converting alpha-ketoglutarate to 2-hydroxyglutarate",
+        "volume": "17",
+        "author": "Ward",
+        "year": "2010",
+        "journal-title": "Cancer Cell"
+      },
+      {
+        "key": "bib189",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/sdata.2016.18",
+        "article-title": "The FAIR Guiding Principles for scientific data management and stewardship",
+        "volume": "3",
+        "author": "Wilkinson",
+        "year": "2016",
+        "journal-title": "Scientific Data"
+      },
+      {
+        "key": "bib190",
+        "doi-asserted-by": "publisher",
+        "first-page": "6662",
+        "DOI": "10.1073/pnas.1121623109",
+        "article-title": "The CD47-signal regulatory protein alpha (SIRPa) interaction is a therapeutic target for human solid tumors",
+        "volume": "109",
+        "author": "Willingham",
+        "year": "2012",
+        "journal-title": "PNAS"
+      },
+      {
+        "key": "bib191",
+        "doi-asserted-by": "publisher",
+        "first-page": "505",
+        "DOI": "10.1038/nature11249",
+        "article-title": "Widespread potential for growth-factor-driven resistance to anticancer kinase inhibitors",
+        "volume": "487",
+        "author": "Wilson",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib192",
+        "article-title": "ACD Working Group on Enhancing Rigor, Transparency, and Translatability in Animal Research",
+        "author": "Wold",
+        "year": "2021",
+        "unstructured": "Wold B, Tabak LA, Ator N, Berro L, Bliss-Moreau E, Gonzalez-Villalobos RA, Hankenson C, Kiermer V, Mathis KW, Nusser S, Nuzzo R, Prager E, Ramirez FD, Svenson K, Berridge B, Brown P, Clayton J, Gordon JA, Lauer M, Wolinetz C. 2021. ACD Working Group on Enhancing Rigor, Transparency, and Translatability in Animal Research. https://www.acd.od.nih.gov/documents/presentations/06112021_ACD_WorkingGroup_FinalReport.pdf [Accessed August 5, 2021]."
+      },
+      {
+        "key": "bib193",
+        "doi-asserted-by": "publisher",
+        "first-page": "17",
+        "DOI": "10.1016/j.ccr.2010.12.014",
+        "article-title": "Oncometabolite 2-hydroxyglutarate is a competitive inhibitor of α-ketoglutarate-dependent dioxygenases",
+        "volume": "19",
+        "author": "Xu",
+        "year": "2011",
+        "journal-title": "Cancer Cell"
+      },
+      {
+        "key": "bib194",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7554/eLife.43511",
+        "article-title": "Replication Study: The microRNA miR-34a inhibits prostate cancer stem cells and metastasis by directly repressing CD44",
+        "volume": "8",
+        "author": "Yan",
+        "year": "2019",
+        "journal-title": "eLife"
+      },
+      {
+        "key": "bib195",
+        "doi-asserted-by": "publisher",
+        "first-page": "179",
+        "DOI": "10.1038/nature10371",
+        "article-title": "BRCA1 tumour suppression occurs via heterochromatin-mediated silencing",
+        "volume": "477",
+        "author": "Zhu",
+        "year": "2011",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "bib196",
+        "doi-asserted-by": "publisher",
+        "first-page": "524",
+        "DOI": "10.1038/nature10334",
+        "article-title": "RNAi screen identifies Brd4 as a therapeutic target in acute myeloid leukaemia",
+        "volume": "478",
+        "author": "Zuber",
+        "year": "2011",
+        "journal-title": "Nature"
+      }
+    ]
+  },
+  "plos_one": {
+    "doi": "10.1371/journal.pone.0171234",
+    "title": "Optimization of the photoelectrocatalytic oxidation of landfill leachate using copper and nitrate co-doped TiO2 (Ti) by response surface methodology",
+    "reference_count": 34,
+    "reference_list_len": 34,
+    "references": [
+      {
+        "issue": "1",
+        "key": "ref1",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1016/j.chemosphere.2004.09.026",
+        "article-title": "Electrodegradation of landfill leachate in a flow electrochemical reactor",
+        "volume": "58",
+        "author": "PB Moraes",
+        "year": "2005",
+        "journal-title": "Chemosphere"
+      },
+      {
+        "issue": "7",
+        "key": "ref2",
+        "doi-asserted-by": "crossref",
+        "first-page": "737",
+        "DOI": "10.1016/S0045-6535(03)00513-7",
+        "article-title": "Coagulation-flocculation pretreatment of sanitary landfill leachates",
+        "volume": "53",
+        "author": "AA Tatsi",
+        "year": "2003",
+        "journal-title": "Chemosphere"
+      },
+      {
+        "issue": "1–2",
+        "key": "ref3",
+        "doi-asserted-by": "crossref",
+        "first-page": "153",
+        "DOI": "10.1016/S0304-3894(02)00116-4",
+        "article-title": "Landfill leachate treatment by a coagulation-photooxidation process",
+        "volume": "95",
+        "author": "ZP Wang",
+        "year": "2002",
+        "journal-title": "Journal of hazardous materials"
+      },
+      {
+        "issue": "9",
+        "key": "ref4",
+        "doi-asserted-by": "crossref",
+        "first-page": "1458",
+        "DOI": "10.1016/j.chemosphere.2005.12.064",
+        "article-title": "Photochemically-assisted electrochemical degradation of landfill leachate",
+        "volume": "64",
+        "author": "E Tauchert",
+        "year": "2006",
+        "journal-title": "Chemosphere"
+      },
+      {
+        "issue": "4",
+        "key": "ref5",
+        "doi-asserted-by": "crossref",
+        "first-page": "1354",
+        "DOI": "10.1016/j.wasman.2008.10.006",
+        "article-title": "Pilot study on the advanced treatment of landfill leachate using a combined coagulation, fenton oxidation and biological aerated filter process",
+        "volume": "29",
+        "author": "X Wang",
+        "year": "2009",
+        "journal-title": "Waste management"
+      },
+      {
+        "issue": "7",
+        "key": "ref6",
+        "doi-asserted-by": "crossref",
+        "first-page": "997",
+        "DOI": "10.1016/j.chemosphere.2003.10.006",
+        "article-title": "Treatment of landfill leachate by ozone-based advanced oxidation processes",
+        "volume": "54",
+        "author": "JJ Wu",
+        "year": "2004",
+        "journal-title": "Chemosphere"
+      },
+      {
+        "issue": "12",
+        "key": "ref7",
+        "doi-asserted-by": "crossref",
+        "first-page": "980",
+        "DOI": "10.1007/s10008-005-0043-5",
+        "article-title": "Photoelectrochemical oxidation behavior of organic substances on TiO<sub>2</sub> thin-film electrodes",
+        "volume": "10",
+        "author": "MC Li",
+        "year": "2006",
+        "journal-title": "Journal Of Solid State Electrochemistry"
+      },
+      {
+        "issue": "18",
+        "key": "ref8",
+        "doi-asserted-by": "crossref",
+        "first-page": "3599",
+        "DOI": "10.1021/j100215a021",
+        "article-title": "Photocurrent enhancement via trapping of photogenerated electrons of TiO<sub>2</sub> particles",
+        "volume": "86",
+        "author": "MD Ward",
+        "year": "1982",
+        "journal-title": "Journal of Physical Chemistry"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "crossref",
+        "first-page": "138",
+        "DOI": "10.1016/j.cej.2013.03.085",
+        "article-title": "Dual slant-placed electrodes thin-film photocatalytic reactor: enhanced dye degradation efficiency by self-generated electric field",
+        "volume": "225",
+        "author": "X Yunlan",
+        "year": "2013",
+        "journal-title": "Chemical Engineering Journal"
+      },
+      {
+        "issue": "3",
+        "key": "ref10",
+        "doi-asserted-by": "crossref",
+        "first-page": "284",
+        "DOI": "10.1080/00401706.1996.10484509",
+        "article-title": "Response Surface Methodology: Process and Product Optimization Using Designed Experiments",
+        "volume": "38",
+        "author": "RF Gunst",
+        "year": "2002",
+        "journal-title": "Technometrics"
+      },
+      {
+        "key": "ref11",
+        "article-title": "Response surface methodology: process and product optimization using designed experiments",
+        "author": "RH Myers",
+        "year": "2009"
+      },
+      {
+        "issue": "2–3",
+        "key": "ref12",
+        "doi-asserted-by": "crossref",
+        "first-page": "650",
+        "DOI": "10.1016/j.jhazmat.2008.07.090",
+        "article-title": "Application of response surface methodology (RSM) to optimize, coagulation-flocculation treatment of leachate using poly-aluminum chloride (PAC) and alum",
+        "volume": "163",
+        "author": "S Ghafari",
+        "year": "2009",
+        "journal-title": "Journal of hazardous materials"
+      },
+      {
+        "issue": "5",
+        "key": "ref13",
+        "doi-asserted-by": "crossref",
+        "first-page": "965",
+        "DOI": "10.1016/j.talanta.2008.05.019",
+        "article-title": "Response surface methodology (RSM) as a tool for optimization in analytical chemistry",
+        "volume": "76",
+        "author": "MA Bezerra",
+        "year": "2008",
+        "journal-title": "Talanta"
+      },
+      {
+        "issue": "1",
+        "key": "ref14",
+        "doi-asserted-by": "crossref",
+        "first-page": "66",
+        "DOI": "10.1016/j.jenvman.2005.08.014",
+        "article-title": "Optimization of Fenton&apos;s oxidation of chemical laboratory wastewaters using the response surface methodology",
+        "volume": "80",
+        "author": "CT Benatti",
+        "year": "2006",
+        "journal-title": "Journal of environmental management"
+      },
+      {
+        "issue": "1",
+        "key": "ref15",
+        "doi-asserted-by": "crossref",
+        "first-page": "193",
+        "DOI": "10.1016/j.jhazmat.2010.09.018",
+        "article-title": "Multivariate analysis of anionic, cationic and nonionic textile surfactant degradation with the H<sub>2</sub>O<sub>2</sub>/UV-C process by using the capabilities of response surface methodology",
+        "volume": "185",
+        "author": "T Olmez-Hanci",
+        "year": "2011",
+        "journal-title": "Journal of hazardous materials"
+      },
+      {
+        "issue": "1–2",
+        "key": "ref16",
+        "doi-asserted-by": "crossref",
+        "first-page": "208",
+        "DOI": "10.1016/j.apcatb.2010.02.023",
+        "article-title": "Photo-Fenton-like treatment of the commercially important H-acid: Process optimization by factorial design and effects of photocatalytic treatment on activated sludge inhibition",
+        "volume": "96",
+        "author": "I Arslan-Alaton",
+        "year": "2010",
+        "journal-title": "Applied Catalysis B-Environmental"
+      },
+      {
+        "issue": "3",
+        "key": "ref17",
+        "doi-asserted-by": "crossref",
+        "first-page": "533",
+        "DOI": "10.1016/j.dyepig.2006.06.041",
+        "article-title": "Photocatalytic degradation of azo dye (Reactive Red 120) in TiO<sub>2</sub> /UV system: Optimization and modeling using a response surface methodology (RSM) based on the central composite design",
+        "volume": "75",
+        "author": "I-H Cho",
+        "year": "2007",
+        "journal-title": "Dyes and Pigments"
+      },
+      {
+        "issue": "1–3",
+        "key": "ref18",
+        "doi-asserted-by": "crossref",
+        "first-page": "173",
+        "DOI": "10.1016/j.cej.2005.07.012",
+        "article-title": "Optimal decolorization efficiency of Reactive Red 239 by UV/ TiO<sub>2</sub> photocatalytic process coupled with response surface methodology",
+        "volume": "112",
+        "author": "H-L Liu",
+        "year": "2005",
+        "journal-title": "Chemical Engineering Journal"
+      },
+      {
+        "issue": "1–2",
+        "key": "ref19",
+        "doi-asserted-by": "crossref",
+        "first-page": "100",
+        "DOI": "10.1016/j.cattod.2008.12.031",
+        "article-title": "Photocatalytic oxidation of the antibiotic tetracycline on TiO<sub>2</sub> and ZnO suspensions",
+        "volume": "144",
+        "author": "RA Palominos",
+        "year": "2009",
+        "journal-title": "Catalysis Today"
+      },
+      {
+        "issue": "1",
+        "key": "ref20",
+        "doi-asserted-by": "crossref",
+        "first-page": "15",
+        "DOI": "10.1016/j.cej.2008.11.039",
+        "article-title": "Using the Box-Benkhen technique to statistically model phenol photocatalytic degradation by titanium dioxide nanoparticles",
+        "volume": "150",
+        "author": "S Ray",
+        "year": "2009",
+        "journal-title": "Chemical Engineering Journal"
+      },
+      {
+        "issue": "1–3",
+        "key": "ref21",
+        "doi-asserted-by": "crossref",
+        "first-page": "33",
+        "DOI": "10.1016/j.jhazmat.2009.10.050",
+        "article-title": "Photocatalytic degradation using design of experiments: A review and example of the Congo red degradation",
+        "volume": "175",
+        "author": "VA Sakkas",
+        "year": "2010",
+        "journal-title": "Journal of hazardous materials"
+      },
+      {
+        "issue": "1–3",
+        "key": "ref22",
+        "doi-asserted-by": "crossref",
+        "first-page": "18",
+        "DOI": "10.1016/j.cej.2007.10.003",
+        "article-title": "Response surface optimization of the photocatalytic decolorization of a simulated dyestuff effluent",
+        "volume": "141",
+        "author": "MS Secula",
+        "year": "2008",
+        "journal-title": "Chemical Engineering Journal"
+      },
+      {
+        "issue": "8",
+        "key": "ref23",
+        "doi-asserted-by": "crossref",
+        "first-page": "1281",
+        "DOI": "10.1016/S1001-0742(09)60251-5",
+        "article-title": "Optimization of parameters on photocatalytic degradation of chloramphenicol using TiO<sub>2</sub> as photocatalyist by response surface methodology",
+        "volume": "22",
+        "author": "J Zhang",
+        "year": "2010",
+        "journal-title": "Journal of Environmental Sciences"
+      },
+      {
+        "issue": "1–3",
+        "key": "ref24",
+        "doi-asserted-by": "crossref",
+        "first-page": "18",
+        "DOI": "10.1016/j.cej.2007.10.003",
+        "article-title": "Response surface optimization of the photocatalytic decolorization of a simulated dyestuff effluent",
+        "volume": "141",
+        "author": "MS Secula",
+        "year": "2008",
+        "journal-title": "Chemical Engineering Journal"
+      },
+      {
+        "issue": "8",
+        "key": "ref25",
+        "doi-asserted-by": "crossref",
+        "first-page": "1281",
+        "DOI": "10.1016/S1001-0742(09)60251-5",
+        "article-title": "Optimization of parameters on photocatalytic degradation of chloramphenicol using TiO<sub>2</sub> as photocatalyist by response surface methodology",
+        "volume": "22",
+        "author": "JW Zhang",
+        "year": "2010",
+        "journal-title": "Journal Of Environmental Sciences"
+      },
+      {
+        "issue": "1",
+        "key": "ref26",
+        "doi-asserted-by": "crossref",
+        "first-page": "26",
+        "DOI": "10.1016/j.jphotochem.2011.09.021",
+        "article-title": "Response surface methodological approach for the assessment of the photocatalytic degradation of NOM",
+        "volume": "225",
+        "author": "NB Parilti",
+        "year": "2011",
+        "journal-title": "Journal Of Photochemistry And Photobiology a-Chemistry"
+      },
+      {
+        "key": "ref27",
+        "article-title": "Experimental design in biotechnology",
+        "author": "PD Haaland",
+        "year": "1989"
+      },
+      {
+        "issue": "1",
+        "key": "ref28",
+        "doi-asserted-by": "crossref",
+        "first-page": "281",
+        "DOI": "10.1016/j.jhazmat.2008.03.118",
+        "article-title": "Determination of optimum operating conditions of carmine decoloration by UV/H<sub>2</sub>O<sub>2</sub> using response surface methodology",
+        "volume": "161",
+        "author": "BK Koerbahti",
+        "year": "2009",
+        "journal-title": "Journal of hazardous materials"
+      },
+      {
+        "issue": "12",
+        "key": "ref29",
+        "first-page": "857",
+        "article-title": "Product excellence through design of experiments",
+        "volume": "32",
+        "author": "A Joglekar",
+        "year": "1987",
+        "journal-title": "Cereal Foods World"
+      },
+      {
+        "key": "ref30",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1002/0471458503",
+        "article-title": "Statistical design and analysis of experiments: with applications to engineering and science",
+        "author": "RL Mason",
+        "year": "2003"
+      },
+      {
+        "issue": "2",
+        "key": "ref31",
+        "doi-asserted-by": "crossref",
+        "first-page": "203",
+        "DOI": "10.1016/S0032-9592(03)00064-5",
+        "article-title": "Statistical media optimization and alkaline protease production from Bacillus mojavensis in a bioreactor",
+        "volume": "39",
+        "author": "QK Beg",
+        "year": "2003",
+        "journal-title": "Process Biochemistry"
+      },
+      {
+        "issue": "6",
+        "key": "ref32",
+        "doi-asserted-by": "crossref",
+        "first-page": "1429",
+        "DOI": "10.1016/S0043-1354(01)00367-0",
+        "article-title": "Occurrence of phthalates and bisphenol A and F in the environment",
+        "volume": "36",
+        "author": "H Fromme",
+        "year": "2002",
+        "journal-title": "Water research"
+      },
+      {
+        "issue": "23",
+        "key": "ref33",
+        "doi-asserted-by": "crossref",
+        "first-page": "5664",
+        "DOI": "10.1016/j.biortech.2009.06.039",
+        "article-title": "Comparison on the removal of phthalic acid diesters in a bioreactor landfill and a conventional landfill",
+        "volume": "100",
+        "author": "C-r Fang",
+        "year": "2009",
+        "journal-title": "Bioresource technology"
+      },
+      {
+        "issue": "2",
+        "key": "ref34",
+        "doi-asserted-by": "crossref",
+        "first-page": "253",
+        "DOI": "10.1016/S0003-2670(00)00828-X",
+        "article-title": "Characterisation of organic pollutants in textile wastewaters and landfill leachate by using toxicity-based fractionation methods followed by liquid and gas chromatography coupled to mass spectrometric detection",
+        "volume": "426",
+        "author": "M Castillo",
+        "year": "2001",
+        "journal-title": "Analytica Chimica Acta"
+      }
+    ]
+  },
+  "frontiers_psych": {
+    "doi": "10.3389/fpsyg.2020.00001",
+    "title": "Left Amygdala Regulates the Cerebral Reading Network During Fast Emotion Word Processing",
+    "reference_count": 89,
+    "reference_list_len": 89,
+    "references": [
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "first-page": "372",
+        "DOI": "10.3758/s13415-011-0034-1",
+        "article-title": "Processing the emotions in words: the complementary contributions of the left and right hemispheres",
+        "volume": "11",
+        "author": "Abbassi",
+        "year": "2011",
+        "journal-title": "Cogn. Affect. Behav. Neurosci."
+      },
+      {
+        "key": "ref2",
+        "volume-title": "Nihongo-no goitokusei [lexical properties of Japanese]",
+        "author": "Amano",
+        "year": "2000"
+      },
+      {
+        "key": "ref3",
+        "doi-asserted-by": "publisher",
+        "first-page": "1635",
+        "DOI": "10.1098/rspb.2008.1744",
+        "article-title": "Orienting to threat: faster localization of fearful facial expressions and body postures revealed by saccadic eye movements",
+        "volume": "276",
+        "author": "Bannerman",
+        "year": "2009",
+        "journal-title": "Proc. Biol. Sci."
+      },
+      {
+        "key": "ref4",
+        "doi-asserted-by": "publisher",
+        "first-page": "20150355",
+        "DOI": "10.1098/rstb.2015.0355",
+        "article-title": "Repetition suppression: a means to index neural representations using BOLD?",
+        "volume": "371",
+        "author": "Barron",
+        "year": "2016",
+        "journal-title": "Philos. Trans. R. Soc. Lond. Ser. B Biol. Sci."
+      },
+      {
+        "key": "ref5",
+        "doi-asserted-by": "publisher",
+        "first-page": "26",
+        "DOI": "10.1162/jocn.1994.6.1.26",
+        "article-title": "Summation priming and coarse semantic coding in the right hemisphere",
+        "volume": "6",
+        "author": "Beeman",
+        "year": "1994",
+        "journal-title": "J. Cogn. Neurosci."
+      },
+      {
+        "key": "ref6",
+        "doi-asserted-by": "publisher",
+        "first-page": "240",
+        "DOI": "10.1016/j.neuroimage.2017.04.020",
+        "article-title": "Convergence of semantics and emotional expression within the IFG pars orbitalis",
+        "volume": "156",
+        "author": "Belyk",
+        "year": "2017",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "publisher",
+        "first-page": "92",
+        "DOI": "10.1002/hbm.20124",
+        "article-title": "Cross-cultural effect on the brain revisited: universal structures plus writing system variation",
+        "volume": "25",
+        "author": "Bolger",
+        "year": "2005",
+        "journal-title": "Hum. Brain Mapp."
+      },
+      {
+        "key": "ref8",
+        "doi-asserted-by": "publisher",
+        "first-page": "178",
+        "DOI": "10.1016/j.neubiorev.2017.04.021",
+        "article-title": "Right brain, left brain in depressive disorders: clinical and theoretical implications of behavioral, electrophysiological and neuroimaging findings",
+        "volume": "78",
+        "author": "Bruder",
+        "year": "2017",
+        "journal-title": "Neurosci. Biobehav. Rev."
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "first-page": "44",
+        "DOI": "10.1016/j.neuropsychologia.2017.10.009",
+        "article-title": "Affective blindsight relies on low spatial frequencies",
+        "volume": "128",
+        "author": "Burra",
+        "year": "2019",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "first-page": "2093",
+        "DOI": "10.1093/brain/awg203",
+        "article-title": "Occipito-temporal connections in the human brain",
+        "volume": "126",
+        "author": "Catani",
+        "year": "2003",
+        "journal-title": "Brain"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "publisher",
+        "first-page": "211",
+        "DOI": "10.1016/j.bandl.2011.12.007",
+        "article-title": "Neural correlates of written emotion word processing: a review of recent electrophysiological and hemodynamic neuroimaging studies",
+        "volume": "122",
+        "author": "Citron",
+        "year": "2012",
+        "journal-title": "Brain Lang."
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "first-page": "313",
+        "DOI": "10.1017/S0142716412000409",
+        "article-title": "How are affective word ratings related to lexico-semantic properties? Evidence from the Sussex affective word list (SAWL)",
+        "volume": "35",
+        "author": "Citron",
+        "year": "2014",
+        "journal-title": "Appl. Psycholinguist."
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "publisher",
+        "first-page": "291",
+        "DOI": "10.1093/brain/123.2.291",
+        "article-title": "The visual word form area: spatial and temporal characterization of an initial stage of reading in normal subjects and posterior split-brain patients",
+        "volume": "123",
+        "author": "Cohen",
+        "year": "2000",
+        "journal-title": "Brain"
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "publisher",
+        "first-page": "204",
+        "DOI": "10.1037/0033-295X.108.1.204",
+        "article-title": "DRC: a dual route cascaded model of visual word recognition and reading aloud",
+        "volume": "108",
+        "author": "Coltheart",
+        "year": "2001",
+        "journal-title": "Psychol. Rev."
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "first-page": "2235",
+        "DOI": "10.1093/cercor/bhs211",
+        "article-title": "Concurrent repetition enhancement and suppression responses in extrastriate visual cortex",
+        "volume": "23",
+        "author": "de Gardelle",
+        "year": "2013",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "first-page": "204",
+        "DOI": "10.1016/j.tics.2006.03.007",
+        "article-title": "Conscious, preconscious, and subliminal processing: a testable taxonomy",
+        "volume": "10",
+        "author": "Dehaene",
+        "year": "2006",
+        "journal-title": "Trends Cogn. Sci."
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "publisher",
+        "first-page": "384",
+        "DOI": "10.1016/j.neuron.2007.10.004",
+        "article-title": "Cultural recycling of cortical maps",
+        "volume": "56",
+        "author": "Dehaene",
+        "year": "2007",
+        "journal-title": "Neuron"
+      },
+      {
+        "key": "ref18",
+        "doi-asserted-by": "publisher",
+        "first-page": "335",
+        "DOI": "10.1016/j.tics.2005.05.004",
+        "article-title": "The neural code for written words: a proposal",
+        "volume": "9",
+        "author": "Dehaene",
+        "year": "2005",
+        "journal-title": "Trends Cogn. Sci."
+      },
+      {
+        "key": "ref19",
+        "doi-asserted-by": "publisher",
+        "first-page": "397",
+        "DOI": "10.1016/j.neuron.2006.10.018",
+        "article-title": "Can one suppress subliminal words?",
+        "volume": "52",
+        "author": "Dehaene",
+        "year": "2006",
+        "journal-title": "Neuron"
+      },
+      {
+        "key": "ref20",
+        "doi-asserted-by": "publisher",
+        "first-page": "1359",
+        "DOI": "10.1126/science.1194140",
+        "article-title": "How learning to read changes the cortical networks for vision and language",
+        "volume": "330",
+        "author": "Dehaene",
+        "year": "2010",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref21",
+        "doi-asserted-by": "publisher",
+        "first-page": "693",
+        "DOI": "10.1038/nrn4044",
+        "article-title": "The neural bases of emotion regulation",
+        "volume": "16",
+        "author": "Etkin",
+        "year": "2015",
+        "journal-title": "Nat. Rev. Neurosci."
+      },
+      {
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "first-page": "415",
+        "DOI": "10.1016/0028-3932(91)90028-7",
+        "article-title": "The effects of word length and emotionality on hemispheric contribution to lexical decision",
+        "volume": "29",
+        "author": "Eviatar",
+        "year": "1991",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "publisher",
+        "first-page": "2400",
+        "DOI": "10.1093/cercor/bhl148",
+        "article-title": "Effective connectivity within the distributed cortical network for face perception",
+        "volume": "17",
+        "author": "Fairhall",
+        "year": "2007",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref24",
+        "first-page": "3",
+        "article-title": "The mechanics of masked priming",
+        "volume-title": "Masked priming: State of the art",
+        "author": "Forster",
+        "year": "2003"
+      },
+      {
+        "key": "ref25",
+        "doi-asserted-by": "publisher",
+        "first-page": "218",
+        "DOI": "10.1006/nimg.1997.0291",
+        "article-title": "Psychophysiological and modulatory interactions in neuroimaging",
+        "volume": "6",
+        "author": "Friston",
+        "year": "1997",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "publisher",
+        "first-page": "7524",
+        "DOI": "10.1073/pnas.0600584103",
+        "article-title": "Nonconscious semantic processing of emotional words modulates conscious access",
+        "volume": "103",
+        "author": "Gaillard",
+        "year": "2006",
+        "journal-title": "Proc. Natl. Acad. Sci. USA"
+      },
+      {
+        "key": "ref27",
+        "doi-asserted-by": "publisher",
+        "first-page": "205",
+        "DOI": "10.1016/j.neuropsychologia.2011.12.005",
+        "article-title": "Unconscious processing of emotions and the right hemisphere",
+        "volume": "50",
+        "author": "Gainotti",
+        "year": "2012",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref28",
+        "doi-asserted-by": "publisher",
+        "first-page": "309",
+        "DOI": "10.1016/j.neuroimage.2014.07.047",
+        "article-title": "Subcortical amygdala pathways enable rapid face processing",
+        "volume": "102",
+        "author": "Garvert",
+        "year": "2014",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref29",
+        "doi-asserted-by": "publisher",
+        "first-page": "287",
+        "DOI": "10.1002/dys.1535",
+        "article-title": "Prosodic similarity effects in short-term memory in developmental dyslexia",
+        "volume": "22",
+        "author": "Goswami",
+        "year": "2016",
+        "journal-title": "Dyslexia"
+      },
+      {
+        "key": "ref30",
+        "doi-asserted-by": "publisher",
+        "first-page": "1699",
+        "DOI": "10.1126/science.273.5282.1699",
+        "article-title": "Three cognitive markers of unconscious semantic activation",
+        "volume": "273",
+        "author": "Greenwald",
+        "year": "1996",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref31",
+        "doi-asserted-by": "publisher",
+        "first-page": "2353",
+        "DOI": "10.1093/cercor/bhw026",
+        "article-title": "Somatotopic semantic priming and prediction in the motor system",
+        "volume": "26",
+        "author": "Grisoni",
+        "year": "2016",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref32",
+        "doi-asserted-by": "publisher",
+        "first-page": "1564",
+        "DOI": "10.1093/cercor/bhr226",
+        "article-title": "White-matter connectivity between face-responsive regions in the human brain",
+        "volume": "22",
+        "author": "Gschwind",
+        "year": "2012",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref33",
+        "doi-asserted-by": "publisher",
+        "first-page": "15",
+        "DOI": "10.1097/00001756-200201210-00008",
+        "article-title": "Positive and negative emotional verbal stimuli elicit activity in the left amygdala",
+        "volume": "13",
+        "author": "Hamann",
+        "year": "2002",
+        "journal-title": "Neuroreport"
+      },
+      {
+        "key": "ref34",
+        "doi-asserted-by": "publisher",
+        "first-page": "1576",
+        "DOI": "10.1016/S0028-3932(00)00072-5",
+        "article-title": "Transient interference of right hemispheric function due to automatic emotional processing",
+        "volume": "38",
+        "author": "Hartikainen",
+        "year": "2000",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref35",
+        "doi-asserted-by": "publisher",
+        "first-page": "174",
+        "DOI": "10.1016/j.cortex.2015.09.012",
+        "article-title": "Repetition suppression to faces in the fusiform face area: a personal and dynamic journey",
+        "volume": "80",
+        "author": "Henson",
+        "year": "2016",
+        "journal-title": "Cortex"
+      },
+      {
+        "key": "ref36",
+        "doi-asserted-by": "publisher",
+        "first-page": "263",
+        "DOI": "10.1016/S0028-3932(02)00159-8",
+        "article-title": "Neural response suppression, haemodynamic repetition effects, and behavioural priming",
+        "volume": "41",
+        "author": "Henson",
+        "year": "2003",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref37",
+        "doi-asserted-by": "publisher",
+        "first-page": "35",
+        "DOI": "10.1093/scan/nsn027",
+        "article-title": "Amygdala activation during reading of emotional adjectives--an advantage for pleasant content",
+        "volume": "4",
+        "author": "Herbert",
+        "year": "2009",
+        "journal-title": "Soc. Cogn. Affect. Neurosci."
+      },
+      {
+        "key": "ref38",
+        "doi-asserted-by": "publisher",
+        "first-page": "110",
+        "DOI": "10.3758/CABN.6.2.110",
+        "article-title": "Processing emotional pictures and words: effects of valence and arousal",
+        "volume": "6",
+        "author": "Kensinger",
+        "year": "2006",
+        "journal-title": "Cogn. Affect. Behav. Neurosci."
+      },
+      {
+        "key": "ref39",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1348/000711001159357",
+        "article-title": "The analysis of repeated measures designs: a review",
+        "volume": "54",
+        "author": "Keselman",
+        "year": "2001",
+        "journal-title": "Br. J. Math. Stat. Psychol."
+      },
+      {
+        "key": "ref40",
+        "doi-asserted-by": "publisher",
+        "first-page": "147",
+        "DOI": "10.1016/S0079-6123(06)56008-X",
+        "article-title": "Emotional and semantic networks in visual word processing: insights from ERP studies",
+        "volume": "156",
+        "author": "Kissler",
+        "year": "2006",
+        "journal-title": "Prog. Brain Res."
+      },
+      {
+        "key": "ref41",
+        "doi-asserted-by": "publisher",
+        "first-page": "1715",
+        "DOI": "10.1093/cercor/bht350",
+        "article-title": "Early activity in Broca’s area during reading reflects fast access to articulatory codes from print",
+        "volume": "25",
+        "author": "Klein",
+        "year": "2015",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref42",
+        "doi-asserted-by": "publisher",
+        "first-page": "86",
+        "DOI": "10.1016/j.actpsy.2019.05.005",
+        "article-title": "The effects of reading rate, accuracy and prosody on second grade students’ oral retelling",
+        "volume": "197",
+        "author": "Kocaarslan",
+        "year": "2019",
+        "journal-title": "Acta Psychol."
+      },
+      {
+        "key": "ref43",
+        "doi-asserted-by": "publisher",
+        "first-page": "184",
+        "DOI": "10.1177/0956797610396226",
+        "article-title": "Preference is biased by crowded facial expressions",
+        "volume": "22",
+        "author": "Kouider",
+        "year": "2011",
+        "journal-title": "Psychol. Sci."
+      },
+      {
+        "key": "ref44",
+        "doi-asserted-by": "publisher",
+        "first-page": "857",
+        "DOI": "10.1098/rstb.2007.2093",
+        "article-title": "Levels of processing during non-conscious perception: a critical review of visual masking",
+        "volume": "362",
+        "author": "Kouider",
+        "year": "2007",
+        "journal-title": "Philos. Trans. R. Soc. Lond. Ser. B Biol. Sci."
+      },
+      {
+        "key": "ref45",
+        "doi-asserted-by": "publisher",
+        "first-page": "2019",
+        "DOI": "10.1093/cercor/bhl110",
+        "article-title": "Cerebral bases of subliminal and supraliminal priming during reading",
+        "volume": "17",
+        "author": "Kouider",
+        "year": "2007",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref46",
+        "doi-asserted-by": "publisher",
+        "first-page": "473",
+        "DOI": "10.1016/j.cognition.2009.06.007",
+        "article-title": "Emotion words, regardless of polarity, have a processing advantage over neutral words",
+        "volume": "112",
+        "author": "Kousta",
+        "year": "2009",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "ref47",
+        "doi-asserted-by": "publisher",
+        "first-page": "823",
+        "DOI": "10.1016/S0010-9452(08)70424-6",
+        "article-title": "Emotional words: what’s so different from just words?",
+        "volume": "42",
+        "author": "Landis",
+        "year": "2006",
+        "journal-title": "Cortex"
+      },
+      {
+        "key": "ref48",
+        "doi-asserted-by": "publisher",
+        "first-page": "742",
+        "DOI": "10.1093/cercor/bhk024",
+        "article-title": "Neural correlates of processing valence and arousal in affective words",
+        "volume": "17",
+        "author": "Lewis",
+        "year": "2007",
+        "journal-title": "Cereb. Cortex"
+      },
+      {
+        "key": "ref49",
+        "doi-asserted-by": "publisher",
+        "first-page": "1118",
+        "DOI": "10.1016/j.cub.2009.05.021",
+        "article-title": "Capture of attention to threatening stimuli without perceptual awareness",
+        "volume": "19",
+        "author": "Lin",
+        "year": "2009",
+        "journal-title": "Curr. Biol."
+      },
+      {
+        "key": "ref50",
+        "doi-asserted-by": "publisher",
+        "first-page": "3864",
+        "DOI": "10.1523/JNEUROSCI.3525-16.2017",
+        "article-title": "A rapid subcortical amygdala route for faces irrespective of spatial frequency and emotion",
+        "volume": "37",
+        "author": "McFadyen",
+        "year": "2017",
+        "journal-title": "J. Neurosci."
+      },
+      {
+        "key": "ref51",
+        "doi-asserted-by": "publisher",
+        "first-page": "262",
+        "DOI": "10.1016/j.cortex.2015.10.021",
+        "article-title": "Movement priming of EEG/MEG brain responses for action-words characterizes the link between language and action",
+        "volume": "74",
+        "author": "Mollo",
+        "year": "2016",
+        "journal-title": "Cortex"
+      },
+      {
+        "key": "ref52",
+        "first-page": "1002",
+        "article-title": "Conservative sample size determination for repeated measures analysis of covariance",
+        "volume": "1",
+        "author": "Morgan",
+        "year": "2013",
+        "journal-title": "Ann. Biom. Biostat."
+      },
+      {
+        "key": "ref53",
+        "doi-asserted-by": "publisher",
+        "first-page": "1247",
+        "DOI": "10.1038/nn.2899",
+        "article-title": "A category-specific response to animals in the right human amygdala",
+        "volume": "14",
+        "author": "Mormann",
+        "year": "2011",
+        "journal-title": "Nat. Neurosci."
+      },
+      {
+        "key": "ref54",
+        "doi-asserted-by": "publisher",
+        "first-page": "7713",
+        "DOI": "10.1073/pnas.0500542102",
+        "article-title": "A direct intracranial record of emotions evoked by subliminal words",
+        "volume": "102",
+        "author": "Naccache",
+        "year": "2005",
+        "journal-title": "Proc. Natl. Acad. Sci. USA"
+      },
+      {
+        "key": "ref55",
+        "doi-asserted-by": "publisher",
+        "first-page": "19643",
+        "DOI": "10.1073/pnas.0704487104",
+        "article-title": "Task-specific change of unconscious neural priming in the cerebral language network",
+        "volume": "104",
+        "author": "Nakamura",
+        "year": "2007",
+        "journal-title": "Proc. Natl. Acad. Sci. USA"
+      },
+      {
+        "key": "ref56",
+        "doi-asserted-by": "publisher",
+        "first-page": "20762",
+        "DOI": "10.1073/pnas.1217749109",
+        "article-title": "Universal brain systems for recognizing word shapes and handwriting gestures during reading",
+        "volume": "109",
+        "author": "Nakamura",
+        "year": "",
+        "journal-title": "Proc. Natl. Acad. Sci. USA"
+      },
+      {
+        "key": "ref57",
+        "doi-asserted-by": "publisher",
+        "first-page": "421",
+        "DOI": "10.1016/j.cortex.2010.12.008",
+        "article-title": "Symmetrical hemispheric priming in spatial neglect: a hyperactive left-hemisphere phenomenon?",
+        "volume": "48",
+        "author": "Nakamura",
+        "year": "",
+        "journal-title": "Cortex"
+      },
+      {
+        "key": "ref58",
+        "doi-asserted-by": "publisher",
+        "first-page": "1752",
+        "DOI": "10.1016/j.neuroimage.2006.02.022",
+        "article-title": "The impact of affect and frequency on lexical decision: the role of the amygdala and inferior frontal cortex",
+        "volume": "31",
+        "author": "Nakic",
+        "year": "2006",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref59",
+        "doi-asserted-by": "publisher",
+        "first-page": "424",
+        "DOI": "10.1016/j.cub.2004.12.075",
+        "article-title": "Asymmetrical activation in the human brain during processing of fearful faces",
+        "volume": "15",
+        "author": "Noesselt",
+        "year": "2005",
+        "journal-title": "Curr. Biol."
+      },
+      {
+        "key": "ref60",
+        "doi-asserted-by": "publisher",
+        "first-page": "466",
+        "DOI": "10.1037/0096-3445.130.3.466",
+        "article-title": "Emotion drives attention: detecting the snake in the grass",
+        "volume": "130",
+        "author": "Ohman",
+        "year": "2001",
+        "journal-title": "J. Exp. Psychol. Gen."
+      },
+      {
+        "key": "ref61",
+        "doi-asserted-by": "publisher",
+        "first-page": "35",
+        "DOI": "10.1016/j.neulet.2016.05.062",
+        "article-title": "The negative priming effect in cognitive conflict processing",
+        "volume": "628",
+        "author": "Pan",
+        "year": "2016",
+        "journal-title": "Neurosci. Lett."
+      },
+      {
+        "key": "ref62",
+        "doi-asserted-by": "publisher",
+        "first-page": "428",
+        "DOI": "10.1016/j.neuroimage.2015.10.063",
+        "article-title": "Stimulus-driven changes in the direction of neural priming during visual word recognition",
+        "volume": "125",
+        "author": "Pas",
+        "year": "2016",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref63",
+        "doi-asserted-by": "publisher",
+        "first-page": "781",
+        "DOI": "10.1098/rstb.2005.1631",
+        "article-title": "Lateral prefrontal cortex: architectonic and functional organization",
+        "volume": "360",
+        "author": "Petrides",
+        "year": "2005",
+        "journal-title": "Philos. Trans. R. Soc. Lond. Ser. B Biol. Sci."
+      },
+      {
+        "key": "ref64",
+        "doi-asserted-by": "publisher",
+        "first-page": "292",
+        "DOI": "10.1111/j.1467-9280.2006.01701.x",
+        "article-title": "Emotion facilitates perception and potentiates the perceptual benefits of attention",
+        "volume": "17",
+        "author": "Phelps",
+        "year": "2006",
+        "journal-title": "Psychol. Sci."
+      },
+      {
+        "key": "ref65",
+        "doi-asserted-by": "publisher",
+        "first-page": "619",
+        "DOI": "10.1093/scan/nst034",
+        "article-title": "Emotion processing in words: a test of the neural re-use hypothesis using surface and intracranial EEG",
+        "volume": "9",
+        "author": "Ponz",
+        "year": "2014",
+        "journal-title": "Soc. Cogn. Affect. Neurosci."
+      },
+      {
+        "key": "ref66",
+        "doi-asserted-by": "publisher",
+        "first-page": "816",
+        "DOI": "10.1016/j.neuroimage.2012.04.062",
+        "article-title": "A review and synthesis of the first 20 years of PET and fMRI studies of heard speech, spoken language and reading",
+        "volume": "62",
+        "author": "Price",
+        "year": "2012",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref67",
+        "doi-asserted-by": "publisher",
+        "first-page": "1786",
+        "DOI": "10.1016/j.neuroimage.2009.09.034",
+        "article-title": "Unconsciously deciphering handwriting: subliminal invariance for handwritten words in the visual word form area",
+        "volume": "49",
+        "author": "Qiao",
+        "year": "2010",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref68",
+        "doi-asserted-by": "publisher",
+        "first-page": "723",
+        "DOI": "10.1016/j.conb.2006.07.004",
+        "article-title": "Prefrontal involvement in the regulation of emotion: convergence of rat and human studies",
+        "volume": "16",
+        "author": "Quirk",
+        "year": "2006",
+        "journal-title": "Curr. Opin. Neurobiol."
+      },
+      {
+        "key": "ref69",
+        "doi-asserted-by": "publisher",
+        "first-page": "2284",
+        "DOI": "10.1016/j.neuropsychologia.2006.05.017",
+        "article-title": "Repetition suppression and semantic enhancement: an investigation of the neural correlates of priming",
+        "volume": "44",
+        "author": "Raposo",
+        "year": "2006",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref70",
+        "doi-asserted-by": "publisher",
+        "first-page": "479",
+        "DOI": "10.1016/j.neubiorev.2011.08.005",
+        "article-title": "Anatomical insights into the interaction of emotion and cognition in the prefrontal cortex",
+        "volume": "36",
+        "author": "Ray",
+        "year": "2012",
+        "journal-title": "Neurosci. Biobehav. Rev."
+      },
+      {
+        "key": "ref71",
+        "doi-asserted-by": "publisher",
+        "first-page": "713",
+        "DOI": "10.1016/j.neuropsychologia.2003.11.013",
+        "article-title": "Hemispheric differences between left and right number representations: effects of conscious and unconscious priming",
+        "volume": "42",
+        "author": "Reynvoet",
+        "year": "2004",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref72",
+        "doi-asserted-by": "publisher",
+        "first-page": "1267",
+        "DOI": "10.1007/s00221-014-3843-y",
+        "article-title": "Very early processing of emotional words revealed in temporoparietal junctions of both hemispheres by EEG and TMS",
+        "volume": "232",
+        "author": "Rochas",
+        "year": "2014",
+        "journal-title": "Exp. Brain Res."
+      },
+      {
+        "key": "ref73",
+        "doi-asserted-by": "publisher",
+        "first-page": "173",
+        "DOI": "10.1146/annurev.neuro.051508.135256",
+        "article-title": "Emotion, cognition, and mental state representation in amygdala and prefrontal cortex",
+        "volume": "33",
+        "author": "Salzman",
+        "year": "2010",
+        "journal-title": "Annu. Rev. Neurosci."
+      },
+      {
+        "key": "ref74",
+        "doi-asserted-by": "publisher",
+        "first-page": "59",
+        "DOI": "10.1016/j.neuropsychologia.2012.11.006",
+        "article-title": "The suppression of repetition enhancement: a review of fMRI studies",
+        "volume": "51",
+        "author": "Segaert",
+        "year": "2013",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref75",
+        "doi-asserted-by": "publisher",
+        "first-page": "523",
+        "DOI": "10.1037/0033-295X.96.4.523",
+        "article-title": "A distributed, developmental model of word recognition and naming",
+        "volume": "96",
+        "author": "Seidenberg",
+        "year": "1989",
+        "journal-title": "Psychol. Rev."
+      },
+      {
+        "key": "ref76",
+        "doi-asserted-by": "publisher",
+        "first-page": "5288",
+        "DOI": "10.1523/JNEUROSCI.0138-17.2017",
+        "article-title": "Privileged functional connectivity between the visual word form area and the language system",
+        "volume": "37",
+        "author": "Stevens",
+        "year": "2017",
+        "journal-title": "J. Neurosci."
+      },
+      {
+        "key": "ref77",
+        "doi-asserted-by": "publisher",
+        "first-page": "275",
+        "DOI": "10.1007/s11881-016-0123-5",
+        "article-title": "Reading prosody in Spanish dyslexics",
+        "volume": "66",
+        "author": "Suarez-Coalla",
+        "year": "2016",
+        "journal-title": "Ann. Dyslexia"
+      },
+      {
+        "key": "ref78",
+        "doi-asserted-by": "publisher",
+        "first-page": "556",
+        "DOI": "10.1016/S0028-3932(00)00157-3",
+        "article-title": "Differential amygdala activation during emotional decision and recognition memory tasks using unpleasant words: an fMRI study",
+        "volume": "39",
+        "author": "Tabert",
+        "year": "2001",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref79",
+        "doi-asserted-by": "publisher",
+        "first-page": "1284",
+        "DOI": "10.1038/ncomms2220",
+        "article-title": "Sequential then interactive processing of letters and words in the left fusiform gyrus",
+        "volume": "3",
+        "author": "Thesen",
+        "year": "2012",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "ref80",
+        "doi-asserted-by": "publisher",
+        "first-page": "82",
+        "DOI": "10.1016/j.cortex.2011.10.001",
+        "article-title": "Monkey to human comparative anatomy of the frontal lobe association tracts",
+        "volume": "48",
+        "author": "Thiebaut de Schotten",
+        "year": "2012",
+        "journal-title": "Cortex"
+      },
+      {
+        "key": "ref81",
+        "doi-asserted-by": "publisher",
+        "first-page": "513",
+        "DOI": "10.1016/j.neuroimage.2011.04.035",
+        "article-title": "Object representations in ventral and dorsal visual streams: fMRI repetition effects depend on attention and part-whole configuration",
+        "volume": "57",
+        "author": "Thoma",
+        "year": "2011",
+        "journal-title": "NeuroImage"
+      },
+      {
+        "key": "ref82",
+        "doi-asserted-by": "publisher",
+        "first-page": "187",
+        "DOI": "10.1006/brcg.1995.1276",
+        "article-title": "Altered visual field asymmetries for letter naming and letter matching as a result of concurrent presentation of threatening and nonthreatening words",
+        "volume": "29",
+        "author": "Van Strien",
+        "year": "1995",
+        "journal-title": "Brain Cogn."
+      },
+      {
+        "key": "ref83",
+        "doi-asserted-by": "publisher",
+        "first-page": "57",
+        "DOI": "10.1016/j.tics.2009.12.003",
+        "article-title": "Dyslexia: a deficit in visuo-spatial attention, not in phonological processing",
+        "volume": "14",
+        "author": "Vidyasagar",
+        "year": "2010",
+        "journal-title": "Trends Cogn. Sci."
+      },
+      {
+        "key": "ref84",
+        "doi-asserted-by": "publisher",
+        "first-page": "737",
+        "DOI": "10.1080/02699931.2013.851068",
+        "article-title": "How does emotional content affect lexical processing?",
+        "volume": "28",
+        "author": "Vinson",
+        "year": "2014",
+        "journal-title": "Cognit. Emot."
+      },
+      {
+        "key": "ref85",
+        "doi-asserted-by": "publisher",
+        "first-page": "67",
+        "DOI": "10.1177/0956797609354072",
+        "article-title": "Body-specific representations of action verbs: neural evidence from right- and left-handers",
+        "volume": "21",
+        "author": "Willems",
+        "year": "2010",
+        "journal-title": "Psychol. Sci."
+      },
+      {
+        "key": "ref86",
+        "doi-asserted-by": "publisher",
+        "first-page": "403",
+        "DOI": "10.1007/s00221-003-1740-x",
+        "article-title": "Unconscious perception of non-threatening facial emotion in parietal extinction",
+        "volume": "154",
+        "author": "Williams",
+        "year": "2004",
+        "journal-title": "Exp. Brain Res."
+      },
+      {
+        "key": "ref87",
+        "doi-asserted-by": "publisher",
+        "first-page": "269",
+        "DOI": "10.1016/j.actpsy.2013.04.008",
+        "article-title": "The effects of the concreteness of differently valenced words on affective priming",
+        "volume": "143",
+        "author": "Yao",
+        "year": "2013",
+        "journal-title": "Acta Psychol."
+      },
+      {
+        "key": "ref88",
+        "doi-asserted-by": "publisher",
+        "first-page": "526",
+        "DOI": "10.3758/s13423-013-0525-x",
+        "article-title": "The influence of emotion on lexical processing: insights from RT distributional analysis",
+        "volume": "21",
+        "author": "Yap",
+        "year": "2014",
+        "journal-title": "Psychon. Bull. Rev."
+      },
+      {
+        "key": "ref89",
+        "doi-asserted-by": "publisher",
+        "first-page": "608",
+        "DOI": "10.1177/0956797611434746",
+        "article-title": "Semantic priming from crowded words",
+        "volume": "23",
+        "author": "Yeh",
+        "year": "2012",
+        "journal-title": "Psychol. Sci."
+      }
+    ]
+  },
+  "mdpi_cancers": {
+    "doi": "10.3390/cancers12010001",
+    "title": "A Novel Gene Signature-Based Model Predicts Biochemical Recurrence-Free Survival in Prostate Cancer Patients after Radical Prostatectomy",
+    "reference_count": 38,
+    "reference_list_len": 38,
+    "references": [
+      {
+        "key": "ref_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "394",
+        "DOI": "10.3322/caac.21492",
+        "article-title": "Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries",
+        "volume": "68",
+        "author": "Bray",
+        "year": "2018",
+        "journal-title": "CA Cancer J. Clin."
+      },
+      {
+        "key": "ref_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "500",
+        "DOI": "10.1016/j.juro.2011.03.116",
+        "article-title": "Can we stop prostate specific antigen testing 10 years after radical prostatectomy?",
+        "volume": "186",
+        "author": "Loeb",
+        "year": "2011",
+        "journal-title": "J. Urol."
+      },
+      {
+        "key": "ref_3",
+        "doi-asserted-by": "crossref",
+        "first-page": "1591",
+        "DOI": "10.1001/jama.281.17.1591",
+        "article-title": "Natural history of progression after PSA elevation following radical prostatectomy",
+        "volume": "281",
+        "author": "Pound",
+        "year": "1999",
+        "journal-title": "JAMA"
+      },
+      {
+        "key": "ref_4",
+        "doi-asserted-by": "crossref",
+        "first-page": "956",
+        "DOI": "10.1016/j.juro.2008.11.032",
+        "article-title": "Adjuvant radiotherapy for pathological T3N0M0 prostate cancer significantly reduces risk of metastases and improves survival: Long-term follow up of a randomized clinical trial",
+        "volume": "181",
+        "author": "Thompson",
+        "year": "2009",
+        "journal-title": "J. Urol."
+      },
+      {
+        "key": "ref_5",
+        "doi-asserted-by": "crossref",
+        "first-page": "243",
+        "DOI": "10.1016/j.eururo.2014.03.011",
+        "article-title": "Adjuvant radiotherapy versus wait-and-see after radical prostatectomy: 10-year follow-up of the ARO 96-02/AUO AP 09/95 trial",
+        "volume": "66",
+        "author": "Wiegel",
+        "year": "2014",
+        "journal-title": "Eur. Urol."
+      },
+      {
+        "key": "ref_6",
+        "doi-asserted-by": "crossref",
+        "first-page": "2018",
+        "DOI": "10.1016/S0140-6736(12)61253-7",
+        "article-title": "Postoperative radiotherapy after radical prostatectomy for high-risk prostate cancer: Long-term results of a randomised controlled trial (EORTC trial 22911)",
+        "volume": "380",
+        "author": "Bolla",
+        "year": "2012",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "ref_7",
+        "doi-asserted-by": "crossref",
+        "first-page": "2924",
+        "DOI": "10.1200/JCO.2008.18.9563",
+        "article-title": "Phase III postoperative adjuvant radiotherapy after radical prostatectomy compared with radical prostatectomy alone in pT3 prostate cancer with postoperative undetectable prostate-specific antigen: ARO 96-02/AUO AP 09/95",
+        "volume": "27",
+        "author": "Wiegel",
+        "year": "2009",
+        "journal-title": "J. Clin. Oncol."
+      },
+      {
+        "key": "ref_8",
+        "doi-asserted-by": "crossref",
+        "first-page": "257",
+        "DOI": "10.1038/nrg.2016.10",
+        "article-title": "Translating RNA sequencing into clinical diagnostics: Opportunities and challenges",
+        "volume": "17",
+        "author": "Byron",
+        "year": "2016",
+        "journal-title": "Nat. Rev. Genet."
+      },
+      {
+        "key": "ref_9",
+        "doi-asserted-by": "crossref",
+        "first-page": "14",
+        "DOI": "10.1093/jnci/95.1.14",
+        "article-title": "Pitfalls in the use of DNA microarray data for diagnostic and prognostic classification",
+        "volume": "95",
+        "author": "Simon",
+        "year": "2003",
+        "journal-title": "J. Natl. Cancer Inst."
+      },
+      {
+        "key": "ref_10",
+        "doi-asserted-by": "crossref",
+        "first-page": "81",
+        "DOI": "10.1038/pcan.2013.57",
+        "article-title": "An expression signature at diagnosis to estimate prostate cancer patients’ overall survival",
+        "volume": "17",
+        "author": "Peng",
+        "year": "2014",
+        "journal-title": "Prostate Cancer Prostatic Dis."
+      },
+      {
+        "key": "ref_11",
+        "doi-asserted-by": "crossref",
+        "first-page": "2763",
+        "DOI": "10.1158/0008-5472.CAN-13-2543",
+        "article-title": "NF-kappaB gene signature predicts prostate cancer progression",
+        "volume": "74",
+        "author": "Jin",
+        "year": "2014",
+        "journal-title": "Cancer Res."
+      },
+      {
+        "key": "ref_12",
+        "doi-asserted-by": "crossref",
+        "first-page": "961",
+        "DOI": "10.1111/bju.13779",
+        "article-title": "Evaluation of a 24-gene signature for prognosis of metastatic events and prostate cancer-specific mortality",
+        "volume": "119",
+        "author": "Pellegrini",
+        "year": "2017",
+        "journal-title": "BJU Int."
+      },
+      {
+        "key": "ref_13",
+        "doi-asserted-by": "crossref",
+        "first-page": "1133",
+        "DOI": "10.1016/j.ebiom.2015.07.017",
+        "article-title": "Integration of copy number and transcriptomics provides risk stratification in prostate cancer: A discovery and validation cohort study",
+        "volume": "2",
+        "author": "Lamb",
+        "year": "2015",
+        "journal-title": "EBioMedicine"
+      },
+      {
+        "key": "ref_14",
+        "doi-asserted-by": "crossref",
+        "first-page": "3228",
+        "DOI": "10.1158/0008-5472.CAN-13-2699",
+        "article-title": "Global transcriptome analysis of formalin-fixed prostate cancer specimens identifies biomarkers of disease recurrence",
+        "volume": "74",
+        "author": "Long",
+        "year": "2014",
+        "journal-title": "Cancer Res."
+      },
+      {
+        "key": "ref_15",
+        "doi-asserted-by": "crossref",
+        "first-page": "11",
+        "DOI": "10.1016/j.ccr.2010.05.026",
+        "article-title": "Integrative genomic profiling of human prostate cancer",
+        "volume": "18",
+        "author": "Taylor",
+        "year": "2010",
+        "journal-title": "Cancer Cell"
+      },
+      {
+        "key": "ref_16",
+        "doi-asserted-by": "crossref",
+        "first-page": "996",
+        "DOI": "10.1016/j.ccell.2018.10.016",
+        "article-title": "Molecular Evolution of Early-Onset Prostate Cancer Identifies Molecular Risk Markers and Clinical Trajectories",
+        "volume": "34",
+        "author": "Gerhauser",
+        "year": "2018",
+        "journal-title": "Cancer Cell"
+      },
+      {
+        "key": "ref_17",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Langfelder, P., and Horvath, S. (2008). WGCNA: An R package for weighted correlation network analysis. BMC Bioinform., 9.",
+        "DOI": "10.1186/1471-2105-9-559"
+      },
+      {
+        "key": "ref_18",
+        "doi-asserted-by": "crossref",
+        "first-page": "714",
+        "DOI": "10.1093/bioinformatics/btp041",
+        "article-title": "Genome-wide association analysis by lasso penalized logistic regression",
+        "volume": "25",
+        "author": "Wu",
+        "year": "2009",
+        "journal-title": "Bioinformatics"
+      },
+      {
+        "key": "ref_19",
+        "doi-asserted-by": "crossref",
+        "first-page": "1639",
+        "DOI": "10.1101/gr.092759.109",
+        "article-title": "Circos: An information aesthetic for comparative genomics",
+        "volume": "19",
+        "author": "Krzywinski",
+        "year": "2009",
+        "journal-title": "Genome Res."
+      },
+      {
+        "key": "ref_20",
+        "doi-asserted-by": "crossref",
+        "first-page": "15545",
+        "DOI": "10.1073/pnas.0506580102",
+        "article-title": "Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles",
+        "volume": "102",
+        "author": "Subramanian",
+        "year": "2005",
+        "journal-title": "Proc. Natl. Acad. Sci. USA"
+      },
+      {
+        "key": "ref_21",
+        "doi-asserted-by": "crossref",
+        "first-page": "337",
+        "DOI": "10.1111/j.0006-341X.2000.00337.x",
+        "article-title": "Time-dependent ROC curves for censored survival data and a diagnostic marker",
+        "volume": "56",
+        "author": "Heagerty",
+        "year": "2000",
+        "journal-title": "Biometrics"
+      },
+      {
+        "key": "ref_22",
+        "doi-asserted-by": "crossref",
+        "first-page": "323",
+        "DOI": "10.1037/a0016973",
+        "article-title": "An introduction to recursive partitioning: Rationale, application, and characteristics of classification and regression trees, bagging, and random forests",
+        "volume": "14",
+        "author": "Strobl",
+        "year": "2009",
+        "journal-title": "Psychol. Methods"
+      },
+      {
+        "key": "ref_23",
+        "doi-asserted-by": "crossref",
+        "first-page": "3648",
+        "DOI": "10.1200/JCO.2016.67.9647",
+        "article-title": "Contemporary Update of a Multi-Institutional Predictive Nomogram for Salvage Radiotherapy After Radical Prostatectomy",
+        "volume": "34",
+        "author": "Tendulkar",
+        "year": "2016",
+        "journal-title": "J. Clin. Oncol."
+      },
+      {
+        "key": "ref_24",
+        "doi-asserted-by": "crossref",
+        "first-page": "689",
+        "DOI": "10.1016/j.eururo.2017.01.039",
+        "article-title": "Adjuvant and Salvage Radiotherapy after Radical Prostatectomy in Prostate Cancer Patients",
+        "volume": "72",
+        "author": "Gandaglia",
+        "year": "2017",
+        "journal-title": "Eur. Urol."
+      },
+      {
+        "key": "ref_25",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/j.ijrobp.2010.10.073",
+        "article-title": "Adjuvant radiotherapy after prostatectomy: Does waiting for a detectable prostate-specific antigen level make sense?",
+        "volume": "80",
+        "author": "King",
+        "year": "2011",
+        "journal-title": "Int. J. Radiat. Oncol. Biol. Phys."
+      },
+      {
+        "key": "ref_26",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Drost, F.H., Osses, D., Nieboer, D., Bangma, C.H., Steyerberg, E.W., Roobol, M.J., and Schoots, I.G. (2019). Prostate Magnetic Resonance Imaging, with or Without Magnetic Resonance Imaging-targeted Biopsy, and Systematic Biopsy for Detecting Prostate Cancer: A Cochrane Systematic Review and Meta-analysis. Eur. Urol.",
+        "DOI": "10.1002/14651858.CD012663.pub2"
+      },
+      {
+        "key": "ref_27",
+        "doi-asserted-by": "crossref",
+        "first-page": "895",
+        "DOI": "10.1016/j.ajpath.2011.11.030",
+        "article-title": "Integrative molecular profiling reveals asparagine synthetase is a target in castration-resistant prostate cancer",
+        "volume": "180",
+        "author": "Sircar",
+        "year": "2012",
+        "journal-title": "Am. J. Pathol."
+      },
+      {
+        "key": "ref_28",
+        "doi-asserted-by": "crossref",
+        "first-page": "2557",
+        "DOI": "10.1038/bjc.2013.263",
+        "article-title": "Somatostatin receptor 1, a novel EBV-associated CpG hypermethylated gene, contributes to the pathogenesis of EBV-associated gastric cancer",
+        "volume": "108",
+        "author": "Zhao",
+        "year": "2013",
+        "journal-title": "Br. J. Cancer"
+      },
+      {
+        "key": "ref_29",
+        "doi-asserted-by": "crossref",
+        "first-page": "2083",
+        "DOI": "10.1210/jc.2018-01931",
+        "article-title": "Somatostatin Receptor Expression Is Associated With Metastasis and Patient Outcome in Pulmonary Carcinoid Tumors",
+        "volume": "104",
+        "author": "Vesterinen",
+        "year": "2019",
+        "journal-title": "J. Clin. Endocrinol. Metab."
+      },
+      {
+        "key": "ref_30",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Misawa, K., Misawa, Y., Kondo, H., Mochizuki, D., Imai, A., Fukushima, H., Uehara, T., Kanazawa, T., and Mineta, H. (2015). Aberrant methylation inactivates somatostatin and somatostatin receptor type 1 in head and neck squamous cell carcinoma. PLoS ONE, 10.",
+        "DOI": "10.1371/journal.pone.0118588"
+      },
+      {
+        "key": "ref_31",
+        "doi-asserted-by": "crossref",
+        "first-page": "1734",
+        "DOI": "10.1158/1078-0432.CCR-07-1494",
+        "article-title": "Identification of prognostic biomarkers for prostate cancer",
+        "volume": "14",
+        "author": "Kosari",
+        "year": "2008",
+        "journal-title": "Clin. Cancer Res."
+      },
+      {
+        "key": "ref_32",
+        "doi-asserted-by": "crossref",
+        "first-page": "1499",
+        "DOI": "10.1002/pros.23426",
+        "article-title": "Somatostatin receptor subtype 1 as a potential diagnostic marker and therapeutic target in prostate cancer",
+        "volume": "77",
+        "author": "Requena",
+        "year": "2017",
+        "journal-title": "Prostate"
+      },
+      {
+        "key": "ref_33",
+        "doi-asserted-by": "crossref",
+        "first-page": "57",
+        "DOI": "10.1186/s13046-019-1070-x",
+        "article-title": "Tripartite motif-containing 14 (TRIM14) promotes epithelial-mesenchymal transition via ZEB2 in glioblastoma cells",
+        "volume": "38",
+        "author": "Feng",
+        "year": "2019",
+        "journal-title": "J. Exp. Clin. Cancer Res."
+      },
+      {
+        "key": "ref_34",
+        "doi-asserted-by": "crossref",
+        "first-page": "202",
+        "DOI": "10.1186/s12935-018-0701-1",
+        "article-title": "TRIM14 promotes colorectal cancer cell migration and invasion through the SPHK1/STAT3 pathway",
+        "volume": "18",
+        "author": "Jin",
+        "year": "2018",
+        "journal-title": "Cancer Cell Int."
+      },
+      {
+        "key": "ref_35",
+        "doi-asserted-by": "crossref",
+        "first-page": "15",
+        "DOI": "10.1007/s11010-015-2478-z",
+        "article-title": "SRD5A2 gene expression inhibits cell migration and invasion in prostate cancer cell line via F-actin reorganization",
+        "volume": "408",
+        "author": "Aggarwal",
+        "year": "2015",
+        "journal-title": "Mol. Cell Biochem."
+      },
+      {
+        "key": "ref_36",
+        "doi-asserted-by": "crossref",
+        "first-page": "1962",
+        "DOI": "10.1016/j.ejca.2015.06.122",
+        "article-title": "SRD5A gene polymorphism in Japanese men predicts prognosis of metastatic prostate cancer with androgen-deprivation therapy",
+        "volume": "51",
+        "author": "Shiota",
+        "year": "2015",
+        "journal-title": "Eur. J. Cancer"
+      },
+      {
+        "key": "ref_37",
+        "doi-asserted-by": "crossref",
+        "first-page": "8118",
+        "DOI": "10.1158/0008-5472.CAN-04-4562",
+        "article-title": "The retinoic acid synthesis gene ALDH1a2 is a candidate tumor suppressor in prostate cancer",
+        "volume": "65",
+        "author": "Kim",
+        "year": "2005",
+        "journal-title": "Cancer Res."
+      },
+      {
+        "key": "ref_38",
+        "doi-asserted-by": "crossref",
+        "first-page": "1284",
+        "DOI": "10.1002/hep.27660",
+        "article-title": "Vps4A functions as a tumor suppressor by regulating the secretion and uptake of exosomal microRNAs in human hepatoma cells",
+        "volume": "61",
+        "author": "Wei",
+        "year": "2015",
+        "journal-title": "Hepatology"
+      }
+    ]
+  }
+}

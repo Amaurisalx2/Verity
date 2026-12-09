@@ -56,9 +56,15 @@ _REF_TAIL = re.compile(
     r"\s+(?=Copyright\s*©|This is an open-access article|Downloaded from\b|All rights reserved\b|\|\s*www\.|[–-]\s*\d+\s*(?:[–-]|$))",
     re.IGNORECASE,
 )
-_AUTHOR_NAME = r"(?:[A-Z][A-Za-z'’\-]+|(?:[Dd]e|[Vv]an|[Vv]on|[Dd]er|[Ll]a|[Ll]e)\s+[A-Z][A-Za-z'’\-]+)"
+_PARTICLE = r"(?:[Dd]e|[Vv]an|[Vv]on|[Dd]er|[Ll]a|[Ll]e|[Dd]u|[Dd]i)"
+_SURNAME = r"[A-Z][A-Za-z'’\-]+(?:\s+(?:" + _PARTICLE + r"\s+)?[A-Z][A-Za-z'’\-]+)?"
+_AUTHOR_NAME = rf"(?:{_SURNAME}|{_PARTICLE}(?:\s+{_PARTICLE})?\s+{_SURNAME})"
 _AUTHOR_INITIALS = r"(?:,\s*[A-Z]\.(?:\s*[A-Z]\.)*|,\s*[A-Z][A-Za-z]?[.,]|\s+[A-Z]{1,3}(?:-[A-Z]{1,3})?[,.])"
 _CORPORATE_BODY = r"(?:[A-Z]|[A-Z][A-Za-z'’\-]+)(?:\s+[A-Z][A-Za-z'’\-]+){1,5}(?:\s*:\s*[A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+){0,3})?\.\s+(?:19|20)\d{2}[a-z]?\b"
+_JOURNAL_YEAR = re.compile(r"(?<![\w'’\-])[A-Z][A-Za-z]+\.\s+(?:19|20)\d{2}[a-z]?\.")
+_JOURNAL_START = re.compile(r"^[A-Z][A-Za-z]+\.\s+(?:19|20)\d{2}")
+_ACRONYM_YEAR = re.compile(r"(?<![\w'’\-])[A-Z]{2,5}\.\s+(?:19|20)\d{2}[a-z]?\.")
+_ACRONYM_START = re.compile(r"^[A-Z]{2,5}\.\s+(?:19|20)\d{2}")
 _AUTHOR_YEAR = rf"{_AUTHOR_NAME}{_AUTHOR_INITIALS}"
 _AUTHOR_YEAR_START = re.compile(rf"^{_AUTHOR_YEAR}")
 _AUTHOR_YEAR_SCAN = re.compile(rf"(?<![\w'’\-]){_AUTHOR_YEAR}")
@@ -204,7 +210,7 @@ def _drop_running(pages: list[list[_Block]], heights: list[float]) -> None:
         return re.sub(r"\d+", "#", b.text.lower().strip())
 
     def in_margin(b: _Block, h: float) -> bool:
-        return b.bbox[3] <= 0.07 * h or b.bbox[1] >= 0.93 * h
+        return b.bbox[3] <= 0.10 * h or b.bbox[1] >= 0.90 * h
 
     seen: Counter = Counter()
     for blocks, h in zip(pages, heights):
@@ -225,19 +231,46 @@ def _body_size(pages: list[list[_Block]]) -> float:
     return c.most_common(1)[0][0] if c else 10.0
 
 
-def _side(b: _Block, mid: float, tol: float = 8.0) -> str:
+def _side(b: _Block, mid: float, tol: float = 2.0) -> str:
     x0, _, x1, _ = b.bbox
     if x0 < mid - tol and x1 > mid + tol:
         return "span"
     return "left" if (x0 + x1) / 2 < mid else "right"
 
 
+def _column_mid(items: list[_Block], page_width: float) -> float:
+    """The midpoint between columns, from a gap that leaves substantial text on both sides."""
+    small = [b for b in items if b.bbox[2] - b.bbox[0] <= 0.5 * page_width]
+    if len(small) < 2:
+        return page_width / 2
+    total = sum(len(b.text) for b in small)
+    intervals = sorted((b.bbox[0], b.bbox[2]) for b in small)
+    candidates: list[float] = []
+    max_x1 = float("-inf")
+    for x0, x1 in intervals:
+        if max_x1 > float("-inf") and x0 - max_x1 >= 6:
+            candidates.append((max_x1 + x0) / 2)
+        max_x1 = max(max_x1, x1)
+    best_mid = page_width / 2
+    best_score = 0.0
+    for mid in candidates:
+        if any(x0 < mid < x1 for x0, x1 in intervals):
+            continue
+        left_len = sum(len(b.text) for b in small if b.bbox[2] <= mid)
+        right_len = sum(len(b.text) for b in small if b.bbox[0] >= mid)
+        score = min(left_len, right_len)
+        if score > best_score:
+            best_score = score
+            best_mid = mid
+    return best_mid if best_score >= 0.2 * total else page_width / 2
+
+
 def order_blocks(items: list[_Block], page_width: float) -> list[_Block]:
     """Reading order for single-column pages and for two-column pages with full-width interruptions."""
-    mid = page_width / 2
+    mid = _column_mid(items, page_width)
     left = [b for b in items if _side(b, mid) == "left"]
     right = [b for b in items if _side(b, mid) == "right"]
-    two_col = len(left) >= 2 and len(right) >= 2 and any(
+    two_col = bool(left) and bool(right) and any(
         a.bbox[1] < c.bbox[3] and c.bbox[1] < a.bbox[3] for a in left for c in right)
     by_y = sorted(items, key=lambda b: (round(b.bbox[1]), b.bbox[0]))
     if not two_col:
@@ -339,6 +372,42 @@ def _split_references(text: str) -> list[str]:
     return [text.strip()]
 
 
+def _has_entry_start(text: str) -> bool:
+    if re.search(r"\[\d+\]\s", text):
+        return True
+    if any(m.start() > 0 for m in _AUTHOR_YEAR_SCAN.finditer(text)):
+        return True
+    return any(m.start() > 0 for m in _CORPORATE_SCAN.finditer(text))
+
+
+def _boundary_allowed(text: str, i: int) -> bool:
+    before = text[:i].rstrip()
+    if not before:
+        return False
+    url_end = bool(re.search(r"(?:doi\.org|https?://|\bdoi:\s|\bPMID:?\s*\d+)", before[-160:], re.I))
+    digit_comma = before.endswith(",") and (before[:-1].rstrip()[-1:].isdigit() or bool(re.search(r"\d\.$", before)))
+    return before[-1] in ".!?;)]/" or before[-1].isdigit() or digit_comma or (url_end and before[-1].isalnum())
+
+
+def _split_prefix(text: str) -> tuple[str, str] | None:
+    """Split a page-break tail (no year) from the entry that follows it."""
+    spans = [(m.start(), m.end()) for m in _CORPORATE_SCAN.finditer(text)]
+    positions = {m.start() for m in _AUTHOR_YEAR_SCAN.finditer(text)}
+    positions |= {s for s, _ in spans}
+    positions |= {m.start() for m in _JOURNAL_YEAR.finditer(text)}
+    positions |= {m.start() for m in _ACRONYM_YEAR.finditer(text)}
+    for i in sorted(positions):
+        if i == 0 or any(s < i < e for s, e in spans):
+            continue
+        if not _boundary_allowed(text, i) or not _YEAR.search(text[i:i + 500]):
+            continue
+        prefix = text[:i].strip()
+        if prefix and not _YEAR.search(prefix):
+            return prefix, text[i:].strip()
+        return None
+    return None
+
+
 def _split_author_year(text: str) -> list[str]:
     """Split one text block into author-year entries; a block can hold several entries or the tail of one."""
     starts = [0]
@@ -346,17 +415,11 @@ def _split_author_year(text: str) -> list[str]:
     spans = [(m.start(), m.end()) for m in corporate]
     positions = {m.start() for m in _AUTHOR_YEAR_SCAN.finditer(text)}
     positions |= {start for start, _ in spans}
+    positions |= {m.start() for m in _ACRONYM_YEAR.finditer(text)}
     for i in sorted(positions):
         if any(start < i < end for start, end in spans):
             continue
-        if i == 0:
-            continue
-        before = text[:i].rstrip()
-        if not before:
-            continue
-        url_end = bool(re.search(r"(?:doi\.org|https?://|\bdoi:\s|\bPMID:?\s*\d+)", before[-160:], re.I))
-        allowed = before[-1] in ".!?;)]/" or before[-1].isdigit() or (url_end and before[-1].isalnum())
-        if not allowed:
+        if i == 0 or not _boundary_allowed(text, i):
             continue
         if not _YEAR.search(text[i:i + 500]):
             continue
@@ -367,7 +430,7 @@ def _split_author_year(text: str) -> list[str]:
     merged: list[str] = []
     for n, part in enumerate(segments):
         if n + 1 < len(segments) and not _YEAR.search(part) and (
-                _AUTHOR_YEAR_START.match(part) or _CORPORATE_START.match(part)):
+                _AUTHOR_YEAR_START.match(part) or _CORPORATE_START.match(part) or _ACRONYM_START.match(part)):
             segments[n + 1] = part + " " + segments[n + 1]
         else:
             merged.append(part)
@@ -390,6 +453,10 @@ class _Builder:
         self.in_refs = False
         self.ref_marked = False  # reference list uses [n] or n. markers, so unmarked blocks continue an entry
         self.ref_author_year = False
+        self.ref_page: int | None = None
+        self.ref_y = 0.0
+        self.ref_x0 = 0.0
+        self.ref_skip_body = False
         self.title_done = False
         self.anon_tables = 0
 
@@ -416,13 +483,31 @@ class _Builder:
         n = self.used_sections[base]
         return base if n == 1 else f"{base}-{n}"
 
+    def _start_refs(self, b: _Block, author_year: bool, marked: bool) -> None:
+        self.in_refs = True
+        self.ref_marked = marked
+        self.ref_author_year = author_year
+        self.ref_page = b.page
+        self.ref_y = b.bbox[1]
+        self.ref_x0 = b.bbox[0]
+        self.ref_skip_body = False
+
+    def _as_body(self, b: _Block) -> None:
+        self.in_refs = False
+        try:
+            self.add_text(b)
+        finally:
+            self.in_refs = True
+
     def _add_reference_text(self, text: str) -> None:
         starts_numbered = bool(self.references == [] and re.match(r"^\s*(?:\[1\]|1[.)]\s+[A-Z])", text))
         if self.ref_author_year and not starts_numbered:
             for entry in _split_author_year(text):
                 if _REF_RUNNING.search(entry):
                     continue
-                if self.references and not (_AUTHOR_YEAR_START.match(entry) or _CORPORATE_START.match(entry)):
+                starts_entry = (_AUTHOR_YEAR_START.match(entry) or _CORPORATE_START.match(entry)
+                                or _JOURNAL_START.match(entry) or _ACRONYM_START.match(entry))
+                if self.references and not starts_entry:
                     self.references[-1] += " " + entry
                 else:
                     self.references.append(entry)
@@ -444,22 +529,32 @@ class _Builder:
 
     def add_text(self, b: _Block) -> None:
         text = b.text
+        if self.in_refs and self.ref_page == b.page and b.bbox[1] < self.ref_y - 1:
+            same_column = abs(b.bbox[0] - self.ref_x0) <= 80
+            if same_column or not _has_entry_start(text):
+                self._as_body(b)
+                if not same_column:
+                    self.ref_skip_body = True
+                return
+            self.ref_skip_body = False
+        if self.in_refs and self.ref_skip_body:
+            if _has_entry_start(text):
+                self.ref_skip_body = False
+            else:
+                self._as_body(b)
+                return
         if not self.in_refs:
             split = _split_reference_heading(text)
             if split:
                 before, after = split
                 if before:
                     self.add_text(replace(b, text=before))
-                self.in_refs = True
-                self.ref_marked = False
-                self.ref_author_year = True
+                self._start_refs(b, True, False)
                 if after:
                     self._add_reference_text(after)
                 return
         if not self.in_refs and self.is_main and b.page > 1 and _starts_reference_list(text):
-            self.in_refs = True
-            self.ref_marked = True
-            self.ref_author_year = False
+            self._start_refs(b, False, True)
         if self.in_refs:
             info = _heading_info(b, self.body)
             if info is None:
@@ -485,9 +580,7 @@ class _Builder:
         if info:
             num, slug = info
             if slug in _REFERENCE_HEADINGS:
-                self.in_refs = True
-                self.ref_marked = False
-                self.ref_author_year = True
+                self._start_refs(b, True, False)
                 return
             section = self._section_id(num, slug)
             title = text.split(".", 1)[1].strip() if num and "." in text[:3] else text
@@ -660,5 +753,22 @@ def parse_pdf(path, paper_id: str, rel: str, cfg: Config, *, is_main: bool) -> P
                     builder.add_figure(item)
                 else:
                     builder.add_text(item)
-    refs = [r for r in (_trim_reference(x) for x in builder.references) if r]
+    refs: list[str] = []
+    for raw in builder.references:
+        cleaned = _trim_reference(raw)
+        if not cleaned:
+            continue
+        if re.match(r"^\s*(?:\[\d+\]|\d{1,3}[.)]\s)", cleaned):
+            refs.append(cleaned)
+            continue
+        expected = _split_prefix(cleaned)
+        if expected:
+            prefix, rest = expected
+            if refs:
+                refs[-1] += " " + prefix
+            else:
+                refs.append(prefix)
+            refs.extend(part for x in _split_author_year(rest) if (part := _trim_reference(x)))
+        else:
+            refs.extend(part for x in _split_author_year(cleaned) if (part := _trim_reference(x)))
     return PdfResult(units=builder.units, references=refs, warnings=warnings, page_count=n)

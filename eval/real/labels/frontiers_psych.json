@@ -1,0 +1,30 @@
+{
+  "paper_id": "frontiers_psych",
+  "doi": "10.3389/fpsyg.2020.00001",
+  "title": "Left Amygdala Regulates the Cerebral Reading Network During Fast Emotion Word Processing",
+  "reference_count": 89,
+  "reference_source": "Crossref reference-count for DOI 10.3389/fpsyg.2020.00001",
+  "crossref_count": 89,
+  "parser_count": 89,
+  "reference_note": "",
+  "heading_count": 14,
+  "heading_source": "PDF table of contents (PyMuPDF get_toc)",
+  "headings": [
+    "Introduction",
+    "Methods",
+    "Participants",
+    "Stimuli and Task",
+    "Functional Magnetic Resonance Imaging Procedures",
+    "Data Analysis",
+    "Results",
+    "Behavioral Results",
+    "Imaging Results",
+    "Discussion",
+    "Data Availability Statement",
+    "Ethics Statement",
+    "Author Contributions",
+    "References"
+  ],
+  "pending_human_confirmation": true,
+  "method": "Independent source only; no parser heading list used as ground truth."
+}

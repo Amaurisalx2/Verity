@@ -1,13 +1,13 @@
 {
   "mode": "ingest",
-  "date": "2026-12-09T22:24:49+00:00",
+  "date": "2026-12-09T23:28:33+00:00",
   "labels": "pending human confirmation (the manifest expected_* fields are null in this revision)",
   "papers": [
     {
       "headings": 22,
       "references": 115,
       "pages": 26,
-      "units": 524,
+      "units": 525,
       "warnings": 2,
       "heading_texts": [
         "I. INTRODUCTION",
@@ -43,7 +43,7 @@
       "headings": 24,
       "references": 47,
       "pages": 37,
-      "units": 547,
+      "units": 516,
       "warnings": 9,
       "heading_texts": [
         "Measurement of the neutrino velocity with the OPERA detector in the CNGS beam",
@@ -79,9 +79,9 @@
     },
     {
       "headings": 6,
-      "references": 184,
+      "references": 195,
       "pages": 32,
-      "units": 400,
+      "units": 398,
       "warnings": 7,
       "heading_texts": [
         "The challenges encountered when designing experiments",
@@ -132,9 +132,9 @@
     },
     {
       "headings": 9,
-      "references": 70,
+      "references": 89,
       "pages": 12,
-      "units": 140,
+      "units": 146,
       "warnings": 0,
       "heading_texts": [
         "Left Amygdala Regulates the Cerebral Reading Network During Fast Emotion Word Processing",
@@ -157,7 +157,7 @@
       "headings": 10,
       "references": 38,
       "pages": 12,
-      "units": 119,
+      "units": 110,
       "warnings": 5,
       "heading_texts": [
         "cancers",

@@ -1,0 +1,30 @@
+{
+  "paper_id": "mdpi_cancers",
+  "doi": "10.3390/cancers12010001",
+  "title": "A Novel Gene Signature-Based Model Predicts Biochemical Recurrence-Free Survival in Prostate Cancer Patients after Radical Prostatectomy",
+  "reference_count": 38,
+  "reference_source": "Crossref reference-count for DOI 10.3390/cancers12010001",
+  "crossref_count": 38,
+  "parser_count": 38,
+  "reference_note": "",
+  "heading_count": 14,
+  "heading_source": "PDF table of contents (PyMuPDF get_toc)",
+  "headings": [
+    "Introduction",
+    "Methods",
+    "Dataset Preparation and Sample Collection",
+    "Candidate Selection and Signature Establishment",
+    "Bioinformatic Analyses",
+    "Statistical Analyses",
+    "Results",
+    "Establishment of a Prognostic Gene Signature for BCRFS",
+    "Gene Signature Serves as a Risk Factor and Promising Predictor for BCRFS",
+    "Combination with Clinical Variables to Improve Risk Stratification",
+    "Bioinformatic Analyses to Explore Biological Processes Underlying the Gene Signature",
+    "Discussion",
+    "Conclusions",
+    "References"
+  ],
+  "pending_human_confirmation": true,
+  "method": "Independent source only; no parser heading list used as ground truth."
+}

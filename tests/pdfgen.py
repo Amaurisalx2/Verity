@@ -330,3 +330,34 @@ def body_citations_before_references_pdf(path: Path) -> None:
     c.drawString(50, 695, "[1] Alpha A. First reference. 2001.")
     c.drawString(50, 684, "[2] Beta B. Second reference. 2002.")
     c.save()
+
+def two_column_inline_refs_pdf(path: Path) -> None:
+    """References start low in the left column; another entry sits higher in the right column."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica", 9)
+    c.drawString(45, 720, "Body text before the reference list.")
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(45, 500, "References")
+    c.setFont("Helvetica", 9)
+    c.drawString(45, 485, "Aird F, Kandela I. 2017. First entry. eLife 6:e1.")
+    c.drawString(320, 720, "Budd JM, Sievert M. 1999. Second entry. Bull Med Libr Assoc 87:437.")
+    c.save()
+
+
+def two_column_back_matter_then_refs_pdf(path: Path) -> None:
+    """Body/back-matter text in the right column sits above a reference entry in that column."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica", 9)
+    c.drawString(45, 720, "Body text before the reference list.")
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(45, 500, "References")
+    c.setFont("Helvetica", 9)
+    c.drawString(45, 485, "Abbassi E. 2011. First entry. Journal 1:1.")
+    c.drawString(320, 720, "globally irrespective of spatial frequency and emotion.")
+    c.drawString(320, 600, "In conclusion, the reading network is distributed.")
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(320, 450, "DATA AVAILABILITY STATEMENT")
+    c.setFont("Helvetica", 9)
+    c.drawString(320, 430, "The datasets generated for this study are available on request.")
+    c.drawString(320, 350, "Amano S, Kondo T. 2000. Second entry. Tokyo: Sanseido.")
+    c.save()

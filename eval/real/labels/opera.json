@@ -1,0 +1,30 @@
+{
+  "paper_id": "opera",
+  "doi": "10.1007/JHEP10(2012)093",
+  "title": "Measurement of the neutrino velocity with the OPERA detector in the CNGS beam",
+  "reference_count": 47,
+  "reference_source": "last numbered marker in the PDF: [47]; Crossref JHEP count 68",
+  "crossref_count": 68,
+  "parser_count": 47,
+  "reference_note": "",
+  "heading_count": 14,
+  "heading_source": "PDF table of contents (PyMuPDF get_toc)",
+  "headings": [
+    "1 Introduction",
+    "2 The OPERA detector and the CNGS neutrino beam",
+    "3 Principle of the neutrino time of flight measurement",
+    "4 Measurement of the neutrino baseline",
+    "5 Data selection",
+    "6 Neutrino event timing",
+    "6.1 Measurements performed during the 2011 CNGS winter shut down",
+    "7 Data analysis",
+    "8 Results",
+    "9 Test with a short-bunch wide-spacing beam",
+    "9.1 Results with the Target Tracker data",
+    "9.2 Results with the RPC data",
+    "10 Conclusions",
+    "11 Acknowledgements"
+  ],
+  "pending_human_confirmation": true,
+  "method": "Independent source only; no parser heading list used as ground truth."
+}

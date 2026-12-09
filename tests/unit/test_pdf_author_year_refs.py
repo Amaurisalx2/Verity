@@ -1,7 +1,8 @@
 from sei.config import load_config
 from sei.ingest.pdf import parse_pdf
 from tests.pdfgen import (author_year_edge_cases_pdf, author_year_inline_heading_pdf, author_year_merged_block_pdf,
-                          author_year_refs_pdf, body_citations_before_references_pdf, numbered_refs_pdf)
+                          author_year_refs_pdf, body_citations_before_references_pdf, numbered_refs_pdf,
+                          two_column_back_matter_then_refs_pdf, two_column_inline_refs_pdf)
 
 
 def test_author_year_entries_merge_and_running_headers_are_skipped(tmp_path):
@@ -63,3 +64,22 @@ def test_body_citations_do_not_start_the_reference_list(tmp_path):
     assert len(res.references) == 2, res.references
     assert res.references[0].startswith("[1] Alpha A")
     assert res.references[1].startswith("[2] Beta B")
+
+
+def test_reference_entry_higher_in_other_column_is_kept(tmp_path):
+    path = tmp_path / "paper.pdf"
+    two_column_inline_refs_pdf(path)
+    res = parse_pdf(path, "P01", "paper.pdf", load_config(), is_main=True)
+    assert len(res.references) == 2, res.references
+    assert res.references[0].startswith("Aird F")
+    assert res.references[1].startswith("Budd JM")
+
+
+def test_back_matter_in_other_column_is_not_a_reference(tmp_path):
+    path = tmp_path / "paper.pdf"
+    two_column_back_matter_then_refs_pdf(path)
+    res = parse_pdf(path, "P01", "paper.pdf", load_config(), is_main=True)
+    assert len(res.references) == 2, res.references
+    assert res.references[0].startswith("Abbassi E")
+    assert res.references[1].startswith("Amano S")
+    assert all("datasets generated" not in r for r in res.references)

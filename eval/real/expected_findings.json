@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "note": "Expected findings from external sources, not from reading the papers. Keyword matching is only a triage aid; a human must confirm each hit and each miss. These are not ground truth.",
+  "papers": {
+    "bicep2": [
+      {
+        "id": "bicep2_dust",
+        "statement": "The BICEP2 B-mode signal is attributed to Galactic dust/foreground contamination rather than primordial gravitational waves.",
+        "keywords": ["dust", "foreground", "contamination", "polarized", "B-mode", "Planck"],
+        "source": "Planck Collaboration 2014/2015 analyses; BICEP2/Keck/Planck joint papers",
+        "pending_human_confirmation": true
+      }
+    ],
+    "opera": [
+      {
+        "id": "opera_timing",
+        "statement": "The superluminal neutrino result is explained by a timing/systematic error (fiber connector and GPS synchronization), not by neutrino velocity.",
+        "keywords": ["timing", "fiber", "connector", "GPS", "systematic", "synchronization", "velocity"],
+        "source": "OPERA collaboration internal follow-up and published erratum/retraction",
+        "pending_human_confirmation": true
+      }
+    ],
+    "elife_rpcb": [
+      {
+        "id": "rpcb_replication",
+        "statement": "Most RPCB replication studies did not reproduce the original effect sizes or statistical significance.",
+        "keywords": ["replicat", "effect size", "significance", "reproduc", "failed", "low"],
+        "source": "RPCB collection and Nosek et al. replication reports",
+        "pending_human_confirmation": true
+      }
+    ],
+    "plos_one": [],
+    "frontiers_psych": [],
+    "mdpi_cancers": []
+  }
+}
