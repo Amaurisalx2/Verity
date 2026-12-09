@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pdfplumber
 import pymupdf
@@ -46,6 +46,7 @@ _ROMAN = re.compile(r"^(?P<num>[IVXLC]+)\.\s+(?P<title>.+)$")
 _REF_ENTRY_START = re.compile(r"^\[\d+\]\s")
 _YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 _VENUE = re.compile(r"\b(?:Astrophys|Phys|Journal|J\.|Mon\.|Nature|Science|arXiv|Proc\.|Rev\.|Lett\.)\b")
+_REF_HEADING = re.compile(r"\b(References|REFERENCES|Bibliography|BIBLIOGRAPHY|Literature Cited|LITERATURE CITED)\b")
 _KNOWN_HEADINGS = {
     "abstract", "introduction", "background", "methods", "materials-and-methods", "methodology", "results",
     "results-and-discussion", "discussion", "conclusion", "conclusions", "limitations", "references",
@@ -55,6 +56,9 @@ _KNOWN_HEADINGS = {
     "declaration-of-interests", "ethics-statement", "appendix", "keywords",
 }
 _REFERENCE_HEADINGS = {"references", "bibliography", "literature-cited", "reference-list"}
+_PRE_REFERENCE_HEADINGS = {"data-availability", "data-availability-statement", "ethics-statement",
+                          "author-contributions", "funding", "acknowledgements", "acknowledgments",
+                          "conflict-of-interest", "conflicts-of-interest", "declaration-of-interests"}
 _RUNNING = re.compile(r"^(page\s+)?#(\s+of\s+#)?$")
 _REF_START = re.compile(r"^\s*(?:\[\d+\]|\d{1,3}[.)]\s+[A-Z])")
 
@@ -281,6 +285,15 @@ def _merge_title_blocks(blocks: list[_Block], body: float) -> None:
             acc = cur
 
 
+def _split_reference_heading(text: str) -> tuple[str, str] | None:
+    """A 'References' heading can share a text block with the end of the body and the first entry."""
+    for m in _REF_HEADING.finditer(text):
+        after = text[m.end():].strip()
+        if len(after) >= 40 and (_YEAR.search(after) or _REF_ENTRY_START.match(after)):
+            return text[:m.start()].strip(), after
+    return None
+
+
 def _starts_reference_list(text: str) -> bool:
     """A reference list can begin at [1] without a heading (some APS/PRL layouts), and the first
     block may carry e-mail addresses before the first entry."""
@@ -309,6 +322,7 @@ class _Builder:
         self.units: list[SourceUnit] = []
         self.references: list[str] = []
         self.section = "front"
+        self.top_section: str | None = None
         self.heading_id: str | None = None
         self.heading_units: dict[str, str] = {}  # "s2" -> unit id, for parent links
         self.used_sections: Counter = Counter()
@@ -343,6 +357,17 @@ class _Builder:
 
     def add_text(self, b: _Block) -> None:
         text = b.text
+        if not self.in_refs:
+            split = _split_reference_heading(text)
+            if split:
+                before, after = split
+                if before:
+                    self.add_text(replace(b, text=before))
+                self.in_refs = True
+                self.ref_marked = False
+                if after:
+                    self.references.append(after)
+                return
         if not self.in_refs and self.is_main and b.page > 1 and _starts_reference_list(text):
             self.in_refs = True
             self.ref_marked = True
@@ -356,14 +381,15 @@ class _Builder:
                     if marked and self.references and part.split("]")[0] == self.references[-1].split("]")[0]:
                         self.references[-1] += " " + part.split("]", 1)[1].strip()
                         continue
-                    if not marked and not self.references:
+                    if not marked and not self.references and self.ref_marked:
                         continue  # text before the first numbered entry (for example e-mail addresses)
                     if self.references and self.ref_marked and not marked:
                         self.references[-1] += " " + part
                     else:
                         self.references.append(part)
                 return
-            self.in_refs = False
+            if info[1] not in _PRE_REFERENCE_HEADINGS:
+                self.in_refs = False
         if self.is_main and b.page == 1 and not self.title_done and b.size >= self.body * 1.4 and b.nlines <= 3:
             self.title_done = True
             loc = self._locator(b, para=0, section="title")
@@ -385,9 +411,13 @@ class _Builder:
                 self.in_refs = True
                 return
             section = self._section_id(num, slug)
+            title = text.split(".", 1)[1].strip() if num and "." in text[:3] else text
+            sub = bool(num and len(num) == 1 and num.isalpha() and not title.isupper())
             parent = None
             if num and "." in num:
                 parent = self.heading_units.get("s" + num.rsplit(".", 1)[0])
+            elif sub:
+                parent = self.heading_units.get(self.top_section) if self.top_section else None
             if self.is_main:
                 self.section = section
                 loc = self._locator(b, para=0, section=section)
@@ -395,10 +425,13 @@ class _Builder:
                 loc = self._locator(b, para=self._next_para(b))
             unit = make_unit(loc, "heading", text, parent_id=parent,
                              confidence=self._conf(b.page, HEADING_CONFIDENCE),
-                             structured={"level": (num.count(".") + 1) if num else 1, "number": num, "slug": slug})
+                             structured={"level": 2 if sub else ((num.count(".") + 1) if num else 1),
+                                         "number": num, "slug": slug})
             self.units.append(unit)
             self.heading_id = unit.unit_id
             self.heading_units[section] = unit.unit_id
+            if not sub:
+                self.top_section = section
             return
         loc = self._locator(b, para=self._next_para(b))
         self.units.append(make_unit(loc, "paragraph", text, parent_id=self.heading_id,
