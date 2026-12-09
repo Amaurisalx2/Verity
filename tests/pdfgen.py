@@ -180,3 +180,32 @@ def split_references_pdf(path: Path) -> None:
             y -= 12 if len(entry) == 1 else 30  # a wide gap inside entry [1] makes the PDF reader split it
         y -= 20  # gap between entries makes each entry its own block, and the first one is split in two
     c.save()
+
+
+def two_column_headings_refs_pdf(path: Path) -> None:
+    """Two-column page with Roman-numeral headings set in normal, non-bold type and a
+    reference list that starts at [1] without a 'References' heading."""
+    c = canvas.Canvas(str(path), pagesize=letter, invariant=1)
+    c.setFont("Helvetica-Bold", 18)
+    c.drawString(50, 750, "Two Column Headings Study")
+    headings = [
+        "I. INTRODUCTION", "II. THE INSTRUMENT", "III. DATA ANALYSIS", "IV. RESULTS",
+        "V. DISCUSSION", "VI. CONCLUSIONS", "VII. LIMITATIONS", "VIII. ACKNOWLEDGMENTS",
+    ]
+    y = 715
+    for i, heading in enumerate(headings):
+        c.setFont("Helvetica", 10.5)
+        c.drawString(50, y, heading)
+        y -= 26
+        c.drawString(50, y, f"Body paragraph {i + 1} with enough words to be read as text, n = 20, p = .04.")
+        y -= 30
+    c.showPage()
+    c.setFont("Helvetica", 10.5)
+    x = 50
+    y = 740
+    for n in range(1, 61):
+        c.drawString(x, y, f"[{n}] Author A, Journal of Tests {n}, {n + 10} ({2000 + n % 20}).")
+        y -= 14
+        if n == 30:
+            x, y = 320, 740
+    c.save()

@@ -2,6 +2,13 @@
 
 Fecha: 2026-12-09. Rama: `master`. Este documento es el plan de ejecución; no cambia comportamiento.
 
+Todos los umbrales numéricos de este documento son **[TARGET, sin medir]** hasta que la fase correspondiente produzca la medición. Solo la tabla de “Estado de partida” contiene resultados medidos.
+
+### Historial de commits
+- `ff060c8` está titulado `docs: plan...` pero **también contiene** el fix de scoring de I09 en `eval/score.py`, su test en `tests/unit/test_score.py` y `eval/report.json`. No es un commit solo de documentación; se deja así por no reescribir historia compartida.
+- `ce20ee9` elimina el archivo vacío `cd` (creado por un redirect malformado).
+- Los 112 paths no registrados (`.agents/skills/...`) no son míos y no se incluyen en commits posteriores.
+
 ## 0. Estado de partida (evidencia medida)
 
 | Hecho | Evidencia |
@@ -41,7 +48,7 @@ Protocolo por tarea: test que falla antes (salida `FAILED`), implementación, te
 - Reglas: tamaño relativo al cuerpo, negrita, numeración `N`, `N.N`, `N.N.N`, ALL-CAPS, headings conocidos, no fusionar con el título, ignorar headers/footers repetidos, detectar `References`/`Bibliography`/`Literature Cited` como sección y extraer entradas.
 - Fixtures PDF de dos columnas en `tests/fixtures/pdfs/` (commiteados, sintéticos) con 8 headings, 60 referencias y una tabla estadística.
 - **Test rojo:** `tests/unit/test_pdf_two_column.py::test_headings_and_references_are_detected`; antes: 1 heading/0 refs; después: >=8 headings, >=60 refs.
-- **Eval real:** `eval/real/labels/*.json` etiquetado a mano; recall/precisión de headings y referencias por paper. **Aceptación:** recall >=0.90 y precisión >=0.90 en los 6; en BICEP2 headings >=8 y refs >=100 (si el PDF las tiene; si no, se documenta).
+- **Eval real:** `eval/real/labels/*.json` etiquetado a mano; recall/precisión de headings y referencias por paper. **Aceptación:** recall ≥0.90 y precisión ≥0.90 en los 6; en BICEP2, **objetivo [TARGET, sin medir]**: headings ≥8 y refs ≥100 (si el PDF las tiene; si no, se documenta).
 - **Riesgo:** falsos headings (autores, afiliaciones, ecuaciones). Mitigación: golden fixtures y umbrales medidos, no heurística a ojo.
 
 ### F1.3 Parser alternativo

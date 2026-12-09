@@ -42,6 +42,10 @@ _INJECTION = re.compile(
 _CAPTION = re.compile(r"^(?:Supplementary\s+)?(?P<kind>Table|Figure|Fig\.?)\s+(?P<id>S?\d+[A-Za-z]?)\s*[.:|]",
                       re.IGNORECASE)
 _NUMBERED = re.compile(r"^(?P<num>\d+(?:\.\d+){0,3})\.?\s+(?P<title>[A-Za-z].*)$")
+_ROMAN = re.compile(r"^(?P<num>[IVXLC]+)\.\s+(?P<title>.+)$")
+_REF_ENTRY_START = re.compile(r"^\[\d+\]\s")
+_YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
+_VENUE = re.compile(r"\b(?:Astrophys|Phys|Journal|J\.|Mon\.|Nature|Science|arXiv|Proc\.|Rev\.|Lett\.)\b")
 _KNOWN_HEADINGS = {
     "abstract", "introduction", "background", "methods", "materials-and-methods", "methodology", "results",
     "results-and-discussion", "discussion", "conclusion", "conclusions", "limitations", "references",
@@ -237,9 +241,16 @@ def _heading_info(b: _Block, body: float) -> tuple[str | None, str] | None:
     t = b.text.strip()
     if len(t) > 150 or b.nlines > 2:
         return None
-    m = _NUMBERED.match(t)
-    slug = _slug(m["title"] if m else t.rstrip(":"))
+    roman = _ROMAN.match(t)
+    m = _NUMBERED.match(t) or roman
+    title = m["title"] if m else t.rstrip(":")
+    slug = _slug(title)
     known = slug in _KNOWN_HEADINGS or slug.startswith(("acknowledg", "supplementary"))
+    # Some two-column publishers set section headings in the body size and weight, marked only
+    # by a Roman numeral and capitalisation (for example "I. INTRODUCTION" in APS journals).
+    if roman and b.nlines == 1 and len(t) <= 120 and not t.endswith(".") \
+            and len(title.split()) <= 12 and (title.isupper() or title.istitle()):
+        return (roman["num"], slug)
     big = b.size >= body * 1.08
     if big or b.bold:
         if m or known or (b.size >= body * 1.15 and len(t) <= 100 and not t.endswith((".", ";", ","))):
@@ -268,6 +279,18 @@ def _merge_title_blocks(blocks: list[_Block], body: float) -> None:
             blocks.remove(cur)
         else:
             acc = cur
+
+
+def _starts_reference_list(text: str) -> bool:
+    """A reference list can begin at [1] without a heading (some APS/PRL layouts), and the first
+    block may carry e-mail addresses before the first entry."""
+    markers = list(re.finditer(r"\[\d+\]\s", text))
+    if not markers:
+        return False
+    tail = text[markers[0].start():]
+    if len(tail) < 30 or not (_YEAR.search(tail) or _VENUE.search(tail)):
+        return False
+    return len(markers) >= 2 or tail.count(".") >= 2
 
 
 def _split_references(text: str) -> list[str]:
@@ -320,13 +343,22 @@ class _Builder:
 
     def add_text(self, b: _Block) -> None:
         text = b.text
+        if not self.in_refs and self.is_main and b.page > 1 and _starts_reference_list(text):
+            self.in_refs = True
+            self.ref_marked = True
         if self.in_refs:
             info = _heading_info(b, self.body)
             if info is None:
                 for part in _split_references(text):
-                    if _REF_START.match(part):
+                    marked = bool(_REF_START.match(part))
+                    if marked:
                         self.ref_marked = True
-                    if self.references and self.ref_marked and not _REF_START.match(part):
+                    if marked and self.references and part.split("]")[0] == self.references[-1].split("]")[0]:
+                        self.references[-1] += " " + part.split("]", 1)[1].strip()
+                        continue
+                    if not marked and not self.references:
+                        continue  # text before the first numbered entry (for example e-mail addresses)
+                    if self.references and self.ref_marked and not marked:
                         self.references[-1] += " " + part
                     else:
                         self.references.append(part)
