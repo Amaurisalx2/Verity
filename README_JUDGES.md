@@ -65,6 +65,26 @@ confianza. Una cita que no supera el validador no llega al dossier.
 La cabecera del resumen de coleccion muestra la cobertura **verificada por codigo**: 0.00 significa que ningun claim se
 comprobo ejecutando o recomputando codigo (por ejemplo, papers sin datos ni codigo), no que no hubiera evidencia de texto.
 
+## Decisiones de diseño y un fallo documentado
+
+- **La cita manda.** Ningun finding llega al dossier sin un locator que resuelve y una cita que aparece en la unidad;
+  un numero generado que no esta en la unidad citada se descarta (resumen, preguntas y relaciones de coleccion incluidos).
+- **Dos capas:** los checks deterministicos (estadisticos, datos, codigo) se ejecutan antes de los agentes; el modelo
+  interpreta y propone, pero no puede inventar la evidencia. Una cita valida no basta: la entailment decide si la unidad
+  respalda la frase; si no, el finding se descarta o queda sin verificar.
+- **Nunca cero.** Todo paper termina con dossier de 8 secciones: input corrupto, cifrado, escaneado, PDF enorme, modelo
+  caido, Docker ausente o presupuesto agotado producen un dossier degradado con la razon.
+- **Incertidumbre honesta.** Solo hay tres etiquetas. "Only partly supported" se marca **Cannot be assessed**, no
+  Verified.
+
+**Fallo real y correccion.** El primer run live (`runs/real_live/20261209-234608`, 23 claims) dejo 3 de 6 papers con
+0 claims por HTTP 402 `in_flight_budget_exhausted`: `settle` y `ledger.add` contaban dos veces los mismos tokens, asi
+que el presupuesto se agotaba en claims/evidence y S6 no llegaba a escribir el resumen. Se elimino el `add` duplicado;
+el rerun (`runs/real_live2/20261210-000155`) produjo 47 claims y 0 errores de presupuesto, y el run final
+(`runs/real_live4/20261210-004919`) 6/6 resumenes por paper y el resumen de coleccion. Evidencia:
+`docs/PHASE3_REPORT.md` y `runs/real_live/20261209-234608/papers/*/logs/llm_calls.jsonl`. Leccion: el contador de
+presupuesto es parte de la ruta de evidencia; si se dobla, el sistema se degrada en silencio.
+
 ## Ver el resultado
 
 ```bash
