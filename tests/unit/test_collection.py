@@ -112,6 +112,14 @@ def test_a_relation_without_a_validated_citation_in_every_paper_is_dropped(tmp_p
     assert rel is None and "no validated citation in B" in why
 
 
+def test_evidence_needed_never_prints_an_unvalidated_model_population_name(tmp_path):
+    a = record(tmp_path, "A")
+    tagging = Tagging(populations={"9999 invented cohort": {"A"}, "adults": {"A", "B"}})
+    text = " ".join(evidence_needed([a], [], [], CFG, tagging))
+    assert "9999 invented cohort" not in text
+    assert "1 population(s)" in text and "A" in text
+
+
 def test_relation_explanation_with_an_invented_number_is_dropped(tmp_path):
     a, b = claims_pair(tmp_path)
     llm = scripted({"A": {"claims": [tags()], "cohorts": []}, "B": {"claims": [tags(direction="negative")], "cohorts": []}})

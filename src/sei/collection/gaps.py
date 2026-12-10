@@ -61,8 +61,9 @@ def evidence_needed(records: list[PaperRecord], relations: list[Relation], clust
     if tagging and tagging.populations:
         once = sorted(p for p, papers in tagging.populations.items() if len(papers) == 1)
         if len(tagging.populations) > 1 and once:
-            out.append("Populations studied by one paper only, so not replicated in the collection: "
-                       + _ids([f"{p} ({next(iter(tagging.populations[p]))})" for p in once]) + ".")
+            papers = sorted({next(iter(tagging.populations[p])) for p in once})
+            out.append(f"{len(once)} population(s) are studied by one paper only ({_ids(papers)}), so they are not "
+                       f"replicated in the collection; see claim_tags.json for the tagged terms.")
     return out
 
 

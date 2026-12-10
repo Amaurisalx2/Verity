@@ -82,6 +82,15 @@ def test_summary_sentence_keeps_a_number_present_in_the_cited_unit(index):
     assert res.text.startswith("The trial enrolled 60 adults.") and res.locators == {unit.unit_id}
 
 
+def test_a_leading_dot_p_value_matches_the_same_value_written_with_a_zero(index):
+    claims, unit = _claims(index)
+    llm = MockLLMClient()
+    llm.on("summary", lambda req: {"sentences": [
+        {"text": "The reported effect had p = 0.028.", "unit_id": unit.unit_id}]})
+    res = write_summary(claims, index, llm, CFG, "P01")
+    assert "p = 0.028" in res.text and res.notes == []
+
+
 def test_question_with_invented_number_falls_back_to_the_finding_statement():
     llm = MockLLMClient()
     llm.on("question", lambda req: {"question": "Why did 9999 participants drop out?"})

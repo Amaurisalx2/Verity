@@ -8,29 +8,17 @@ from __future__ import annotations
 
 import re
 
-_NUMBER = re.compile(r"\d[\d,.]*")
-# Claim, finding, relation and paper-scoped ids contain digits but are not evidence.
-_ID = re.compile(r"\b(?:[A-Za-z][\w.-]*:[A-Za-z]*\d+|[FUDCR]-\d{3,}|SHA-\d+)\b")
+from sei.ingest.numbers import parse_numbers
+
+# Claim, finding and protocol ids contain digits but are not evidence.
+_ID = re.compile(r"\b(?:[FUDCR]-\d{2,}|SHA-\d+)\b")
 
 
 def number_values(text: str, *, ignore_ids: bool = False) -> set[float]:
-    """Numbers written in `text`, with thousands separators and decimal commas normalised."""
+    """Numbers written in `text`, parsed with the same rules as the paper (decimal commas, leading-dot decimals)."""
     if ignore_ids:
         text = _ID.sub(" ", text)
-    values: set[float] = set()
-    for raw in _NUMBER.findall(text):
-        raw = raw.rstrip(".,")
-        if not raw:
-            continue
-        if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", raw):
-            raw = raw.replace(",", "")
-        else:
-            raw = raw.replace(",", ".")
-        try:
-            values.add(float(raw))
-        except ValueError:
-            continue
-    return values
+    return {n.value for n in parse_numbers(text)}
 
 
 def numbers_grounded(text: str, sources: str, *, ignore_ids: bool = False) -> bool:

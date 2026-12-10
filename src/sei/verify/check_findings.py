@@ -164,8 +164,10 @@ def findings_from_checks(checks: list[CheckResult], claims: list[Claim], index: 
         status = "dropped" if bad else "verified"
         out.append(Finding(
             finding_id="", paper_id=check.paper_id, class_=cls, section=section, claim_ids=claim_ids,
-            title=(_TITLES[cid] if cls != "confirmation" else "Code output reproduces the reported value"
-                   if cid == "K-R02" else "Recomputation agrees with the reported value"),
+            title=(_TITLES[cid] if cls != "confirmation" else
+                   "Code output reproduces the reported value" if cid == "K-R02" else
+                   "Computed value agrees with the reported value" if method == "code_recompute" else
+                   "Reported values agree in the paper"),
             statement=check.reason, severity=severity, citations=cites,
             verification_method="none" if (cls == "missing_information" and cid not in _STATIC_NOTES) else method,
             check_ids=[cid], validation=Validation(citation_valid=not bad, entailment="skipped", skeptic="not_run"),

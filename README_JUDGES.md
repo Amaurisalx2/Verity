@@ -77,13 +77,18 @@ comprobo ejecutando o recomputando codigo (por ejemplo, papers sin datos ni codi
 - **Incertidumbre honesta.** Solo hay tres etiquetas. "Only partly supported" se marca **Cannot be assessed**, no
   Verified.
 
-**Fallo real y correccion.** El primer run live (`runs/real_live/20261209-234608`, 23 claims) dejo 3 de 6 papers con
-0 claims por HTTP 402 `in_flight_budget_exhausted`: `settle` y `ledger.add` contaban dos veces los mismos tokens, asi
-que el presupuesto se agotaba en claims/evidence y S6 no llegaba a escribir el resumen. Se elimino el `add` duplicado;
-el rerun (`runs/real_live2/20261210-000155`) produjo 47 claims y 0 errores de presupuesto, y el run final
-(`runs/real_live4/20261210-004919`) 6/6 resumenes por paper y el resumen de coleccion. Evidencia:
-`docs/PHASE3_REPORT.md` y `runs/real_live/20261209-234608/papers/*/logs/llm_calls.jsonl`. Leccion: el contador de
-presupuesto es parte de la ruta de evidencia; si se dobla, el sistema se degrada en silencio.
+**Fallo real y correccion: el contador de tokens contaba dos veces.** En `real_live2`
+(`runs/real_live2/20261210-000155`) los 6 papers tenian claims y findings, pero **0/6 resumenes**: `settle` y
+`ledger.add` descontaban la misma llamada dos veces del presupuesto, que se agotaba antes de S6; los
+`llm_calls.jsonl` de ese run no contienen ninguna llamada `summary` ni `question` (comprobable con
+`grep '"prompt_name": "summary"' runs/real_live2/20261210-000155/papers/*/logs/llm_calls.jsonl`). Se elimino el
+`add` duplicado en `c59c5da`; `real_live4` (`runs/real_live4/20261210-004919`) produce **6/6 resumenes por paper** y
+el resumen de coleccion. Evidencia: `docs/PHASE3_REPORT.md`, seccion "Correccion posterior: doble conteo y
+resumenes", y los logs citados. Leccion: el contador de presupuesto es parte de la ruta de evidencia; si se dobla,
+el sistema se degrada en silencio y un paper aparentemente completo llega sin resumen.
+
+*El primer run (`real_live/20261209-234608`) tuvo ademas un problema distinto: HTTP 402 por reservas en vuelo y un
+timeout de ingest de 120 s en bicep2; se corrigieron por separado y no son el fallo que se documenta aqui.*
 
 ## Ver el resultado
 
