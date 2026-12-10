@@ -63,6 +63,32 @@ def test_over_long_summary_is_regenerated_with_a_tighter_limit_then_truncated_at
     assert any("shortened" in n for n in res.notes)
 
 
+def test_summary_sentence_with_invented_number_is_dropped(index):
+    claims, unit = _claims(index)
+    llm = MockLLMClient()
+    llm.on("summary", lambda req: {"sentences": [
+        {"text": "The trial enrolled 9999 adults.", "unit_id": unit.unit_id}]})
+    res = write_summary(claims, index, llm, CFG, "P01")
+    assert res.text == "" and "9999" not in res.text
+    assert any("numbers absent" in n for n in res.notes)
+
+
+def test_summary_sentence_keeps_a_number_present_in_the_cited_unit(index):
+    claims, unit = _claims(index)
+    llm = MockLLMClient()
+    llm.on("summary", lambda req: {"sentences": [
+        {"text": "The trial enrolled 60 adults.", "unit_id": unit.unit_id}]})
+    res = write_summary(claims, index, llm, CFG, "P01")
+    assert res.text.startswith("The trial enrolled 60 adults.") and res.locators == {unit.unit_id}
+
+
+def test_question_with_invented_number_falls_back_to_the_finding_statement():
+    llm = MockLLMClient()
+    llm.on("question", lambda req: {"question": "Why did 9999 participants drop out?"})
+    (q,) = write_questions([_finding("F-001", "high")], llm, CFG, "P01")
+    assert "9999" not in q.question and "Statement of F-001." in q.question
+
+
 def test_sentences_citing_units_outside_the_input_are_discarded(index):
     claims, unit = _claims(index)
     llm = MockLLMClient()

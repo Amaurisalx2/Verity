@@ -303,8 +303,11 @@ def stage_writers(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient
     analysis.author_questions = write_questions(analysis.findings, llm, cfg, paper_id)
     try:
         sr = write_summary(claims, index, llm, cfg, paper_id)
-        analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators
         analysis.notes += sr.notes
+        if not sr.text:  # every model sentence was ungrounded or empty: use the cited template
+            sr = template_summary(claims, cfg.dossier.summary_max_words)
+            analysis.notes += sr.notes
+        analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators
     except LLMError as exc:
         sr = template_summary(claims, cfg.dossier.summary_max_words)
         analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators

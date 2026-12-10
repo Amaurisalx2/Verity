@@ -15,6 +15,8 @@ from sei.collection.gaps import cross_cutting, evidence_needed
 from sei.collection.load import PaperRecord, load_records
 from sei.collection.summary import build_collection_summary, render_collection_markdown, validate_collection
 from sei.config import Config
+from sei.grounding import numbers_grounded
+from sei.ingest.index import resolve
 from sei.llm.client import LLMClient
 from sei.models import CollectionSummary, Dossier, PaperManifest, Relation
 from sei.verify.validator import validate_citation
@@ -37,6 +39,17 @@ def _validate(cand: _Candidate, by_pid: dict[str, PaperRecord], cfg: Config) -> 
     if covered != set(cand.papers):
         missing = sorted(set(cand.papers) - covered)
         return None, f"{cand.type} between {' and '.join(cand.papers)} dropped: no validated citation in {', '.join(missing)}"
+    sources: list[str] = []
+    for c in kept:
+        r = by_pid.get(c.locator.paper_id)
+        if r is not None:
+            try:
+                sources.append(resolve(r.index, r.root, c.locator).text)
+            except Exception:  # noqa: BLE001 - a citation that cannot be read again is not evidence
+                continue
+    if cand.method == "llm_tag" and sources and not numbers_grounded(cand.explanation, " ".join(sources), ignore_ids=True):
+        return None, (f"{cand.type} between {' and '.join(cand.papers)} dropped: its explanation contains a number "
+                      f"absent from the cited units")
     rel = Relation(relation_id="", type=cand.type, paper_ids=list(cand.papers), claim_ids=cand.claim_ids,  # type: ignore[arg-type]
                    citations=kept, method=cand.method, confidence=cand.confidence,  # type: ignore[arg-type]
                    explanation=cand.explanation)

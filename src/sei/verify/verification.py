@@ -8,6 +8,8 @@ candidates arrive in later milestones.
 
 from __future__ import annotations
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -70,10 +72,10 @@ def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], i
                       paper_root: Path, llm: LLMClient, cfg: Config) -> VerificationResult:
     claim_by_id = {c.claim_id: c for c in claims}
     result = VerificationResult()
-    ordered: list[Finding] = []  # input order; ids are assigned per status afterwards
-    llm_down = False
+    state = {"down": False}  # a budget failure stops further model calls, exactly as the sequential path did
+    lock = threading.Lock()
 
-    for cand in candidates:
+    def verify_one(cand: CandidateFinding) -> Finding:
         claim = claim_by_id[cand.claim_id]
         role = "contradicts" if cand.relation == "contradicted_by" else "supports"
         cls = "verified_discrepancy" if cand.relation == "contradicted_by" else "confirmation"
@@ -93,37 +95,36 @@ def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], i
 
         # 1. citation validator, with one repair attempt for a quote that does not match
         check = validate_citation(citation, index, paper_root, cfg)
-        if not check.valid and check.reason in ("quote_not_found", "quote_too_long") and cand.quote and not llm_down:
+        down = state["down"]
+        if not check.valid and check.reason in ("quote_not_found", "quote_too_long") and cand.quote and not down:
             try:
                 fixed = repair_quote(cand.unit, cand.quote, llm, claim.paper_id)
             except BudgetExceeded:
-                llm_down = True
+                with lock:
+                    state["down"] = True
                 fixed = None
             except LLMError:
                 fixed = None
             if fixed:
                 check = validate_citation(citation.model_copy(update={"quote": fixed}), index, paper_root, cfg)
         if not check.valid:
-            ordered.append(make("dropped", "skipped", "none", reason=f"citation_invalid: {check.reason}",
-                                valid=False))
-            continue
+            return make("dropped", "skipped", "none", reason=f"citation_invalid: {check.reason}", valid=False)
         citation = check.citation
 
         # 2. entailment: do the cited units support the statement as written?
         entailment = "skipped"
-        if not llm_down:
+        if not state["down"]:
             try:
                 entailment = check_entailment(cand.statement, [cand.unit], llm, claim.paper_id).verdict
             except BudgetExceeded:
-                llm_down = True
+                with lock:
+                    state["down"] = True
             except LLMError:
                 pass
         if entailment == "skipped":
-            ordered.append(make("unverified", "skipped", "llm_only", cit=citation, reason="entailment_unavailable"))
-            continue
+            return make("unverified", "skipped", "llm_only", cit=citation, reason="entailment_unavailable")
         if entailment == "not_entailed":
-            ordered.append(make("dropped", "not_entailed", "llm_entailed", cit=citation, reason="not_entailed"))
-            continue
+            return make("dropped", "not_entailed", "llm_entailed", cit=citation, reason="not_entailed")
 
         statement, sev, final_ent = cand.statement, severity, entailment
         if cand.relation == "qualified_by":
@@ -134,8 +135,14 @@ def verify_candidates(candidates: list[CandidateFinding], claims: list[Claim], i
         conf = derive_confidence(ConfidenceInputs(
             method="llm_entailed", severity=sev, skeptic="not_run",
             low_extraction=cand.unit.extraction_confidence < cfg.ingest.extraction_confidence_threshold))
-        ordered.append(make("verified", final_ent, "llm_entailed", cit=citation, statement=statement, sev=sev,
-                         confidence=conf or "low"))
+        return make("verified", final_ent, "llm_entailed", cit=citation, statement=statement, sev=sev,
+                    confidence=conf or "low")
+
+    if len(candidates) >= 4:  # the guardian used to spend ~4 s per candidate on one strong-model call
+        with ThreadPoolExecutor(max_workers=min(cfg.budgets.max_concurrent_llm_calls, len(candidates))) as pool:
+            ordered = list(pool.map(verify_one, candidates))
+    else:
+        ordered = [verify_one(c) for c in candidates]
 
     counts = number_findings(ordered)
     if counts["U"]:

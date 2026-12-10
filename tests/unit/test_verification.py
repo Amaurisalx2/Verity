@@ -154,6 +154,31 @@ def test_kept_findings_are_numbered_in_order_and_dropped_ones_do_not_consume_num
     assert [f.finding_id for f in res.findings] == ["D-001", "F-001", "F-002"]
 
 
+def test_large_batches_call_entailment_concurrently_and_keep_input_order(index):
+    import threading
+    import time
+
+    state = {"active": 0, "peak": 0}
+    lock = threading.Lock()
+    llm = MockLLMClient()
+
+    def slow(req):
+        with lock:
+            state["active"] += 1
+            state["peak"] = max(state["peak"], state["active"])
+        time.sleep(0.08)
+        with lock:
+            state["active"] -= 1
+        return {"verdict": "entailed", "reason": "because"}
+
+    llm.on("entailment", slow)
+    cands = [_cand(index, quote="good") for _ in range(6)]
+    res = _verify(index, cands, llm)
+    assert state["peak"] > 1
+    assert [f.status for f in res.findings] == ["verified"] * 6
+    assert [f.finding_id for f in res.findings] == [f"F-{i:03d}" for i in range(1, 7)]
+
+
 def test_graph_holds_claims_and_validated_edges_and_impact_walks_toward_claims(index):
     claims = _claims(index)
     cands = [_cand(index, quote="good"), _cand(index, "contradicted_by", "C02", section="s2.1", quote="good")]

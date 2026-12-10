@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from sei.agents.context import paragraphs_in
 from sei.config import Config
+from sei.grounding import numbers_grounded
 from sei.llm.client import LLMClient, LLMError
 from sei.llm.prompts import question as question_prompt
 from sei.llm.prompts import summary as summary_prompt
@@ -60,19 +61,24 @@ def write_summary(claims: list[Claim], index: SourceIndex, llm: LLMClient, cfg: 
         if sum(count_words(t) for t, _ in sentences) <= limit:
             break
     notes: list[str] = []
+    ungrounded = [s for s in sentences if not numbers_grounded(s[0], allowed[s[1]].text)]
+    grounded = [s for s in sentences if s not in ungrounded]
+    if ungrounded:
+        notes.append(f"{len(ungrounded)} summary sentence(s) were dropped because they cited numbers absent from the "
+                     f"cited unit.")
     total = 0
     kept: list[tuple[str, str]] = []
-    for text, uid in sentences:
+    for text, uid in grounded:
         n = count_words(text)
         if total + n > limit:
             break
         total += n
         kept.append((text, uid))
-    if len(kept) < len(sentences):
+    if len(kept) < len(grounded):
         notes.append(f"The summary was shortened to fit the {limit}-word limit.")
-    if not kept and sentences:  # the first sentence alone is too long: cut it at the word limit
-        words = sentences[0][0].split()[:limit]
-        kept = [(" ".join(words), sentences[0][1])]
+    if not kept and grounded:  # the first sentence alone is too long: cut it at the word limit
+        words = grounded[0][0].split()[:limit]
+        kept = [(" ".join(words), grounded[0][1])]
     return SummaryResult(text=" ".join(f"{t} {u}" for t, u in kept), locators={u for _, u in kept}, notes=notes)
 
 
@@ -87,6 +93,9 @@ def write_questions(findings: list[Finding], llm: LLMClient, cfg: Config, paper_
         try:
             q = llm.complete(question_prompt.build(f.statement, cites, paper_id), QuestionOutput).question.strip()
         except LLMError:
+            q = f"Could you clarify the following point? {f.statement}"
+        source = f.statement + " " + " ".join(c.quote or "" for c in f.citations)
+        if not numbers_grounded(q, source):
             q = f"Could you clarify the following point? {f.statement}"
         if not q.endswith("?"):
             q += "?"

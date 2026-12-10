@@ -112,6 +112,15 @@ def test_a_relation_without_a_validated_citation_in_every_paper_is_dropped(tmp_p
     assert rel is None and "no validated citation in B" in why
 
 
+def test_relation_explanation_with_an_invented_number_is_dropped(tmp_path):
+    a, b = claims_pair(tmp_path)
+    llm = scripted({"A": {"claims": [tags()], "cohorts": []}, "B": {"claims": [tags(direction="negative")], "cohorts": []}})
+    (cand,), _, _ = run_conflicts(a, b, llm)
+    cand.explanation += " They share 9999 participants."
+    rel, why = _validate(cand, {"A": a, "B": b}, CFG)
+    assert rel is None and "number absent from the cited units" in why
+
+
 def test_papers_sharing_data_but_reporting_different_totals_get_a_low_confidence_numeric_conflict(tmp_path):
     a = record(tmp_path, "A", {"d.csv": csv(df())})
     b = record(tmp_path, "B", {"d.csv": csv(df())}, sections=[("s2", "methods", ["Participants (N = 38) were analyzed."])])

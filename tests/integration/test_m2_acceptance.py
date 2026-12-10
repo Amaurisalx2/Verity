@@ -88,8 +88,10 @@ def test_dossier_has_numbered_claims_with_verdicts_findings_and_citations(run_di
     assert [v.detail for v in d.claim_verdicts] == ["Supported", "Supported"]
     findings = [Finding.model_validate(f) for f in json.loads((_paper(run_dir) / "findings.json").read_text(encoding="utf-8"))]
     verified = {f.finding_id: f for f in findings if f.status == "verified"}
-    # F-001 is the not_run finding for the supplied script (the tests run with no_code); F-002 and F-003 are model findings
-    assert set(verified) == {"F-001", "F-002", "F-003"} and verified["F-001"].class_ == "not_run"
+    # F-001 is the not_run finding for the supplied script (the tests run with no_code); F-002 is the two identical
+    # model findings merged by dedupe_findings, so it carries both claims.
+    assert set(verified) == {"F-001", "F-002"} and verified["F-001"].class_ == "not_run"
+    assert verified["F-002"].claim_ids == ["C01", "C02"]
     for v in d.claim_verdicts:
         assert v.finding_ids and all(i in verified for i in v.finding_ids)
     assert d.recommendation.label == "Minor revision" and d.recommendation.assessed and d.recommendation.confidence == "low"
@@ -114,7 +116,7 @@ def test_every_citation_in_every_output_passes_the_validator(run_dir):
         for loc in claim.locators:
             assert idx.get_unit(loc.canonical) is not None
             assert claim.text in idx.get_unit(loc.canonical).text
-    assert checked >= 2
+    assert checked >= 1  # the merged confirmation carries both claims but one validated citation
 
 
 def test_summary_is_within_150_words_and_every_sentence_carries_a_locator(run_dir):
