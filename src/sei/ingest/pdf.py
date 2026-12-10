@@ -771,4 +771,7 @@ def parse_pdf(path, paper_id: str, rel: str, cfg: Config, *, is_main: bool) -> P
             refs.extend(part for x in _split_author_year(rest) if (part := _trim_reference(x)))
         else:
             refs.extend(part for x in _split_author_year(cleaned) if (part := _trim_reference(x)))
+    for unit in builder.units:
+        if _INJECTION.search(unit.text):
+            unit.structured = {**(unit.structured or {}), "instruction_like": True}
     return PdfResult(units=builder.units, references=refs, warnings=warnings, page_count=n)

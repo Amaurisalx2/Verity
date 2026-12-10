@@ -47,6 +47,25 @@ class TaskSpec:
     gate: Callable[[], TaskResult | None] | None = None  # a decision not to run, taken before the task starts
 
 
+def _cyclic_keys(by_key: dict[str, TaskSpec]) -> set[str]:
+    """Keys left after Kahn's algorithm: exactly the tasks on or behind a dependency cycle."""
+    indeg = {k: 0 for k in by_key}
+    edges: dict[str, list[str]] = {k: [] for k in by_key}
+    for key, spec in by_key.items():
+        for dep in spec.requires + spec.after:
+            if dep in by_key:
+                edges[dep].append(key)
+                indeg[key] += 1
+    queue = [k for k, n in indeg.items() if n == 0]
+    while queue:
+        key = queue.pop()
+        for nxt in edges[key]:
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                queue.append(nxt)
+    return {k for k, n in indeg.items() if n > 0}
+
+
 class PaperScheduler:
     def __init__(self, paper_id: str, sink: EventSink, tasks_path: Path | None = None, max_workers: int = 4):
         self.paper_id, self.sink, self.tasks_path, self.max_workers = paper_id, sink, tasks_path, max_workers
@@ -129,6 +148,13 @@ class PaperScheduler:
                 task_id=f"{self.paper_id}:{s.key}", paper_id=self.paper_id, agent=s.agent, key=s.key, stage=s.stage,
                 phase=s.phase, title=s.title, inputs=list(s.inputs),
                 depends_on=[f"{self.paper_id}:{k}" for k in dict.fromkeys(s.requires + s.after)])
+        cyclic = _cyclic_keys(by_key)
+        if cyclic:
+            for key in sorted(cyclic):
+                t = self.tasks[f"{self.paper_id}:{key}"]
+                t.status, t.reason = "blocked", "dependency cycle in the task graph"
+            self._persist()
+            return self.tasks
         self._persist()
         pending = {s.key for s in specs}
         running: dict[Any, str] = {}

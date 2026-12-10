@@ -39,7 +39,7 @@ budgets:
   # assumption: no budget is known yet
   tokens_per_paper: 2000000
   tokens_per_run: 20000000
-  max_concurrent_llm_calls: 8
+  max_concurrent_llm_calls: 4
   max_pdf_pages: 150
   max_vision_pages_per_paper: 20
   paper_wall_seconds: 3600
@@ -66,7 +66,7 @@ ingest:
   max_files_per_paper: 2000         # assumption
   max_archive_bytes: 1073741824     # assumption: 1 GB extracted
   max_archive_compression_ratio: 100  # assumption
-  pdf_timeout_seconds: 120          # assumption; a PDF that takes longer fails that paper's ingest only
+  pdf_timeout_seconds: 300          # assumption; a PDF that takes longer fails that paper's ingest only
   pdf_memory_mb: 2048               # assumption; enforced on POSIX only (no rlimit on Windows)
 
 fetch:                              # cited data and code (hackathon rule 5(a)(ii)); only what the paper itself names

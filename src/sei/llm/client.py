@@ -54,6 +54,7 @@ class LLMRequest(BaseModel):
     temperature: float = 0.0  # sent only to models that accept it (see config models.*.send_temperature)
     paper_id: str | None = None  # for per-paper token budgets and logs; not part of the cache key
     effort: Literal["low", "high", "max"] | None = None  # reasoning effort for this call; None uses the model's configured effort
+    max_output_tokens: int | None = None  # per-stage cap; None uses the stage map or the model default
 
 
 def cache_key(model: str, request: LLMRequest) -> str:

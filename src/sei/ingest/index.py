@@ -108,6 +108,8 @@ class BM25Index:
         for u, tf, ln in zip(self._units, self._tf, self._len):
             if kinds is not None and u.kind not in kinds:
                 continue
+            if (u.structured or {}).get("instruction_like"):
+                continue
             s = 0.0
             for t in terms:
                 f = tf.get(t, 0)

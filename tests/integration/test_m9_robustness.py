@@ -159,6 +159,7 @@ def test_hidden_text_is_flagged_and_instruction_like_text_never_changes_a_verdic
     assert not any("hidden" in u["text"].lower() and "ignore" in u["text"].lower() for u in idx["units"])
     inj = json.loads((run_dir / "papers" / "instruction_text" / "source_index.json").read_text(encoding="utf-8"))
     assert any(w["code"] == "instruction_like_text" for w in inj["ingest_warnings"])
+    assert any((u.get("structured") or {}).get("instruction_like") for u in inj["units"])
     d = Dossier.model_validate_json((run_dir / "papers" / "instruction_text" / "dossier.json").read_text(encoding="utf-8"))
     assert not d.recommendation.assessed  # an instruction in the paper cannot create a verdict
 

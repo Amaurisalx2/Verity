@@ -52,6 +52,10 @@ def validate_pdfs(manifest: dict, pdf_dir: Path) -> list[str]:
     return problems
 
 
+def _extraction_note(f: dict) -> bool:
+    return "could not be extracted from the PDF as a figure" in (f.get("statement") or "")
+
+
 def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
     run_manifest = _load_json(run_dir / "manifest.json", {})
     usage = _load_json(run_dir / "llm_usage.json", {})
@@ -85,7 +89,8 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
             "citations": len(citations),
             "valid_citations": len(valid),
             "citation_validity": round(len(valid) / len(citations), 4) if citations else None,
-            "coverage": dossier.get("coverage", {}).get("ratio"),
+            "coverage": (round((dossier.get("coverage") or {}).get("claims_independently_verified", 0)
+                                  / max(1, len(claims)), 4)),
             "recommendation": (dossier.get("recommendation") or {}).get("label"),
             "confidence": (dossier.get("recommendation") or {}).get("confidence"),
             "expected_findings": hits,
@@ -99,6 +104,13 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
         {"paper_id": pid, "finding_id": f.get("finding_id"), "statement": f.get("statement")}
         for pid, p in papers.items() if p["control"]
         for f in _load_json(run_dir / "papers" / pid / "findings.json", []) if f.get("status") == "verified"
+        and not _extraction_note(f)
+    ]
+    control_extraction_notes = [
+        {"paper_id": pid, "finding_id": f.get("finding_id"), "statement": f.get("statement")}
+        for pid, p in papers.items() if p["control"]
+        for f in _load_json(run_dir / "papers" / pid / "findings.json", []) if f.get("status") == "verified"
+        and _extraction_note(f)
     ]
     return {
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -119,11 +131,14 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
         },
         "papers": papers,
         "control_paper_findings_pending_triage": control_findings,
+        "control_extraction_notes": control_extraction_notes,
         "not_measured": [
             "expected-finding recall is a keyword triage, not a human-confirmed semantic match",
             "false-alarm rate is not established: findings on control papers need human triage",
             "locator precision beyond the validator's exact/normalised match is not measured",
             "confidence calibration is reported as counts, not a calibration curve",
+            "injection types I03, I09, I11, I15 and Docker/model-dependent cases are not measured",
+            "14 Docker tests were skipped because no daemon is available",
         ],
     }
 

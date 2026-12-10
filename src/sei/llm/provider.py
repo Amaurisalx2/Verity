@@ -12,6 +12,7 @@ from __future__ import annotations
 import base64
 import json
 import mimetypes
+import random
 import threading
 import time
 from pathlib import Path
@@ -27,7 +28,16 @@ from sei.llm.client import (
 
 T = TypeVar("T", bound=BaseModel)
 
-_RETRYABLE = {408, 409, 425, 429}
+_RETRYABLE = {402, 408, 409, 425, 429}
+
+# Reasoning models count reasoning tokens inside max_tokens. A single 32k cap on every stage reserves more
+# in-flight credit than small stages need and triggers OpenRouter 402 in_flight_budget_exhausted.
+_STAGE_MAX_OUTPUT = {
+    "claims": 4096, "evidence": 12288, "entailment": 4096, "skeptic": 2048, "methodology": 12288,
+    "recompute_plan": 2048, "quote_repair": 1024, "summary": 2048, "question": 512, "instruction": 512,
+    "ask": 1024, "code_review": 2048, "collection_tag": 12288, "collection_hypothesis": 4096,
+    "collection_conflict": 4096, "vision_cell": 1024, "check": 256,
+}
 
 
 def strict_schema(model: type[BaseModel]) -> dict[str, Any]:
@@ -58,6 +68,8 @@ class TokenLedger:
         self._lock = threading.Lock()
         self._paper: dict[str, int] = {}
         self._run = 0
+        self._reserved: dict[str, int] = {}
+        self._reserved_run = 0
         self.calls = 0
         self.cache_hits = 0
         self.by_model: dict[str, dict[str, int]] = {}
@@ -79,6 +91,36 @@ class TokenLedger:
                 raise BudgetExceeded(f"run token budget of {self.per_run} exhausted")
             if self._paper.get(paper_id or "", 0) >= self.per_paper:
                 raise BudgetExceeded(f"token budget of {self.per_paper} exhausted for paper {paper_id}")
+
+    def reserve(self, paper_id: str | None, amount: int) -> None:
+        """Reserve estimated input + max output before a call. In-flight calls cannot overrun the cap."""
+        key = paper_id or ""
+        with self._lock:
+            if self._run + self._reserved_run + amount > self.per_run:
+                raise BudgetExceeded(f"run token budget of {self.per_run} exhausted")
+            if self._paper.get(key, 0) + self._reserved.get(key, 0) + amount > self.per_paper:
+                raise BudgetExceeded(f"token budget of {self.per_paper} exhausted for paper {paper_id}")
+            self._reserved[key] = self._reserved.get(key, 0) + amount
+            self._reserved_run += amount
+
+    def settle(self, paper_id: str | None, reserved: int, prompt_tokens: int, completion_tokens: int,
+               cost: float = 0.0, model: str = "") -> None:
+        """Replace the reservation with the measured usage in one step."""
+        key = paper_id or ""
+        with self._lock:
+            self._reserved[key] = max(0, self._reserved.get(key, 0) - reserved)
+            self._reserved_run = max(0, self._reserved_run - reserved)
+            n = prompt_tokens + completion_tokens
+            self._paper_cost[key] = self._paper_cost.get(key, 0.0) + cost
+            self.cost_usd += cost
+            self._paper[key] = self._paper.get(key, 0) + n
+            self._run += n
+            if model:
+                self.calls += 1
+                m = self.by_model.setdefault(model, {"prompt": 0, "completion": 0, "calls": 0})
+                m["prompt"] += prompt_tokens
+                m["completion"] += completion_tokens
+                m["calls"] += 1
 
     def paper_cost(self, paper_id: str | None) -> float:
         with self._lock:
@@ -175,7 +217,8 @@ class OpenAICompatClient:
 
     def _body(self, request: LLMRequest, spec: ModelSpec, schema: type[BaseModel], messages: list[dict]) -> dict:
         body: dict[str, Any] = {"model": spec.name, "messages": messages,
-                                "max_tokens": self.cfg.models.max_output_tokens}
+                                "max_tokens": request.max_output_tokens or _STAGE_MAX_OUTPUT.get(request.prompt_name)
+                                or self.cfg.models.max_output_tokens}
         if spec.structured == "json_schema":
             body["response_format"] = {"type": "json_schema", "json_schema": {
                 "name": schema.__name__, "strict": True, "schema": strict_schema(schema)}}
@@ -204,6 +247,7 @@ class OpenAICompatClient:
         attempts = 1 + self.cfg.models.max_retries
         last = "no attempt made"
         for i in range(attempts):
+            retry_after = 0.0
             try:
                 with self._sems[tier]:
                     resp = self._http.post(url, headers=headers, content=json.dumps(body))
@@ -216,8 +260,14 @@ class OpenAICompatClient:
                 last = f"HTTP {resp.status_code}: {detail}"
                 if resp.status_code not in _RETRYABLE and resp.status_code < 500:
                     raise LLMError(f"{spec.name} request failed ({last})")
+                retry_after = 0.0
+                try:
+                    retry_after = float(resp.headers.get("retry-after", "0"))
+                except ValueError:
+                    retry_after = 0.0
             if i < attempts - 1:
-                self._sleep(self.cfg.models.retry_backoff_seconds * (2 ** i))
+                self._sleep(max(self.cfg.models.retry_backoff_seconds * (2 ** i), min(retry_after, 30.0))
+                            + random.uniform(0, 0.5))
         raise LLMError(f"{spec.name} request failed after {attempts} attempts ({last})")
 
     def _log(self, request: LLMRequest, spec: ModelSpec, key: str, api_key: str | None, **fields: Any) -> None:
@@ -268,12 +318,24 @@ class OpenAICompatClient:
         content = ""
         error = ""
         for attempt in range(2):  # the original call plus one repair call
-            data = self._post(spec, self._body(request, spec, schema, messages), api_key, tier)
+            body = self._body(request, spec, schema, messages)
+            reserved = (sum(len(str(m.get("content") or "")) for m in messages) // 4 + 64
+                        + 1500 * len(request.images) + int(body["max_tokens"]))
+            self.ledger.reserve(request.paper_id, reserved)
+            try:
+                data = self._post(spec, body, api_key, tier)
+            except BaseException:
+                self.ledger.settle(request.paper_id, reserved, 0, 0, 0.0)
+                raise
             calls += 1
             usage = data.get("usage") or {}
-            ptok += int(usage.get("prompt_tokens") or 0)
-            ctok += int(usage.get("completion_tokens") or 0)
-            cost += float(usage.get("cost") or 0.0)
+            attempt_p = int(usage.get("prompt_tokens") or 0)
+            attempt_c = int(usage.get("completion_tokens") or 0)
+            attempt_cost = float(usage.get("cost") or 0.0)
+            self.ledger.settle(request.paper_id, reserved, attempt_p, attempt_c, attempt_cost, spec.name)
+            ptok += attempt_p
+            ctok += attempt_c
+            cost += attempt_cost
             choice = (data.get("choices") or [{}])[0]
             content = (choice.get("message") or {}).get("content") or ""
             try:
@@ -290,14 +352,12 @@ class OpenAICompatClient:
                                                     f"Return only the corrected JSON object."},
                     ]
         else:
-            self.ledger.add(request.paper_id, spec.name, ptok, ctok, cost)
             self._log(request, spec, key, api_key, cached=False, attempts=calls, prompt_tokens=ptok,
                       completion_tokens=ctok, latency_s=round(time.monotonic() - t0, 3), response=content,
                       error=error, cost_usd=cost)
             raise LLMResponseError(f"{spec.name} output for {request.prompt_name!r} stayed invalid after "
                                    f"one repair call: {error}")
 
-        self.ledger.add(request.paper_id, spec.name, ptok, ctok, cost)
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": spec.name, "prompt_name": request.prompt_name,

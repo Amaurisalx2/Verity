@@ -91,7 +91,7 @@ Decisión: **no adoptar pymupdf4llm como parser principal**. No produce bboxes, 
 
 ## Suite completa
 
-`python -m pytest -q` -> **741 passed, 14 skipped, 1 warning in 620.68s (0:10:20)** (2026-12-09). Los 14 skipped son los tests Docker (daemon ausente).
+`python -m pytest -q` -> **748 passed, 14 skipped, 1 warning in 795.52s (0:13:15)** (2026-12-09). Los 14 skipped son los tests Docker (daemon ausente).
 
 ## No medido / límites
 

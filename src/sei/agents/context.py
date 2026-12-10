@@ -131,4 +131,4 @@ def claim_input_units(index: SourceIndex) -> list[SourceUnit]:
             continue  # one very long paragraph must not cut off the shorter ones after it
         out.append(u)
         total += len(u.text)
-    return out
+    return [u for u in out if not (u.structured or {}).get("instruction_like")]

@@ -109,6 +109,9 @@ def validate_citation(citation: Citation, index: SourceIndex, paper_root: Path, 
     except LocatorNotFound:
         return fail("locator_not_found")
 
+    if resolved.unit is not None and (resolved.unit.structured or {}).get("instruction_like"):
+        return fail("instruction_like_text")
+
     quote = citation.quote
     if quote is not None:
         if len(quote) > cfg.validator.max_quote_chars:

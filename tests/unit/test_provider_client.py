@@ -183,7 +183,7 @@ def test_markdown_fences_are_stripped():
 
 
 def test_validated_responses_are_cached_and_a_hit_costs_no_http_and_no_tokens(tmp_path):
-    ledger = TokenLedger(per_paper=1000, per_run=10000)
+    ledger = TokenLedger(per_paper=10000, per_run=100000)
     s = Server(_resp(json.dumps(GOOD), usage=(100, 20)))
     c = _client(s, tmp_path, ledger=ledger)
     c.complete(_req(), Answer)
@@ -212,8 +212,8 @@ def test_invalid_output_is_never_cached(tmp_path):
 
 
 def test_per_paper_budget_stops_further_calls(tmp_path):
-    ledger = TokenLedger(per_paper=100, per_run=10_000)
-    s = Server(_resp(json.dumps(GOOD), usage=(90, 30)))
+    ledger = TokenLedger(per_paper=5000, per_run=100_000)
+    s = Server(_resp(json.dumps(GOOD), usage=(4900, 200)))
     c = _client(s, tmp_path, ledger=ledger)
     c.complete(_req(user="a"), Answer)
     with pytest.raises(BudgetExceeded, match="P01"):
@@ -223,12 +223,42 @@ def test_per_paper_budget_stops_further_calls(tmp_path):
 
 
 def test_per_run_budget_applies_across_papers():
-    ledger = TokenLedger(per_paper=10_000, per_run=100)
-    s = Server(_resp(json.dumps(GOOD), usage=(90, 30)))
+    ledger = TokenLedger(per_paper=10_000, per_run=5000)
+    s = Server(_resp(json.dumps(GOOD), usage=(4900, 200)))
     c = _client(s, ledger=ledger)
     c.complete(_req(user="a"), Answer)
     with pytest.raises(BudgetExceeded, match="run"):
         c.complete(_req(user="b", paper_id="P02"), Answer)
+
+
+def test_402_in_flight_budget_is_retried_like_429():
+    s = Server(httpx.Response(402, json={"error": {"message": "in_flight_budget_exhausted"}}),
+               _resp(json.dumps(GOOD)))
+    assert _client(s).complete(_req(), Answer).verdict == "ok"
+    assert len(s.requests) == 2
+
+
+def test_stage_cap_limits_max_tokens():
+    s = Server(_resp(json.dumps(GOOD)))
+    _client(s).complete(_req("strong", prompt_name="evidence"), Answer)
+    assert s.body()["max_tokens"] == 12288
+
+
+def test_reservation_blocks_a_call_that_would_overrun_the_paper_budget():
+    ledger = TokenLedger(per_paper=1000, per_run=100_000)
+    s = Server(_resp(json.dumps(GOOD)))
+    with pytest.raises(BudgetExceeded):
+        _client(s, ledger=ledger).complete(_req(), Answer)
+    assert s.requests == []
+
+
+def test_settle_replaces_the_reservation_with_measured_usage():
+    ledger = TokenLedger(per_paper=10_000, per_run=100_000)
+    ledger.reserve("P01", 500)
+    ledger.settle("P01", 500, 10, 5, 0.0, "m")
+    assert ledger.used("P01") == 15 and ledger.run_used == 15
+    with pytest.raises(BudgetExceeded):
+        ledger.reserve("P01", 10_000)
 
 
 def test_missing_api_key_fails_with_the_variable_name_and_makes_no_request():
