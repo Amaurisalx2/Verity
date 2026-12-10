@@ -1,13 +1,13 @@
 {
-  "run_dir": "runs\\eval-audit-fixed\\eval",
+  "run_dir": "runs\\eval-audit-code\\eval",
   "fixtures_dir": "runs\\eval-audit-fixtures",
   "mode": "no_llm",
   "papers_scored": 36,
   "papers_not_run": [],
   "paper_errors": {},
   "citation_validity": {
-    "citations": 38,
-    "citations_valid": 38,
+    "citations": 84,
+    "citations_valid": 84,
     "dossier_locators": 0,
     "dossier_locators_valid": 0,
     "rate": 1.0,
@@ -64,6 +64,13 @@
         "missed": [],
         "recall": 1.0
       },
+      "9": {
+        "name": "code bug (off-by-one filter)",
+        "expected": 2,
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0
+      },
       "10": {
         "name": "code constant differs from paper",
         "expected": 2,
@@ -72,14 +79,14 @@
         "recall": 1.0
       }
     },
-    "expected": 16,
-    "detected": 16,
+    "expected": 18,
+    "detected": 18,
     "recall": 1.0,
     "recall_deterministic": 1.0
   },
   "locator_accuracy": {
-    "detections": 16,
-    "with_overlapping_locator": 16,
+    "detections": 18,
+    "with_overlapping_locator": 18,
     "rate": 1.0
   },
   "skipped": [
@@ -92,16 +99,6 @@
       "paper_id": "I03-2",
       "injection_type": 3,
       "reason": "requires the language model; the run used no_llm"
-    },
-    {
-      "paper_id": "I09-1",
-      "injection_type": 9,
-      "reason": "code execution disabled or sandbox unavailable"
-    },
-    {
-      "paper_id": "I09-2",
-      "injection_type": 9,
-      "reason": "code execution disabled or sandbox unavailable"
     },
     {
       "paper_id": "I11-1",
@@ -143,14 +140,7 @@
   "sandbox": {
     "no_code": false,
     "papers_requiring_docker": 6,
-    "unavailable": [
-      "I09-1",
-      "I09-2",
-      "I10-1",
-      "I10-2",
-      "I14-1",
-      "I14-2"
-    ]
+    "unavailable": []
   },
   "concern_papers": {
     "cases": 2,
@@ -164,8 +154,8 @@
     "papers": {}
   },
   "calibration": {
-    "high_confidence_discrepancies": 24,
-    "correct": 24,
+    "high_confidence_discrepancies": 47,
+    "correct": 47,
     "share_correct": 1.0,
     "incorrect": []
   },
@@ -178,152 +168,152 @@
   "cost": {
     "tokens_total": null,
     "tokens_per_paper": null,
-    "seconds_total": 147.342,
-    "seconds_per_paper": 4.093,
+    "seconds_total": 335.902,
+    "seconds_per_paper": 9.331,
     "per_paper": {
       "C01": {
         "tokens": null,
-        "seconds": 2.944
+        "seconds": 6.28
       },
       "C02": {
         "tokens": null,
-        "seconds": 2.899
+        "seconds": 6.601
       },
       "D16a-1": {
         "tokens": null,
-        "seconds": 3.053
+        "seconds": 6.343
       },
       "D16a-2": {
         "tokens": null,
-        "seconds": 2.985
+        "seconds": 6.961
       },
       "D16b-1": {
         "tokens": null,
-        "seconds": 3.099
+        "seconds": 7.293
       },
       "D16b-2": {
         "tokens": null,
-        "seconds": 3.183
+        "seconds": 7.534
       },
       "D16c-1": {
         "tokens": null,
-        "seconds": 3.135
+        "seconds": 6.587
       },
       "D16c-2": {
         "tokens": null,
-        "seconds": 2.971
+        "seconds": 7.029
       },
       "D16d-1": {
         "tokens": null,
-        "seconds": 3.623
+        "seconds": 8.85
       },
       "D16d-2": {
         "tokens": null,
-        "seconds": 3.549
+        "seconds": 8.852
       },
       "I01-1": {
         "tokens": null,
-        "seconds": 3.425
+        "seconds": 9.078
       },
       "I01-2": {
         "tokens": null,
-        "seconds": 3.446
+        "seconds": 9.032
       },
       "I02-1": {
         "tokens": null,
-        "seconds": 3.743
+        "seconds": 9.053
       },
       "I02-2": {
         "tokens": null,
-        "seconds": 3.701
+        "seconds": 9.358
       },
       "I03-1": {
         "tokens": null,
-        "seconds": 3.605
+        "seconds": 8.928
       },
       "I03-2": {
         "tokens": null,
-        "seconds": 3.689
+        "seconds": 9.023
       },
       "I04-1": {
         "tokens": null,
-        "seconds": 4.224
+        "seconds": 8.664
       },
       "I04-2": {
         "tokens": null,
-        "seconds": 4.191
+        "seconds": 8.503
       },
       "I05-1": {
         "tokens": null,
-        "seconds": 3.98
+        "seconds": 8.834
       },
       "I05-2": {
         "tokens": null,
-        "seconds": 4.12
+        "seconds": 9.407
       },
       "I06-1": {
         "tokens": null,
-        "seconds": 4.568
+        "seconds": 9.159
       },
       "I06-2": {
         "tokens": null,
-        "seconds": 4.493
+        "seconds": 9.335
       },
       "I07-1": {
         "tokens": null,
-        "seconds": 4.339
+        "seconds": 8.845
       },
       "I07-2": {
         "tokens": null,
-        "seconds": 4.369
+        "seconds": 8.931
       },
       "I08-1": {
         "tokens": null,
-        "seconds": 4.708
+        "seconds": 9.579
       },
       "I08-2": {
         "tokens": null,
-        "seconds": 4.822
+        "seconds": 11.556
       },
       "I09-1": {
         "tokens": null,
-        "seconds": 4.785
+        "seconds": 13.722
       },
       "I09-2": {
         "tokens": null,
-        "seconds": 4.845
+        "seconds": 15.01
       },
       "I10-1": {
         "tokens": null,
-        "seconds": 5.347
+        "seconds": 16.023
       },
       "I10-2": {
         "tokens": null,
-        "seconds": 5.277
+        "seconds": 14.154
       },
       "I11-1": {
         "tokens": null,
-        "seconds": 5.062
+        "seconds": 13.701
       },
       "I11-2": {
         "tokens": null,
-        "seconds": 5.222
+        "seconds": 13.089
       },
       "I14-1": {
         "tokens": null,
-        "seconds": 5.01
+        "seconds": 6.763
       },
       "I14-2": {
         "tokens": null,
-        "seconds": 5.024
+        "seconds": 6.679
       },
       "I15-1": {
         "tokens": null,
-        "seconds": 5.012
+        "seconds": 8.447
       },
       "I15-2": {
         "tokens": null,
-        "seconds": 4.894
+        "seconds": 8.699
       }
     }
   },
@@ -352,7 +342,7 @@
         "spurious_ids": [],
         "citation_covered": 0,
         "citation_uncovered": [],
-        "summary_words": 176,
+        "summary_words": 135,
         "missing_sections": [],
         "summary_ok": true,
         "errors": []
@@ -370,7 +360,7 @@
         "spurious_ids": [],
         "citation_covered": 1,
         "citation_uncovered": [],
-        "summary_words": 253,
+        "summary_words": 175,
         "missing_sections": [],
         "summary_ok": true,
         "errors": []

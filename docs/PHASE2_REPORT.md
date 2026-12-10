@@ -25,8 +25,8 @@ Criterio minimo de Fase 2: **cumplido**. Ningun paper termina con todos sus clai
 | Paper | Hallazgo externo | Hit por keywords |
 |---|---|---|
 | bicep2 | senal B-mode atribuida a polvo/foreground galactico | si (`F-004`, `F-005`, `F-007`, `F-010`, `F-014`) |
-| opera | resultado superluminal explicado por timing/conector/GPS | si (pendiente de triaje) |
-| elife_rpcb | mayoria de replicaciones no reproduce efecto/efecto bajo | si (pendiente de triaje) |
+| opera | resultado superluminal explicado por timing/conector/GPS | si (`F-006`, `F-008`, `F-012`, `F-013`, `F-016`); pendiente de triaje |
+| elife_rpcb | mayoria de replicaciones no reproduce efecto/efecto bajo | si (`F-002`, `F-009`); pendiente de triaje |
 | plos_one, frontiers_psych, mdpi_cancers | controles negativos, sin hallazgo conocido | n/a |
 
 Esto **no es recall**: es un triaje lexico sobre 3 etiquetas externas. Una persona debe confirmar cada hit y revisar cada miss. `eval/real/expected_findings.json` marca `pending_human_confirmation: true`.

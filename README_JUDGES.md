@@ -54,24 +54,28 @@ Un paper ilegible o cuyo codigo no corre igualmente termina con un dossier compl
 - **Claims:** `C01`, `C02`, ... en el orden del paper.
 - **Findings:** `F-001` verificado, `U-001` sin verificar, `D-001` descartado. En el texto, cada finding termina con su
   locator, por ejemplo `bicep2/bicep2.pdf#p9/sVII/para4`.
-- **Locators:** parrafo `paper_id/archivo.pdf#pN/sSECCION/paraN`; tabla `#tN/rN/cN`; codigo `#L10-L20`; dato
-  `#rN/columna`. En `dossier.html` cada locator es un `<span class="cite" data-locator="...">` clicable.
+- **Locators:** parrafo `paper_id/archivo.pdf#pN/sSECCION/paraN`; celda de tabla `#pN/tableT/rRcC`; codigo
+  `#L10-L20`; dato `#rN/columna`. En `dossier.html` cada locator es un `<span class="cite" data-locator="...">` clicable.
 - **Coleccion:** `paper_id:F-001`; solo se aceptan findings verificados y locators respaldados por una relacion o un finding.
 
 Cada finding declara clase (`verified_discrepancy`, `methodological_concern`, `confirmation`, ...), severidad
 (`critical`, `high`, `medium`, `low`, `info`), metodo (`code_recompute`, `code_run`, `text_comparison`, `llm_entailed`) y
 confianza. Una cita que no supera el validador no llega al dossier.
 
+La cabecera del resumen de coleccion muestra la cobertura **verificada por codigo**: 0.00 significa que ningun claim se
+comprobo ejecutando o recomputando codigo (por ejemplo, papers sin datos ni codigo), no que no hubiera evidencia de texto.
+
 ## Ver el resultado
 
 ```bash
-sei serve --runs runs          # http://127.0.0.1:8000
+cd web && npm install && npm run build && cd ..   # una vez, para construir el visor
+sei serve --runs runs                            # http://127.0.0.1:8000
 ```
 
 Tambien se puede abrir `runs/mi-revision/papers/<paper_id>/dossier.html` directamente en el navegador.
 
 ## Ejemplo ya generado y tests
 
-- Run live real: `runs/real_live4/20261210-004919` (6 papers, 47 claims, 6/6 resumenes de coleccion).
+- Run live real: `runs/real_live4/20261210-004919` (6 papers, 47 claims; 6 resumenes por paper y 1 resumen de coleccion).
 - Suite offline: `python -m pytest -q`.
 - Tests del sandbox Docker: `python -m pytest -q tests/integration/test_m5_sandbox.py` (14 tests, requieren Docker).
