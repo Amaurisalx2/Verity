@@ -50,6 +50,13 @@ sei run /path/to/papers --out runs --run-id review
 
 The command prints the run directory, e.g. `runs/review`.
 
+If the `sei` launcher is not on `PATH`, or Windows/Git Bash denies it with `Permission denied`, every command works
+through the module instead:
+
+```bash
+python -m sei.cli run /path/to/papers --out runs --run-id review --no-llm --no-code
+```
+
 ## API keys
 
 Verity uses one [OpenRouter](https://openrouter.ai) key for both model tiers. Create one at
@@ -334,6 +341,7 @@ Not measured:
 | Encrypted or scanned PDF | Dossier is produced with a note; there is no OCR. Provide a text PDF. |
 | Ingest timeout on a large paper | Raise `--paper-wall-seconds` or `budgets.max_pdf_pages`; BICEP2 is the known slow case. |
 | Windows path with `#` or long name | Quote the path and try a short folder name; `researchpaperfortest#1.pdf` should be copied to `paper.pdf`. |
+| `sei: Permission denied` or command not found | Use `python -m sei.cli <same arguments>`; the package is installed, only the launcher is blocked. |
 | Viewer blank | Run `npm run build` in `web/`; the CLI does not need it. |
 | Duplicate `--run-id` | The existing folder is reused/overwritten; use a new `--run-id` to keep both runs. |
 
