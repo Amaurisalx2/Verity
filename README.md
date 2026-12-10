@@ -8,6 +8,8 @@ cell, a figure, a code line range or a data cell), and code verifies each citati
 Findings are discrepancies in the reported material, not determinations about the authors. Each finding says how it was
 verified (code recomputation, text comparison, code execution, or model judgment) and how confident that makes us.
 
+Judges in a hurry: `README_JUDGES.md` is the short install, run, output and citation guide.
+
 The command line tool is called `sei` (Scientific Evidence Intelligence). `AGENT_PLAN.md` is the full design;
 `PROGRESS.md` records what is built, every decision, and the measured results.
 
