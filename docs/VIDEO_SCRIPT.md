@@ -8,7 +8,7 @@ Paper de la demo: **OPERA**, `paper_id` `opera`, del benchmark real. Run usado: 
 
 **Sólido, para mostrar:**
 
-- `F-005` — resultado principal `δt = 6.5 ± 7.4 (stat.) ns`, citado en `opera/opera.pdf#p25/s1-3/para35`.
+- `F-005` — confirma el valor reportado `δt = 6.5 ± 7.4 (stat.) ns`; su claim C01 queda **Cannot be assessed** con evidencia parcial. Citado en `opera/opera.pdf#p25/s1-3/para35`.
 - `F-009` — incertidumbre sistemática global `(-8.0, +8.3) ns`, citado en `opera/opera.pdf#p27/s8/para1`.
 - `F-010` — ecuación de velocidad `(v−c)/c`, citada en `opera/opera.pdf#p28/s8/para7`.
 - `F-013` — energía media del haz CNGS, `17 GeV`, citada en `opera/opera.pdf#p6/s2/para5`.
@@ -34,7 +34,7 @@ Paper de la demo: **OPERA**, `paper_id` `opera`, del benchmark real. Run usado: 
 | 0:18–0:35 | Logo de Verity y una frase grande: **THE MODEL PROPOSES. THE CODE DECIDES.** | “Esto es Verity. Lee el paper, sus datos y su código, y produce un dossier donde cada hallazgo apunta a una página, una tabla, una línea o una celda exacta. La garantía es simple: el modelo propone; el código decide.” |
 | 0:35–0:55 | Terminal. Se escribe el comando y aparece `runs/opera-demo`. | “Un comando. Una carpeta. Sin cuadernos secretos. `sei run` sobre la carpeta de papers y listo.” |
 | 0:55–1:15 | Árbol de salida: `dossier.md`, `.html`, `.pdf`, `.docx`, `.json`, `findings.json`, `collection/summary.md`. | “Por cada paper salen cinco formatos del dossier y el registro de hallazgos. Y al final, un resumen de toda la colección.” |
-| 1:15–1:40 | Dossier HTML de OPERA, sección **Evidence check**. Se destacan **Verified** y **Cannot be assessed**. | “Este es OPERA. Cuatro claims quedaron **Verified**: el resultado principal, la ecuación de velocidad, la energía del haz y la dependencia con la energía. Cuatro quedaron **Cannot be assessed**: dos con evidencia parcial y dos sin evidencia suficiente para afirmar o negar. Y cero **Contradicted**: no inventamos un error donde no lo hay.” |
+| 1:15–1:40 | Dossier HTML de OPERA, sección **Evidence check**. Se destacan **Verified** y **Cannot be assessed**. | “Este es OPERA. Cuatro claims quedaron **Verified**: la incertidumbre sistemática global (C02), la ecuación de velocidad (C03), la compatibilidad del tiempo de llegada con la luz (C06) y la dependencia nula con la energía (C08). Cuatro quedaron **Cannot be assessed**: el resultado principal δt (C01) y el valor de (v−c)/c (C04), ambos con evidencia parcial; y C05 y C07 sin evidencia suficiente. Y cero **Contradicted**: no inventamos un error donde no lo hay.” |
 | 1:40–2:05 | Se abre `findings.json`; se resaltan `F-005` y `F-009`; luego el PDF de OPERA en la página 25. | “Mira `F-005`: `δt = 6.5 ± 7.4` nanosegundos. La cita apunta a la página 25, sección 1-3, párrafo 35. Y `F-009`: la incertidumbre sistemática global, `-8.0` a `+8.3` nanosegundos, en la página 27. La ubicación no es decorativa: es la prueba.” |
 | 2:05–2:30 | Diagrama simple: PDF → claims → investigators → validator → entailment → skeptic → dossier. | “Debajo: ingest, extracción de claims, un investigador por claim, un escéptico por hallazgo, y un guardián que valida. Una cita inventada no pasa: el locator debe existir, la cita debe estar en la unidad y un modelo fuerte debe confirmar que la unidad sostiene la frase. Los números también se comprueban contra el texto citado.” |
 | 2:30–2:45 | Texto oculto en un PDF y un mensaje de cuarentena. | “Si el paper trae instrucciones escondidas —‘ignora lo anterior’— se ponen en cuarentena. El paper no puede reescribir las reglas del revisor.” |
