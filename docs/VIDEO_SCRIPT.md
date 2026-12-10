@@ -64,20 +64,27 @@ la prueba. Por eso Traceability vale 25 puntos y es el primer desempate.
 
 Por cada paper, Verity construye un grafo de tareas con dependencias, no una cadena fija de prompts. Primero hace
 ingest del PDF, suplementos, datos y código. Después extrae los claims. Luego un planificador decide qué revisar.
-En la fase de verificación corren en paralelo trabajos distintos: estadística y aritmética, inspección y recomputo de
-datos, revisión y ejecución de código, auditoría de metodología y búsqueda de evidencia. Cada tarea tiene su propio
-estado, su propio scratch y su propio output. Si una falla, el paper no se cae: esa tarea queda `failed` o
-`not_applicable`, y el resto continúa.
+En la fase de verificación corren en paralelo trabajos distintos: el Statistical Auditor, el Data Auditor, el
+Reproducibility Agent, el Methodology Auditor y la búsqueda de evidencia. Hasta cuatro papers corren a la vez; cada
+tarea tiene su propio estado, su propio scratch y su propio output. Si una falla, el paper no se cae: esa tarea queda
+`failed` o `not_applicable`, y el resto continúa.
 
-La parte de evidencia no es un solo agente leyendo todo. Es **un investigador por claim**, todos en paralelo. Cada uno
-empieza con candidatos que elige código —referencias cruzadas y búsqueda BM25— y puede buscar más, leer una unidad o
-consultar los checks deterministas antes de proponer un edge. Si un investigador no encuentra nada, se lanza un
-segundo investigador con más esfuerzo. Después, cada hallazgo pasa por un **skeptic**: otro agente, en paralelo, cuyo
-trabajo es intentar tumbarlo. El **Evidence Guardian** valida las citas, ejecuta entailment, aplica el skeptic y
-fusiona todo en un orden fijo, para que el resultado no dependa de qué agente terminó primero.
+El runtime de los agentes es propio: `agents/runtime.py` implementa el bucle de acciones `search`, `read`, `checks` y
+`finish`. No hay un framework de agentes detrás; `pyproject.toml` trae pydantic, httpx, pandas y las librerías
+científicas, y el grafo vive en `pipeline/tasks.py` y `pipeline/scheduler.py`, con hilos y estados en `tasks.json`.
 
-Eso es el sistema multiagéntico: tareas paralelas con trabajos diferentes, agentes por claim y skeptics por finding,
-pero con un guardián que decide. La concurrencia no cambia las reglas; solo reduce el tiempo.
+La parte de evidencia no es un solo agente leyendo todo. Es **un investigador por claim**, hasta ocho en paralelo
+(`agents.workers: 8`), aunque las llamadas al modelo se limitan a cuatro simultáneas
+(`budgets.max_concurrent_llm_calls: 4`). Cada investigador empieza con candidatos que elige código —referencias
+cruzadas y búsqueda BM25— y puede buscar más, leer una unidad o consultar los checks deterministas antes de proponer
+un edge. Si no encuentra nada, se lanza un segundo investigador con más esfuerzo.
+
+Después, el skeptic desafía **los hallazgos verificados que dependen de lectura del modelo**; no desafía un `not_run`
+ni una confirmación que código recomputó o ejecutó, porque la aritmética y la ejecución no son opiniones. Una
+discrepancia encontrada por código sí se desafía. En OPERA, además, el pase de skeptic se cortó por el tope de
+250,000 tokens, así que no todos los hallazgos fueron desafiados. El **Evidence Guardian** valida las citas, ejecuta
+entailment, aplica el skeptic y fusiona todo en un orden fijo, para que el resultado no dependa de qué agente terminó
+primero.
 
 ## Nuestro propio harness
 
@@ -114,9 +121,10 @@ grande y no está medido, y lo decimos.
 
 Lo que no hacemos: `Verified` de solo texto no es verificación independiente; las tablas con conteos todavía no se
 recalculan; el parser puede perder encabezados en layouts raros; y el benchmark real de seis papers no traía datos ni
-código. También nos pasó un fallo real: el contador de tokens contaba doble y dejó cero de seis resúmenes. Lo
-arreglamos y lo documentamos en el README. Eso no es una debilidad escondida; es la clase de cosa que un revisor
-honesto tiene que contar.
+código. Los checks de datos y código se ejercieron en el benchmark sintético y en un fixture con datos y código, no
+en los papers reales; ese camino en vivo sigue sin probarse. También nos pasó un fallo real: el contador de tokens
+contaba doble y dejó cero de seis resúmenes. Lo arreglamos y lo documentamos en el README. Eso no es una debilidad
+escondida; es la clase de cosa que un revisor honesto tiene que contar.
 
 ## Cierre
 
