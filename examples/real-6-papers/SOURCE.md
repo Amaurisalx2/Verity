@@ -1,7 +1,9 @@
 # Example sources
 
 These are generated dossiers and one collection summary for six papers whose licences were checked against
-`eval/real/manifest.json`. No publisher PDF is included. The dossier text may quote short passages of the papers.
+`eval/real/manifest.json`. No publisher PDF is included. The licence column comes from that manifest, which records the
+licence returned by Crossref. The dossier text may quote short passages (at most 200 characters per citation) under the
+CC BY licence; attribution is the title, DOI and licence listed below.
 
 | Folder | Title | DOI | Licence |
 |---|---|---|---|

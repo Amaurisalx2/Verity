@@ -177,7 +177,8 @@ for p in glob.glob(r"runs/review/papers/*"):
 PY
 ```
 
-The examples in `examples/real-6-papers/` are generated dossiers; they also validate.
+The examples in `examples/real-6-papers/` are generated dossiers and the collection summary for six open-licence
+papers. They contain no publisher PDF and no run logs.
 
 ## Docker sandbox for code execution (optional)
 
@@ -209,14 +210,21 @@ Open <http://127.0.0.1:8000>. For development, `npm run dev` runs on port 5173 a
 
 ## Expected time and cost
 
-Measured cold run (no cache, six real papers, 47–48 claims):
+Measured cold run (no cache, six real papers, 47–48 claims, `run_real.py --paper-tokens 250000`):
 
-- **144.7 s per paper** on average; **$0.069 per paper**; 868.3 s and $0.415 for the whole six-paper collection.
-- BICEP2 is the slowest paper: **688 s (about 11.5 minutes)**, mostly PDF/table ingest and the methodology/evidence
-  agents. Treat ~13 minutes as a safe per-paper planning figure.
+- **Whole collection wall time:** 868.3 s and **$0.415** ($0.069 per paper). That is **144.7 s of wall time per paper**
+  because four papers run in parallel; it is not the wait for one paper.
+- **One paper on its own:** 311–688 s, mean about **489 s**; expect **5–11.5 minutes** for a single paper. BICEP2 is
+  the slowest at **688 s (about 11.5 minutes)**; treat ~13 minutes as a safe planning figure.
+- BICEP2's 688 s is not mostly ingest: S1 ingest was 131.5 s, methodology S4d 407 s, evidence S3 391 s and guardian S5
+  143.9 s (stages overlap, so they do not sum to the wall time).
+- These numbers use the benchmark's **250,000 tokens/paper cap**. With that cap the dossier notes say the skeptic pass
+  and the model summary were stopped by the budget. The shipped `config/default.yaml` uses **2,000,000 tokens/paper**,
+  so a default run may do more model work (full skeptic, model summary) and its time and cost are **not measured**
+  (`[NO PROBADO]`). To reproduce the benchmark numbers, pass `--budget-paper-tokens 250000`.
 - A warm response cache reduces the same six-paper run to about 146 s and $0.004; cache hits cost no tokens.
-- Costs depend on the OpenRouter model prices and the paper length; the per-paper token and dollar budget is enforced
-  and a paper that exhausts it still produces a dossier.
+- Costs depend on OpenRouter prices and paper length; the per-paper token budget is enforced and a paper that exhausts
+  it still produces a dossier.
 
 ## How it works
 
