@@ -1,0 +1,602 @@
+{
+  "paper_id": "elife_rpcb",
+  "paper_info": {
+    "title": null,
+    "materials": [
+      {
+        "path": "elife_rpcb.pdf",
+        "cls": "paper_pdf",
+        "size": 1009843,
+        "status": "ok"
+      }
+    ],
+    "review_date": "2026-12-10",
+    "instruction": "",
+    "instruction_source": "default",
+    "depth": "standard",
+    "focus": [],
+    "tasks_not_run": [
+      {
+        "what": "Data Auditor (data)",
+        "reason": "no readable data file was supplied"
+      },
+      {
+        "what": "Reproducibility Agent (code)",
+        "reason": "no code was supplied"
+      }
+    ],
+    "replans": [
+      "Claim C08: the first investigator found no evidence; re-planned: a second investigator takes the claim with more reasoning effort."
+    ]
+  },
+  "review_flags": [],
+  "summary": "The paper claims that We attempted to replicate 193 experiments from 53 papers, but we experienced reproducibility challenges at every phase of the research lifecycle. elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29 The paper claims that None of the 193 experiments was described completely enough to design a replication protocol without requesting clarifying details from the original authors. elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29 The paper claims that Raw data was publicly accessible for just 2% of experiments to reproduce the findings, compute effect sizes, and conduct power analyses. elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29 The paper claims that After requesting original data from authors, we acquired raw data for 16%, summary data for 14%, and nothing for 68% of experiments. elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29",
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_id": "elife_rpcb",
+      "text": "We attempted to replicate 193 experiments from 53 papers, but we experienced reproducibility challenges at every phase of the research lifecycle.",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 29,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 168.5177001953125,
+              "y0": 203.03799438476562,
+              "x1": 368.4256591796875,
+              "y1": 529.3436889648438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 193.0,
+          "unit": "experiments",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 53.0,
+          "unit": "papers",
+          "comparator": "=",
+          "population": null
+        }
+      ]
+    },
+    {
+      "claim_id": "C02",
+      "paper_id": "elife_rpcb",
+      "text": "None of the 193 experiments was described completely enough to design a replication protocol without requesting clarifying details from the original authors.",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 29,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 168.5177001953125,
+              "y0": 203.03799438476562,
+              "x1": 368.4256591796875,
+              "y1": 529.3436889648438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 193.0,
+          "unit": "experiments",
+          "comparator": "=",
+          "population": null
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "paper_id": "elife_rpcb",
+      "text": "Raw data was publicly accessible for just 2% of experiments to reproduce the findings, compute effect sizes, and conduct power analyses.",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 29,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 168.5177001953125,
+              "y0": 203.03799438476562,
+              "x1": 368.4256591796875,
+              "y1": 529.3436889648438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 2.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "experiments"
+        }
+      ]
+    },
+    {
+      "claim_id": "C04",
+      "paper_id": "elife_rpcb",
+      "text": "After requesting original data from authors, we acquired raw data for 16%, summary data for 14%, and nothing for 68% of experiments.",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 29,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 168.5177001953125,
+              "y0": 203.03799438476562,
+              "x1": 368.4256591796875,
+              "y1": 529.3436889648438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para29"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 16.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "experiments"
+        },
+        {
+          "value": 14.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "experiments"
+        },
+        {
+          "value": 68.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "experiments"
+        }
+      ]
+    },
+    {
+      "claim_id": "C05",
+      "paper_id": "elife_rpcb",
+      "text": "This occurred for 53 of the 193 experiments (27%).",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 3,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 168.5177001953125,
+              "y0": 600.281982421875,
+              "x1": 368.26385498046875,
+              "y1": 721.4688720703125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para3"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 53.0,
+          "unit": "experiments",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 193.0,
+          "unit": "experiments",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 27.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "experiments"
+        }
+      ]
+    },
+    {
+      "claim_id": "C06",
+      "paper_id": "elife_rpcb",
+      "text": "Of the 45 papers for which we requested a key reagent, the authors of 33 papers (73%) offered to share at least one key material.",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 22,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 377.7549133300781,
+              "y0": 397.9378967285156,
+              "x1": 577.5103149414062,
+              "y1": 602.6759033203125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p8/the-challenges-encountered-when-designin/para22"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 45.0,
+          "unit": "papers",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 33.0,
+          "unit": "papers",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 73.0,
+          "unit": "%",
+          "comparator": "=",
+          "population": "papers"
+        }
+      ]
+    },
+    {
+      "claim_id": "C07",
+      "paper_id": "elife_rpcb",
+      "text": "In total, we completed 50 experiments from 23 of the original papers (Table  1).",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 13,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 13,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 13,
+              "x0": 168.5177001953125,
+              "y0": 564.9325561523438,
+              "x1": 368.27276611328125,
+              "y1": 721.6825561523438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p13/challenges-during-experiments-and-peer-r/para13"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 50.0,
+          "unit": "experiments",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 23.0,
+          "unit": "papers",
+          "comparator": "=",
+          "population": null
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "paper_id": "elife_rpcb",
+      "text": "On average the gap between paper selection and the submission of a Registered Report was 30  weeks (mean), and the gap between submission and acceptance for publication was 19 weeks (Figure 4).",
+      "locators": [
+        {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 15,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 25,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 15,
+              "x0": 377.7549133300781,
+              "y0": 143.11398315429688,
+              "x1": 577.5057373046875,
+              "y1": 302.43414306640625
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p15/challenges-during-experiments-and-peer-r/para25"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 30.0,
+          "unit": "weeks",
+          "comparator": "=",
+          "population": null
+        },
+        {
+          "value": 19.0,
+          "unit": "weeks",
+          "comparator": "=",
+          "population": null
+        }
+      ]
+    }
+  ],
+  "claim_verdicts": [
+    {
+      "claim_id": "C01",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-002"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-002 (confirmation): Experiments selected for replication.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C02",
+      "verdict": "Cannot be assessed",
+      "detail": "Cannot be assessed",
+      "finding_ids": [],
+      "confidence": "low",
+      "rationale": "No verified finding supports or contradicts this claim.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "Cannot be assessed",
+      "detail": "Cannot be assessed",
+      "finding_ids": [],
+      "confidence": "low",
+      "rationale": "No verified finding supports or contradicts this claim.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C04",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-003"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-003 (confirmation): Data sharing outcomes after author request.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C05",
+      "verdict": "Contradicted",
+      "detail": "Not supported",
+      "finding_ids": [
+        "F-004"
+      ],
+      "confidence": "medium",
+      "rationale": "Not supported; see F-004 (verified discrepancy): 53 refers to papers, not experiments.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C06",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-005"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-005 (confirmation): Paper reports authors of 33 of 45 offered to share.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C07",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-006 (confirmation): Introduction statement on experiments and papers completed; F-007 (confirmation): Abstract statement on completed experiments and papers; F-008 (confirmation): Replications completed from 23 papers; F-009 (confirmation): Table 1 caption on completed experiments and Registered Reports.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C08",
+      "verdict": "Cannot be assessed",
+      "detail": "Cannot be assessed",
+      "finding_ids": [],
+      "confidence": "low",
+      "rationale": "No verified finding supports or contradicts this claim.",
+      "needs_review": false
+    }
+  ],
+  "data_code_check": {
+    "verified": [],
+    "failed": [],
+    "not_run": [
+      {
+        "what": "Table 1 (page 3)",
+        "reason": "Table 1 (page 3) could not be extracted from the PDF as a table, so no check could use it. This does not indicate an error in the reported results."
+      }
+    ],
+    "data_status": "not_applicable",
+    "code_status": "not_applicable",
+    "reproduction": "not_applicable",
+    "limitations": [],
+    "files_reviewed": []
+  },
+  "reporting_gaps_documented": [],
+  "reporting_gaps_missing": [],
+  "author_questions": [
+    {
+      "question": "Could you clarify the following point? The paper reports that 193 experiments were identified across 53 papers, which contradicts the claim that 53 of the 193 experiments occurred because 53 refers to papers, not experiments.?",
+      "finding_ids": [
+        "F-004"
+      ]
+    }
+  ],
+  "recommendation": {
+    "label": "Minor revision",
+    "assessed": true,
+    "confidence": "low",
+    "drivers": [
+      "F-004",
+      "F-006",
+      "F-007",
+      "F-008",
+      "F-009"
+    ],
+    "reason": null
+  },
+  "coverage": {
+    "claims_total": 8,
+    "claims_independently_verified": 0,
+    "claims_text_only": 5,
+    "claims_not_assessable": 3,
+    "stat_reports_parsed": 0,
+    "stat_reports_checked": 0,
+    "data_targets_planned": 0,
+    "data_targets_recomputed": 0,
+    "scripts_total": 0,
+    "scripts_run": 0,
+    "scripts_failed_to_run": 0
+  },
+  "generated_at": "2026-12-10T01:55:20+00:00",
+  "model_versions": {
+    "cheap": "deepseek/deepseek-v4.1-flash",
+    "strong": "deepseek/deepseek-v4-pro"
+  },
+  "assessment_notes": [
+    "Cited resource osf 5rksu was not fetched: Client error '404 Not Found' for url 'https://api.osf.io/v2/nodes/5rksu/files/osfstorage/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404.",
+    "Cited resource osf sxfm2 was not fetched: Client error '404 Not Found' for url 'https://api.osf.io/v2/nodes/sxfm2/files/osfstorage/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404.",
+    "Cited resource osf 5y8w7 was not fetched: Client error '404 Not Found' for url 'https://api.osf.io/v2/nodes/5y8w7/files/osfstorage/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404.",
+    "Cited resource osf project mokeb was not fetched: host 'idvyorynw6xy.compat.objectstorage.us-ashburn-1.oraclecloud.com' is not on the list of repositories Verity may contact.",
+    "Ingest: 1 rotated margin line(s) on page 3 were excluded, for example 'Table 1 continued on next page'",
+    "Ingest: 1 rotated margin line(s) on page 4 were excluded, for example 'Table 1 continued on next page'",
+    "Ingest: a table on page 3 has no recognisable caption",
+    "Ingest: Table 1 (page 3) was not extracted as a table; its numbers remain in the paragraph text",
+    "Ingest: a table on page 4 has no recognisable caption",
+    "Ingest: a table on page 22 has no recognisable caption",
+    "Ingest: 1 more ingest notes are in source_index.json",
+    "The skeptic pass stopped: token budget of 250000 exhausted for paper elife_rpcb.",
+    "summary_template: the model summary was unavailable",
+    "The model summary could not be generated: token budget of 250000 exhausted for paper elife_rpcb",
+    "10 candidate finding(s) were dropped by citation validation or entailment checks and are listed only in findings.json."
+  ]
+}

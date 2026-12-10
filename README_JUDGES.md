@@ -1,5 +1,7 @@
 # Verity: guia corta para jueces
 
+La guia completa, en ingles, esta en [`README.md`](README.md).
+
 Verity revisa una carpeta de papers y produce **un dossier por paper** y **un resumen de la coleccion**. Cada hallazgo cita
 una ubicacion exacta del paper, del dato o del codigo; el validador rechaza la cita si no existe.
 

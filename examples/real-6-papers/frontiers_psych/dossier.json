@@ -1,0 +1,515 @@
+{
+  "paper_id": "frontiers_psych",
+  "paper_info": {
+    "title": "Left Amygdala Regulates the Cerebral Reading Network During Fast Emotion Word Processing",
+    "materials": [
+      {
+        "path": "frontiers_psych.pdf",
+        "cls": "paper_pdf",
+        "size": 1535940,
+        "status": "ok"
+      }
+    ],
+    "review_date": "2026-12-10",
+    "instruction": "",
+    "instruction_source": "default",
+    "depth": "standard",
+    "focus": [],
+    "tasks_not_run": [
+      {
+        "what": "Data Auditor (data)",
+        "reason": "no readable data file was supplied"
+      },
+      {
+        "what": "Reproducibility Agent (code)",
+        "reason": "no code was supplied"
+      }
+    ],
+    "replans": []
+  },
+  "review_flags": [],
+  "summary": "The paper claims that these findings show that masked primes produced different patterns of affective priming as a function of valence, whereas these effects did not change with the prime hemifield. frontiers_psych/frontiers_psych.pdf#p5/results/para10 The paper claims that the main effects of affective priming and valence were both non-significant, but showed robust interaction in the left hemisphere. frontiers_psych/frontiers_psych.pdf#p5/results/para11 The paper claims that These findings suggest that amygdala activation is bilateral with slight right hemispheric bias during early stages of emotion word processing. frontiers_psych/frontiers_psych.pdf#p6/results/para16 The paper claims that these findings suggest that the left, but not the right, amygdala exerts a regulatory influence over the reading network via the left IFG during emotion word processing. frontiers_psych/frontiers_psych.pdf#p8/results/para20 The paper claims that we  observed a robust cross-over interaction between valence and priming, whereby affective priming appeared as a facilitatory effect for positive primes and as an inhibitory effect for negative primes, respectively. frontiers_psych/frontiers_psych.pdf#p8/discussion/para2",
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_id": "frontiers_psych",
+      "text": "these findings show that masked primes produced different patterns of affective priming as a function of valence, whereas these effects did not change with the prime hemifield",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "results",
+          "para": 10,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 304.7243957519531,
+              "y0": 136.85333251953125,
+              "x1": 552.0929565429688,
+              "y1": 188.41883850097656
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p5/results/para10"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C02",
+      "paper_id": "frontiers_psych",
+      "text": "the main effects of affective priming and valence were both non-significant, but showed robust interaction in the left hemisphere",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "results",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 304.7243957519531,
+              "y0": 195.79884338378906,
+              "x1": 552.1174926757812,
+              "y1": 452.4189147949219
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p5/results/para11"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C03",
+      "paper_id": "frontiers_psych",
+      "text": "These findings suggest that amygdala activation is bilateral with slight right hemispheric bias during early stages of emotion word processing.",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "results",
+          "para": 16,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 45.354000091552734,
+              "y0": 625.3737182617188,
+              "x1": 292.7909851074219,
+              "y1": 718.8126831054688
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p6/results/para16"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C04",
+      "paper_id": "frontiers_psych",
+      "text": "these findings suggest that the left, but not the right, amygdala exerts a regulatory influence over the reading network via the left IFG during emotion word processing",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "results",
+          "para": 20,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 45.354000091552734,
+              "y0": 63.27988815307617,
+              "x1": 292.7265319824219,
+              "y1": 214.21888732910156
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p8/results/para20"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C05",
+      "paper_id": "frontiers_psych",
+      "text": "we  observed a robust cross-over interaction between valence and priming, whereby affective priming appeared as a facilitatory effect for positive primes and as an inhibitory effect for negative primes, respectively",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "discussion",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 45.354000091552734,
+              "y0": 408.4034118652344,
+              "x1": 292.7330322265625,
+              "y1": 547.7189331054688
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p8/discussion/para2"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C06",
+      "paper_id": "frontiers_psych",
+      "text": "our fMRI results revealed a parallel cross-over interaction at the neural level, which appeared as robust repetition suppression and enhancement in the left frontal and parietotemporal regions",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "discussion",
+          "para": 3,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 45.354000091552734,
+              "y0": 546.4034423828125,
+              "x1": 292.7436218261719,
+              "y1": 708.7188720703125
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p8/discussion/para3"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C07",
+      "paper_id": "frontiers_psych",
+      "text": "we observed that the bilateral amygdala and left orbitofrontal cortex, located outside the classical reading network, constitute tightly interconnected neural components for recognizing the emotional content from written words",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 9,
+          "printed_page": null,
+          "section": "discussion",
+          "para": 13,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 9,
+              "x0": 304.7243957519531,
+              "y0": 164.10333251953125,
+              "x1": 552.0947265625,
+              "y1": 314.9189147949219
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p9/discussion/para13"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C08",
+      "paper_id": "frontiers_psych",
+      "text": "participants responded faster on congruent trials than on incongruent trials (614 vs. 639  ms), yielding a significant facilitatory effect of affective priming",
+      "locators": [
+        {
+          "paper_id": "frontiers_psych",
+          "kind": "text",
+          "file": "frontiers_psych.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "results",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 45.354000091552734,
+              "y0": 337.2648010253906,
+              "x1": 292.7321472167969,
+              "y1": 419.080322265625
+            }
+          ],
+          "canonical": "frontiers_psych/frontiers_psych.pdf#p5/results/para4"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 614.0,
+          "unit": "ms",
+          "comparator": "=",
+          "population": "congruent trials with positive primes"
+        },
+        {
+          "value": 639.0,
+          "unit": "ms",
+          "comparator": "=",
+          "population": "incongruent trials with positive primes"
+        }
+      ]
+    }
+  ],
+  "claim_verdicts": [
+    {
+      "claim_id": "C01",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-003",
+        "F-004"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-003 (confirmation): Behavioral ANOVA: no interaction of hemifield with valence-by-priming; F-004 (confirmation): Amygdala ROI: valence x priming interaction not modulated by hemifield.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C02",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-005"
+      ],
+      "confidence": "low",
+      "rationale": "Supported by F-005 (confirmation): Left hemisphere interaction regions.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-006"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-006 (confirmation): Significant right amygdala, trend in left.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C04",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-007",
+        "F-008"
+      ],
+      "confidence": "low",
+      "rationale": "Partly supported; see F-007 (confirmation): Left amygdala-IFG connectivity supports regulatory role; F-008 (confirmation): Selective left IFG-left amygdala coupling.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C05",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-009"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-009 (confirmation): Robust cross-over interaction between valence and priming.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C06",
+      "verdict": "Cannot be assessed",
+      "detail": "Cannot be assessed",
+      "finding_ids": [],
+      "confidence": "low",
+      "rationale": "No verified finding supports or contradicts this claim.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C07",
+      "verdict": "Cannot be assessed",
+      "detail": "Cannot be assessed",
+      "finding_ids": [],
+      "confidence": "low",
+      "rationale": "No verified finding supports or contradicts this claim.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C08",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-010"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-010 (confirmation): Positive prime reaction times.",
+      "needs_review": false
+    }
+  ],
+  "data_code_check": {
+    "verified": [],
+    "failed": [],
+    "not_run": [],
+    "data_status": "not_applicable",
+    "code_status": "not_applicable",
+    "reproduction": "not_applicable",
+    "limitations": [],
+    "files_reviewed": []
+  },
+  "reporting_gaps_documented": [
+    "F-001",
+    "F-002",
+    "F-011",
+    "F-012"
+  ],
+  "reporting_gaps_missing": [],
+  "author_questions": [
+    {
+      "question": "Could you clarify the following point? The paper reports F(1, 12) = 3.40, p = 0.90. The p for F(1, 12) = 3.40 is .090.?",
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    {
+      "question": "Could you clarify the following point? The paper reports F(1, 12) = 16.89, p = 0.0015. The p for F(1, 12) = 16.89 is .001.?",
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    {
+      "question": "Could you clarify the following point? The ROI analysis description mentions a corrected threshold but does not specify the multiple-comparison correction method used, which could affect the interpretation of significant amygdala effects.?",
+      "finding_ids": [
+        "F-011"
+      ]
+    },
+    {
+      "question": "Could you clarify the following point? The methods do not describe how behavioral response times were treated, such as whether outliers or incorrect trials were excluded, which could bias the results.?",
+      "finding_ids": [
+        "F-012"
+      ]
+    }
+  ],
+  "recommendation": {
+    "label": "Minor revision",
+    "assessed": true,
+    "confidence": "low",
+    "drivers": [
+      "F-001",
+      "F-002",
+      "F-003",
+      "F-004",
+      "F-006",
+      "F-007",
+      "F-008",
+      "F-011",
+      "F-012"
+    ],
+    "reason": null
+  },
+  "coverage": {
+    "claims_total": 8,
+    "claims_independently_verified": 0,
+    "claims_text_only": 6,
+    "claims_not_assessable": 2,
+    "stat_reports_parsed": 8,
+    "stat_reports_checked": 8,
+    "data_targets_planned": 0,
+    "data_targets_recomputed": 0,
+    "scripts_total": 0,
+    "scripts_run": 0,
+    "scripts_failed_to_run": 0
+  },
+  "generated_at": "2026-12-10T01:55:05+00:00",
+  "model_versions": {
+    "cheap": "deepseek/deepseek-v4.1-flash",
+    "strong": "deepseek/deepseek-v4-pro"
+  },
+  "assessment_notes": [
+    "The skeptic pass stopped: token budget of 250000 exhausted for paper frontiers_psych.",
+    "summary_template: the model summary was unavailable",
+    "The model summary could not be generated: token budget of 250000 exhausted for paper frontiers_psych",
+    "7 candidate finding(s) were dropped by citation validation or entailment checks and are listed only in findings.json."
+  ]
+}

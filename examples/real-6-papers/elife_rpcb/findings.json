@@ -1,0 +1,1478 @@
+[
+  {
+    "finding_id": "D-001",
+    "paper_id": "elife_rpcb",
+    "class_": "missing_information",
+    "section": "author_question",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C05"
+    ],
+    "title": "Sample sizes differ between mentions",
+    "statement": "Different total sample sizes are stated (53 in the text; 193 in the text; 29 in the text; 76 in the text), and the paper mentions exclusions or missing data that could explain this.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 30,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 36.502899169921875,
+              "y0": 313.2080078125,
+              "x1": 568.5308837890625,
+              "y1": 388.8320007324219
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p10/the-challenges-encountered-when-designin/para30"
+        },
+        "quote": "papers (N = 53)",
+        "values": {
+          "n": 53.0
+        },
+        "role": "context"
+      },
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 30,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 36.502899169921875,
+              "y0": 313.2080078125,
+              "x1": 568.5308837890625,
+              "y1": 388.8320007324219
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p10/the-challenges-encountered-when-designin/para30"
+        },
+        "quote": "For experiments (N = 193)",
+        "values": {
+          "n": 193.0
+        },
+        "role": "context"
+      },
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 13,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 13,
+              "x0": 36.502899169921875,
+              "y0": 321.974609375,
+              "x1": 575.1021118164062,
+              "y1": 397.5986022949219
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p13/challenges-during-experiments-and-peer-r/para11"
+        },
+        "quote": "papers (N = 29)",
+        "values": {
+          "n": 29.0
+        },
+        "role": "context"
+      },
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 13,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 13,
+              "x0": 36.502899169921875,
+              "y0": 321.974609375,
+              "x1": 575.1021118164062,
+              "y1": 397.5986022949219
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p13/challenges-during-experiments-and-peer-r/para11"
+        },
+        "quote": "that were started (N = 76)",
+        "values": {
+          "n": 76.0
+        },
+        "role": "context"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [
+      "K-A01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "overturned"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "skeptic_overturned",
+    "ref": "d6f238f3fa4b",
+    "contributors": [
+      "statistical",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "skeptic_overturned"
+      ],
+      "checks": [
+        "citation validated",
+        "skeptic pass: overturned"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-001",
+    "paper_id": "elife_rpcb",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Table 1 (page 3) could not be extracted from the PDF as a table, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "29098db2a557",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-002",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Initial goal and pervasive obstacles",
+    "statement": "The paper reports that the initial goal was to repeat 193 experiments from 53 papers and that obstacles were encountered at every phase of the research lifecycle (Introduction), which supports the claim that the authors attempted to replicate 193 experiments from 53 papers and experienced reproducibility challenges at every phase.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "front",
+          "para": 17,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 377.76171875,
+              "y0": 442.241943359375,
+              "x1": 577.51708984375,
+              "y1": 647.8200073242188
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p2/front/para17"
+        },
+        "quote": "The initial goal was to repeat 193 experiments from 53 high-impact papers published between 2010 and 2012, but the obstacles we encountered at every phase of the research lifecycle meant that we were only able to repeat 50 experiments from 23 papers.",
+        "values": {
+          "193 experiments": 193.0,
+          "53 papers": 53.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "e4ae0abd7d15",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-002",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Experiments selected for replication",
+    "statement": "The paper reports that 193 experiments in 53 papers were selected for replication (Table 1 description), which supports the claim that the authors attempted to replicate 193 experiments from 53 papers.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "front",
+          "para": 41,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 457.3049621582031,
+              "y0": 65.63789367675781,
+              "x1": 475.9769592285156,
+              "y1": 719.469970703125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p5/front/para41"
+        },
+        "quote": "193 experiments in 53 papers were selected for replication.",
+        "values": {
+          "193 experiments": 193.0,
+          "53 papers": 53.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "0a898bb142fa",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-003",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Abstract states zero experiments had sufficient detail",
+    "statement": "The paper reports that none of the 193 experiments were described in sufficient detail to design protocols without seeking clarifications (Abstract), which supports the claim that none of the 193 experiments was described completely enough to design a replication protocol without requesting clarifying details.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 168.54876708984375,
+              "y0": 234.11697387695312,
+              "x1": 577.2919921875,
+              "y1": 409.6939697265625
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p1/front/para2"
+        },
+        "quote": "none of the 193 experiments were described in sufficient detail in the original paper to enable us to design protocols to repeat the experiments, so we had to seek clarifications from the original authors.",
+        "values": {
+          "193": 193.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "818b28c27ae7",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-004",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Coding shows zero experiments needed no clarifications",
+    "statement": "The paper reports that zero experiments needed no clarifications, confirming that all 193 experiments required some level of clarification from the original authors, which supports the claim that none was described completely enough without requesting clarifying details.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 20,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 168.5207061767578,
+              "y0": 327.11590576171875,
+              "x1": 368.2847595214844,
+              "y1": 721.6220092773438
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p8/the-challenges-encountered-when-designin/para20"
+        },
+        "quote": "Zero experiments needed no clarifications (0%), 17 experiments needed few clarifications (9%), 77 experiments needed some clarifications (40%), 60 experiments needed moderate clarifications (31%), 29 experiments needed strong clarifications (15%), 10 experiments needed extreme clarifications (5%).",
+        "values": {
+          "zero experiments": 0.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "70293d543434",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-005",
+    "paper_id": "elife_rpcb",
+    "class_": "verified_discrepancy",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "Raw data sharing rate per experiment",
+    "statement": "The paper reports that raw data were shared for 31 experiments (16%), which contradicts the claim that raw data was publicly accessible for just 2% of experiments.",
+    "severity": "high",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 377.7586975097656,
+              "y0": 51.95891571044922,
+              "x1": 577.5142211914062,
+              "y1": 195.1221923828125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para4"
+        },
+        "quote": "raw data were shared for 31 experiments (16%)",
+        "values": {
+          "experiments with raw data shared": 31.0,
+          "perentage raw data shared": 16.0
+        },
+        "role": "contradicts"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "overturned"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "skeptic_overturned",
+    "ref": "3e7500950617",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "skeptic_overturned"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: overturned"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-003",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Data sharing outcomes after author request",
+    "statement": "The paper reports that after requesting data, raw data were shared for 16% of experiments, summary data for 14%, and nothing was shared for 68%, which supports the claim that after requesting original data from authors, the investigators acquired raw data for 16%, summary data for 14%, and nothing for 68% of experiments.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 377.7586975097656,
+              "y0": 51.95891571044922,
+              "x1": 577.5142211914062,
+              "y1": 195.1221923828125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para4"
+        },
+        "quote": "raw data were shared for 31 experiments (16%), summary data were shared for 27 experiments (14%), and nothing was shared for 131 experiments (68%).",
+        "values": {
+          "raw_data_percent": 16.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "f44c547250cd",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-004",
+    "paper_id": "elife_rpcb",
+    "class_": "verified_discrepancy",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "53 refers to papers, not experiments",
+    "statement": "The paper reports that 193 experiments were identified across 53 papers, which contradicts the claim that 53 of the 193 experiments occurred because 53 refers to papers, not experiments.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 168.51771545410156,
+              "y0": 425.6971740722656,
+              "x1": 368.4166564941406,
+              "y1": 581.1361083984375
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para2"
+        },
+        "quote": "193 experiments were identified for replication across the 53 papers",
+        "values": {
+          "experiments": 193.0,
+          "papers": 53.0
+        },
+        "role": "contradicts"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "c0b7e4ea99f7",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-005",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Paper reports authors of 33 of 45 offered to share",
+    "statement": "The paper reports that of the 45 papers for which a key reagent was requested, authors of 33 (73%) offered to share at least one key material, which directly supports the claim.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 22,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 377.7549133300781,
+              "y0": 397.9378967285156,
+              "x1": 577.5103149414062,
+              "y1": 602.6759033203125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p8/the-challenges-encountered-when-designin/para22"
+        },
+        "quote": "Of the 45 papers for which we requested a key reagent, the authors of 33 papers (73%) offered to share at least one key material.",
+        "values": {
+          "papers requested": 45.0,
+          "papers offered to share": 33.0,
+          "percent offered": 73.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "2e5b87d09922",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-006",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Introduction statement on experiments and papers completed",
+    "statement": "The paper reports in the introduction that only 50 experiments from 23 papers were completed, which supports the claim that 50 experiments from 23 of the original papers were completed.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "front",
+          "para": 17,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 377.76171875,
+              "y0": 442.241943359375,
+              "x1": 577.51708984375,
+              "y1": 647.8200073242188
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p2/front/para17"
+        },
+        "quote": "we were only able to repeat 50 experiments from 23 papers.",
+        "values": {
+          "experiments": 50.0,
+          "papers": 23.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "1521135a0fc4",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-007",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Abstract statement on completed experiments and papers",
+    "statement": "The paper reports in the abstract that only 50 experiments from 23 papers were completed, which supports the claim.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 168.54876708984375,
+              "y0": 234.11697387695312,
+              "x1": 577.2919921875,
+              "y1": 409.6939697265625
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p1/front/para2"
+        },
+        "quote": "we were only able to repeat 50 experiments from 23 papers.",
+        "values": {
+          "experiments": 50.0,
+          "papers": 23.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "98868f06c98a",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-008",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Replications completed from 23 papers",
+    "statement": "The paper reports that replications of 50 experiments from 23 papers were completed, which supports the claim.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "challenges-during-experiments-and-peer-r",
+          "para": 30,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 168.52667236328125,
+              "y0": 530.7656860351562,
+              "x1": 368.28167724609375,
+              "y1": 721.7277221679688
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p16/challenges-during-experiments-and-peer-r/para30"
+        },
+        "quote": "After an extended data collection period, we completed replications of 50 experiments from 23 papers.",
+        "values": {
+          "experiments": 50.0,
+          "papers": 23.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "0d3c0476b074",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-009",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Table 1 caption on completed experiments and Registered Reports",
+    "statement": "The paper's Table 1 caption states that 50 experiments from 23 Registered Reports were completed, which supports the claim that 50 experiments from 23 of the original papers were completed (Registered Reports correspond to original papers in the table). The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "front",
+          "para": 42,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 475.3049621582031,
+              "y0": 74.21394348144531,
+              "x1": 484.9769592285156,
+              "y1": 719.469970703125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p5/front/para42"
+        },
+        "quote": "50 experiments from 23 Registered Reports were completed.",
+        "values": {
+          "experiments": 50.0,
+          "Registered Reports": 23.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "74192361a23b",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-006",
+    "paper_id": "elife_rpcb",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C08"
+    ],
+    "title": "Figure 4 caption describes phase durations",
+    "statement": "The paper reports that the design phase (from paper selection to submission of a Registered Report) had a mean of 30 weeks, and the protocol peer review phase (from submission to acceptance) had a mean of 19 weeks, which supports the claim that on average the gap between paper selection and submission was 30 weeks and the gap between submission and acceptance was 19 weeks.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "figure",
+          "file": "elife_rpcb.pdf",
+          "page": 15,
+          "printed_page": null,
+          "section": null,
+          "para": null,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": "4",
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 15,
+              "x0": 36.62799835205078,
+              "y0": 319.95599365234375,
+              "x1": 574.625,
+              "y1": 595.344970703125
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p15/fig4"
+        },
+        "quote": "ended with submission of a Registered Report (mean = 30 weeks; median = 31; IQR = 21–37). 32 papers entered the protocol peer reviewed phase, which ended with the acceptance of a Registered Report (mean = 19 weeks; median = 18; IQR = 15–24).",
+        "values": {
+          "Design phase mean": 30.0,
+          "Protocol peer review phase mean": 19.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "e8f5e5726449",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-007",
+    "paper_id": "elife_rpcb",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C05",
+      "C07"
+    ],
+    "title": "Potential limitation: sample size justification",
+    "statement": "The paper does not report a sensitivity analysis for effect sizes that were estimated from incomplete sources (e.g., bar graphs, representative images), which may affect the accuracy of the sample size calculations for the replications.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 5,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 377.7586975097656,
+              "y0": 196.5712127685547,
+              "x1": 577.5234985351562,
+              "y1": 400.2143249511719
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para5"
+        },
+        "quote": "we estimated means and variability from the available information reported in the original papers (e.g., estimating bar heights and error bars from graphs).",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "6297087443e6",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-008",
+    "paper_id": "elife_rpcb",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Potential limitation: selection bias",
+    "statement": "The paper does not analyze whether the experiments that were dropped differ from those that were completed, which may introduce selection bias in the set of experiments that ultimately contributed data.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "materials-and-methods",
+          "para": 3,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 377.7586975097656,
+              "y0": 51.86803436279297,
+              "x1": 577.5140380859375,
+              "y1": 362.395263671875
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p21/materials-and-methods/para3"
+        },
+        "quote": "83 experiments were dropped following exchanges with original authors. Of the 110 experiments that continued, 97 were included in Registered Reports that we submitted to eLife.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "25d616d3c34a",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-009",
+    "paper_id": "elife_rpcb",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [],
+    "title": "Potential limitation: coverage of limitations",
+    "statement": "The paper does not contain a dedicated limitations section that addresses methodological concerns such as potential selection bias, or the imprecision of effect size estimates used for sample size planning.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "materials-and-methods",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 168.5177001953125,
+              "y0": 372.9219970703125,
+              "x1": 368.2728576660156,
+              "y1": 505.6750793457031
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p21/materials-and-methods/para1"
+        },
+        "quote": null,
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "2892daa7535e",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-010",
+    "paper_id": "elife_rpcb",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [],
+    "title": "Potential limitation: assignment to groups",
+    "statement": "The paper does not describe whether randomization or blinding was used in the replication experiments, which could leave the design open to allocation or measurement bias.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "elife_rpcb",
+          "kind": "text",
+          "file": "elife_rpcb.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "the-challenges-encountered-when-designin",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 168.51771545410156,
+              "y0": 425.6971740722656,
+              "x1": 368.4166564941406,
+              "y1": 581.1361083984375
+            }
+          ],
+          "canonical": "elife_rpcb/elife_rpcb.pdf#p6/the-challenges-encountered-when-designin/para2"
+        },
+        "quote": "From each paper, we identified a subset of experiments for potential replication with an emphasis on those supporting the main conclusions of the paper and attending to resource constraints ",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "02eb7a6d06fc",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  }
+]

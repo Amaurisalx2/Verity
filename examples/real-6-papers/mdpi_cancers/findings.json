@@ -1,0 +1,1382 @@
+[
+  {
+    "finding_id": "F-001",
+    "paper_id": "mdpi_cancers",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 1 (page 4) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8ba7bea32fc2",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-002",
+    "paper_id": "mdpi_cancers",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 2 (page 5) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8ba7bea32fc2-2",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-003",
+    "paper_id": "mdpi_cancers",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 3 (page 6) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8ba7bea32fc2-3",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-004",
+    "paper_id": "mdpi_cancers",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 4 (page 7) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8ba7bea32fc2-4",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-005",
+    "paper_id": "mdpi_cancers",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 5 (page 8) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8ba7bea32fc2-5",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-006",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "The study established a gene signature for BCR prediction",
+    "statement": "The paper reports that it established a gene expression-based signature to improve prediction of BCR after radical prostatectomy, which supports the claim that they established a gene-expression signature to predict BCRFS in PCa after radical prostatectomy. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "s1",
+          "para": 3,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 76.20700073242188,
+              "y0": 388.2381286621094,
+              "x1": 519.9862670898438,
+              "y1": 479.2101135253906
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p2/s1/para3"
+        },
+        "quote": "In this study, we established a gene expression-based signature to improve the prediction of BCR after radical prostatectomy,",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "9f6afc00642a",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-007",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Abstract: decision tree built with clinicopathological features",
+    "statement": "The paper reports in the abstract that a decision tree was built in combination with clinicopathological features to improve risk stratification for BCR after radical prostatectomy, which supports the claim that a decision tree was generated integrated with clinicopathological features to further improve risk stratification for BCR after radical prostatectomy.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "biochemical-recurrence-free-survival-in-",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 81.81600189208984,
+              "y0": 567.2371826171875,
+              "x1": 520.4881591796875,
+              "y1": 766.425048828125
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p1/biochemical-recurrence-free-survival-in-/para4"
+        },
+        "quote": "In combination with relevant clinicopathological features, a decision tree was built to improve the risk stratification.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "26b2fe213c92",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [
+        "a deliberate attempt to show it wrong found nothing that undermines it"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-008",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Results: decision tree constructed to improve risk stratification",
+    "statement": "The paper reports in the results that a decision tree was constructed via recursive partitioning analysis to further improve risk stratification for BCR, which supports the claim that a decision tree was generated to improve risk stratification for BCR after radical prostatectomy.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 28,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 76.53500366210938,
+              "y0": 636.3323974609375,
+              "x1": 519.989501953125,
+              "y1": 767.9500732421875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p6/s3-2/para28"
+        },
+        "quote": "Recursive partitioning analysis (RPA) was performed to construct a decision tree to further improve risk stratification for BCR.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "b1d1839caa18",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [
+        "a deliberate attempt to show it wrong found nothing that undermines it"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-009",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Introduction: decision tree built with clinicopathological features",
+    "statement": "The paper reports in the introduction that the gene signature was combined with clinicopathological features to build a decision tree to improve risk stratification for BCR, which supports the claim that a decision tree was generated integrated with clinicopathological features to improve risk stratification for BCR after radical prostatectomy.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "s1",
+          "para": 3,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 76.20700073242188,
+              "y0": 388.2381286621094,
+              "x1": 519.9862670898438,
+              "y1": 479.2101135253906
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p2/s1/para3"
+        },
+        "quote": "the gene signature was combined with clinicopathological features to build a decision tree to improve risk stratification for BCR",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "dd7be52653c3",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [
+        "a deliberate attempt to show it wrong found nothing that undermines it"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-001",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "Nine-gene signature validated in five datasets",
+    "statement": "The paper reports establishing a nine-gene expression-based signature for BCRFS prediction and validating it in five other independent datasets, which supports the claim that the study established a nine-gene expression-based signature and validated it in five other independent datasets.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "s4-2",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 75.94701385498047,
+              "y0": 634.6744995117188,
+              "x1": 520.7398681640625,
+              "y1": 793.2841796875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p8/s4-2/para4"
+        },
+        "quote": "In the present study, we established a nine-gene expression-based signature for BCRFS prediction in PCa patients after prostatectomy and validated it in five other independent datasets, including our own patient cohort.",
+        "values": {
+          "genes": 9.0,
+          "datasets": 5.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "577ec883802b",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-002",
+    "paper_id": "mdpi_cancers",
+    "class_": "verified_discrepancy",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Risk score not only predictor in validation III-V",
+    "statement": "The paper reports that in validations III, IV, and V, the risk score had similar predictive power to other clinicopathological parameters, which contradicts the claim that the risk score was the only significant predictor in all six cohorts.",
+    "severity": "high",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 19,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 76.11699676513672,
+              "y0": 90.70765686035156,
+              "x1": 520.4835815429688,
+              "y1": 276.2861022949219
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p6/s3-2/para19"
+        },
+        "quote": "tROC analysis demonstrated that the risk score exhibited the most powerful prediction in validations I and II, while having similar predictive power to some clinicopathological parameters such as Gleason score or pT in validations III, IV, and V.",
+        "values": null,
+        "role": "contradicts"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "e03d0a2305de",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-003",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Six cohorts in study",
+    "statement": "The paper confirms six independent cohorts were used, which supports that the study analysed six cohorts, but it does not provide evidence that the risk score was the only significant predictor or report AUC(t) values for each cohort.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "s2",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 76.20700073242188,
+              "y0": 535.135498046875,
+              "x1": 519.9824829101562,
+              "y1": 761.2796630859375
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p2/s2/para2"
+        },
+        "quote": "six independent cohorts were included in our study.",
+        "values": {
+          "number of cohorts": 6.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: number_not_found",
+    "ref": "c1e45f7c3922",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: number_not_found"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-010",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Training cohort AUC(t) 0.836",
+    "statement": "The paper reports an average AUC(t) of 0.836 for the training cohort, which supports the claim that AUC(t) is at least 0.75 for that cohort, but the claim requires this threshold for each of the six cohorts and no AUC values are provided for the other cohorts in the given units.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 14,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 92.20260620117188,
+              "y0": 120.09960174560547,
+              "x1": 505.82354736328125,
+              "y1": 204.83172607421875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p5/s3-2/para14"
+        },
+        "quote": "tROC analysis indicated that the risk score also functioned as a powerful predictor for BCR, with an average AUC(t) of 0.836 at 36 months followup",
+        "values": {
+          "AUC(t) training cohort": 0.836
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "6a7564b9f157",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-011",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Training cohort multivariate Cox result",
+    "statement": "The paper reports that in the training cohort, multivariate Cox regression analysis showed risk score as an independent risk factor for BCRFS with HR = 5.084 and p < 0.0001, which supports the claim that the risk score was an independent risk factor for BCRFS (HR = 5.084, p < 0.0001).",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 14,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 92.20260620117188,
+              "y0": 120.09960174560547,
+              "x1": 505.82354736328125,
+              "y1": 204.83172607421875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p5/s3-2/para14"
+        },
+        "quote": "Multivariate Cox regression analysis showed that the risk score was an independent risk factor for BCRFS (HR = 5.084, p < 0.0001).",
+        "values": {
+          "HR": 5.084,
+          "p-value": 0.0001
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "05abb8b8a5ad",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [
+        "a deliberate attempt to show it wrong found nothing that undermines it"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-012",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "tROC analysis shows risk score AUC 0.836 at 36 months in training",
+    "statement": "The paper reports that in the training cohort, tROC analysis showed an average AUC(t) of 0.836 at 36 months follow-up (Figure 2A), which supports the claim that the risk score had an average AUC(t) of 0.836 at 36 months follow-up (training cohort).",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 5,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 14,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 5,
+              "x0": 92.20260620117188,
+              "y0": 120.09960174560547,
+              "x1": 505.82354736328125,
+              "y1": 204.83172607421875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p5/s3-2/para14"
+        },
+        "quote": "tROC analysis indicated that the risk score also functioned as a powerful predictor for BCR, with an average AUC(t) of 0.836 at 36 months followup (Figure 2A).",
+        "values": {
+          "average AUC(t)": 0.836,
+          "follow-up time (months)": 36.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "upheld"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "10155553c621",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [
+        "a deliberate attempt to show it wrong found nothing that undermines it"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: entailed",
+        "skeptic pass: upheld"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-013",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Meta-analysis of pooled cohort",
+    "statement": "The paper reports a meta-analysis indicating that higher risk score was correlated with worse prognosis in the pooled cohort (HR = 4.84, 95% CI: 2.94-6.74), which supports the claim that a higher risk score was correlated with a significantly worse prognosis in the pooled cohort (HR = 4.84, 95% CI = 2.94-6.74).",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 22,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 100.72254180908203,
+              "y0": 290.7434997558594,
+              "x1": 501.0068054199219,
+              "y1": 360.5924072265625
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p6/s3-2/para22"
+        },
+        "quote": "HR = 4.84, 95% CI = 2.94–6.74; Figure 3A",
+        "values": {
+          "HR": 4.84,
+          "CI_lower": 2.94,
+          "CI_upper": 6.74
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "a0410e180150",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-004",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C08"
+    ],
+    "title": "KEGG enrichment of black module hub genes",
+    "statement": "The paper reports that hub genes from the black module were mainly enriched in terms of 'Cell cycle', which supports the claim that the gene signature-related hub genes were mainly enriched in terms of cell cycle.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 7,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 40,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 7,
+              "x0": 75.04100036621094,
+              "y0": 373.0083312988281,
+              "x1": 519.13232421875,
+              "y1": 491.00213623046875
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p7/s3-2/para40"
+        },
+        "quote": "With a threshold of gene significance >0.3, hub genes extracted from the black module were submitted for KEGG enrichment analysis. The Circos diagram showed that hub genes were mainly enriched in terms of “Cell cycle”, “Oocyte meiosis”, and “Oocyte maturation” (Figure 5C).",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "9d325c6a603f",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-014",
+    "paper_id": "mdpi_cancers",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C08"
+    ],
+    "title": "Figure 5 caption on cell cycle enrichment",
+    "statement": "The paper reports that hub genes were mainly enriched in cell cycle-related processes, supporting the claim that they were mainly enriched in terms of cell cycle.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 8,
+          "printed_page": null,
+          "section": "s3-2",
+          "para": 45,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 8,
+              "x0": 97.5260009765625,
+              "y0": 272.9043273925781,
+              "x1": 497.48431396484375,
+              "y1": 333.2436218261719
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p8/s3-2/para45"
+        },
+        "quote": "The Circos diagram showed that hub genes were mainly enriched in cell cycle-related processes.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "34016f2b1aa4",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-015",
+    "paper_id": "mdpi_cancers",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C03",
+      "C04"
+    ],
+    "title": "Potential limitation: multiple comparisons",
+    "statement": "The paper describes a high-throughput univariate Cox regression screen for prognostic candidates without mentioning any correction for multiple testing, which may inflate false-discovery rates in gene selection.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "mdpi_cancers",
+          "kind": "text",
+          "file": "mdpi_cancers.pdf",
+          "page": 3,
+          "printed_page": null,
+          "section": "s2",
+          "para": 6,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 3,
+              "x0": 76.11699676513672,
+              "y0": 197.08961486816406,
+              "x1": 519.73583984375,
+              "y1": 394.4901428222656
+            }
+          ],
+          "canonical": "mdpi_cancers/mdpi_cancers.pdf#p3/s2/para6"
+        },
+        "quote": "Genes from these modules were submitted for high-throughput univariate Cox regression analysis to screen for prognostic candidates.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "ea073ba3b83c",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-005",
+    "paper_id": "mdpi_cancers",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C03",
+      "C04"
+    ],
+    "title": "Potential limitation: missing data",
+    "statement": "The paper does not describe how missing data were handled during analysis, which could affect the reliability of the risk score and decision tree.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_not_found",
+    "ref": "2d2d6e4c86af",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_not_found"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-006",
+    "paper_id": "mdpi_cancers",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02"
+    ],
+    "title": "Potential limitation: inclusion and exclusion criteria",
+    "statement": "The paper does not report the inclusion and exclusion criteria used to select samples from each cohort, which may affect the generalizability of the gene signature.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "5e6fe9a8a815",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-007",
+    "paper_id": "mdpi_cancers",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C04"
+    ],
+    "title": "Potential limitation: sample size justification",
+    "statement": "The paper does not provide a justification for the total sample size or the sample sizes of the individual cohorts, leaving uncertainty about the statistical power for developing and validating the nine-gene signature.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_not_found",
+    "ref": "8812d8c35718",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_not_found"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-008",
+    "paper_id": "mdpi_cancers",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [],
+    "title": "Potential limitation: coverage of limitations",
+    "statement": "The paper's stated limitations do not mention the lack of multiple-testing correction, missing-data handling, or explicit inclusion/exclusion criteria, which are also relevant to the interpretation of the results.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "7c536c4ef77a",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  }
+]

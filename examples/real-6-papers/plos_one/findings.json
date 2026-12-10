@@ -1,0 +1,1187 @@
+[
+  {
+    "finding_id": "F-001",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Predicted removal efficiencies under optimised conditions",
+    "statement": "The paper reports that under optimal conditions, the PEC process removes 67.0% COD and 82.5% TOC from reverse-osmosis leachate, which supports the claim that PEC is effective for treating dense leachate. The cited text supports only part of this statement. A second review found this less certain than first reported.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 12,
+          "printed_page": null,
+          "section": "optimization-of-the-independent-variable",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 12,
+              "x0": 200.0124969482422,
+              "y0": 486.30560302734375,
+              "x1": 574.12353515625,
+              "y1": 626.3013916015625
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p12/optimization-of-the-independent-variable/para1"
+        },
+        "quote": "the model anticipated that the COD removal and TOC removal of the landfill leachate as be 67.0% and 82.5%, respectively.",
+        "values": {
+          "COD removal": 67.0,
+          "TOC removal": 82.5
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "weakened"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "6401c478a515",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "downgraded",
+      "reasons": [
+        "a second review found it less certain than first reported; severity and confidence were lowered"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial",
+        "skeptic pass: weakened"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-002",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Confirmation of elimination efficiencies",
+    "statement": "The paper reports that COD and TOC elimination reached 67.0% and 82.5% under ideal conditions, and that a confirmation test agreed with model predictions, which supports the claim that PEC is effective. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "conclusions",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 200.01498413085938,
+              "y0": 250.915771484375,
+              "x1": 575.9459228515625,
+              "y1": 338.92529296875
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p16/conclusions/para2"
+        },
+        "quote": "Under the ideal conditions, the elimination efficiency of COD and TOC approached 67.0% and 82.5%, respectively, which were the best experimental points determined in the region of experimentation.",
+        "values": {
+          "COD elimination": 67.0,
+          "TOC elimination": 82.5
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "31fb7810ee49",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-003",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Removal route is not decomposition",
+    "statement": "The paper reports that although decomposition and oxidation were not the primary removal route in PEC, the leachate's organic contaminant density was still considerably reduced, which qualifies the claim that PEC is effective by showing the reduction occurs through other mechanisms.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 15,
+          "printed_page": null,
+          "section": "removal-efficiency-of-organic-contaminan",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 15,
+              "x0": 200.012451171875,
+              "y0": 660.8629760742188,
+              "x1": 567.9375610351562,
+              "y1": 709.866943359375
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p15/removal-efficiency-of-organic-contaminan/para8"
+        },
+        "quote": "the density of organic contaminants in the landfill leachate was considerably reduced by the photoelectrocatalytic process.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "3620987e77e5",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-004",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Significance only reported for TOC, not COD",
+    "statement": "The paper reports that linear relationships between initial COD concentration and TOC removal efficiency, and between potential bias and TOC removal efficiency, are significant (p=0.0008 and 0.0003), but it does not report such significance for COD removal efficiency, which qualifies the claim that both factors contributed a significant part to the elimination efficiency of COD and TOC.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 9,
+          "printed_page": null,
+          "section": "establishment-of-the-experimental-design",
+          "para": 27,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 9,
+              "x0": 200.0132293701172,
+              "y0": 429.61199951171875,
+              "x1": 575.95458984375,
+              "y1": 532.1253662109375
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p9/establishment-of-the-experimental-design/para27"
+        },
+        "quote": "the initial COD concentration and the TOC removal efficiency (Y2) and those between the potential bias and the TOC removal efficiency (Y2) were significant (p-values = 0.0008 and 0.0003",
+        "values": {
+          "p-value (initial COD concentration ↔ TOC)": 0.0008,
+          "p-value (potential bias ↔ TOC)": 0.0003
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "d94d586e7cf9",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-005",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "More pronounced effect of X2 and X3",
+    "statement": "The paper reports that the effect of initial COD concentration and potential bias was more pronounced than initial pH, which supports the claim that potential bias and initial COD concentration are more efficient than initial pH for the elimination of COD and TOC. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 9,
+          "printed_page": null,
+          "section": "establishment-of-the-experimental-design",
+          "para": 25,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 9,
+              "x0": 200.01438903808594,
+              "y0": 350.33526611328125,
+              "x1": 575.3954467773438,
+              "y1": 402.12847900390625
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p9/establishment-of-the-experimental-design/para25"
+        },
+        "quote": "Although the effect of the initial COD concentration (X2) and the initial potential bias (X3) was more pronounced than the initial pH(X1)",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "d70ab9b667ba",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-006",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "pH has smallest overall effect",
+    "statement": "The paper reports that pH had the smallest effect among all independent process variables, which supports the claim that potential bias and initial COD concentration are more efficient than initial pH for COD and TOC removal.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 7,
+          "printed_page": null,
+          "section": "establishment-of-the-experimental-design",
+          "para": 6,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 7,
+              "x0": 200.01449584960938,
+              "y0": 355.6272888183594,
+              "x1": 573.2844848632812,
+              "y1": 573.6334228515625
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p7/establishment-of-the-experimental-design/para6"
+        },
+        "quote": "the pH had the smallest effect among the entire studied independent process variables",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "5a865365fac6",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-007",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "pH not significant for TOC efficiency",
+    "statement": "The paper reports that initial COD concentration and potential bias were significant for TOC removal efficiency while pH was not substantial, which supports the claim that potential bias and initial COD concentration are more efficient than initial pH for TOC elimination. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 9,
+          "printed_page": null,
+          "section": "establishment-of-the-experimental-design",
+          "para": 27,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 9,
+              "x0": 200.0132293701172,
+              "y0": 429.61199951171875,
+              "x1": 575.95458984375,
+              "y1": 532.1253662109375
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p9/establishment-of-the-experimental-design/para27"
+        },
+        "quote": "The linear relationships between the initial COD concentration and the TOC removal efficiency (Y2) and those between the potential bias and the TOC removal efficiency (Y2) were significant",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "17730123380b",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-008",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Optimization of the independent variable",
+    "statement": "The paper reports that under ideal conditions (pH 10.0, 4377.98 mg/L COD, 25.0 V) the model anticipated COD removal of 67.0% and TOC removal of 82.5%, which supports the claim that these are the best experimental points.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 12,
+          "printed_page": null,
+          "section": "optimization-of-the-independent-variable",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 12,
+              "x0": 200.0124969482422,
+              "y0": 486.30560302734375,
+              "x1": 574.12353515625,
+              "y1": 626.3013916015625
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p12/optimization-of-the-independent-variable/para1"
+        },
+        "quote": "the model anticipated that the COD removal and TOC removal of the landfill leachate as be 67.0% and 82.5%, respectively.",
+        "values": {
+          "COD removal": 67.0,
+          "TOC removal": 82.5
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "3b8891169e9c",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-009",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Abstract overview",
+    "statement": "The paper reports that COD and TOC removals of 67% and 82.5% were demonstrated under optimum conditions, which supports the claim that these are the best experimental points. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 7,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 200.0124969482422,
+              "y0": 378.9889831542969,
+              "x1": 575.434814453125,
+              "y1": 542.4666748046875
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p1/front/para7"
+        },
+        "quote": "COD and TOC removals of 67% and 82.5%, respectively, were demonstrated.",
+        "values": {
+          "COD removal": 67.0,
+          "TOC removal": 82.5
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "6ee9556ac99f",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-010",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Optimum conditions stated in introduction",
+    "statement": "The paper reports that the optimum conditions are an initial pH of 10.0, an initial COD concentration of 4377.98 mg per L, and a potential bias of 25.0 V, which supports the claim that the ideal environments obtained were an initial pH of 10.0, an initial COD concentration of 4377.98 mg per L, and 25.0 V of potential bias.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 7,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 200.0124969482422,
+              "y0": 378.9889831542969,
+              "x1": 575.434814453125,
+              "y1": 542.4666748046875
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p1/front/para7"
+        },
+        "quote": "The results of this investigation reveal that the optimum conditions are an initial pH of 10.0, 4377.98mgL-1 initial COD concentration and 25.0 V of potential bias.",
+        "values": {
+          "initial pH": 10.0,
+          "initial COD concentration": 4377.98,
+          "potential bias": 25.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "b2a3b6364917",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-001",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Optimum conditions from optimization",
+    "statement": "The paper reports that the ideal conditions for decomposition and oxidation are an initial pH of10.0, an initial COD concentration of 4377.98 mg per L, and a potential bias of25.0 V, which supports the claim that the ideal environments were an initial pH of10.0, 4377.98 mg per L, and 25.0 V.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 12,
+          "printed_page": null,
+          "section": "optimization-of-the-independent-variable",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 12,
+              "x0": 200.0124969482422,
+              "y0": 486.30560302734375,
+              "x1": 574.12353515625,
+              "y1": 626.3013916015625
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p12/optimization-of-the-independent-variable/para1"
+        },
+        "quote": "The ideal conditions for the greatest possible decomposition and oxidation of landfill leachate under the described restrictions were discovered to be an initial pH of 10.0 for the reaction mixture, 4377.98mgL-1 of the initial COD concentration and 25.0 V of potential bias.",
+        "values": {
+          "initial pH": 10.0,
+          "initial COD concentration": 4377.98,
+          "potential bias": 25.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "464d219c7c83",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-011",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Conclusions statement on confirmation test",
+    "statement": "The paper reports that the outcome of the confirmation test complied with the model predictions, which supports the claim that the outcome of the confirmation test complied with the model predictions.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "conclusions",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 200.01498413085938,
+              "y0": 250.915771484375,
+              "x1": 575.9459228515625,
+              "y1": 338.92529296875
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p16/conclusions/para2"
+        },
+        "quote": "The outcome of the confirmation test complied with the model predictions.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "112d5610c375",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-012",
+    "paper_id": "plos_one",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Paper states plot shows sufficient agreement",
+    "statement": "The paper reports that the plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model (Fig 3), which supports the claim that the plot suggested sufficient agreement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 12,
+          "printed_page": null,
+          "section": "verification-of-the-results",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 12,
+              "x0": 200.012451171875,
+              "y0": 661.9968872070312,
+              "x1": 574.9854736328125,
+              "y1": 711.0009155273438
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p12/verification-of-the-results/para1"
+        },
+        "quote": "The plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model (Fig 3).",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "a6aae62ae5a0",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-002",
+    "paper_id": "plos_one",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07"
+    ],
+    "title": "Potential limitation: choice of statistical test",
+    "statement": "The TOC removal model showed a high coefficient of variation (CV = 20.19%), which the paper itself notes fails in terms of reproducibility, yet this model was used for optimization and to draw conclusions about TOC removal efficiency.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "97c82db89d93",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-003",
+    "paper_id": "plos_one",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C02",
+      "C03"
+    ],
+    "title": "Potential limitation: multiple comparisons",
+    "statement": "The analysis of variance tested many model terms (e.g., linear, quadratic, and interaction effects) but does not mention any adjustment for multiple comparisons, which may increase the risk of false positive results.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: unit_not_shown",
+    "ref": "f8a95c8965f9",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: unit_not_shown"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-004",
+    "paper_id": "plos_one",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [],
+    "title": "Potential limitation: coverage of limitations",
+    "statement": "The paper does not contain a section discussing potential limitations of the study design, analysis, or the generalizability of the findings.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 16,
+          "printed_page": null,
+          "section": "conclusions",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 16,
+              "x0": 200.01498413085938,
+              "y0": 250.915771484375,
+              "x1": 575.9459228515625,
+              "y1": 338.92529296875
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p16/conclusions/para2"
+        },
+        "quote": "The results demonstrate that RSM is useful to determine the most important operating components and ideal levels with the least amount of time and effort.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "893a04379110",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-013",
+    "paper_id": "plos_one",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [],
+    "title": "Potential limitation: sample size justification",
+    "statement": "The paper does not provide a justification for the sample size (20 runs) used in the central composite design.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "plos_one",
+          "kind": "text",
+          "file": "plos_one.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "establishment-of-the-experimental-design",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 200.012451171875,
+              "y0": 505.97802734375,
+              "x1": 575.4263305664062,
+              "y1": 634.5127563476562
+            }
+          ],
+          "canonical": "plos_one/plos_one.pdf#p6/establishment-of-the-experimental-design/para1"
+        },
+        "quote": "all 20 test runs of the CCD were completed in arbitrary order, which included 16 factorial points, 2 center and 8 axial points",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "3f32a03d5e3c",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  }
+]

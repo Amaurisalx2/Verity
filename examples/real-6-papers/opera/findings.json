@@ -1,0 +1,1587 @@
+[
+  {
+    "finding_id": "F-001",
+    "paper_id": "opera",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 15 (page 24) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "23d3204ab96e",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-002",
+    "paper_id": "opera",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 17 (page 25) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "23d3204ab96e-2",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-003",
+    "paper_id": "opera",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Table 2 (page 29) could not be extracted from the PDF as a table, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "23d3204ab96e-3",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-004",
+    "paper_id": "opera",
+    "class_": "not_run",
+    "section": "data_code",
+    "claim_ids": [],
+    "title": "A table or figure could not be extracted",
+    "statement": "Figure 20 (page 30) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results.",
+    "severity": "info",
+    "citations": [],
+    "verification_method": "none",
+    "check_ids": [
+      "K-I01"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "23d3204ab96e-4",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-005",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Main result statement",
+    "statement": "The paper reports δt = (6.5 ± 7.4 (stat.)) ns, which supports the claim that δt = 6.5 ± 7.4 (stat.) ns.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 25,
+          "printed_page": "22",
+          "section": "s1-3",
+          "para": 35,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 25,
+              "x0": 192.65402221679688,
+              "y0": 565.21484375,
+              "x1": 402.6246032714844,
+              "y1": 577.9013061523438
+            }
+          ],
+          "canonical": "opera/opera.pdf#p25/s1-3/para35"
+        },
+        "quote": "δt = TOFc −TOFν = (6.5 ± 7.4 (stat.)) ns.",
+        "values": {
+          "δt": 6.5,
+          "stat_uncertainty": 7.4
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "edb32e096104",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-006",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Result with systematic uncertainty",
+    "statement": "The paper reports δt = (6.5 ± 7.4 (stat.) +8.3 ns, which qualifies the claim by showing the additional systematic uncertainty.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 166.92999267578125,
+              "y0": 218.47412109375,
+              "x1": 377.1861267089844,
+              "y1": 233.310302734375
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para4"
+        },
+        "quote": "δt = TOFc −TOFν = (6.5 ± 7.4 (stat.) +8.3",
+        "values": {
+          "δt": 6.5,
+          "stat_uncertainty": 7.4,
+          "sys_uncertainty": 8.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "a23ae52e6896",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-007",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Result with systematic uncertainty",
+    "statement": "The paper reports δt = (6.5 ± 7.4 (stat.)+8.3 ns, which qualifies the claim by indicating the total uncertainty.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 33,
+          "printed_page": "30",
+          "section": "s10",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 33,
+              "x0": 212.10304260253906,
+              "y0": 203.5701904296875,
+              "x1": 332.6191711425781,
+              "y1": 216.7703857421875
+            }
+          ],
+          "canonical": "opera/opera.pdf#p33/s10/para4"
+        },
+        "quote": "δt = (6.5 ± 7.4 (stat.)+8.3",
+        "values": {
+          "δt": 6.5,
+          "stat_uncertainty": 7.4,
+          "sys_uncertainty": 8.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "257ed70cc7ee",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-008",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Arrival time with systematic uncertainty",
+    "statement": "The paper states an arrival time of (6.5 ± 7.4 (stat.)+8.3 ns, which qualifies the claim that δt = 6.5 ± 7.4 ns because the full error includes systematic contributions.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 3,
+          "printed_page": "1",
+          "section": "sL-3",
+          "para": 63,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 3,
+              "x0": 83.3380126953125,
+              "y0": 413.42340087890625,
+              "x1": 511.9786682128906,
+              "y1": 439.2375183105469
+            }
+          ],
+          "canonical": "opera/opera.pdf#p3/sL-3/para63"
+        },
+        "quote": "(6.5 ± 7.4 (stat.)+8.3",
+        "values": {
+          "δt": 6.5,
+          "stat_uncertainty": 7.4,
+          "sys_uncertainty": 8.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "30a144a25b69",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-009",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Alternative analysis result",
+    "statement": "The paper reports an alternative analysis yielding δt = (3.5 ± 5.6 (stat.)) ns, which qualifies the claim that δt = 6.5 ± 7.4 ns because it is a different but compatible result.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 26,
+          "printed_page": "23",
+          "section": "s1-3",
+          "para": 46,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 26,
+              "x0": 83.33805084228516,
+              "y0": 695.7540893554688,
+              "x1": 511.9678039550781,
+              "y1": 721.5671997070312
+            }
+          ],
+          "canonical": "opera/opera.pdf#p26/s1-3/para46"
+        },
+        "quote": "δt = (3.5 ± 5.6 (stat.)) ns.",
+        "values": {
+          "δt": 3.5,
+          "stat_uncertainty": 5.6
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "0531a750634d",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-010",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Alternative analysis with systematic uncertainty",
+    "statement": "The paper reports an alternative analysis with δt = (3.5 ± 5.6 (stat.)+9.4 ns, which qualifies the claim that δt = 6.5 ± 7.4 ns because it provides a compatible alternative determination.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 83.33792114257812,
+              "y0": 382.7579650878906,
+              "x1": 512.0001220703125,
+              "y1": 423.47607421875
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para12"
+        },
+        "quote": "δt = (3.5 ± 5.6 (stat.)+9.4",
+        "values": {
+          "δt": 3.5,
+          "stat_uncertainty": 5.6,
+          "sys_uncertainty": 9.4
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "2a767a2fc420",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-001",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Alternative analysis with systematic uncertainty",
+    "statement": "The paper reports an alternative analysis with δt = (3.5 ± 5.6 (stat.)+9.4 ns, which qualifies the claim that δt = 6.5 ± 7.4 ns because it provides a compatible alternative determination.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 33,
+          "printed_page": "30",
+          "section": "s10",
+          "para": 9,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 33,
+              "x0": 83.33810424804688,
+              "y0": 293.3331298828125,
+              "x1": 512.012451171875,
+              "y1": 334.0512390136719
+            }
+          ],
+          "canonical": "opera/opera.pdf#p33/s10/para9"
+        },
+        "quote": "δt = (3.5 ± 5.6 (stat.)+9.4",
+        "values": {
+          "δt": 3.5,
+          "stat_uncertainty": 5.6,
+          "sys_uncertainty": 9.4
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "c496dcde8aec",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-011",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Result under specific conditions",
+    "statement": "The paper reports a result of δt = (−0.8 ± 3.5 (stat.)+9.9 ns for a specific analysis or data period, which qualifies the claim that δt = 6.5 ± 7.4 ns because it shows a different but compatible value under certain conditions.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 32,
+          "printed_page": "29",
+          "section": "s9.2",
+          "para": 5,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 32,
+              "x0": 204.22401428222656,
+              "y0": 218.47412109375,
+              "x1": 340.4981689453125,
+              "y1": 231.67431640625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p32/s9.2/para5"
+        },
+        "quote": "δt = (−0.8 ± 3.5 (stat.)+9.9",
+        "values": {
+          "δt": -0.8,
+          "stat_uncertainty": 3.5,
+          "sys_uncertainty": 9.9
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "4e2a82559157",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-012",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "Result with +8.3 ns systematic",
+    "statement": "The paper reports the result δt = (6.5 ± 7.4 (stat.)) +8.3 ns, which includes a +8.3 ns systematic uncertainty, supporting the claim that the overall systematic uncertainty includes +8.3 ns.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 166.92999267578125,
+              "y0": 218.47412109375,
+              "x1": 377.1861267089844,
+              "y1": 233.310302734375
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para4"
+        },
+        "quote": "δt = TOFc −TOFν = (6.5 ± 7.4 (stat.) +8.3",
+        "values": {
+          "upper systematic uncertainty": 8.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "886583cb10c6",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-013",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "-8.0 ns systematic uncertainty",
+    "statement": "The paper reports a systematic uncertainty of -8.0 ns, supporting the claim that the overall systematic uncertainty includes -8.0 ns.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 5,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 359.781005859375,
+              "y0": 220.76515197753906,
+              "x1": 428.3458251953125,
+              "y1": 234.79827880859375
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para5"
+        },
+        "quote": "−8.0 (sys.)) ns",
+        "values": {
+          "lower systematic uncertainty": -8.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "0c9011f6f14a",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-014",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "Neutrino velocity equation",
+    "statement": "The paper reports the equation (v −c)/c = δt/(TOF ') where the equation appears, which supports the claim that (v −c)/c = δt/(TOF ').",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 7,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 139.2239990234375,
+              "y0": 284.5467224121094,
+              "x1": 242.40139770507812,
+              "y1": 297.7662353515625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para7"
+        },
+        "quote": "(v −c)/c = δt/(TOF ′",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "7fdcd2028094",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-015",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Neutrino velocity measurement",
+    "statement": "The paper reports (v-c)/c = 2.7 +/- 3.1 (stat) +3.4 (sys), which supports the claim that (v-c)/c = 2.7 +/- 3.1 (stat) +3.4. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 3,
+          "printed_page": "1",
+          "section": "sL-3",
+          "para": 64,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 3,
+              "x0": 83.3380126953125,
+              "y0": 428.3283996582031,
+              "x1": 511.96728515625,
+              "y1": 469.0455017089844
+            }
+          ],
+          "canonical": "opera/opera.pdf#p3/sL-3/para64"
+        },
+        "quote": "(v −c)/c = (2.7 ± 3.1 (stat.) +3.4",
+        "values": {
+          "v-c over c": 2.7,
+          "stat uncertainty": 3.1,
+          "systematic uncertainty": 3.4
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "7dccfb42c1e9",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-016",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Systematic uncertainty on (v−c)/c",
+    "statement": "The paper reports a systematic uncertainty of −3.3 × 10−6 on (v−c)/c, which supports the claim that the systematic uncertainty is −3.3 × 10−6. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 33,
+          "printed_page": "30",
+          "section": "s10",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 33,
+              "x0": 321.6791076660156,
+              "y0": 269.6427307128906,
+              "x1": 409.90283203125,
+              "y1": 285.34417724609375
+            }
+          ],
+          "canonical": "opera/opera.pdf#p33/s10/para8"
+        },
+        "quote": "−3.3(sys.)) × 10−6.",
+        "values": {
+          "systematic uncertainty (× 10⁻⁶)": -3.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "3068a078328b",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-017",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Baseline of 730.085 km used in calculation",
+    "statement": "The paper reports that in performing the last calculation a baseline of 730.085 km was used, which supports the claim that the effective neutrino baseline is 730.085 km.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 10,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 103.66195678710938,
+              "y0": 306.4726257324219,
+              "x1": 489.5013427734375,
+              "y1": 319.1461181640625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para10"
+        },
+        "quote": "In performing this last calculation a baseline of 730.085 km was used, and TOF ′",
+        "values": {
+          "baseline": 730.085
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "4468f5cf1ab1",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-002",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Alternative waveform analysis δt",
+    "statement": "The paper reports that the alternative analysis using waveform association yields δt = (3.5 ± 5.6 (stat.)+9.4 ns, which supports the claim that this analysis leads to a compatible value of δt with those uncertainties.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 33,
+          "printed_page": "30",
+          "section": "s10",
+          "para": 9,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 33,
+              "x0": 83.33810424804688,
+              "y0": 293.3331298828125,
+              "x1": 512.012451171875,
+              "y1": 334.0512390136719
+            }
+          ],
+          "canonical": "opera/opera.pdf#p33/s10/para9"
+        },
+        "quote": "An alternative analysis in which the likelihood function is built by associating each neutrino interaction to its waveform instead of using the global PDF leads to a compatible value of δt = (3.5 ± 5.6 (stat.)+9.4",
+        "values": {
+          "δt": 3.5,
+          "statistical uncertainty": 5.6,
+          "systematic uncertainty": 9.4
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "ac10afcd294c",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-018",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Alternative method δt value",
+    "statement": "The paper reports that the alternative method yields δt = (3.5 ± 5.6 (stat.)) ns, which supports the claim that this analysis gives a compatible central value and statistical uncertainty. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 26,
+          "printed_page": "23",
+          "section": "s1-3",
+          "para": 46,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 26,
+              "x0": 83.33805084228516,
+              "y0": 695.7540893554688,
+              "x1": 511.9678039550781,
+              "y1": 721.5671997070312
+            }
+          ],
+          "canonical": "opera/opera.pdf#p26/s1-3/para46"
+        },
+        "quote": "This method leads to a value of δt = (3.5 ± 5.6 (stat.)) ns.",
+        "values": {
+          "δt": 3.5,
+          "statistical uncertainty": 5.6
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "e824f87af05d",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-019",
+    "paper_id": "opera",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C08"
+    ],
+    "title": "Energy dependence investigation yields null effect",
+    "statement": "The paper reports that the dependence of δt on the neutrino energy was investigated yielding a null effect, which supports the claim that the dependence of δt on the neutrino energy was also investigated, yielding a null result.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 33,
+          "printed_page": "30",
+          "section": "s10",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 33,
+              "x0": 83.33808135986328,
+              "y0": 352.95013427734375,
+              "x1": 512.033203125,
+              "y1": 542.7091674804688
+            }
+          ],
+          "canonical": "opera/opera.pdf#p33/s10/para11"
+        },
+        "quote": "The dependence of δt on the neutrino energy was also investigated yielding a null effect.",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "36c415b782d8",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-003",
+    "paper_id": "opera",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "title": "Potential limitation: coverage of limitations",
+    "statement": "The paper does not discuss methodological limitations that might affect the interpretation of the results.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "9b20c77039cf",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-004",
+    "paper_id": "opera",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C07",
+      "C08"
+    ],
+    "title": "Potential limitation: multiple comparisons",
+    "statement": "The paper reports multiple subgroup analyses (day vs. night, summer vs. spring+autumn, low vs. high intensity) without correction for multiple comparisons, which may increase the risk of false positive findings.",
+    "severity": "low",
+    "citations": [],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "f0ad6febb392",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-005",
+    "paper_id": "opera",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "title": "Potential limitation: inclusion and exclusion criteria",
+    "statement": "The paper does not describe inclusion or exclusion criteria for the neutrino interaction events used in the analysis.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 32,
+          "printed_page": "29",
+          "section": "s10",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 32,
+              "x0": 83.3380126953125,
+              "y0": 607.5862426757812,
+              "x1": 512.0003051757812,
+              "y1": 707.9203491210938
+            }
+          ],
+          "canonical": "opera/opera.pdf#p32/s10/para1"
+        },
+        "quote": "The data analysis took also advantage of a large sample of 15223 neutrino interaction events detected by OPERA.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "04aabca165c5",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  }
+]

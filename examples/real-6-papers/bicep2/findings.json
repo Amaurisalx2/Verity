@@ -1,0 +1,1833 @@
+[
+  {
+    "finding_id": "F-001",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Reported values agree in the paper",
+    "statement": "The r = 0.2 stated in the conclusion agrees with the results.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 22,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 9,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 22,
+              "x0": 54.0,
+              "y0": 259.7464904785156,
+              "x1": 299.1235046386719,
+              "y1": 310.5558776855469
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p22/sXII/para9"
+        },
+        "quote": "expectations for r = 0.2",
+        "values": {
+          "value": 0.2
+        },
+        "role": "supports"
+      },
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": "sVII",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 53.999969482421875,
+              "y0": 384.6284484863281,
+              "x1": 562.1618041992188,
+              "y1": 456.3598327636719
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p10/sVII/para8"
+        },
+        "quote": "red curves show r = 0.2",
+        "values": {
+          "value": 0.2
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "text_comparison",
+    "check_ids": [
+      "K-A03"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "high",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "fec783f34846",
+    "contributors": [
+      "statistical",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-002",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Reported values agree in the paper",
+    "statement": "The r = 0.20 stated in the conclusion agrees with the results.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 22,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 10,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 22,
+              "x0": 54.000022888183594,
+              "y0": 337.9957580566406,
+              "x1": 275.6861572265625,
+              "y1": 349.884521484375
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p22/sXII/para10"
+        },
+        "quote": "ratio and find r = 0.20",
+        "values": {
+          "value": 0.2
+        },
+        "role": "supports"
+      },
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": "sVII",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 53.999969482421875,
+              "y0": 384.6284484863281,
+              "x1": 562.1618041992188,
+              "y1": 456.3598327636719
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p10/sVII/para8"
+        },
+        "quote": "red curves show r = 0.2",
+        "values": {
+          "value": 0.2
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "text_comparison",
+    "check_ids": [
+      "K-A03"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "high",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "438a66116006",
+    "contributors": [
+      "statistical",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-003",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Reported values agree in the paper",
+    "statement": "The r = 0 stated in the conclusion agrees with the results.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 22,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 22,
+              "x0": 54.0,
+              "y0": 339.92193603515625,
+              "x1": 299.1396179199219,
+              "y1": 475.91253662109375
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p22/sXII/para11"
+        },
+        "quote": "−0.05 with r = 0",
+        "values": {
+          "value": 0.0
+        },
+        "role": "supports"
+      },
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": "sVII",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 53.999969482421875,
+              "y0": 384.6284484863281,
+              "x1": 562.1618041992188,
+              "y1": 456.3598327636719
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p10/sVII/para8"
+        },
+        "quote": "red curves show r = 0.2",
+        "values": {
+          "value": 0.2
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "text_comparison",
+    "check_ids": [
+      "K-A03"
+    ],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "high",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "580874deb817",
+    "contributors": [
+      "statistical",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-004",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C01"
+    ],
+    "title": "Paper reports > 5σ significance",
+    "statement": "The paper reports a strong excess of B-mode power inconsistent with lensed ΛCDM at a significance of > 5σ, which qualifies the claim that the excess represents a specific 5.2σ excursion by indicating the significance exceeds 5σ without providing the precise 5.2σ value.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 2,
+          "printed_page": null,
+          "section": "sI",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 2,
+              "x0": 317.013916015625,
+              "y0": 586.455078125,
+              "x1": 562.1337890625,
+              "y1": 710.9876708984375
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p2/sI/para11"
+        },
+        "quote": "strong excess inconsistent with lensed ΛCDM at > 5σ significance",
+        "values": null,
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "f7a9349a73b1",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-001",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C02"
+    ],
+    "title": "BICEP2 BB spectrum χ2 PTE",
+    "statement": "The paper reports that the probability to exceed (PTE) for the BB spectrum compared to lensed-ΛCDM+noise simulations is 1.3×10−7 (Figure 2), which supports the claim that we obtain a PTE of 1.3 × 10−7.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "figure",
+          "file": "bicep2.pdf",
+          "page": 10,
+          "printed_page": null,
+          "section": null,
+          "para": null,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": "2",
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 10,
+              "x0": 54.000999450683594,
+              "y0": 52.0732421875,
+              "x1": 562.0968017578125,
+              "y1": 371.2130126953125
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p10/fig2"
+        },
+        "quote": "BB − χ2 PTE = 1.3×10−7",
+        "values": {
+          "PTE": 1.3e-07
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: number_not_found",
+    "ref": "f4239892328d",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: number_not_found"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-005",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C03"
+    ],
+    "title": "BICEP2 B-mode excess significance",
+    "statement": "The paper reports that the B-mode excess is equivalent to a significance of 5.3σ (full set of nine band powers), which supports the claim that the significance is 5.3σ.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 9,
+          "printed_page": null,
+          "section": "sVII",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 9,
+              "x0": 317.013916015625,
+              "y0": 493.8682861328125,
+              "x1": 562.153564453125,
+              "y1": 549.6588745117188
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p9/sVII/para4"
+        },
+        "quote": "equivalent to a significance of 5.3σ.",
+        "values": {
+          "sigma": 5.3
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "d2a03252787e",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-006",
+    "paper_id": "bicep2",
+    "class_": "verified_discrepancy",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C04"
+    ],
+    "title": "Significance for bins1-5 is 7.0σ, not 5.2σ",
+    "statement": "The paper reports a significance of 7.0σ for bins1–5 (ℓ<~200), which contradicts the claim that restricting to the first five band powers changes the significance to 5.2σ. The cited text supports only part of this statement.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 19,
+          "printed_page": null,
+          "section": "sXI",
+          "para": 6,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 19,
+              "x0": 53.999977111816406,
+              "y0": 299.0684509277344,
+              "x1": 299.1297912597656,
+              "y1": 412.14404296875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p19/sXI/para6"
+        },
+        "quote": "The numbers quoted above are for bins 1–5 although due to the weighting step they are highly insensitive to the inclusion of the higher band powers.",
+        "values": {
+          "sigma": 7.0
+        },
+        "role": "contradicts"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "a207281f60a3",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-007",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Abstract reports r measurement",
+    "statement": "The paper reports in the abstract that the B-mode power spectrum is well fit by a model with tensor-to-scalar ratio r = 0.20+0.07, which supports the claim that they find r = 0.20+0.07.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 108.79498291015625,
+              "y0": 439.4742126464844,
+              "x1": 507.3782043457031,
+              "y1": 622.40185546875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p1/front/para12"
+        },
+        "quote": "The observed B-mode power spectrum is well fit by a lensed-ΛCDM + tensor theoretical model with tensor-to-scalar ratio r = 0.20+0.07",
+        "values": {
+          "r": 0.2,
+          "upper_error": 0.07
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "b5697c224575",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-008",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Results section reports r",
+    "statement": "The paper reports in Section XI that they find r = 0.20+0.07, which supports the claim. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 19,
+          "printed_page": null,
+          "section": "sXI",
+          "para": 5,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 19,
+              "x0": 54.00000762939453,
+              "y0": 264.69744873046875,
+              "x1": 299.119873046875,
+              "y1": 309.0310363769531
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p19/sXI/para5"
+        },
+        "quote": "we find r = 0.20+0.07",
+        "values": {
+          "r": 0.2,
+          "upper_error": 0.07
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "e2dea502509f",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-009",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C05"
+    ],
+    "title": "Figure 10 caption reports r",
+    "statement": "The paper reports in the caption of Figure 10 that the maximum likelihood and ±1σ interval is r = 0.20+0.07, which supports the claim. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 20,
+          "printed_page": null,
+          "section": "sC-9",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 20,
+              "x0": 54.0,
+              "y0": 237.06748962402344,
+              "x1": 562.137451171875,
+              "y1": 266.95489501953125
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p20/sC-9/para2"
+        },
+        "quote": "The maximum likelihood and ±1σ interval is r = 0.20+0.07",
+        "values": {
+          "r": 0.2,
+          "upper_error": 0.07
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "8121f2111c41",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-010",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Abstract: 7.0 sigma, no foreground subtraction",
+    "statement": "The paper reports that the tensor-to-scalar ratio uncertainty is −0.05 and that r=0 is disfavored at 7.0 sigma, noting that foreground dust subtraction would shift this value downward, which supports the claim that −0.05 with r=0 ruled out at 7.0 sigma with no foreground subtraction.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 13,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 108.79507446289062,
+              "y0": 613.4354858398438,
+              "x1": 507.35150146484375,
+              "y1": 643.3238525390625
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p1/front/para13"
+        },
+        "quote": "−0.05, with r = 0 disfavored at 7.0σ. Accounting for the contribution of foreground dust will shift this value downward by an amount which will be better constrained with upcoming datasets.",
+        "values": {
+          "r lower bound": -0.05,
+          "sigma": 7.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "4bbbd2762d5f",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-002",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Section XI: 7.0 sigma significance",
+    "statement": "The paper reports that r=0 is ruled out at 7.0 sigma with an uncertainty of −0.05 on r, supporting the claim.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 19,
+          "printed_page": null,
+          "section": "sXI",
+          "para": 6,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 19,
+              "x0": 53.999977111816406,
+              "y0": 299.0684509277344,
+              "x1": 299.1297912597656,
+              "y1": 412.14404296875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p19/sXI/para6"
+        },
+        "quote": "−0.05. This uncertainty is driven by the sample variance in our patch of sky, and the likelihood falls off very steeply towards r = 0. The likelihood ratio between r = 0 and the maximum is 2.9 × 10−11 equivalent to a PTE of 3.3 × 10−12 or 7.0σ.",
+        "values": {
+          "r lower bound": -0.05,
+          "sigma": 7.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "none",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": false,
+      "entailment": "skipped",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "citation_invalid: quote_too_long",
+    "ref": "8e208d3abe42",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "citation_invalid: quote_too_long"
+      ],
+      "checks": [
+        "citation did not resolve"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-011",
+    "paper_id": "bicep2",
+    "class_": "verified_discrepancy",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C06"
+    ],
+    "title": "Cross spectrum gives 6.4 sigma",
+    "statement": "The paper also reports that using the BICEP2×BICEP1comb cross spectrum, r=0 is ruled out at 6.4 sigma, which contradicts the claim of a 7.0 sigma significance. The cited text supports only part of this statement.",
+    "severity": "medium",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 19,
+          "printed_page": null,
+          "section": "sXI",
+          "para": 11,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 19,
+              "x0": 317.01409912109375,
+              "y0": 134.45030212402344,
+              "x1": 562.1076049804688,
+              "y1": 178.94586181640625
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p19/sXI/para11"
+        },
+        "quote": "−0.05 with r = 0 ruled out at 6.4σ.",
+        "values": {
+          "r lower bound": -0.05,
+          "sigma": 6.4
+        },
+        "role": "contradicts"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "25f54a9b072c",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-012",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Abstract reports map depth of 87 nK deg",
+    "statement": "The paper reports that the BICEP2 maps were observed to a depth of 87 nK deg in Stokes Q and U, which supports the claim that the polarization maps are the deepest ever made at degree angular scales having noise level of 87 nK-deg. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 108.79498291015625,
+              "y0": 439.4742126464844,
+              "x1": 507.3782043457031,
+              "y1": 622.40185546875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p1/front/para12"
+        },
+        "quote": "observed to a depth of 87 nK deg in Stokes Q and U.",
+        "values": {
+          "noise_level": 87.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "26e327f9f8a1",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-013",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C07"
+    ],
+    "title": "Maps described as deepest with 87 nK rms",
+    "statement": "The paper reports that the BICEP2 maps are the deepest CMB polarization maps ever made at degree angular scales with an rms noise level of 87 nK in 1-degree pixels, which supports the claim that the polarization maps are the deepest ever made at degree angular scales having noise level of 87 nK-deg. The cited text supports only part of this statement.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 6,
+          "printed_page": null,
+          "section": "sC-3",
+          "para": 21,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 6,
+              "x0": 317.013916015625,
+              "y0": 173.8503875732422,
+              "x1": 562.1239624023438,
+              "y1": 286.9267883300781
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p6/sC-3/para21"
+        },
+        "quote": "they are the deepest maps of CMB polarization ever made at degree angular scales with an rms noise level of 87 nK in (nominal) 1◦× 1◦pixels.",
+        "values": {
+          "noise_level": 87.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "7e909dad104f",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-014",
+    "paper_id": "bicep2",
+    "class_": "confirmation",
+    "section": "evidence_check",
+    "claim_ids": [
+      "C08"
+    ],
+    "title": "Effective area in Q and U observation",
+    "statement": "The paper reports that a low-foreground region of sky with an effective area of 380 square deg was observed in Stokes Q and U, which supports the claim that in Q and U over an effective area of 380 square deg.",
+    "severity": "info",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 1,
+          "printed_page": null,
+          "section": "front",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 1,
+              "x0": 108.79498291015625,
+              "y0": 439.4742126464844,
+              "x1": 507.3782043457031,
+              "y1": 622.40185546875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p1/front/para12"
+        },
+        "quote": "A low-foreground region of sky with an effective area of 380 square deg was observed to a depth of 87 nK deg in Stokes Q and U.",
+        "values": {
+          "effective area": 380.0
+        },
+        "role": "supports"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "51805c4f0916",
+    "contributors": [
+      "research",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-015",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "title": "Potential limitation: choice of statistical test",
+    "statement": "The paper reports significances relative to a base lensed-LCDM model, but does not discuss how uncertainties in that model or the non-Gaussianity of the likelihood might affect the excess significance. The cited text supports only part of this statement.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 317.01397705078125,
+              "y0": 193.8936004638672,
+              "x1": 562.1336059570312,
+              "y1": 306.9700622558594
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para4"
+        },
+        "quote": "This excess represents a 5.2σ excursion from the base lensed-ΛCDM model.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "b5fc279893c3",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "D-003",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "title": "Potential limitation: selection bias",
+    "statement": "The paper does not discuss the criteria used to select the 380 square degree survey area, which could introduce selection bias if the region has atypical foreground or noise properties.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 2,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 317.0140380859375,
+              "y0": 54.25090026855469,
+              "x1": 544.3421020507812,
+              "y1": 64.2135009765625
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para2"
+        },
+        "quote": "in Q and U over an effective area of 380 square deg.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "not_entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "low",
+    "status": "dropped",
+    "dropped_reason": "not_entailed",
+    "ref": "46c62a6d34f1",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "rejected",
+      "reasons": [
+        "not_entailed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: not entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-016",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "title": "Potential limitation: multiple comparisons",
+    "statement": "The paper describes a wide selection of jackknife tests and cross-spectra without mentioning correction for multiple comparisons, which could overstate the significance of subsidiary findings.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 317.01397705078125,
+              "y0": 193.8936004638672,
+              "x1": 562.1336059570312,
+              "y1": 306.9700622558594
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para4"
+        },
+        "quote": "We have conducted a wide selection of jackknife tests which indicate that the B-mode signal is common on the sky in all data subsets.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "e268186a05c3",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-017",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "title": "Potential limitation: inclusion and exclusion criteria",
+    "statement": "The paper does not detail the inclusion or exclusion criteria for the data subsets used in the jackknife tests, which may affect the assessment of systematic errors.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 4,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 317.01397705078125,
+              "y0": 193.8936004638672,
+              "x1": 562.1336059570312,
+              "y1": 306.9700622558594
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para4"
+        },
+        "quote": "We have conducted a wide selection of jackknife tests which indicate that the B-mode signal is common on the sky in all data subsets.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "6197d02aa1d3",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-018",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C05",
+      "C06"
+    ],
+    "title": "Potential limitation: causal wording",
+    "statement": "The paper uses causal phrasing ('largely due to tensor modes') to interpret an observed correlation, whereas the design is not randomized and other explanations cannot be excluded.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 317.0140380859375,
+              "y0": 679.406494140625,
+              "x1": 562.1039428710938,
+              "y1": 723.7401123046875
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para8"
+        },
+        "quote": "An economical interpretation of the B-mode signal which we have detected is that it is largely due to tensor modes—the IGW template is an excellent fit to the observed excess.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "3b0d957fe501",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-019",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "title": "Potential limitation: sample size justification",
+    "statement": "The paper does not provide a justification for the chosen survey area and noise level relative to the expected signal, potentially affecting the stability of significance estimates.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 21,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 21,
+              "x0": 54.00002670288086,
+              "y0": 667.9498901367188,
+              "x1": 299.1102600097656,
+              "y1": 723.740478515625
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p21/sXII/para1"
+        },
+        "quote": "The polarization maps presented here are the deepest ever made at degree angular scales having noise level of 87 nK-deg",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "partial",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "0047fc103fcc",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "revised",
+      "reasons": [
+        "the cited text supports it only in part, so the statement was narrowed"
+      ],
+      "checks": [
+        "citation validated",
+        "entailment: partial"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  },
+  {
+    "finding_id": "F-020",
+    "paper_id": "bicep2",
+    "class_": "methodological_concern",
+    "section": "reporting_gap_documented",
+    "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "title": "Potential limitation: coverage of limitations",
+    "statement": "The paper's discussion of limitations does not address potential issues such as the model-dependence of significance calculations, selection bias, and multiple comparisons, which could affect the interpretation of the excess.",
+    "severity": "low",
+    "citations": [
+      {
+        "locator": {
+          "paper_id": "bicep2",
+          "kind": "text",
+          "file": "bicep2.pdf",
+          "page": 22,
+          "printed_page": null,
+          "section": "sXII",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 22,
+              "x0": 54.0,
+              "y0": 481.0219421386719,
+              "x1": 299.1496887207031,
+              "y1": 617.0115356445312
+            }
+          ],
+          "canonical": "bicep2/bicep2.pdf#p22/sXII/para12"
+        },
+        "quote": "As discussed above, one possibility that cannot be ruled out is a larger than anticipated contribution from polarized dust.",
+        "values": null,
+        "role": "context"
+      }
+    ],
+    "verification_method": "llm_entailed",
+    "check_ids": [],
+    "validation": {
+      "citation_valid": true,
+      "entailment": "entailed",
+      "skeptic": "not_run"
+    },
+    "confidence": "medium",
+    "status": "verified",
+    "dropped_reason": null,
+    "ref": "6aa50a4153d8",
+    "contributors": [
+      "methodology",
+      "evidence_guardian"
+    ],
+    "guardian": {
+      "disposition": "accepted",
+      "reasons": [],
+      "checks": [
+        "citation validated",
+        "entailment: entailed"
+      ]
+    },
+    "review_flag": null,
+    "demoted_reason": null
+  }
+]

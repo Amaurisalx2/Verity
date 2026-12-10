@@ -1,0 +1,585 @@
+{
+  "paper_id": "opera",
+  "paper_info": {
+    "title": "Measurement of the neutrino velocity with the OPERA detector in the CNGS beam",
+    "materials": [
+      {
+        "path": "opera.pdf",
+        "cls": "paper_pdf",
+        "size": 2241679,
+        "status": "ok"
+      }
+    ],
+    "review_date": "2026-12-10",
+    "instruction": "",
+    "instruction_source": "default",
+    "depth": "standard",
+    "focus": [],
+    "tasks_not_run": [
+      {
+        "what": "Data Auditor (data)",
+        "reason": "no readable data file was supplied"
+      },
+      {
+        "what": "Reproducibility Agent (code)",
+        "reason": "no code was supplied"
+      }
+    ],
+    "replans": []
+  },
+  "review_flags": [],
+  "summary": "The paper claims that One then obtains δt = TOFc −TOFν = (6.5 ± 7.4 (stat.)) ns. opera/opera.pdf#p27/s8/para1 The paper claims that This result is also affected by an overall systematic uncertainty of (-8.0, +8.3) ns coming from the combination of the different terms already discussed and summarised in Table 2. opera/opera.pdf#p27/s8/para1 The paper claims that (v −c)/c = δt/(TOF ′. opera/opera.pdf#p28/s8/para7 The paper claims that c −δt) = (2.7 ± 3.1 (stat.) +3.4. opera/opera.pdf#p28/s8/para8 The paper claims that −3.3 (sys.)) × 10−6. opera/opera.pdf#p28/s8/para9",
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_id": "opera",
+      "text": "One then obtains δt = TOFc −TOFν = (6.5 ± 7.4 (stat.)) ns.",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 27,
+          "printed_page": "24",
+          "section": "s8",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 27,
+              "x0": 83.33802032470703,
+              "y0": 621.1300659179688,
+              "x1": 512.0439453125,
+              "y1": 721.4641723632812
+            }
+          ],
+          "canonical": "opera/opera.pdf#p27/s8/para1"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 6.5,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "δt = TOFc − TOFν"
+        },
+        {
+          "value": 7.4,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "statistical uncertainty on δt"
+        }
+      ]
+    },
+    {
+      "claim_id": "C02",
+      "paper_id": "opera",
+      "text": "This result is also affected by an overall systematic uncertainty of (-8.0, +8.3) ns coming from the combination of the different terms already discussed and summarised in Table 2.",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 27,
+          "printed_page": "24",
+          "section": "s8",
+          "para": 1,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 27,
+              "x0": 83.33802032470703,
+              "y0": 621.1300659179688,
+              "x1": 512.0439453125,
+              "y1": 721.4641723632812
+            }
+          ],
+          "canonical": "opera/opera.pdf#p27/s8/para1"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": -8.0,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "overall systematic uncertainty on δt"
+        },
+        {
+          "value": 8.3,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "overall systematic uncertainty on δt"
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "paper_id": "opera",
+      "text": "(v −c)/c = δt/(TOF ′",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 7,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 139.2239990234375,
+              "y0": 284.5467224121094,
+              "x1": 242.40139770507812,
+              "y1": 297.7662353515625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para7"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": false,
+      "numeric_assertions": []
+    },
+    {
+      "claim_id": "C04",
+      "paper_id": "opera",
+      "text": "c −δt) = (2.7 ± 3.1 (stat.) +3.4",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 8,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 238.59100341796875,
+              "y0": 284.5670166015625,
+              "x1": 384.6291198730469,
+              "y1": 300.3218078613281
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para8"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 2.7,
+          "unit": null,
+          "comparator": "=",
+          "population": "(v − c)/c"
+        },
+        {
+          "value": 3.1,
+          "unit": null,
+          "comparator": "=",
+          "population": "statistical uncertainty on (v − c)/c"
+        },
+        {
+          "value": 3.4,
+          "unit": null,
+          "comparator": "=",
+          "population": "systematic uncertainty on (v − c)/c"
+        }
+      ]
+    },
+    {
+      "claim_id": "C05",
+      "paper_id": "opera",
+      "text": "−3.3 (sys.)) × 10−6",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 9,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 367.2239990234375,
+              "y0": 284.5466613769531,
+              "x1": 455.55108642578125,
+              "y1": 300.89117431640625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para9"
+        }
+      ],
+      "kind": "primary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": -3.3,
+          "unit": null,
+          "comparator": "=",
+          "population": "systematic uncertainty on (v − c)/c"
+        }
+      ]
+    },
+    {
+      "claim_id": "C06",
+      "paper_id": "opera",
+      "text": "In performing this last calculation a baseline of 730.085 km was used, and TOF ′",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 10,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 103.66195678710938,
+              "y0": 306.4726257324219,
+              "x1": 489.5013427734375,
+              "y1": 319.1461181640625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para10"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 730.085,
+          "unit": "km",
+          "comparator": "=",
+          "population": "effective neutrino baseline"
+        }
+      ]
+    },
+    {
+      "claim_id": "C07",
+      "paper_id": "opera",
+      "text": "The alternative analysis in which the likelihood function is built by associating each neutrino interaction to its waveform instead of using the global PDF leads to a compatible value of δt = (3.5 ± 5.6 (stat.)+9.4",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 12,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 83.33792114257812,
+              "y0": 382.7579650878906,
+              "x1": 512.0001220703125,
+              "y1": 423.47607421875
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para12"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": true,
+      "numeric_assertions": [
+        {
+          "value": 3.5,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "δt from alternative analysis"
+        },
+        {
+          "value": 5.6,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "statistical uncertainty on δt from alternative analysis"
+        },
+        {
+          "value": 9.4,
+          "unit": "ns",
+          "comparator": "=",
+          "population": "systematic uncertainty on δt from alternative analysis"
+        }
+      ]
+    },
+    {
+      "claim_id": "C08",
+      "paper_id": "opera",
+      "text": "The dependence of δt on the neutrino energy was also investigated, yielding a null result.",
+      "locators": [
+        {
+          "paper_id": "opera",
+          "kind": "text",
+          "file": "opera.pdf",
+          "page": 28,
+          "printed_page": "25",
+          "section": "s8",
+          "para": 14,
+          "table_id": null,
+          "row": null,
+          "col": null,
+          "figure_id": null,
+          "line_start": null,
+          "line_end": null,
+          "data_row": null,
+          "data_col": null,
+          "bboxes": [
+            {
+              "page": 28,
+              "x0": 83.33790588378906,
+              "y0": 457.2789306640625,
+              "x1": 511.9801940917969,
+              "y1": 483.092041015625
+            }
+          ],
+          "canonical": "opera/opera.pdf#p28/s8/para14"
+        }
+      ],
+      "kind": "secondary",
+      "quantitative": false,
+      "numeric_assertions": []
+    }
+  ],
+  "claim_verdicts": [
+    {
+      "claim_id": "C01",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-005 (confirmation): Main result statement; F-006 (confirmation): Result with systematic uncertainty; F-007 (confirmation): Result with systematic uncertainty; F-008 (confirmation): Arrival time with systematic uncertainty; F-009 (confirmation): Alternative analysis result; F-010 (confirmation): Alternative analysis with systematic uncertainty; F-011 (confirmation): Result under specific conditions.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C02",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-012",
+        "F-013"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-012 (confirmation): Result with +8.3 ns systematic; F-013 (confirmation): -8.0 ns systematic uncertainty.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-014"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-014 (confirmation): Neutrino velocity equation.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C04",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-015"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-015 (confirmation): Neutrino velocity measurement.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C05",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-016"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-016 (confirmation): Systematic uncertainty on (v−c)/c.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C06",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-017"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-017 (confirmation): Baseline of 730.085 km used in calculation.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C07",
+      "verdict": "Cannot be assessed",
+      "detail": "Partially supported",
+      "finding_ids": [
+        "F-018"
+      ],
+      "confidence": "medium",
+      "rationale": "Partly supported; see F-018 (confirmation): Alternative method δt value.",
+      "needs_review": false
+    },
+    {
+      "claim_id": "C08",
+      "verdict": "Verified",
+      "detail": "Supported",
+      "finding_ids": [
+        "F-019"
+      ],
+      "confidence": "medium",
+      "rationale": "Supported by F-019 (confirmation): Energy dependence investigation yields null effect.",
+      "needs_review": false
+    }
+  ],
+  "data_code_check": {
+    "verified": [],
+    "failed": [],
+    "not_run": [
+      {
+        "what": "Figure 15 (page 24)",
+        "reason": "Figure 15 (page 24) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+      },
+      {
+        "what": "Figure 17 (page 25)",
+        "reason": "Figure 17 (page 25) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+      },
+      {
+        "what": "Table 2 (page 29)",
+        "reason": "Table 2 (page 29) could not be extracted from the PDF as a table, so no check could use it. This does not indicate an error in the reported results."
+      },
+      {
+        "what": "Figure 20 (page 30)",
+        "reason": "Figure 20 (page 30) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+      }
+    ],
+    "data_status": "not_applicable",
+    "code_status": "not_applicable",
+    "reproduction": "not_applicable",
+    "limitations": [],
+    "files_reviewed": []
+  },
+  "reporting_gaps_documented": [],
+  "reporting_gaps_missing": [],
+  "author_questions": [],
+  "recommendation": {
+    "label": "Major revision",
+    "assessed": true,
+    "confidence": "low",
+    "drivers": [
+      "F-005",
+      "F-006",
+      "F-007",
+      "F-008",
+      "F-009",
+      "F-010",
+      "F-011",
+      "F-015",
+      "F-016"
+    ],
+    "reason": null
+  },
+  "coverage": {
+    "claims_total": 8,
+    "claims_independently_verified": 0,
+    "claims_text_only": 8,
+    "claims_not_assessable": 0,
+    "stat_reports_parsed": 0,
+    "stat_reports_checked": 0,
+    "data_targets_planned": 0,
+    "data_targets_recomputed": 0,
+    "scripts_total": 0,
+    "scripts_run": 0,
+    "scripts_failed_to_run": 0
+  },
+  "generated_at": "2026-12-10T01:55:30+00:00",
+  "model_versions": {
+    "cheap": "deepseek/deepseek-v4.1-flash",
+    "strong": "deepseek/deepseek-v4-pro"
+  },
+  "assessment_notes": [
+    "Ingest: 1 rotated margin line(s) on page 1 were excluded, for example 'arXiv:1109.4897v4  [hep-ex]  12 Jul 2012'",
+    "Ingest: text not visible on the rendered page at p.19 was excluded",
+    "Ingest: a table on page 4 has no recognisable caption",
+    "Ingest: a table on page 19 has no recognisable caption",
+    "Ingest: no figure region found for Figure 15 (page 24)",
+    "Ingest: no figure region found for Figure 17 (page 25)",
+    "Ingest: a table on page 29 has no recognisable caption",
+    "Ingest: Table 2 (page 29) was not extracted as a table; its numbers remain in the paragraph text",
+    "Ingest: no figure region found for Figure 20 (page 30)",
+    "The skeptic pass stopped: token budget of 250000 exhausted for paper opera.",
+    "summary_template: the model summary was unavailable",
+    "The model summary could not be generated: token budget of 250000 exhausted for paper opera",
+    "5 candidate finding(s) were dropped by citation validation or entailment checks and are listed only in findings.json."
+  ]
+}
