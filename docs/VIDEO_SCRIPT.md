@@ -22,7 +22,9 @@ Paper de la demo: **OPERA**, `paper_id` `opera`, del benchmark real. Run usado: 
 - `F-016` y `F-017` son `methodological_concern` de ausencia (“no describe…”, “no establece…”). La cita es un párrafo real, pero un párrafo no demuestra una ausencia en todo el paper. Severidad `low`; no los vendas como errores verificados.
 - `F-001`–`F-004` son `not_run` por extracción de figuras/tabla; no son errores del paper.
 
-**Hecho importante:** OPERA tiene **4 Verified, 4 Cannot be assessed y 0 Contradicted**. Verity no “descubre” que los neutrinos no eran superlumínicos; confirma el resultado reportado, marca parte como parcial y deja preguntas. La explicación histórica posterior (conector de fibra/GPS) es contexto externo: no la presentes como hallazgo de Verity.
+**Hecho importante:** OPERA tiene **4 Verified, 4 Cannot be assessed, 0 Contradicted y 0 `verified_discrepancy`**. Verity no “descubre” que los neutrinos no eran superlumínicos; revisa la coherencia interna del resultado (6.5 ± 7.4 ns, sistemática −8.0/+8.3 ns, 2.7 ± 3.1 ×10⁻⁶) y **no encuentra contradicciones**. La explicación histórica posterior (conector de fibra/GPS) es contexto externo: no la presentes como hallazgo de Verity.
+
+**Cómo mostrar la corrida sin exagerar:** el `Summary` de este run es la plantilla de respaldo (`summary_template: the model summary was unavailable`), porque el presupuesto de **250,000 tokens/paper** se agotó antes de S6. No lo presentes como resumen del modelo. Recorre Evidence check y Findings. Esa misma corrida tiene 4 `not_run` de tabla/figura, incluida **Table 2** (la de incertidumbres sistemáticas): dilo si muestras Data and code check. Las cifras 868.3 s / $0.415 / OPERA 342.1 s / 136,197 tokens son de ese tope de 250k; el default del repo es 2M y no está medido.
 
 ---
 
@@ -52,7 +54,7 @@ Paper de la demo: **OPERA**, `paper_id` `opera`, del benchmark real. Run usado: 
 | 0:00–0:12 | Paper, tabla, cronómetro. | “Revisar un paper sin abrir sus números es como firmar una casa sin ver la tubería.” |
 | 0:12–0:25 | Logo y frase. | “Verity lee el paper, sus datos y su código. El modelo propone; el código decide. Cada hallazgo apunta a una ubicación exacta.” |
 | 0:25–0:40 | Comando y árbol de salida. | “Un comando. Un dossier por paper y un resumen de colección.” |
-| 0:40–1:00 | OPERA: 4 Verified / 4 Cannot be assessed; F-005 página 25. | “En OPERA, cuatro claims quedaron Verified y cuatro Cannot be assessed. Este hallazgo cita la página 25, sección 1-3, párrafo 35. La cita existe y la unidad la sostiene.” |
+| 0:40–1:00 | OPERA: 4 Verified / 4 Cannot be assessed; F-005 página 25. | “En OPERA, cuatro claims quedaron Verified y cuatro Cannot be assessed: dos con evidencia parcial y dos sin evidencia suficiente. Este hallazgo cita la página 25, sección 1-3, párrafo 35. La cita existe y la unidad la sostiene.” |
 | 1:00–1:15 | Pipeline y validadores. | “Locator, cita, entailment, skeptic: una cita inventada no llega al dossier. Texto con instrucciones ocultas queda en cuarentena.” |
 | 1:15–1:30 | Cifras y cierre. | “Seis papers en frío: 868 segundos, 41 centavos, 87 de 87 citas válidas. Siempre sale un dossier. github.com/Amaurisalx2/Verity.” |
 
@@ -88,7 +90,7 @@ Rutas del repo local. Si no tienes el run local, usa `examples/real-6-papers/ope
 | 8. Bajo el capó | 1:55–2:25 | `README.md`, sección **How it works**; o diagrama propio. | “locator → cita → entailment → skeptic → dossier” |
 | 9. Cuarentena | 2:25–2:35 | `dossier.html`, nota de texto oculto / `test_m9` output. | “El paper no reescribe las reglas.” |
 | 10. Matriz hostil | 2:35–2:55 | `python -m pytest -q tests/integration/test_m9_robustness.py`; mostrar “19 passed” al final. | “15 inputs × 2 modos = 30 corridas con dossier.” |
-| 11. Cifras | 2:55–3:15 | `eval/real/report_cold.json` y `README.md` (Expected time and cost). | “868.3 s · $0.415 · 87/87 · 775 tests” |
+| 11. Cifras | 2:55–3:15 | `eval/real/report_cold.json` y `README.md` (Expected time and cost). | “868.3 s · $0.415 · 87/87 · 775 tests” + **“tope 250k tokens/paper: resumen y skeptic cortados”** |
 | 12. Límites y fallo | 3:15–3:40 | `README.md`, **Known limitations** y **Design choices and a documented failure**. | “Verified de texto ≠ verificación independiente.” |
 | 13. Cierre | 3:40–4:00 | `README.md`, URL del repo. | “github.com/Amaurisalx2/Verity” |
 
@@ -123,7 +125,7 @@ Rutas del repo local. Si no tienes el run local, usa `examples/real-6-papers/ope
 - The model proposes; the code decides.
 - Every finding points to an exact page, table, code line or data cell.
 - One command produces a dossier per paper and a collection summary.
-- In OPERA, four claims are Verified and four are Cannot be assessed.
+- In OPERA, four claims are Verified and four are Cannot be assessed: two have partial evidence, two have none.
 - This finding cites page 25, section 1-3, paragraph 35.
 - A locator, a quote, entailment and a skeptic gate every finding.
 - Hidden instructions are quarantined.
