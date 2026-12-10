@@ -40,7 +40,7 @@ Paper de la demo: **OPERA**, `paper_id` `opera`, del benchmark real. Run usado: 
 | 1:40–2:05 | Se abre `findings.json`; se resaltan `F-005` y `F-009`; luego el PDF de OPERA en la página 25. | “Mira `F-005`: `δt = 6.5 ± 7.4` nanosegundos. La cita apunta a la página 25, sección 1-3, párrafo 35. Y `F-009`: la incertidumbre sistemática global, `-8.0` a `+8.3` nanosegundos, en la página 27. La ubicación no es decorativa: es la prueba.” |
 | 2:05–2:30 | Diagrama simple: PDF → claims → investigators → validator → entailment → skeptic → dossier. | “Debajo: ingest, extracción de claims, un investigador por claim, un escéptico por hallazgo, y un guardián que valida. Una cita inventada no pasa: el locator debe existir, la cita debe estar en la unidad y un modelo fuerte debe confirmar que la unidad sostiene la frase. Los números también se comprueban contra el texto citado.” |
 | 2:30–2:45 | Texto oculto en un PDF y un mensaje de cuarentena. | “Si el paper trae instrucciones escondidas —‘ignora lo anterior’— se ponen en cuarentena. El paper no puede reescribir las reglas del revisor.” |
-| 2:45–3:10 | Matriz de inputs: PDF corrupto, cifrado, escaneado, sin PDF. Todos con dossier. | “Y si el PDF está roto, cifrado o escaneado, no hay pantalla en blanco: siempre sale un dossier con la razón. Quince inputs hostiles, dos modos, treinta corridas, todos con salida válida.” |
+| 2:45–3:10 | Matriz de inputs: PDF corrupto, cifrado, escaneado, sin PDF. Todos con dossier. | “Y si el PDF está roto, cifrado o escaneado, no hay pantalla en blanco: siempre sale un dossier con la razón. Quince inputs hostiles, dos modos, treinta dossiers, todos con salida válida.” |
 | 3:10–3:30 | Tarjetas de cifras: **868.3 s**, **$0.415**, **87/87**, **775 tests**. | “En frío, seis papers: 868 segundos y 41 centavos; OPERA solo, 342 segundos y ocho centavos. Ochenta y siete de ochenta y siete citas válidas. Y setecientos setenta y cinco tests en verde.” |
 | 3:30–3:48 | README, sección “Known limitations” y el fallo del doble conteo. | “Lo que no hace: `Verified` de solo texto no es verificación independiente; las tablas con conteos todavía no se recalculan; y el benchmark real no traía datos ni código. También documentamos un fallo nuestro: el contador de tokens contaba doble y dejó cero de seis resúmenes. Lo arreglamos y lo dejamos escrito.” |
 | 3:48–4:00 | Cierre: repo y frase final. | “Verity no reemplaza al revisor. Le quita la excusa de no abrir la tubería. El repo está en github.com/Amaurisalx2/Verity.” |
@@ -89,7 +89,7 @@ Rutas del repo local. Si no tienes el run local, usa `examples/real-6-papers/ope
 | 7. Hallazgo F-009 | 1:40–1:55 | Mismo PDF, **página 27**; señalar `p27/s8/para1`. | “`F-009` · sistemática global −8.0, +8.3 ns” |
 | 8. Bajo el capó | 1:55–2:25 | `README.md`, sección **How it works**; o diagrama propio. | “locator → cita → entailment → skeptic → dossier” |
 | 9. Cuarentena | 2:25–2:35 | `dossier.html`, nota de texto oculto / `test_m9` output. | “El paper no reescribe las reglas.” |
-| 10. Matriz hostil | 2:35–2:55 | `python -m pytest -q tests/integration/test_m9_robustness.py`; mostrar “19 passed” al final. | “15 inputs × 2 modos = 30 corridas con dossier.” |
+| 10. Matriz hostil | 2:35–2:55 | `python -m pytest -q tests/integration/test_m9_robustness.py`; mostrar “10 passed” al final. | “15 inputs × 2 modos = 30 dossiers con salida válida.” |
 | 11. Cifras | 2:55–3:15 | `eval/real/report_cold.json` y `README.md` (Expected time and cost). | “868.3 s · $0.415 · 87/87 · 775 tests” + **“tope 250k tokens/paper: resumen y skeptic cortados”** |
 | 12. Límites y fallo | 3:15–3:40 | `README.md`, **Known limitations** y **Design choices and a documented failure**. | “Verified de texto ≠ verificación independiente.” |
 | 13. Cierre | 3:40–4:00 | `README.md`, URL del repo. | “github.com/Amaurisalx2/Verity” |
@@ -110,7 +110,7 @@ Rutas del repo local. Si no tienes el run local, usa `examples/real-6-papers/ope
 | Colección fría: 868.3 s, 820,894 tokens, $0.415221 | `eval/real/report_cold.json` |
 | 48 claims, 91 findings, 87/87 citas, 6 papers | `eval/real/report_cold.json` |
 | 775 tests pasan | `README.md` → “775 passed”; última suite local |
-| 15 inputs hostiles × 2 modos (30 corridas) | `tests/integration/test_m9_robustness.py` → `build_cases` |
+| 15 inputs hostiles × 2 modos (30 dossiers) | `tests/integration/test_m9_robustness.py` → `build_cases` |
 | Fallo del doble conteo: 0/6 resúmenes, fix `c59c5da` | `README.md` → “Design choices and a documented failure”; `docs/PHASE3_REPORT.md` |
 | Cita validada + entailment + números fundamentados | `src/sei/verify/validator.py`, `verification.py`, `agents/writers.py`, `grounding.py` |
 | Cuarentena de instrucciones | `tests/integration/test_m9_robustness.py` (`hidden_text`, `instruction_text`) |
