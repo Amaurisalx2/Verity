@@ -281,6 +281,17 @@ def test_call_log_has_prompt_response_tokens_and_redacts_the_key(tmp_path):
     assert json.loads(rec["response"]) == GOOD
 
 
+def test_call_log_records_agent_and_instance_and_they_do_not_partition_the_cache(tmp_path):
+    log_dir = tmp_path / "logs"
+    s = Server(_resp(json.dumps(GOOD)))
+    c = _client(s, tmp_path=tmp_path, log_dir_for=lambda pid: log_dir)
+    c.complete(_req(agent="investigator", instance="C01"), Answer)
+    rec = json.loads((log_dir / "llm_calls.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert (rec["agent"], rec["instance"]) == ("investigator", "C01")
+    assert c.complete(_req(), Answer).verdict == "ok"
+    assert len(s.requests) == 1  # the trace fields are not part of the cache key
+
+
 def test_images_to_a_tier_without_image_support_are_refused(tmp_path):
     cfg = native_config()
     cfg.models.cheap.supports_images = cfg.models.strong.supports_images = False

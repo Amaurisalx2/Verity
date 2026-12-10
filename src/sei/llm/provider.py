@@ -276,6 +276,7 @@ class OpenAICompatClient:
             return
         rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "prompt_name": request.prompt_name,
                "template_version": request.template_version, "tier": request.tier, "model": spec.name,
+               "agent": request.agent, "instance": request.instance,
                "key": key, "system": request.system, "user": request.user,
                "images": [i.sha256 for i in request.images], **fields}
         line = self._redact(json.dumps(rec, ensure_ascii=False), api_key)

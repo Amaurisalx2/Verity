@@ -120,6 +120,7 @@ def run_skeptic(findings: list[Finding], index: SourceIndex, paper_root: Path, l
                                kind=f.class_.replace("_", " "), effort="high" if serious else "low")
         try:
             final, trace = run_agent(llm, request, SkepticStep, tools, max_steps=cfg.agents.skeptic_steps,
+                                     agent="skeptic", instance=instance,
                                      on_step=(lambda n, st: report.step("skeptic", instance, n, st.action,
                                                                         st.query or st.unit_id or st.thought[:80])) if report else None)
         except LLMError as exc:

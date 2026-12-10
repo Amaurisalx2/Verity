@@ -87,7 +87,8 @@ class Workspace:
 
 
 def run_agent(llm: LLMClient, request: LLMRequest, schema: type[S], tools: dict[str, Callable[[S], str]], *, max_steps: int,
-              on_step: Callable[[int, S], None] | None = None) -> tuple[S, list[dict]]:
+              on_step: Callable[[int, S], None] | None = None, agent: str | None = None,
+              instance: str | None = None) -> tuple[S, list[dict]]:
     """Run the loop. Returns the final step and the trace. The last allowed step must be a finish; a tool request on it is
     taken as finishing with whatever the step already holds. LLMError subclasses propagate to the caller."""
     scratch = ""
@@ -95,7 +96,12 @@ def run_agent(llm: LLMClient, request: LLMRequest, schema: type[S], tools: dict[
     for n in range(1, max_steps + 1):
         last = n == max_steps
         note = "\n\nThis is your last step: answer now with action \"finish\"." if last else ""
-        step = llm.complete(request.model_copy(update={"user": request.user + scratch + note}), schema)
+        trace_fields = {"user": request.user + scratch + note}
+        if agent:
+            trace_fields["agent"] = agent
+        if instance:
+            trace_fields["instance"] = instance
+        step = llm.complete(request.model_copy(update=trace_fields), schema)
         action = getattr(step, "action", "finish")
         arg = getattr(step, "query", None) or getattr(step, "unit_id", None) or ""
         trace.append({"n": n, "action": action, "arg": arg, "thought": getattr(step, "thought", "")[:240]})

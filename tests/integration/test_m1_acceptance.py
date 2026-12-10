@@ -1,6 +1,7 @@
 """M1 acceptance (plan 15.1): on the fixture every unit has a valid locator and bounding box, table cells
 are extracted, and resolve(locator) returns unit text and boxes."""
 
+import json
 import shutil
 import zipfile
 from pathlib import Path
@@ -85,6 +86,9 @@ def test_loose_layout_runs_end_to_end(tmp_path):
     assert [p.path for p in idx.data_profiles] == ["Q01_results.csv"]
     root = Path(RunManifest.model_validate_json((rd / "manifest.json").read_text(encoding="utf-8")).papers[0].root)
     assert resolve(idx, root, "Q01/Q01_results.csv#r1/group").text == "Control"
+    parsed = [json.loads(line) for line in (rd / "events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    event = next(e for e in parsed if e["type"] == "document.parsed" and e.get("paper_id") == "Q01")
+    assert event["isolation"] == "in-process" and "isolated_ingest=False" in event["notice"]
 
 
 def test_archive_contents_are_indexed(tmp_path):

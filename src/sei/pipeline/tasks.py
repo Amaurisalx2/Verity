@@ -113,8 +113,11 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
 
     def t_ingest(task: AgentTask) -> TaskResult:
         nonlocal root
+        isolated = bool(options.get("isolated_ingest", True))
+        notice = None if isolated else (
+            "PDF parsing ran in-process (isolated_ingest=False): a malformed PDF can exhaust memory or crash the run.")
         sink.emit("document.parsing.started", paper_id=pm.paper_id, files=len(pm.files))
-        index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
+        index = build_index(pm, cfg, isolated=isolated)
         fetch_notes: list[str] = []
         if options.get("fetch") and not options.get("no_fetch"):
             from sei.ingest.fetch import adopt_fetched, fetch_resources
@@ -127,11 +130,12 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
                 if rep.files:
                     adopt_fetched(pm, work / "fetched", work / "material", cfg)
                     root = Path(pm.root)
-                    index = build_index(pm, cfg, isolated=options.get("isolated_ingest", True))
+                    index = build_index(pm, cfg, isolated=isolated)
             except Exception as exc:  # noqa: BLE001 - a failed download must not stop the review
                 fetch_notes = [f"Fetching the data and code the paper cites failed: {type(exc).__name__}: {exc}"]
         st["index"] = index
-        notes = fetch_notes + [f"Ingest: {w.message}" for w in index.ingest_warnings if w.code in NOTE_CODES]
+        notes = ([notice] if notice else []) + fetch_notes + [f"Ingest: {w.message}" for w in index.ingest_warnings
+                                                              if w.code in NOTE_CODES]
         if len(notes) > MAX_NOTES:
             notes = notes[:MAX_NOTES] + [f"Ingest: {len(notes) - MAX_NOTES} more ingest notes are in source_index.json"]
         analysis = PaperAnalysis(index=index, notes=notes, deadline=deadline)
@@ -140,7 +144,7 @@ def run_paper_tasks(pm: PaperManifest, cfg: Config, options: dict, llm: LLMClien
         outputs = {"units": len(index.units), "pages": sum(index.page_counts.values()),
                    "warnings": len(index.ingest_warnings), "files": len(pm.files)}
         sink.emit("document.parsed", paper_id=pm.paper_id, **outputs, quality=("partial" if partial else "full"),
-                  limitations=partial)
+                  limitations=partial, isolation=("in-process" if notice else "isolated"), notice=notice)
         return TaskResult("partial" if partial else "completed", outputs=outputs,
                           limitations=[n for n in notes if "Ingest:" in n][:3])
 

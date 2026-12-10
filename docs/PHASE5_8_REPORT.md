@@ -25,4 +25,6 @@ Fecha: 2026-12-09. Este archivo separa lo verificado de lo que sigue sin medir; 
 - `EventSink`: secuencia compartida por archivo con lock de modulo; dos sinks sobre el mismo archivo producen seq 1,2,3 sin duplicados. Test: `tests/unit/test_events.py`.
 - Deteccion de ciclos del DAG con Kahn en `PaperScheduler.run`; un ciclo marca las tareas `blocked` con razon `dependency cycle`. Test: `tests/unit/test_scheduler_cycle.py`.
 - Reintentos: 402/408/409/425/429, `Retry-After` y jitter.
-- **Parcial:** `llm_calls.jsonl` sigue sin agente/instancia por llamada; `agents.json` tiene trazas por agente. `isolated_ingest=False` no emite advertencia. Cache no incluye revision de proveedor ni TTL.
+- `llm_calls.jsonl` registra `agent` e `instance` (investigator/skeptic y el claim o finding concreto) sin cambiar la clave de cache. Tests: `test_provider_client.py` y `test_agent_runtime.py`.
+- `isolated_ingest=False` emite un aviso en `document.parsed` (`isolation: in-process`, `notice`) y una nota del dossier. Test: `test_m1_acceptance.py`.
+- **Pendiente:** cache sin revision de proveedor ni TTL.

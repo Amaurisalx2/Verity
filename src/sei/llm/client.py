@@ -53,6 +53,8 @@ class LLMRequest(BaseModel):
     images: list[LLMImage] = []
     temperature: float = 0.0  # sent only to models that accept it (see config models.*.send_temperature)
     paper_id: str | None = None  # for per-paper token budgets and logs; not part of the cache key
+    agent: str | None = None  # who called: investigator, skeptic, ... (trace only; not part of the cache key)
+    instance: str | None = None  # concrete agent instance, e.g. a claim id or finding ref (trace only)
     effort: Literal["low", "high", "max"] | None = None  # reasoning effort for this call; None uses the model's configured effort
     max_output_tokens: int | None = None  # per-stage cap; None uses the stage map or the model default
 

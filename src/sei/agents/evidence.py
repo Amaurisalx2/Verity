@@ -117,6 +117,7 @@ def map_evidence(index: SourceIndex, claim: Claim, llm: LLMClient, cfg: Config, 
                            effort="high" if second_opinion else "low")
     try:
         final, trace = run_agent(llm, request, InvestigatorStep, tools, max_steps=cfg.agents.investigator_steps,
+                                 agent="investigator", instance=claim.claim_id,
                                  on_step=(lambda n, st: report.step("investigator", claim.claim_id, n, st.action,
                                                                     st.query or st.unit_id or st.thought[:80])) if report else None)
     except LLMError as exc:
