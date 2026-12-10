@@ -32,7 +32,7 @@ from sei.verify.guard import PageBudget, parser_guard
 from sei.verify.skeptic import run_skeptic
 from sei.verify.graph import build_graph
 from sei.verify.verdicts import claim_verdict
-from sei.verify.verification import number_findings, verify_candidates
+from sei.verify.verification import dedupe_findings, number_findings, verify_candidates
 
 
 def _timed(log: list[dict], stage: str, started: float, **extra) -> None:
@@ -112,7 +112,7 @@ def combine_findings(index: SourceIndex, paper_root: Path, cfg: Config, analysis
     the skeptic pass (S5 steps 4 and 5), number them once, and record the code-derived evidence edges. Check
     findings come first: they are the independently verified ones."""
     check_findings = findings_from_checks(analysis.checks, claims, index, paper_root, cfg)
-    merged = check_findings + llm_findings
+    merged = dedupe_findings(check_findings + llm_findings)
     budget = PageBudget(cfg.budgets.max_vision_pages_per_paper)
     t = time.monotonic()
     before = sum(f.class_ == "verified_discrepancy" and f.status == "verified" for f in merged)

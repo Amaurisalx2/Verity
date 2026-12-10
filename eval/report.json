@@ -1,13 +1,13 @@
 {
-  "run_dir": "\\tmp\\run9\\eval",
-  "fixtures_dir": "\\tmp\\fx9",
+  "run_dir": "runs\\eval-audit-fixed\\eval",
+  "fixtures_dir": "runs\\eval-audit-fixtures",
   "mode": "no_llm",
   "papers_scored": 36,
   "papers_not_run": [],
   "paper_errors": {},
   "citation_validity": {
-    "citations": 84,
-    "citations_valid": 84,
+    "citations": 38,
+    "citations_valid": 38,
     "dossier_locators": 0,
     "dossier_locators_valid": 0,
     "rate": 1.0,
@@ -64,9 +64,6 @@
         "missed": [],
         "recall": 1.0
       },
-        "detected": 2,
-        "missed": [],
-        "recall": 1.0
       "10": {
         "name": "code constant differs from paper",
         "expected": 2,
@@ -75,14 +72,14 @@
         "recall": 1.0
       }
     },
-    "expected": 18,
-    "detected": 18,
+    "expected": 16,
+    "detected": 16,
     "recall": 1.0,
     "recall_deterministic": 1.0
   },
   "locator_accuracy": {
-    "detections": 18,
-    "with_overlapping_locator": 18,
+    "detections": 16,
+    "with_overlapping_locator": 16,
     "rate": 1.0
   },
   "skipped": [
@@ -167,8 +164,8 @@
     "papers": {}
   },
   "calibration": {
-    "high_confidence_discrepancies": 47,
-    "correct": 47,
+    "high_confidence_discrepancies": 24,
+    "correct": 24,
     "share_correct": 1.0,
     "incorrect": []
   },
@@ -181,189 +178,151 @@
   "cost": {
     "tokens_total": null,
     "tokens_per_paper": null,
-    "seconds_total": 255.57,
-    "seconds_per_paper": 7.099,
     "seconds_total": 147.342,
     "seconds_per_paper": 4.093,
     "per_paper": {
       "C01": {
         "tokens": null,
-        "seconds": 7.007
         "seconds": 2.944
       },
       "C02": {
         "tokens": null,
-        "seconds": 7.023
         "seconds": 2.899
       },
       "D16a-1": {
         "tokens": null,
-        "seconds": 7.193
         "seconds": 3.053
       },
       "D16a-2": {
         "tokens": null,
-        "seconds": 7.214
         "seconds": 2.985
       },
       "D16b-1": {
         "tokens": null,
-        "seconds": 7.512
         "seconds": 3.099
       },
       "D16b-2": {
         "tokens": null,
-        "seconds": 7.686
         "seconds": 3.183
       },
       "D16c-1": {
         "tokens": null,
-        "seconds": 7.688
         "seconds": 3.135
       },
       "D16c-2": {
         "tokens": null,
-        "seconds": 7.448
         "seconds": 2.971
       },
       "D16d-1": {
         "tokens": null,
-        "seconds": 8.339
         "seconds": 3.623
       },
       "D16d-2": {
         "tokens": null,
-        "seconds": 8.221
         "seconds": 3.549
       },
       "I01-1": {
         "tokens": null,
-        "seconds": 8.513
         "seconds": 3.425
       },
       "I01-2": {
         "tokens": null,
-        "seconds": 8.182
         "seconds": 3.446
       },
       "I02-1": {
         "tokens": null,
-        "seconds": 6.871
         "seconds": 3.743
       },
       "I02-2": {
         "tokens": null,
-        "seconds": 7.188
         "seconds": 3.701
       },
       "I03-1": {
         "tokens": null,
-        "seconds": 7.009
         "seconds": 3.605
       },
       "I03-2": {
         "tokens": null,
-        "seconds": 6.806
         "seconds": 3.689
       },
       "I04-1": {
         "tokens": null,
-        "seconds": 7.183
         "seconds": 4.224
       },
       "I04-2": {
         "tokens": null,
-        "seconds": 7.528
         "seconds": 4.191
       },
       "I05-1": {
         "tokens": null,
-        "seconds": 7.047
         "seconds": 3.98
       },
       "I05-2": {
         "tokens": null,
-        "seconds": 6.728
         "seconds": 4.12
       },
       "I06-1": {
         "tokens": null,
-        "seconds": 7.159
         "seconds": 4.568
       },
       "I06-2": {
         "tokens": null,
-        "seconds": 7.262
         "seconds": 4.493
       },
       "I07-1": {
         "tokens": null,
-        "seconds": 6.882
         "seconds": 4.339
       },
       "I07-2": {
         "tokens": null,
-        "seconds": 7.007
         "seconds": 4.369
       },
       "I08-1": {
         "tokens": null,
-        "seconds": 6.921
         "seconds": 4.708
       },
       "I08-2": {
         "tokens": null,
-        "seconds": 6.893
         "seconds": 4.822
       },
       "I09-1": {
         "tokens": null,
-        "seconds": 6.699
         "seconds": 4.785
       },
       "I09-2": {
         "tokens": null,
-        "seconds": 6.825
         "seconds": 4.845
       },
       "I10-1": {
         "tokens": null,
-        "seconds": 7.139
         "seconds": 5.347
       },
       "I10-2": {
         "tokens": null,
-        "seconds": 6.934
         "seconds": 5.277
       },
       "I11-1": {
         "tokens": null,
-        "seconds": 7.059
         "seconds": 5.062
       },
       "I11-2": {
         "tokens": null,
-        "seconds": 7.173
         "seconds": 5.222
       },
       "I14-1": {
         "tokens": null,
-        "seconds": 5.103
         "seconds": 5.01
       },
       "I14-2": {
         "tokens": null,
-        "seconds": 5.06
         "seconds": 5.024
       },
       "I15-1": {
         "tokens": null,
-        "seconds": 6.562
         "seconds": 5.012
       },
       "I15-2": {
         "tokens": null,
-        "seconds": 6.506
         "seconds": 4.894
       }
     }
@@ -393,7 +352,7 @@
         "spurious_ids": [],
         "citation_covered": 0,
         "citation_uncovered": [],
-        "summary_words": 136,
+        "summary_words": 176,
         "missing_sections": [],
         "summary_ok": true,
         "errors": []
@@ -411,7 +370,7 @@
         "spurious_ids": [],
         "citation_covered": 1,
         "citation_uncovered": [],
-        "summary_words": 191,
+        "summary_words": 253,
         "missing_sections": [],
         "summary_ok": true,
         "errors": []

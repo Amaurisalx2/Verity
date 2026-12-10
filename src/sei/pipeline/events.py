@@ -27,8 +27,8 @@ class EventSink:
         if path is not None:
             path.parent.mkdir(parents=True, exist_ok=True)
             with _file_lock(self._key):
-                _FILE_SEQ.setdefault(self._key, sum(
-                    1 for line in (path.read_text(encoding="utf-8").splitlines() if path.is_file() else []) if line.strip()))
+                _FILE_SEQ[self._key] = sum(
+                    1 for line in (path.read_text(encoding="utf-8").splitlines() if path.is_file() else []) if line.strip())
 
     def emit(self, type_: str, **data) -> None:
         if self.path is None:

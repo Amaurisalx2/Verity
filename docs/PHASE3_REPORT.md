@@ -43,3 +43,15 @@ Ningun paper excedio 250k tokens; el maximo fue 161.877 (elife_rpcb). El run com
 - No hay presupuesto duro **por etapa** (p. ej. claims 25%, evidence 50%): el tope sigue siendo por paper/run. El orden ya prioriza claims, pero una etapa temprana puede consumir la mayor parte.
 - El deadline por paper existe (900 s) pero el run valido tardo 892 s; esta al limite.
 - No se probo un 402 persistente sin creditos: se reintenta y, si falla, el paper degrada a dossier completo.
+
+
+## Correccion posterior: doble conteo y resumenes
+
+El primer rerun (`real_live2`) agotaba el presupuesto antes de S6 aunque `llm_usage.json` mostraba 137k-161k por paper: `settle` y `ledger.add` contaban la misma llamada dos veces. Se elimino el `add` duplicado; el run final `real_live4` produce **6/6 resumenes**.
+
+| Run | Modo | Tokens | s | Resumenes | Findings |
+|---|---|---:|---:|---:|---:|
+| real_live2 | fresco | 656.004 | 892,1 | 0/6 | 91 (1 dup) |
+| real_live4 | cache | 42.412 | 145,7 | 6/6 | 89 (0 dup) |
+
+El coste/tiempo representativo es el fresco; el final reutiliza la cache para completar dossiers. Ningun paper excedio 350k en el run final.

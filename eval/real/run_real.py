@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -67,22 +68,30 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
         findings = _load_json(paper_dir / "findings.json", [])
         claims = _load_json(paper_dir / "claims.json", [])
         verdicts = dossier.get("claim_verdicts", [])
+        verdict_counts = dict(Counter(v.get("verdict") for v in verdicts))
         verified = [f for f in findings if f.get("status") == "verified"]
+        seen = Counter((f.get("class_"), _norm(f.get("statement", ""))) for f in verified)
+        duplicate_findings = sum(n - 1 for n in seen.values() if n > 1)
         citations = [c for f in verified for c in f.get("citations", [])]
         valid = [c for f in verified if (f.get("validation") or {}).get("citation_valid") for c in f.get("citations", [])]
         exp = expected.get("papers", {}).get(pid, [])
         hits = []
         for item in exp:
             words = [w for w in item.get("keywords", []) if w]
-            hit = any(_norm(w) in _norm(f.get("statement", "")) for f in verified for w in words)
-            hits.append({"id": item["id"], "keyword_hit": hit, "pending_human_confirmation": True})
+            matched = [f for f in verified if any(_norm(w) in _norm(f.get("statement", "")) for w in words)]
+            hits.append({"id": item["id"], "keyword_hit": bool(matched),
+                         "matched_findings": [{"finding_id": f.get("finding_id"), "statement": f.get("statement")}
+                                              for f in matched],
+                         "pending_human_confirmation": True})
         papers[pid] = {
             "claims": len(claims),
             "claim_verdicts": len(verdicts),
-            "cannot_be_assessed": sum(1 for v in verdicts if v.get("verdict") == "Cannot be assessed"),
-            "verdict_counts": {k: sum(1 for v in verdicts if v.get("verdict") == k) for k in
-                              ("Supported", "Partially supported", "Contradicted", "Cannot be assessed")},
+            "cannot_be_assessed": verdict_counts.get("Cannot be assessed", 0),
+            "verdict_counts": verdict_counts,
             "verified_findings": len(verified),
+            "verified_findings_unique": len(verified) - duplicate_findings,
+            "duplicate_findings": duplicate_findings,
+            "summary_present": bool(dossier.get("summary")) and "could not be generated" not in (dossier.get("summary") or ""),
             "finding_classes": {k: sum(1 for f in verified if f.get("class_") == k) for k in
                                ("verified_discrepancy", "methodological_concern", "reproducibility_issue",
                                 "data_integrity", "citation_issue")},
@@ -101,16 +110,25 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
     total_citations = sum(p["citations"] for p in papers.values())
     total_valid = sum(p["valid_citations"] for p in papers.values())
     control_findings = [
-        {"paper_id": pid, "finding_id": f.get("finding_id"), "statement": f.get("statement")}
+        {"paper_id": pid, "finding_id": f.get("finding_id"), "class_": f.get("class_"),
+         "statement": f.get("statement")}
         for pid, p in papers.items() if p["control"]
         for f in _load_json(run_dir / "papers" / pid / "findings.json", []) if f.get("status") == "verified"
         and not _extraction_note(f)
     ]
+    control_confirmations = [f for f in control_findings if f["class_"] == "confirmation"]
+    control_potential_false_alarms = [f for f in control_findings if f["class_"] != "confirmation"]
     control_extraction_notes = [
         {"paper_id": pid, "finding_id": f.get("finding_id"), "statement": f.get("statement")}
         for pid, p in papers.items() if p["control"]
         for f in _load_json(run_dir / "papers" / pid / "findings.json", []) if f.get("status") == "verified"
         and _extraction_note(f)
+    ]
+    suspected_false_positives = [
+        {"paper_id": "bicep2", "finding_id": f.get("finding_id"), "statement": f.get("statement"),
+         "reason": "7.0 sigma and 6.4 sigma are different analyses; not a contradiction"}
+        for f in _load_json(run_dir / "papers" / "bicep2" / "findings.json", [])
+        if f.get("finding_id") == "F-012" and f.get("status") == "verified"
     ]
     return {
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -122,6 +140,9 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
             "papers": len(papers),
             "claims": sum(p["claims"] for p in papers.values()),
             "verified_findings": sum(p["verified_findings"] for p in papers.values()),
+            "verified_findings_unique": sum(p["verified_findings_unique"] for p in papers.values()),
+            "duplicate_findings": sum(p["duplicate_findings"] for p in papers.values()),
+            "papers_with_summary": sum(1 for p in papers.values() if p["summary_present"]),
             "citations": total_citations,
             "valid_citations": total_valid,
             "citation_validity": round(total_valid / total_citations, 4) if total_citations else None,
@@ -131,13 +152,16 @@ def score(run_dir: Path, expected: dict, controls: list[str]) -> dict:
         },
         "papers": papers,
         "control_paper_findings_pending_triage": control_findings,
+        "control_confirmations": control_confirmations,
+        "control_potential_false_alarms": control_potential_false_alarms,
         "control_extraction_notes": control_extraction_notes,
+        "suspected_false_positives": suspected_false_positives,
         "not_measured": [
-            "expected-finding recall is a keyword triage, not a human-confirmed semantic match",
-            "false-alarm rate is not established: findings on control papers need human triage",
+            "expected-finding recall is a keyword candidate list, not a human-confirmed semantic match",
+            "control precision depends on human triage of confirmations and non-confirmation findings",
             "locator precision beyond the validator's exact/normalised match is not measured",
             "confidence calibration is reported as counts, not a calibration curve",
-            "injection types I03, I09, I11, I15 and Docker/model-dependent cases are not measured",
+            "the synthetic injection benchmark was not rerun in this session",
             "14 Docker tests were skipped because no daemon is available",
         ],
     }

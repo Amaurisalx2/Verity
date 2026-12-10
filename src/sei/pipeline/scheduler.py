@@ -63,7 +63,23 @@ def _cyclic_keys(by_key: dict[str, TaskSpec]) -> set[str]:
             indeg[nxt] -= 1
             if indeg[nxt] == 0:
                 queue.append(nxt)
-    return {k for k, n in indeg.items() if n > 0}
+    remaining = {k for k, n in indeg.items() if n > 0}
+    if not remaining:
+        return set()
+    cyc: set[str] = set()
+    for start in remaining:
+        stack = [n for n in edges[start] if n in remaining]
+        seen: set[str] = set()
+        while stack:
+            n = stack.pop()
+            if n == start:
+                cyc.add(start)
+                break
+            if n in seen:
+                continue
+            seen.add(n)
+            stack.extend(m for m in edges[n] if m in remaining)
+    return cyc
 
 
 class PaperScheduler:
@@ -148,15 +164,17 @@ class PaperScheduler:
                 task_id=f"{self.paper_id}:{s.key}", paper_id=self.paper_id, agent=s.agent, key=s.key, stage=s.stage,
                 phase=s.phase, title=s.title, inputs=list(s.inputs),
                 depends_on=[f"{self.paper_id}:{k}" for k in dict.fromkeys(s.requires + s.after)])
+        unknown = {s.key: [d for d in s.requires + s.after if d not in by_key] for s in specs}
+        unknown = {k: v for k, v in unknown.items() if v}
+        for key, deps in unknown.items():
+            t = self.tasks[f"{self.paper_id}:{key}"]
+            t.status, t.reason = "blocked", f"unknown dependency: {', '.join(deps)}"
         cyclic = _cyclic_keys(by_key)
-        if cyclic:
-            for key in sorted(cyclic):
-                t = self.tasks[f"{self.paper_id}:{key}"]
-                t.status, t.reason = "blocked", "dependency cycle in the task graph"
-            self._persist()
-            return self.tasks
+        for key in sorted(cyclic):
+            t = self.tasks[f"{self.paper_id}:{key}"]
+            t.status, t.reason = "blocked", "dependency cycle in the task graph"
         self._persist()
-        pending = {s.key for s in specs}
+        pending = {s.key for s in specs if s.key not in unknown and s.key not in cyclic}
         running: dict[Any, str] = {}
         with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
             while pending or running:

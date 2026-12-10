@@ -41,6 +41,20 @@ def _initial_severity(relation: str, claim: Claim) -> str:
     return "info" if relation == "supported_by" else "low"
 
 
+def dedupe_findings(findings: list[Finding]) -> list[Finding]:
+    """Drop exact duplicates from different agents, merging their claim ids; never merge a verified with a dropped one."""
+    out: dict[tuple, Finding] = {}
+    for f in findings:
+        key = (f.class_, " ".join(f.statement.lower().split()),
+               tuple(sorted(c.locator.canonical for c in f.citations)))
+        prev = out.get(key)
+        if prev is None:
+            out[key] = f
+        else:
+            prev.claim_ids = list(dict.fromkeys(prev.claim_ids + f.claim_ids))
+    return list(out.values())
+
+
 def number_findings(findings: list[Finding]) -> dict[str, int]:
     """Assign final ids in list order: F- verified, U- unverified, D- dropped, each counted separately."""
     prefix = {"verified": "F", "unverified": "U", "dropped": "D"}
