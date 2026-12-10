@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from sei.agents.claims import extract_claims
 from sei.agents.runtime import Reporter
 from sei.agents.evidence import CandidateFinding, map_evidence
-from sei.agents.writers import write_questions, write_summary
+from sei.agents.writers import template_summary, write_questions, write_summary
 from sei.agents.methodology import audit_methodology
 from sei.agents.planner import plan_recompute
 from sei.checks import run_stat_checks
@@ -306,5 +306,8 @@ def stage_writers(index: SourceIndex, paper_id: str, cfg: Config, llm: LLMClient
         analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators
         analysis.notes += sr.notes
     except LLMError as exc:
-        analysis.notes.append(f"The summary could not be generated: {exc}")
+        sr = template_summary(claims, cfg.dossier.summary_max_words)
+        analysis.summary_text, analysis.summary_locators = sr.text or None, sr.locators
+        analysis.notes += sr.notes
+        analysis.notes.append(f"The model summary could not be generated: {exc}")
     _timed(analysis.stage_log, "S6", t, status="done")

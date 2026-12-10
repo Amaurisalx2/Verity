@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from sei.agents.writers import write_questions, write_summary
+from sei.agents.writers import template_summary, write_questions, write_summary
 from sei.config import load_config
 from sei.ingest.index import build_index
 from sei.ingest.intake import intake_paper
@@ -105,3 +105,11 @@ def test_question_falls_back_to_a_neutral_template_when_the_model_fails():
     llm.on("question", lambda req: (_ for _ in ()).throw(LLMError("down")))
     (q,) = write_questions([_finding("F-001", "high")], llm, CFG, "P01")
     assert q.finding_ids == ["F-001"] and "Statement of F-001." in q.question and q.question.endswith("?")
+
+
+def test_template_summary_is_cited_and_respects_the_word_limit(index):
+    claims, unit = _claims(index)
+    res = template_summary(claims, 40)
+    assert unit.unit_id in res.text
+    assert count_words(res.text) <= 40
+    assert "unavailable" in " ".join(res.notes)

@@ -24,6 +24,28 @@ class SummaryResult:
     notes: list[str] = field(default_factory=list)
 
 
+def template_summary(claims: list[Claim], limit: int) -> SummaryResult:
+    """Deterministic fallback when the summary model fails: one cited sentence per primary claim, within the limit."""
+    if not claims:
+        return SummaryResult(text="No claims could be extracted from the paper text.", notes=["summary_template: no claims"])
+    chosen = [c for c in claims if c.kind == "primary"] or claims
+    sentences: list[str] = []
+    total = 0
+    for c in chosen:
+        text = c.text.strip().rstrip(".")
+        loc = c.locators[0].canonical if c.locators else ""
+        sentence = f"The paper claims that {text}. {loc}".strip()
+        n = count_words(sentence)
+        if total + n > limit:
+            break
+        sentences.append(sentence)
+        total += n
+    if not sentences:
+        return SummaryResult(text="The paper's claims are listed below.", notes=["summary_template: word limit"])
+    return SummaryResult(text=" ".join(sentences), locators={c.locators[0].canonical for c in chosen if c.locators},
+                         notes=["summary_template: the model summary was unavailable"])
+
+
 def write_summary(claims: list[Claim], index: SourceIndex, llm: LLMClient, cfg: Config, paper_id: str) -> SummaryResult:
     """At most `dossier.summary_max_words` words (locators excluded). Raises LLMError subclasses."""
     limit = cfg.dossier.summary_max_words

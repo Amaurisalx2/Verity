@@ -6,7 +6,8 @@ Fecha: 2026-12-09. Este archivo separa lo verificado de lo que sigue sin medir; 
 
 - El resumen se genera por frases y `write_summary` descarta toda frase cuyo `unit_id` no este en las unidades del prompt; cada frase conserva su locator.
 - Tests existentes: `tests/unit/test_writers.py` cubre frases sin unidad, unidades fuera del input, limite de palabras y recorte.
-- **No implementado:** entailment por frase ni plantilla alternativa. La validacion es de locator, no de que la frase se siga de la unidad.
+- Si el modelo de resumen falla, se usa una plantilla determinista con una frase citada por claim principal (`template_summary`). Test: `test_writers.py` 8 passed.
+- **No implementado:** entailment por frase. La validacion es de locator, no de que la frase se siga de la unidad.
 
 ## Fase 6 - codigo y Docker
 
