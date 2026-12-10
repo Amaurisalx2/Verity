@@ -1,0 +1,824 @@
+{
+  "date": "2026-12-10T02:30:22+00:00",
+  "mode": "live",
+  "run_dir": "runs\\real_cold\\20261210-020955",
+  "run_id": "20261210-020955",
+  "options": {
+    "papers": [
+      "bicep2",
+      "opera",
+      "elife_rpcb",
+      "plos_one",
+      "frontiers_psych",
+      "mdpi_cancers"
+    ],
+    "no_code": false,
+    "fetch": true,
+    "cheap": false
+  },
+  "totals": {
+    "papers": 6,
+    "claims": 48,
+    "verified_findings": 91,
+    "verified_findings_unique": 91,
+    "duplicate_findings": 0,
+    "papers_with_summary": 6,
+    "citations": 87,
+    "valid_citations": 87,
+    "citation_validity": 1.0,
+    "tokens": 820894,
+    "cost_usd": 0.415221,
+    "wall_seconds": 868.3
+  },
+  "papers": {
+    "bicep2": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 6,
+      "verdict_counts": {
+        "Cannot be assessed": 6,
+        "Verified": 2
+      },
+      "verified_findings": 18,
+      "verified_findings_unique": 18,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 1,
+        "methodological_concern": 6,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 21,
+      "valid_citations": 21,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Major revision",
+      "confidence": "low",
+      "expected_findings": [
+        {
+          "id": "bicep2_dust",
+          "keyword_hit": true,
+          "matched_findings": [
+            {
+              "finding_id": "F-002",
+              "statement": "The paper reports that BICEP2 observed a low-foreground region to a depth of 87 nK deg in Stokes Q and U, which supports the claim of noise level at 87 nK-deg."
+            },
+            {
+              "finding_id": "F-004",
+              "statement": "The paper reports an observation of a low-foreground region of sky with an effective area of 380 square deg in Stokes Q and U (abstract), which supports the claim that in Q and U over an effective area of 380 square deg."
+            },
+            {
+              "finding_id": "F-006",
+              "statement": "The paper reports that jackknife tests show reductions in power, empirically proving that the B-mode pattern is highly correlated between all data splits, which supports the claim that the B-mode signal is common on the sky in all data subsets. The cited text supports only part of this statement."
+            },
+            {
+              "finding_id": "F-008",
+              "statement": "The paper reports in the abstract that r=0 is disfavored at 7.0σ with the value −0.05, and notes that foreground dust correction will later shift the value, supporting the claim that r=0 is ruled out at 7.0σ with no foreground subtraction."
+            },
+            {
+              "finding_id": "F-010",
+              "statement": "The paper reports that using the BICEP2×BICEP1comb cross spectrum, r=0 is ruled out at6.4σ, which qualifies the claim that r=0 is ruled out at7.0σ with no foreground subtraction."
+            },
+            {
+              "finding_id": "F-014",
+              "statement": "The paper does not discuss how the observed sky region was selected or whether it may be representative, which could introduce selection bias affecting the generalizability of the B-mode signal detection."
+            },
+            {
+              "finding_id": "F-016",
+              "statement": "The paper does not provide a justification for the sample size (effective area and noise level) in terms of statistical power to detect the expected B-mode signal."
+            },
+            {
+              "finding_id": "F-018",
+              "statement": "While the paper discusses the potential for dust contamination, it does not discuss other methodological limitations such as the lack of multiple comparison corrections or sample size justification."
+            }
+          ],
+          "pending_human_confirmation": true
+        }
+      ],
+      "tokens": 155806,
+      "seconds": 688.183,
+      "control": false
+    },
+    "elife_rpcb": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 4,
+      "verdict_counts": {
+        "Cannot be assessed": 4,
+        "Verified": 4
+      },
+      "verified_findings": 11,
+      "verified_findings_unique": 11,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 1,
+        "methodological_concern": 1,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 13,
+      "valid_citations": 13,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Minor revision",
+      "confidence": "low",
+      "expected_findings": [
+        {
+          "id": "rpcb_replication",
+          "keyword_hit": true,
+          "matched_findings": [
+            {
+              "finding_id": "F-005",
+              "statement": "The paper reports that zero out of 193 experiments required no clarifications, which supports the claim that none of the 193 experiments was described completely enough to design a replication protocol without requesting clarifying details from the original authors."
+            },
+            {
+              "finding_id": "F-007",
+              "statement": "The paper reports completing replications of 50 experiments from 23 papers, which supports the claim that they completed 50 experiments from 23 of the original papers."
+            }
+          ],
+          "pending_human_confirmation": true
+        }
+      ],
+      "tokens": 157742,
+      "seconds": 524.45,
+      "control": false
+    },
+    "frontiers_psych": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 6,
+      "verdict_counts": {
+        "Cannot be assessed": 6,
+        "Verified": 2
+      },
+      "verified_findings": 15,
+      "verified_findings_unique": 15,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 2,
+        "methodological_concern": 4,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 15,
+      "valid_citations": 15,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Major revision",
+      "confidence": "low",
+      "expected_findings": [],
+      "tokens": 134764,
+      "seconds": 527.551,
+      "control": true
+    },
+    "mdpi_cancers": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 5,
+      "verdict_counts": {
+        "Cannot be assessed": 5,
+        "Verified": 3
+      },
+      "verified_findings": 17,
+      "verified_findings_unique": 17,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 0,
+        "methodological_concern": 5,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 12,
+      "valid_citations": 12,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Minor revision",
+      "confidence": "low",
+      "expected_findings": [],
+      "tokens": 107339,
+      "seconds": 537.563,
+      "control": true
+    },
+    "opera": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 4,
+      "verdict_counts": {
+        "Cannot be assessed": 4,
+        "Verified": 4
+      },
+      "verified_findings": 17,
+      "verified_findings_unique": 17,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 0,
+        "methodological_concern": 2,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 13,
+      "valid_citations": 13,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Minor revision",
+      "confidence": "low",
+      "expected_findings": [
+        {
+          "id": "opera_timing",
+          "keyword_hit": true,
+          "matched_findings": [
+            {
+              "finding_id": "F-006",
+              "statement": "The paper reports δt = TOFc −TOFν = (6.5 ± 7.4 (stat.))+8.3, which qualifies the claim that δt = (6.5 ± 7.4 (stat.)) ns by indicating an additional systematic uncertainty."
+            },
+            {
+              "finding_id": "F-008",
+              "statement": "The paper reports δt = (−0.8 ± 3.5 (stat.))+9.9, which qualifies the claim that δt = (6.5 ± 7.4 (stat.)) ns by providing a substantially different central value and systematic uncertainty in another part of the analysis."
+            },
+            {
+              "finding_id": "F-009",
+              "statement": "The paper reports an overall systematic uncertainty of (-8.0, +8.3) ns for δt in Section 8, which supports the claim that the result is affected by an overall systematic uncertainty of (-8.0, +8.3) ns coming from Table 2."
+            },
+            {
+              "finding_id": "F-012",
+              "statement": "The paper reports (v-c)/c = (2.7 ± 3.1 (stat.) +3.4, which supports the claim that (v-c)/c is 2.7 with statistical uncertainty 3.1 and systematic 3.4. The cited text supports only part of this statement."
+            }
+          ],
+          "pending_human_confirmation": true
+        }
+      ],
+      "tokens": 136197,
+      "seconds": 342.135,
+      "control": false
+    },
+    "plos_one": {
+      "claims": 8,
+      "claim_verdicts": 8,
+      "cannot_be_assessed": 4,
+      "verdict_counts": {
+        "Cannot be assessed": 4,
+        "Verified": 4
+      },
+      "verified_findings": 13,
+      "verified_findings_unique": 13,
+      "duplicate_findings": 0,
+      "summary_present": true,
+      "finding_classes": {
+        "verified_discrepancy": 0,
+        "methodological_concern": 5,
+        "reproducibility_issue": 0,
+        "data_integrity": 0,
+        "citation_issue": 0
+      },
+      "citations": 13,
+      "valid_citations": 13,
+      "citation_validity": 1.0,
+      "coverage": 0.0,
+      "recommendation": "Minor revision",
+      "confidence": "low",
+      "expected_findings": [],
+      "tokens": 129046,
+      "seconds": 311.02,
+      "control": true
+    }
+  },
+  "control_paper_findings_pending_triage": [
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-001",
+      "class_": "verified_discrepancy",
+      "statement": "The paper reports F(1, 12) = 3.40, p = 0.90. The p for F(1, 12) = 3.40 is .090."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-002",
+      "class_": "verified_discrepancy",
+      "statement": "The paper reports F(1, 12) = 16.89, p = 0.0015. The p for F(1, 12) = 16.89 is .001."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-003",
+      "class_": "confirmation",
+      "statement": "The paper reports that negative and positive primes each showed the same trend of repetition enhancement and suppression irrespective of prime hemifield, which supports the claim that effects did not change with prime hemifield and differed by valence."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-004",
+      "class_": "confirmation",
+      "statement": "The paper reports that neural priming directions changed with affective valence, which supports the claim that masked primes produced different patterns as a function of valence. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-005",
+      "class_": "confirmation",
+      "statement": "The paper reports no difference in valence-by-priming interaction magnitude between LVF and RVF in amygdala, which supports the claim that effects did not change with prime hemifield."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports that a whole-brain SPM analysis identified left hemisphere regions (IFG, ACC, PPC, OTC) showing a significant cross-over interaction between valence and affective priming (Figure 3), which supports the claim that there is a robust interaction in the left hemisphere."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports a significant valence-by-priming interaction in the right amygdala (p=0.003, Z=3.43) and a non-significant trend in the left amygdala, which supports the claim that amygdala activation is bilateral with slight right hemispheric bias during early stages of emotion word processing. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that only the left amygdala produced significant changes in functional connectivity with the left IFG as a function of affective congruency, which supports the claim that the left, but not the right, amygdala exerts a regulatory influence over the reading network via the left IFG during emotion word processing."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-009",
+      "class_": "confirmation",
+      "statement": "The paper reports that the left-vs-right difference in amygdala connectivity was significant only for the left IFG, which supports the claim that the left amygdala exerts a regulatory influence via the left IFG during emotion word processing. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-010",
+      "class_": "confirmation",
+      "statement": "The paper reports a significant cross-over interaction between valence and priming (F(1,12)=35.50, p<0.0001), supporting the claim that there is a robust cross-over interaction."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-011",
+      "class_": "confirmation",
+      "statement": "The paper reports that masked emotion words activate the same parts of the bilateral amygdala involved in fearful face processing (Discussion), which supports the claim that masked emotion words activate the bilateral amygdala outside the classical reading network in early stages of reading."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-012",
+      "class_": "methodological_concern",
+      "statement": "The paper provides a power analysis only for the region-of-interest (ROI) analyses, but does not justify the sample size for the whole-brain analyses that form the basis of several key neural findings."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper acknowledges that masked primes presented for more than 50 ms can be partially visible, yet does not report objective measures of prime visibility to confirm that processing was truly automatic and subliminal. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-014",
+      "class_": "methodological_concern",
+      "statement": "The correction method for multiple comparisons in the PPI analyses is not specified, leaving uncertainty about the false positive risk for the reported functional connectivity findings."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-015",
+      "class_": "methodological_concern",
+      "statement": "The discussion does not explicitly address several methodological limitations, such as the justification of sample size for whole-brain analyses or the possible partial awareness of masked primes."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports establishing a gene signature for BCRFS prediction in the abstract, which supports the claim that they established a gene-expression signature to predict BCRFS in PCa after radical prostatectomy."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports in the discussion establishing a nine-gene expression-based signature for BCRFS prediction in PCa patients after prostatectomy, which supports the claim."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that the gene signature was combined with clinicopathological features to build a decision tree to improve risk stratification for BCR after radical prostatectomy, which supports the claim that integrated with clinicopathological features, a decision tree was generated to further improve the risk stratification for BCR after radical prostatectomy."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-009",
+      "class_": "confirmation",
+      "statement": "The paper reports that overall Kaplan-Meier analysis indicated patients with higher risk scores had worse BCRFS in each cohort, which supports the claim that Kaplan-Meier analysis indicated that patients with higher risk scores exhibited worse BCRFS in each cohort."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-010",
+      "class_": "confirmation",
+      "statement": "The paper reports that meta-analysis in the pooled cohort yielded an HR of 4.84 with 95% CI 2.94–6.74, which supports the claim that a higher risk score was correlated with a significantly worse prognosis in the pooled cohort (HR = 4.84, 95% CI = 2.94–6.74)."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-011",
+      "class_": "confirmation",
+      "statement": "The figure caption states the same meta-analysis result (HR = 4.84, 95% CI = 2.94–6.74) for the pooled cohort, which supports the claim."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-012",
+      "class_": "confirmation",
+      "statement": "The paper reports that tROC analysis indicated that the risk score also functioned as a powerful predictor for BCR, with an average AUC(t) of 0.836 at 36 months follow-up, which supports the claim that the risk score had an average AUC(t) of 0.836 at 36 months follow-up."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper does not state whether multiplicity adjustment was used during the high-throughput univariate Cox regression screening of candidate genes."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-014",
+      "class_": "methodological_concern",
+      "statement": "One of the validation cohorts, GSE70768, came from the same study as the training cohort GSE70769, which may limit the independence of the external validation. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-015",
+      "class_": "methodological_concern",
+      "statement": "The methods do not specify how the continuous risk score was dichotomized for Kaplan-Meier analysis, which may affect the robustness of the survival comparisons."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-016",
+      "class_": "methodological_concern",
+      "statement": "The size of the training dataset is not explicitly reported, making it difficult to assess the stability of the initial model-building steps."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-017",
+      "class_": "methodological_concern",
+      "statement": "The paper does not describe how missing data, for example incomplete gene-expression profiles or censored follow-up details, were managed."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-001",
+      "class_": "confirmation",
+      "statement": "The paper reports that under ideal conditions the PEC process achieved 67.0% COD removal and 82.5% TOC removal, which supports the claim that the PEC process is an effective procedure for treating dense leachate rejected from reverse osmosis. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-002",
+      "class_": "confirmation",
+      "statement": "The paper reports that the effect of initial COD concentration and initial potential bias was more pronounced than that of initial pH, which supports the claim that potential bias and initial COD concentration are more efficient than initial pH for the elimination of COD and TOC. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-003",
+      "class_": "confirmation",
+      "statement": "The paper reports that under optimal conditions (pH 10.0, 4377.98 mg/L COD, 25.0 V), the model predicted COD and TOC removal of 67.0% and 82.5%, which supports the claim that under ideal conditions, the elimination efficiency of COD and TOC approached 67.0% and 82.5%."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-004",
+      "class_": "confirmation",
+      "statement": "The paper reports demonstrated COD and TOC removals of 67% and 82.5% at optimum conditions, which supports the claim that under ideal conditions, the elimination efficiency of COD and TOC approached 67.0% and 82.5%."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-005",
+      "class_": "confirmation",
+      "statement": "The paper's abstract states the same optimum conditions, supporting the claim."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports that the outcome of the confirmation test complied with the model predictions (in the conclusions), which supports the claim that the outcome of the confirmation test complied with the model predictions."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports that the model terms are significant, which supports the claim that RSM determines the most important operating components. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that the plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model, which supports the claim that the plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-009",
+      "class_": "methodological_concern",
+      "statement": "The paper does not describe a control group or untreated comparison condition."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-010",
+      "class_": "methodological_concern",
+      "statement": "The paper does not provide a justification for the sample size of 20 experimental runs."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-011",
+      "class_": "methodological_concern",
+      "statement": "The paper does not mention any correction for multiple comparisons when interpreting multiple p-values from the ANOVA."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-012",
+      "class_": "methodological_concern",
+      "statement": "The leachate sample was obtained from a single landfill site, which may limit the generalizability of the findings."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper does not state explicit inclusion or exclusion criteria for the leachate samples."
+    }
+  ],
+  "control_confirmations": [
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-003",
+      "class_": "confirmation",
+      "statement": "The paper reports that negative and positive primes each showed the same trend of repetition enhancement and suppression irrespective of prime hemifield, which supports the claim that effects did not change with prime hemifield and differed by valence."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-004",
+      "class_": "confirmation",
+      "statement": "The paper reports that neural priming directions changed with affective valence, which supports the claim that masked primes produced different patterns as a function of valence. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-005",
+      "class_": "confirmation",
+      "statement": "The paper reports no difference in valence-by-priming interaction magnitude between LVF and RVF in amygdala, which supports the claim that effects did not change with prime hemifield."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports that a whole-brain SPM analysis identified left hemisphere regions (IFG, ACC, PPC, OTC) showing a significant cross-over interaction between valence and affective priming (Figure 3), which supports the claim that there is a robust interaction in the left hemisphere."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports a significant valence-by-priming interaction in the right amygdala (p=0.003, Z=3.43) and a non-significant trend in the left amygdala, which supports the claim that amygdala activation is bilateral with slight right hemispheric bias during early stages of emotion word processing. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that only the left amygdala produced significant changes in functional connectivity with the left IFG as a function of affective congruency, which supports the claim that the left, but not the right, amygdala exerts a regulatory influence over the reading network via the left IFG during emotion word processing."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-009",
+      "class_": "confirmation",
+      "statement": "The paper reports that the left-vs-right difference in amygdala connectivity was significant only for the left IFG, which supports the claim that the left amygdala exerts a regulatory influence via the left IFG during emotion word processing. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-010",
+      "class_": "confirmation",
+      "statement": "The paper reports a significant cross-over interaction between valence and priming (F(1,12)=35.50, p<0.0001), supporting the claim that there is a robust cross-over interaction."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-011",
+      "class_": "confirmation",
+      "statement": "The paper reports that masked emotion words activate the same parts of the bilateral amygdala involved in fearful face processing (Discussion), which supports the claim that masked emotion words activate the bilateral amygdala outside the classical reading network in early stages of reading."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports establishing a gene signature for BCRFS prediction in the abstract, which supports the claim that they established a gene-expression signature to predict BCRFS in PCa after radical prostatectomy."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports in the discussion establishing a nine-gene expression-based signature for BCRFS prediction in PCa patients after prostatectomy, which supports the claim."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that the gene signature was combined with clinicopathological features to build a decision tree to improve risk stratification for BCR after radical prostatectomy, which supports the claim that integrated with clinicopathological features, a decision tree was generated to further improve the risk stratification for BCR after radical prostatectomy."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-009",
+      "class_": "confirmation",
+      "statement": "The paper reports that overall Kaplan-Meier analysis indicated patients with higher risk scores had worse BCRFS in each cohort, which supports the claim that Kaplan-Meier analysis indicated that patients with higher risk scores exhibited worse BCRFS in each cohort."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-010",
+      "class_": "confirmation",
+      "statement": "The paper reports that meta-analysis in the pooled cohort yielded an HR of 4.84 with 95% CI 2.94–6.74, which supports the claim that a higher risk score was correlated with a significantly worse prognosis in the pooled cohort (HR = 4.84, 95% CI = 2.94–6.74)."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-011",
+      "class_": "confirmation",
+      "statement": "The figure caption states the same meta-analysis result (HR = 4.84, 95% CI = 2.94–6.74) for the pooled cohort, which supports the claim."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-012",
+      "class_": "confirmation",
+      "statement": "The paper reports that tROC analysis indicated that the risk score also functioned as a powerful predictor for BCR, with an average AUC(t) of 0.836 at 36 months follow-up, which supports the claim that the risk score had an average AUC(t) of 0.836 at 36 months follow-up."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-001",
+      "class_": "confirmation",
+      "statement": "The paper reports that under ideal conditions the PEC process achieved 67.0% COD removal and 82.5% TOC removal, which supports the claim that the PEC process is an effective procedure for treating dense leachate rejected from reverse osmosis. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-002",
+      "class_": "confirmation",
+      "statement": "The paper reports that the effect of initial COD concentration and initial potential bias was more pronounced than that of initial pH, which supports the claim that potential bias and initial COD concentration are more efficient than initial pH for the elimination of COD and TOC. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-003",
+      "class_": "confirmation",
+      "statement": "The paper reports that under optimal conditions (pH 10.0, 4377.98 mg/L COD, 25.0 V), the model predicted COD and TOC removal of 67.0% and 82.5%, which supports the claim that under ideal conditions, the elimination efficiency of COD and TOC approached 67.0% and 82.5%."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-004",
+      "class_": "confirmation",
+      "statement": "The paper reports demonstrated COD and TOC removals of 67% and 82.5% at optimum conditions, which supports the claim that under ideal conditions, the elimination efficiency of COD and TOC approached 67.0% and 82.5%."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-005",
+      "class_": "confirmation",
+      "statement": "The paper's abstract states the same optimum conditions, supporting the claim."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-006",
+      "class_": "confirmation",
+      "statement": "The paper reports that the outcome of the confirmation test complied with the model predictions (in the conclusions), which supports the claim that the outcome of the confirmation test complied with the model predictions."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-007",
+      "class_": "confirmation",
+      "statement": "The paper reports that the model terms are significant, which supports the claim that RSM determines the most important operating components. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-008",
+      "class_": "confirmation",
+      "statement": "The paper reports that the plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model, which supports the claim that the plot of the correlation between the actual and predicted values for COD removal (Y1) suggested sufficient agreement between the real data and the data obtained from the model."
+    }
+  ],
+  "control_potential_false_alarms": [
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-001",
+      "class_": "verified_discrepancy",
+      "statement": "The paper reports F(1, 12) = 3.40, p = 0.90. The p for F(1, 12) = 3.40 is .090."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-002",
+      "class_": "verified_discrepancy",
+      "statement": "The paper reports F(1, 12) = 16.89, p = 0.0015. The p for F(1, 12) = 16.89 is .001."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-012",
+      "class_": "methodological_concern",
+      "statement": "The paper provides a power analysis only for the region-of-interest (ROI) analyses, but does not justify the sample size for the whole-brain analyses that form the basis of several key neural findings."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper acknowledges that masked primes presented for more than 50 ms can be partially visible, yet does not report objective measures of prime visibility to confirm that processing was truly automatic and subliminal. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-014",
+      "class_": "methodological_concern",
+      "statement": "The correction method for multiple comparisons in the PPI analyses is not specified, leaving uncertainty about the false positive risk for the reported functional connectivity findings."
+    },
+    {
+      "paper_id": "frontiers_psych",
+      "finding_id": "F-015",
+      "class_": "methodological_concern",
+      "statement": "The discussion does not explicitly address several methodological limitations, such as the justification of sample size for whole-brain analyses or the possible partial awareness of masked primes."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper does not state whether multiplicity adjustment was used during the high-throughput univariate Cox regression screening of candidate genes."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-014",
+      "class_": "methodological_concern",
+      "statement": "One of the validation cohorts, GSE70768, came from the same study as the training cohort GSE70769, which may limit the independence of the external validation. The cited text supports only part of this statement."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-015",
+      "class_": "methodological_concern",
+      "statement": "The methods do not specify how the continuous risk score was dichotomized for Kaplan-Meier analysis, which may affect the robustness of the survival comparisons."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-016",
+      "class_": "methodological_concern",
+      "statement": "The size of the training dataset is not explicitly reported, making it difficult to assess the stability of the initial model-building steps."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-017",
+      "class_": "methodological_concern",
+      "statement": "The paper does not describe how missing data, for example incomplete gene-expression profiles or censored follow-up details, were managed."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-009",
+      "class_": "methodological_concern",
+      "statement": "The paper does not describe a control group or untreated comparison condition."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-010",
+      "class_": "methodological_concern",
+      "statement": "The paper does not provide a justification for the sample size of 20 experimental runs."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-011",
+      "class_": "methodological_concern",
+      "statement": "The paper does not mention any correction for multiple comparisons when interpreting multiple p-values from the ANOVA."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-012",
+      "class_": "methodological_concern",
+      "statement": "The leachate sample was obtained from a single landfill site, which may limit the generalizability of the findings."
+    },
+    {
+      "paper_id": "plos_one",
+      "finding_id": "F-013",
+      "class_": "methodological_concern",
+      "statement": "The paper does not state explicit inclusion or exclusion criteria for the leachate samples."
+    }
+  ],
+  "control_extraction_notes": [
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-001",
+      "statement": "Figure 1 (page 4) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-002",
+      "statement": "Figure 2 (page 5) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-003",
+      "statement": "Figure 3 (page 6) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-004",
+      "statement": "Figure 4 (page 7) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+    },
+    {
+      "paper_id": "mdpi_cancers",
+      "finding_id": "F-005",
+      "statement": "Figure 5 (page 8) could not be extracted from the PDF as a figure, so no check could use it. This does not indicate an error in the reported results."
+    }
+  ],
+  "suspected_false_positives": [
+    {
+      "paper_id": "bicep2",
+      "finding_id": "F-012",
+      "statement": "The paper reports that the excess over nine band powers is equivalent to a significance of 5.3σ, which supports the claim that it is equivalent to a significance of 5.3σ.",
+      "reason": "7.0 sigma and 6.4 sigma are different analyses; not a contradiction"
+    }
+  ],
+  "not_measured": [
+    "expected-finding recall is a keyword candidate list, not a human-confirmed semantic match",
+    "control precision depends on human triage of confirmations and non-confirmation findings",
+    "locator precision beyond the validator's exact/normalised match is not measured",
+    "confidence calibration is reported as counts, not a calibration curve",
+    "the synthetic injection benchmark was not rerun in this session",
+    "14 Docker tests were skipped because no daemon is available"
+  ]
+}
