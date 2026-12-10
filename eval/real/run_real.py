@@ -180,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--paper-tokens", type=int, default=250000)
     ap.add_argument("--run-tokens", type=int, default=1500000)
     ap.add_argument("--wall-seconds", type=int, default=900)
+    ap.add_argument("--cache-dir", default="", help="override the model response cache (a cold run uses a new directory)")
     ap.add_argument("--no-code", action="store_true")
     ap.add_argument("--cheap", action="store_true")
     ap.add_argument("--skip-run", action="store_true")
@@ -197,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     cfg.budgets.tokens_per_paper = args.paper_tokens
     cfg.budgets.tokens_per_run = args.run_tokens
     cfg.budgets.paper_wall_seconds = args.wall_seconds
+    if args.cache_dir:
+        cfg.cache.llm_dir = args.cache_dir
     options = {"papers": selected, "no_code": args.no_code, "fetch": True, "cheap": args.cheap}
     if args.skip_run:
         run_dir = Path(args.out)
